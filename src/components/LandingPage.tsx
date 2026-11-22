@@ -17,6 +17,7 @@ import { FinalCta } from "@/components/sections/FinalCta";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { Preloader } from "@/components/motion/Preloader";
 
 interface LandingPageProps {
   locale: Locale;
@@ -34,6 +35,9 @@ export function LandingPage({ locale }: LandingPageProps) {
           }`}
           dir={isArabic ? "rtl" : "ltr"}
         >
+          {/* Initial Visit Fast & Smooth Preloader Counter (0 -> 100) */}
+          <Preloader />
+
           {/* Smooth Scroll (desktop only, Lenis) */}
           <SmoothScroll />
 

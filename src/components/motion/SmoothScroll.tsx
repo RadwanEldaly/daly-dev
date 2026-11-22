@@ -13,8 +13,8 @@ export function SmoothScroll() {
     if (isReduced || !isDesktop) return;
 
     const lenis = new Lenis({
-      lerp: 0.1,
-      wheelMultiplier: 1,
+      lerp: 0.12,
+      wheelMultiplier: 1.05,
       touchMultiplier: 1,
       infinite: false,
     });

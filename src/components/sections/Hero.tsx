@@ -18,72 +18,91 @@ export function Hero() {
   const whatsAppUrl = buildWhatsAppUrl(content.hero.primaryCtaMessage);
 
   return (
-    <section
-      id="hero"
-      className="relative w-full bg-bg pt-20 sm:pt-24 lg:pt-32 pb-0 overflow-hidden"
-    >
-      {/* Single static white spotlight behind the text block */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[480px] lg:h-[560px] hero-spotlight -z-0"
-      />
+    <>
+      {/* 1. Hero Full-Bleed Video Stage */}
+      <section
+        id="hero"
+        className="relative w-full min-h-[100svh] flex flex-col justify-between pt-24 sm:pt-28 lg:pt-32 pb-14 overflow-hidden bg-bg"
+      >
+        {/* Background Video (Hardware-accelerated, muted, playsInline, autoPlay, loop) */}
+        <div className="pointer-events-none absolute inset-0 w-full h-full overflow-hidden -z-0">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            className="w-full h-full object-cover object-center opacity-75"
+            style={{ transform: "translateZ(0)", willChange: "transform" }}
+          >
+            <source src="/hero/beam.mp4" type="video/mp4" />
+          </video>
 
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 relative z-10 flex flex-col items-center text-center">
-        {/* Centered Text Block: max ~820px, H1 is the very first element (no badge!) */}
-        <div className="max-w-[820px] mx-auto flex flex-col items-center">
-          <RevealText
-            as="h1"
-            immediate
-            text={copy.heading}
-            highlight={copy.highlight}
-            className="text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.1] sm:leading-[1.15] mb-5 [text-wrap:balance]"
-          />
-
-          <FadeIn delay={0.08} immediate>
-            <p className="text-base sm:text-lg text-secondary leading-relaxed max-w-[56ch] mx-auto mb-8">
-              {copy.sub}
-            </p>
-          </FadeIn>
-
-          {/* Two Buttons: Primary white button (WhatsApp) + Secondary button */}
-          <FadeIn delay={0.14} immediate>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto mb-10">
-              <a
-                href={whatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary w-full sm:w-auto"
-              >
-                <WhatsAppIcon className="w-4 h-4 fill-current shrink-0" />
-                <span>{copy.cta}</span>
-              </a>
-
-              <Link
-                href={isAr ? "#projects" : "/en#projects"}
-                className="btn-secondary w-full sm:w-auto"
-              >
-                <span>{copy.secondary}</span>
-                <Arrow className="w-4 h-4 shrink-0" />
-              </Link>
-            </div>
-          </FadeIn>
-
-          {/* Proof Row: 3 existing facts with small green check icons (no boxes!) */}
-          <FadeIn delay={0.2} immediate>
-            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 pb-12 lg:pb-16 text-xs sm:text-sm text-secondary font-medium">
-              {copy.proof.map((item, idx) => (
-                <div key={idx} className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-status-green shrink-0 stroke-[2.5]" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-          </FadeIn>
+          {/* Atmospheric scrim overlays for optimal text contrast >= 4.5:1 */}
+          <div className="absolute inset-0 bg-black/45" />
+          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-bg via-bg/40 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-bg/70 to-transparent" />
         </div>
 
-        {/* Product Stage: Wide Browser Window Frame bleeding off the bottom edge */}
-        <div className="w-full max-w-[1040px] mx-auto relative mt-2">
-          <FadeIn delay={0.25} immediate className="relative">
+        {/* Centered Text Block: max ~820px, H1 is the very first element */}
+        <div className="max-w-[1200px] w-full mx-auto px-4 sm:px-6 relative z-10 flex flex-col items-center text-center my-auto">
+          <div className="max-w-[820px] mx-auto flex flex-col items-center">
+            <RevealText
+              as="h1"
+              immediate
+              text={copy.heading}
+              highlight={copy.highlight}
+              className="text-[clamp(2.25rem,5.2vw,4.25rem)] font-semibold leading-[1.1] sm:leading-[1.15] mb-5 [text-wrap:balance]"
+            />
+
+            <FadeIn delay={0.08} immediate>
+              <p className="text-base sm:text-lg text-secondary leading-relaxed max-w-[56ch] mx-auto mb-8">
+                {copy.sub}
+              </p>
+            </FadeIn>
+
+            {/* Two Buttons: Primary white button (WhatsApp) + Secondary button */}
+            <FadeIn delay={0.14} immediate>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto mb-10">
+                <a
+                  href={whatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary w-full sm:w-auto"
+                >
+                  <WhatsAppIcon className="w-4 h-4 fill-current shrink-0" />
+                  <span>{copy.cta}</span>
+                </a>
+
+                <Link
+                  href={isAr ? "#projects" : "/en#projects"}
+                  className="btn-secondary w-full sm:w-auto"
+                >
+                  <span>{copy.secondary}</span>
+                  <Arrow className="w-4 h-4 shrink-0" />
+                </Link>
+              </div>
+            </FadeIn>
+
+            {/* Proof Row: 3 verified facts with small green check icons (no boxes!) */}
+            <FadeIn delay={0.2} immediate>
+              <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs sm:text-sm text-secondary font-medium">
+                {copy.proof.map((item, idx) => (
+                  <div key={idx} className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-status-green shrink-0 stroke-[2.5]" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Product Showcase: Situated cleanly UNDER the video, fully framed and never awkwardly cut */}
+      <section className="relative w-full bg-bg pt-8 pb-16 sm:pb-24 border-b border-border">
+        <div className="max-w-[1040px] mx-auto px-4 sm:px-6 relative">
+          <FadeIn delay={0.1} className="relative">
             {/* Desktop Corner 1: Smaller Project Screenshot (mg-home.webp) */}
             <div
               aria-hidden="true"
@@ -129,7 +148,7 @@ export function Hero() {
             </div>
 
             {/* Main Stage Browser Frame */}
-            <div className="rounded-t-[16px] border-t border-x border-border bg-surface overflow-hidden shadow-2xl relative z-0">
+            <div className="rounded-[20px] border border-border bg-surface overflow-hidden shadow-2xl relative z-0">
               {/* Browser Header Bar */}
               <div className="h-10 px-4 bg-surface-2 border-b border-border flex items-center gap-3">
                 <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -142,7 +161,7 @@ export function Hero() {
                 </div>
               </div>
 
-              {/* Real Project Screenshot: bleeding off the bottom */}
+              {/* Real Project Screenshot */}
               <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-surface">
                 <Image
                   src="/projects/dentista.webp"
@@ -157,7 +176,7 @@ export function Hero() {
 
             {/* Terminal Card Overlapping Bottom Corner */}
             <div
-              className="absolute bottom-4 start-4 sm:bottom-6 sm:start-8 z-20 p-4 rounded-xl border border-border bg-surface text-main shadow-2xl max-w-[260px] sm:max-w-[280px]"
+              className="absolute -bottom-6 start-4 sm:-bottom-8 sm:start-8 z-20 p-4 rounded-xl border border-border bg-surface text-main shadow-2xl max-w-[260px] sm:max-w-[280px]"
               dir="ltr"
             >
               <div className="space-y-1 font-mono text-[13px] leading-relaxed text-secondary">
@@ -172,7 +191,7 @@ export function Hero() {
             </div>
           </FadeIn>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

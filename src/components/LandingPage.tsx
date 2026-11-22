@@ -6,6 +6,7 @@ import { NavProvider } from "@/components/layout/NavContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { TechStrip } from "@/components/sections/TechStrip";
+import { WorkShowcase } from "@/components/sections/WorkShowcase";
 import { Services } from "@/components/sections/Services";
 import { Process } from "@/components/sections/Process";
 import { Portfolio } from "@/components/sections/Portfolio";
@@ -50,6 +51,9 @@ export function LandingPage({ locale }: LandingPageProps) {
 
             {/* 3. Tech Strip */}
             <TechStrip />
+
+            {/* 3.5 Dedicated Selected Work Showcase */}
+            <WorkShowcase />
 
             {/* 4. Services */}
             <Services />

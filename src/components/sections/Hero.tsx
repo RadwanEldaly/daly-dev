@@ -47,7 +47,7 @@ export function Hero() {
     <section
       id="hero"
       ref={heroRef}
-      className="relative w-full min-h-[78svh] sm:min-h-[82svh] flex flex-col justify-center py-20 sm:py-24 overflow-hidden bg-white dark:bg-black transition-colors"
+      className="relative w-full min-h-[68svh] sm:min-h-[80svh] flex flex-col justify-center py-16 sm:py-24 overflow-hidden bg-white dark:bg-black transition-colors"
     >
       {/* 
         Hero Background Layers:
@@ -121,7 +121,7 @@ export function Hero() {
 
           {/* Elevated, De-Cluttered CTA Actions */}
           <FadeIn delay={0.12} immediate>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto mb-10 sm:mb-14">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto mb-8 sm:mb-12">
               {/* Primary CTA: Sleek tight pill focal point */}
               <Link
                 href={contactHref}
@@ -146,12 +146,12 @@ export function Hero() {
 
           {/* Minimalist Quiet Proof Line */}
           <FadeIn delay={0.16} immediate>
-            <div className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs text-neutral-500 font-medium">
+            <div className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs sm:text-[13px] text-neutral-600 dark:text-neutral-400 font-medium">
               {copy.proof.map((item, idx) => (
                 <div key={idx} className="flex items-center gap-2">
                   <span>{renderBidiText(item)}</span>
                   {idx < copy.proof.length - 1 && (
-                    <span className="text-neutral-300 dark:text-neutral-700 select-none">·</span>
+                    <span className="text-neutral-300 dark:text-neutral-600 select-none">·</span>
                   )}
                 </div>
               ))}

@@ -24,30 +24,26 @@ export function TechStrip() {
 
   const metrics = isAr
     ? [
-        { label: "تسليم ٣–٧ أيام", code: "3–7 DAYS" },
-        { label: "أداء +99", code: "99+ SCORE" },
+        { label: "أداء فائق معتمد", code: "99+ SCORE" },
         { label: "كود مخصص 100%", code: "100% HAND-CODED" },
-        { label: "الدفع عند الاستلام و InstaPay", code: "COD & INSTAPAY" },
       ]
     : [
-        { label: "3–7 Days Delivery", code: "3–7 DAYS" },
-        { label: "99+ Performance", code: "99+ SCORE" },
-        { label: "100% Hand-Coded", code: "100% HAND-CODED" },
-        { label: "COD & InstaPay Ready", code: "COD & INSTAPAY" },
+        { label: "Lighthouse Performance", code: "99+ SCORE" },
+        { label: "100% Custom Engineering", code: "100% HAND-CODED" },
       ];
 
   return (
     <section className="w-full bg-white dark:bg-black border-y border-black/[0.08] dark:border-white/[0.08] transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <FadeIn className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x lg:rtl:divide-x-reverse divide-black/[0.08] dark:divide-white/[0.08]">
-          {/* Left Column (span 7): Tech Stack Rail */}
-          <div className="lg:col-span-7 py-5 sm:py-6 lg:pe-8 flex flex-col sm:flex-row items-center sm:items-center justify-between gap-4">
+          {/* Left Column (span 8): Tech Stack Rail */}
+          <div className="lg:col-span-8 py-5 sm:py-6 lg:pe-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <span className="text-xs sm:text-[13px] font-medium text-neutral-500 dark:text-neutral-400 shrink-0">
               {isAr ? "نُطوّر باستخدام" : "Engineered with"}
             </span>
 
             <div
-              className="flex flex-wrap items-center justify-center sm:justify-end gap-x-5 gap-y-2 text-xs font-mono text-neutral-400 dark:text-neutral-500"
+              className="flex flex-wrap items-center justify-center sm:justify-end gap-x-5 sm:gap-x-6 gap-y-2.5 text-xs font-mono text-neutral-400 dark:text-neutral-500"
               dir="ltr"
             >
               {TECH_STACK.map((tech) => {
@@ -55,7 +51,7 @@ export function TechStrip() {
                 return (
                   <div
                     key={tech.name}
-                    className="inline-flex items-center gap-1.5 opacity-60 hover:opacity-100 text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-all duration-200 select-none group cursor-default"
+                    className="inline-flex items-center gap-1.5 opacity-65 hover:opacity-100 text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-all duration-200 select-none group cursor-default"
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
                     <span className="text-[12px] font-medium tracking-tight">{tech.name}</span>
@@ -65,18 +61,28 @@ export function TechStrip() {
             </div>
           </div>
 
-          {/* Right Column (span 5): Architectural Engineering Metrics */}
-          <div className="lg:col-span-5 py-5 sm:py-6 lg:ps-8 flex items-center justify-between sm:justify-around gap-3">
-            {metrics.map((m, idx) => (
-              <div key={idx} className="flex flex-col text-center sm:text-start">
-                <span className="font-mono text-[10px] sm:text-[11px] font-bold text-main tracking-tight uppercase" dir="ltr">
-                  {m.code}
-                </span>
-                <span className="text-[10px] text-muted truncate max-w-[120px]">
-                  {m.label}
-                </span>
-              </div>
-            ))}
+          {/* Right Column (span 4): Unique Engineering Metrics (Breathable 2-col on mobile, spacious on desktop) */}
+          <div className="lg:col-span-4 py-4 sm:py-6 lg:ps-8 flex items-center justify-center lg:justify-end">
+            <div className="w-full grid grid-cols-2 divide-x rtl:divide-x-reverse divide-black/[0.08] dark:divide-white/[0.08]">
+              {metrics.map((m, idx) => (
+                <div
+                  key={idx}
+                  className={`flex flex-col text-center ${
+                    idx === 0 ? "pe-4 sm:pe-6" : "ps-4 sm:ps-6"
+                  }`}
+                >
+                  <span
+                    className="font-mono text-xs sm:text-[11px] font-bold text-main tracking-tight uppercase"
+                    dir="ltr"
+                  >
+                    {m.code}
+                  </span>
+                  <span className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate mt-0.5">
+                    {m.label}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </FadeIn>
       </div>

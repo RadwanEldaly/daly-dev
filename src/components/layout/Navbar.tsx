@@ -40,7 +40,6 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
-  const [isTopMobileMenuOpen, setIsTopMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
 
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -51,11 +50,9 @@ export function Navbar() {
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (latest > 80 && !isScrolled) {
       setIsScrolled(true);
-      setIsTopMobileMenuOpen(false);
     } else if (latest <= 80 && isScrolled) {
       setIsScrolled(false);
       setIsHovered(false);
-      setIsMobileDrawerOpen(false);
     }
   });
 
@@ -93,13 +90,12 @@ export function Navbar() {
 
   // Sync mobile drawer state to NavContext
   useEffect(() => {
-    setIsMobileMenuOpen(isMobileDrawerOpen || isTopMobileMenuOpen);
-  }, [isMobileDrawerOpen, isTopMobileMenuOpen, setIsMobileMenuOpen]);
+    setIsMobileMenuOpen(isMobileDrawerOpen);
+  }, [isMobileDrawerOpen, setIsMobileMenuOpen]);
 
   // Route changes close all drawers
   useEffect(() => {
     setIsMobileDrawerOpen(false);
-    setIsTopMobileMenuOpen(false);
     setIsHovered(false);
   }, [pathname]);
 
@@ -108,7 +104,6 @@ export function Navbar() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setIsMobileDrawerOpen(false);
-        setIsTopMobileMenuOpen(false);
         setIsHovered(false);
       }
     };
@@ -137,12 +132,10 @@ export function Navbar() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     setIsMobileDrawerOpen(false);
-    setIsTopMobileMenuOpen(false);
   };
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, item: NavItem) => {
     setIsMobileDrawerOpen(false);
-    setIsTopMobileMenuOpen(false);
     setIsHovered(false);
 
     if (isHome) {
@@ -241,56 +234,21 @@ export function Navbar() {
             <LanguageSwitcher className="h-8 px-2 text-xs rounded-lg border border-black/[0.08] dark:border-white/[0.08] text-secondary hover:text-main" />
             <button
               type="button"
-              onClick={() => setIsTopMobileMenuOpen((prev) => !prev)}
+              onClick={() => setIsMobileDrawerOpen((prev) => !prev)}
               aria-label={isAr ? "القائمة" : "Menu"}
-              className="w-9 h-9 rounded-lg border border-black/[0.08] dark:border-white/[0.08] flex items-center justify-center text-main hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
+              className="w-9 h-9 rounded-lg border border-black/[0.08] dark:border-white/[0.08] flex items-center justify-center text-main hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
             >
-              {isTopMobileMenuOpen ? (
+              {isMobileDrawerOpen ? (
                 <X className="w-4 h-4" />
               ) : (
-                <div className="flex flex-col gap-1 w-4">
-                  <span className="w-full h-0.5 bg-main rounded-full" />
-                  <span className="w-full h-0.5 bg-main rounded-full" />
+                <div className="flex flex-col justify-center items-center gap-[4.5px] w-4 h-4" aria-hidden="true">
+                  <span className="w-3.5 h-[1.5px] bg-neutral-900 dark:bg-white rounded-full transition-colors" />
+                  <span className="w-3.5 h-[1.5px] bg-neutral-900 dark:bg-white rounded-full transition-colors" />
                 </div>
               )}
             </button>
           </div>
         </nav>
-
-        {/* Top Mobile Dropdown Panel */}
-        <AnimatePresence>
-          {isTopMobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.15 }}
-              className="md:hidden absolute top-16 inset-x-0 bg-white dark:bg-black border-b border-black/[0.08] dark:border-white/[0.08] p-4 shadow-xl"
-            >
-              <div className="flex flex-col gap-1 pb-4 border-b border-black/[0.08] dark:border-white/[0.08]">
-                {navLinks.map((l) => (
-                  <Link
-                    key={l.id}
-                    href={isHome ? l.hash : l.href}
-                    onClick={(e) => handleLinkClick(e, l)}
-                    className="flex items-center h-10 px-3 rounded-lg text-sm font-medium text-secondary hover:text-main hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
-                  >
-                    {isAr ? l.ar : l.en}
-                  </Link>
-                ))}
-              </div>
-              <div className="pt-3">
-                <Link
-                  href={contactHref}
-                  onClick={() => setIsTopMobileMenuOpen(false)}
-                  className="btn-primary w-full !h-10 !text-sm"
-                >
-                  <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
-                </Link>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </motion.header>
 
       {/* =========================================================

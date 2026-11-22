@@ -280,6 +280,7 @@ export interface TeamMember {
   initials?: string;
   badge?: string;
   specialties: string[];
+  bio?: string;
 }
 
 export interface TeamSectionContent {
@@ -707,6 +708,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           initials: "RE",
           badge: "مؤسس الاستوديو",
           specialties: ["Next.js & React", "Shopify Stores", "Web ERP Systems", "Code Architecture"],
+          bio: "مطور ويب متخصص في بناء المواقع والمتاجر الإلكترونية السريعة وعالية التحويل، وتطوير أنظمة الويب المخصصة للشركات والمصانع بالسوق المصري.",
         },
         {
           number: "02",
@@ -716,6 +718,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           initials: "AM",
           badge: "متخصص معتمد",
           specialties: ["Google Search & PMax", "Conversion API (CAPI)", "ROAS Scaling", "Lead Generation"],
+          bio: "خبير معتمد في إطلاق وإدارة حملات Google Ads و Performance Max وربط Conversion API (CAPI) لتعظيم العائد على الإنفاق الإعلاني وتحقيق أعلى تحويلات.",
         },
         {
           number: "03",
@@ -1909,6 +1912,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           initials: "RE",
           badge: "Studio Founder",
           specialties: ["Next.js & React", "Shopify Stores", "Web ERP Systems", "Code Architecture"],
+          bio: "Web engineer specializing in building high-performance, conversion-focused websites and e-commerce stores, plus custom web ERP systems for businesses and manufacturers.",
         },
         {
           number: "02",
@@ -1918,6 +1922,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           initials: "AM",
           badge: "Certified Specialist",
           specialties: ["Google Search & PMax", "Conversion API (CAPI)", "ROAS Scaling", "Lead Generation"],
+          bio: "Certified specialist managing Google Search & Performance Max campaigns with precision Conversion API (CAPI) tracking to scale ROAS and drive qualified acquisitions.",
         },
         {
           number: "03",

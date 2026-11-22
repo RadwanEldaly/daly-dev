@@ -1,0 +1,502 @@
+@import "tailwindcss";
+
+/* Ensure Tailwind v4 custom dark variant matches html.dark */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Daly Dev — Digital Palette Identity
+  DARK THEME:
+    Page:        #060B1F
+    Surfaces:    #0B1330 & #101B42 (surface-3: #18265C)
+    Text:        #EEF3FF
+    Text-2:      #B8C4E6
+    Text-3:      #7E91C7
+    Borders:     rgba(120, 160, 255, 0.14)
+    Primary:     #5B86FF to #2F5BFF (white text, cobalt glow)
+    Accent:      #19E3C8 (cyan for small status dots, live text, checkmarks, hero glow)
+  
+  LIGHT THEME:
+    Page:        #F4F7FE
+    Cards:       #FFFFFF (surface-2: #E8EEFA, surface-3: #D8E2F5)
+    Text:        #0A1230
+    Text-2:      #3A4B75
+    Text-3:      #6E80A8
+    Borders:     rgba(10, 18, 48, 0.08)
+    Buttons:     #2447E0 (white text)
+    Accent:      #00A894 / #19E3C8
+*/
+:root {
+  --cobalt-400: #5B86FF;
+  --cobalt-500: #2F5BFF;
+  --cobalt-600: #2447E0;
+  --cobalt-700: #1B38B8;
+  --cyan-accent: #19E3C8;
+  --nav-h: 4.5rem;
+
+  /* Light Theme Defaults */
+  --bg: #F4F7FE;
+  --surface: #FFFFFF;
+  --surface-2: #E8EEFA;
+  --surface-3: #D8E2F5;
+  --text: #0A1230;
+  --text-2: #3A4B75;
+  --text-3: #6E80A8;
+  --brand: #2447E0;
+  --brand-hover: #1B38B8;
+  --accent: #19E3C8;
+  --accent-text: #008775;
+  --border: rgba(10, 18, 48, 0.08);
+  --border-strong: rgba(10, 18, 48, 0.18);
+  --brand-soft: rgba(36, 71, 224, 0.10);
+  --brand-border: rgba(36, 71, 224, 0.25);
+  --accent-soft: rgba(25, 227, 200, 0.12);
+  --on-brand: #FFFFFF;
+  --on-accent: #060B1F;
+
+  --whatsapp-btn-bg: #2447E0;
+  --whatsapp-btn-text: #FFFFFF;
+  --whatsapp-btn-hover: #1B38B8;
+  --whatsapp-icon: #FFFFFF;
+
+  --cta-border: rgba(120, 160, 255, 0.30);
+  --cta-hover: rgba(120, 160, 255, 0.12);
+  --text-on-dark: #EEF3FF;
+  --hero-glow-cyan: radial-gradient(circle, rgba(25, 227, 200, 0.22) 0%, rgba(25, 227, 200, 0.04) 50%, transparent 70%);
+  --hero-glow-cobalt: radial-gradient(circle, rgba(91, 134, 255, 0.28) 0%, rgba(47, 91, 255, 0.06) 45%, transparent 70%);
+  --hero-glow-light: radial-gradient(circle, rgba(91, 134, 255, 0.12) 0%, rgba(25, 227, 200, 0.06) 40%, transparent 70%);
+  --cta-glow: radial-gradient(circle, rgba(25, 227, 200, 0.25) 0%, rgba(91, 134, 255, 0.15) 45%, transparent 70%);
+}
+
+html.light {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: #060B1F;
+  --surface: #0B1330;
+  --surface-2: #101B42;
+  --surface-3: #18265C;
+  --text: #EEF3FF;
+  --text-2: #B8C4E6;
+  --text-3: #7E91C7;
+  --brand: #5B86FF;
+  --brand-hover: #7FA2FF;
+  --accent: #19E3C8;
+  --accent-text: #19E3C8;
+  --border: rgba(120, 160, 255, 0.14);
+  --border-strong: rgba(120, 160, 255, 0.28);
+  --brand-soft: rgba(91, 134, 255, 0.15);
+  --brand-border: rgba(91, 134, 255, 0.30);
+  --accent-soft: rgba(25, 227, 200, 0.15);
+  --on-brand: #FFFFFF;
+  --on-accent: #060B1F;
+
+  --whatsapp-btn-bg: #2F5BFF;
+  --whatsapp-btn-text: #FFFFFF;
+  --whatsapp-btn-hover: #5B86FF;
+}
+
+@theme {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-border: var(--brand-border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-brand: var(--on-brand);
+  --color-on-accent: var(--on-accent);
+  --color-text-main: var(--text);
+  --color-text-secondary: var(--text-2);
+  --color-text-muted: var(--text-3);
+
+  --color-cobalt: #2F5BFF;
+  --color-cobalt-light: #5B86FF;
+  --color-cyan: #19E3C8;
+  --color-on-dark: var(--text-on-dark);
+  --color-cta-border: var(--cta-border);
+  --color-cta-hover: var(--cta-hover);
+
+  --font-arabic: var(--font-ibm-plex-arabic), system-ui, -apple-system, sans-serif;
+  --font-latin: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --animate-spin-slow: spin-slow 18s linear infinite;
+}
+
+/* Base Body & Layout */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+html[lang="ar"],
+.locale-ar {
+  font-family: var(--font-ibm-plex-arabic), system-ui, -apple-system, sans-serif;
+}
+
+/* Ensure Arabic cursive script never suffers from negative letter-spacing distortion */
+html[lang="ar"] h1:not(.font-latin),
+html[lang="ar"] h2:not(.font-latin),
+html[lang="ar"] h3:not(.font-latin),
+html[lang="ar"] h4:not(.font-latin),
+html[lang="ar"] p:not(.font-latin),
+html[lang="ar"] span:not(.font-latin):not(.font-mono),
+.locale-ar h1:not(.font-latin),
+.locale-ar h2:not(.font-latin),
+.locale-ar h3:not(.font-latin),
+.locale-ar h4:not(.font-latin),
+.locale-ar p:not(.font-latin),
+.locale-ar span:not(.font-latin):not(.font-mono) {
+  letter-spacing: normal;
+}
+
+html[lang="en"],
+.locale-en {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* Focus rings */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand);
+}
+
+/* ---- Primary Buttons: Gradient #5B86FF to #2F5BFF with white text, inner highlight and soft cobalt glow ---- */
+.btn-primary, .btn-secondary, .btn-hero-secondary, .btn-accent,
+.btn-whatsapp, .btn-whatsapp-compact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.25;
+  white-space: nowrap;
+  width: auto;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary > svg, .btn-secondary > svg, .btn-hero-secondary > svg, .btn-accent > svg {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[dir="rtl"] { --dir-x: -1; }
+.btn-primary:hover > svg:last-child, .btn-secondary:hover > svg:last-child,
+.btn-hero-secondary:hover > svg:last-child, .btn-accent:hover > svg:last-child {
+  transform: translate(calc(2px * var(--dir-x, 1)), -2px);
+}
+
+/* Primary Button in Dark Mode: Gradient #5B86FF to #2F5BFF, White Text, Inner Highlight, Cobalt Glow */
+.btn-primary, .btn-whatsapp {
+  background: linear-gradient(180deg, #5B86FF 0%, #2F5BFF 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 30px -8px rgba(47, 91, 255, 0.55), 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.btn-primary:hover, .btn-whatsapp:hover {
+  filter: brightness(1.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 14px 36px -6px rgba(47, 91, 255, 0.70), 0 2px 6px rgba(0, 0, 0, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active, .btn-whatsapp:active {
+  transform: translateY(1px);
+}
+
+/* Light Mode: Buttons #2447E0 */
+html.light .btn-primary, html.light .btn-whatsapp {
+  background: #2447E0 !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 24px -6px rgba(36, 71, 224, 0.40);
+}
+
+html.light .btn-primary:hover, html.light .btn-whatsapp:hover {
+  background: #1C38B8 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 12px 28px -6px rgba(36, 71, 224, 0.55);
+}
+
+.btn-accent {
+  background: linear-gradient(180deg, #5B86FF 0%, #2F5BFF 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 24px -6px rgba(47, 91, 255, 0.45);
+}
+
+.btn-accent:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* Secondary Button: transparent, 1px border-strong, text color */
+.btn-secondary, .btn-hero-secondary {
+  background: transparent !important;
+  color: var(--text) !important;
+  border-color: var(--border-strong) !important;
+}
+
+.btn-secondary:hover, .btn-hero-secondary:hover {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  border-color: var(--text) !important;
+  transform: translateY(-1px);
+}
+
+.btn-sm {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 13.5px;
+  border-radius: 10px;
+}
+
+/* Studio Spacing System */
+.section-y {
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+}
+
+.container-x {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 2rem);
+  width: 100%;
+}
+
+.section-head {
+  margin-bottom: clamp(2rem, 5vw, 3.75rem);
+}
+
+.section-title {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+/* Legacy alias */
+.section {
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+}
+
+/* Digital Cards */
+.card-glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 40%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px -12px rgba(2, 6, 20, 0.6);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.24s ease;
+}
+
+html.light .card-glass {
+  background: #FFFFFF;
+  background-image: none;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 14px 36px -16px rgba(10, 18, 48, 0.12);
+}
+
+.card-glass:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+html.dark .card-glass:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 36px -10px rgba(47, 91, 255, 0.25);
+}
+
+.card-lift {
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.24s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+/* Media frame */
+.media-frame {
+  border-radius: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.5rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 50px -20px rgba(2, 6, 20, 0.7);
+}
+
+html.light .media-frame {
+  box-shadow: inset 0 1px 0 #ffffff, 0 20px 45px -18px rgba(10, 18, 48, 0.14);
+}
+
+.media-frame > .media-inner {
+  position: relative;
+  border-radius: 1.125rem;
+  overflow: hidden;
+}
+
+/* Deep Navy-to-Cobalt CTA Panel with Soft Cyan Glow */
+.cta-digital-panel {
+  background: linear-gradient(135deg, #060B1F 0%, #0B1330 40%, #101B42 75%, #1A2E75 100%);
+  color: #EEF3FF;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(120, 160, 255, 0.18);
+  border-bottom: 1px solid rgba(120, 160, 255, 0.18);
+}
+
+/* Subtle architectural grid */
+.workshop-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(120, 160, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 160, 255, 0.05) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+}
+
+html.light .workshop-grid-dark,
+.workshop-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(10, 18, 48, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 18, 48, 0.04) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+}
+
+/* Subtle noise grain overlay */
+.bg-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Semantic utility classes */
+.bg-bg { background-color: var(--bg); }
+.bg-surface { background-color: var(--surface); }
+.bg-surface-2 { background-color: var(--surface-2); }
+.bg-surface-3 { background-color: var(--surface-3); }
+
+.border-subtle { border-color: var(--border); }
+.border-strong { border-color: var(--border-strong); }
+.border-brand { border-color: var(--brand); }
+.border-brand-border { border-color: var(--brand-border); }
+
+.text-main { color: var(--text); }
+.text-secondary { color: var(--text-2); }
+.text-muted { color: var(--text-3); }
+.text-brand { color: var(--brand); }
+.text-accent { color: var(--accent); }
+.text-cobalt { color: #5B86FF; }
+
+.hero-glow-cyan { background: var(--hero-glow-cyan); }
+.hero-glow-cobalt { background: var(--hero-glow-cobalt); }
+.hero-glow-light { background: var(--hero-glow-light); }
+.cta-glow { background: var(--cta-glow); }
+
+/* GSAP RevealText helper */
+.rt-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+.rt-w > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Preloader skip & CSS failsafe */
+html[data-preloader="skip"] #site-preloader {
+  display: none !important;
+}
+
+@keyframes preloader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+#site-preloader {
+  animation: preloader-failsafe 0.4s ease 3s forwards;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 18s linear infinite;
+}

@@ -36,7 +36,7 @@ export function Hero() {
           videoEl.pause();
         }
       },
-      { threshold: 0.05 }
+      { threshold: 0.02 }
     );
 
     observer.observe(heroEl);
@@ -50,23 +50,30 @@ export function Hero() {
       className="relative w-full min-h-[78svh] sm:min-h-[82svh] flex flex-col justify-center py-20 sm:py-24 overflow-hidden bg-white dark:bg-black transition-colors"
     >
       {/* 
-        Background Video Layer:
-        - [contain:strict] isolates compositing from document layout tree.
-        - Light mode uses pure invert + multiply (no expensive live triple-filter chain).
-        - Dark mode uses screen blend on pitch-black canvas (0 + 0 = 0).
+        Hero Background Layers:
+        1. Light Mode: Pure CSS architectural radial sheen, zero video decoding overhead.
+        2. Mobile Dark Mode (<768px): Lightweight CSS ambient glow, zero video decoding.
+        3. Desktop Dark Mode (>=768px): Clean beam.mp4 with opacity-70 against pitch black, 0 filter/mix-blend overhead.
       */}
       <div
         className="pointer-events-none absolute inset-0 w-full h-full overflow-hidden [contain:strict] -z-0"
         aria-hidden="true"
       >
+        {/* Light Mode: Zero-cost pure CSS gradient */}
+        <div className="absolute inset-0 dark:hidden bg-[radial-gradient(ellipse_80%_60%_at_50%_-15%,rgba(0,0,0,0.05),transparent_70%)]" />
+
+        {/* Mobile Dark Mode (<768px): Pure CSS ambient glow */}
+        <div className="absolute inset-0 hidden dark:block md:dark:hidden bg-[radial-gradient(ellipse_75%_55%_at_50%_-10%,rgba(255,255,255,0.12),transparent_70%)]" />
+
+        {/* Desktop Dark Mode (>=768px): Clean video without filter or mix-blend overhead */}
         <video
           ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
-          className="w-full h-full object-cover object-center pointer-events-none invert opacity-[0.20] mix-blend-multiply dark:invert-0 dark:opacity-75 dark:mix-blend-screen"
+          preload="metadata"
+          className="hidden md:dark:block w-full h-full object-cover object-center pointer-events-none opacity-70"
           style={{
             contain: "strict",
             transform: "translate3d(0, 0, 0)",

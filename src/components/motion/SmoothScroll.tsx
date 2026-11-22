@@ -5,17 +5,21 @@ import Lenis from "lenis";
 
 export function SmoothScroll() {
   useEffect(() => {
-    // Desktop only: fine pointer, viewport >= 1024px, no reduced motion
     if (typeof window === "undefined") return;
     const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Completely disable Lenis on touch/mobile devices so mobile uses 100% native hardware momentum scrolling
+    const isTouch = window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
     const isDesktop = window.matchMedia("(pointer: fine) and (min-width: 1024px)").matches;
 
-    if (isReduced || !isDesktop) return;
+    if (isReduced || isTouch || !isDesktop) return;
 
+    // Desktop only: ultra-light, crisp Lenis setup
     const lenis = new Lenis({
-      lerp: 0.12,
-      wheelMultiplier: 1.05,
-      touchMultiplier: 1,
+      lerp: 0.14,
+      wheelMultiplier: 1.0,
+      touchMultiplier: 0,
+      smoothWheel: true,
+      syncTouch: false,
       infinite: false,
     });
 

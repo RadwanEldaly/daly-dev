@@ -72,7 +72,7 @@ html {
   background-color: var(--bg);
   color: var(--text);
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 html[lang="ar"],
@@ -110,7 +110,7 @@ body {
   color: var(--text);
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.7;

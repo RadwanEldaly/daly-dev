@@ -13,8 +13,9 @@ interface FadeInProps {
 }
 
 /**
- * Single reveal effect: fade-up (opacity 0->1, translateY 16px->0, 600ms cubic-bezier(.16,1,.3,1)).
- * Once, via IntersectionObserver, strictly honors prefers-reduced-motion. No GSAP.
+ * Mobile-proof single reveal effect: fade-up (opacity 0->1, translateY 16px->0).
+ * Uses rootMargin: "60px 0px -15px 0px", threshold: 0.01, immediate viewport check, and 1200ms fallback.
+ * Strictly honors prefers-reduced-motion.
  */
 export function FadeIn({
   children,
@@ -31,13 +32,23 @@ export function FadeIn({
       return;
     }
 
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       setIsVisible(true);
       return;
     }
 
     const el = ref.current;
     if (!el) return;
+
+    // Immediate check if element is already within viewport
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 60 && rect.bottom > -60) {
+      setIsVisible(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -46,23 +57,32 @@ export function FadeIn({
           observer.disconnect();
         }
       },
-      { rootMargin: "0px 0px -40px 0px", threshold: 0.1 }
+      { rootMargin: "60px 0px -15px 0px", threshold: 0.01 }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+
+    // Safety fallback timeout: ensure content never gets permanently hidden on slow/weird webviews
+    const timer = setTimeout(() => {
+      setIsVisible(true);
+    }, 1200);
+
+    return () => {
+      observer.disconnect();
+      clearTimeout(timer);
+    };
   }, [immediate]);
 
   return (
     <div
       ref={ref}
       style={{
-        transitionDuration: "600ms",
-        transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+        transitionDuration: "450ms",
+        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
         transitionDelay: `${delay}s`,
       }}
       className={cn(
-        "transition-all",
+        "transition-[opacity,transform]",
         isVisible
           ? "opacity-100 translate-y-0"
           : "opacity-0 translate-y-4 motion-reduce:opacity-100 motion-reduce:translate-y-0",

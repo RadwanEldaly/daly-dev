@@ -185,7 +185,7 @@ export function Navbar() {
         }}
         transition={springConfig}
         className={cn(
-          "sticky top-0 z-40 w-full h-16 bg-white/80 dark:bg-black/80 backdrop-blur-md border-b border-black/[0.08] dark:border-white/[0.08] transition-colors",
+          "sticky top-0 z-40 w-full h-16 bg-white/95 dark:bg-black/90 border-b border-black/[0.08] dark:border-white/[0.08] transition-colors",
           isScrolled && "pointer-events-none"
         )}
       >
@@ -448,7 +448,7 @@ export function Navbar() {
                 "fixed top-16 inset-x-3 z-50 md:hidden",
                 "max-w-md mx-auto rounded-[24px] p-5",
                 "bg-neutral-950/95 dark:bg-neutral-900/95 text-white",
-                "border border-white/15 shadow-2xl backdrop-blur-2xl"
+                "border border-white/15 shadow-xl backdrop-blur-md"
               )}
               dir={isAr ? "rtl" : "ltr"}
             >

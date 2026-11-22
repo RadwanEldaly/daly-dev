@@ -87,18 +87,10 @@ export function TeamStack() {
 
   if (!members || members.length === 0) return null;
 
-  // RTL Direction-Aware Curtain Wipe
-  const curtainInitial = {
+  // GPU-optimized portrait transition (eliminates expensive clipPath rasterization on mobile)
+  const portraitInitial = {
     opacity: 0,
-    scale: 1.08,
-    clipPath:
-      direction >= 0
-        ? isAr
-          ? "inset(0% 100% 0% 0%)"
-          : "inset(0% 0% 0% 100%)"
-        : isAr
-          ? "inset(0% 0% 0% 100%)"
-          : "inset(0% 100% 0% 0%)",
+    scale: 1.04,
   };
 
   const PrevArrow = isAr ? ArrowRight : ArrowLeft;
@@ -166,18 +158,17 @@ export function TeamStack() {
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.div
                   key={currentMember.number}
-                  initial={curtainInitial}
+                  initial={portraitInitial}
                   animate={{
                     opacity: 1,
                     scale: 1,
-                    clipPath: "inset(0% 0% 0% 0%)",
                   }}
                   exit={{
                     opacity: 0,
-                    scale: 0.97,
+                    scale: 0.98,
                   }}
                   transition={{
-                    duration: 0.55,
+                    duration: 0.35,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className="absolute inset-0 w-full h-full"

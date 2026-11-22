@@ -37,10 +37,10 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       badge: "نستقبل مشاريع جديدة",
       heading: "نبني لك موقعك في أيام",
       highlight: "موقعك",
-      sub: "مواقع ومتاجر مبرمجة بالكود، مع COD وInstaPay ودومين مجاني.",
+      sub: "مواقع ومتاجر مبرمجة بالكود، مع الدفع عند الاستلام و InstaPay ودومين مجاني.",
       cta: "كلمنا على واتساب",
       secondary: "شاهد أعمالنا",
-      proof: ["تسليم 3–7 أيام", "دومين .online مجاني", "COD وInstaPay"],
+      proof: ["تسليم 3–7 أيام", "دومين .online مجاني", "الدفع عند الاستلام و InstaPay"],
       stack: ["Next.js", "React", "TypeScript", "Shopify"],
     },
     marquee: ["Next.js", "React", "Shopify", "TypeScript", "Tailwind", "InstaPay", "COD"],
@@ -65,7 +65,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       items: [
         { id: "landing-page", name: "صفحة هبوط", line: "لمنتج أو حملة", features: ["صفحة سريعة وعالية التحويل", "دومين .online مجاني", "واتساب مباشر"] },
         { id: "business-pro", name: "موقع شركة", line: "للشركات والعيادات", features: ["عدة صفحات", "SEO أساسي", "لوحة تحكم سهلة"] },
-        { id: "ecommerce", name: "متجر", line: "بيع وإدارة أوردرات", features: ["سلة ذكية", "COD وInstaPay", "إدارة المخزون"] },
+        { id: "ecommerce", name: "متجر", line: "بيع وإدارة أوردرات", features: ["سلة ذكية", "الدفع عند الاستلام و InstaPay", "إدارة المخزون"] },
       ],
     },
     faq: {

@@ -6,6 +6,7 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { RevealText } from "@/components/motion/RevealText";
+import { renderBidiText } from "@/lib/format-bidi";
 import { useLanguage } from "@/context/LanguageContext";
 import { landingCopy } from "@/content/landing";
 import { cn } from "@/lib/utils";
@@ -81,8 +82,8 @@ export function Packages() {
                       <ul className="space-y-3">
                         {tier.features.map((f) => (
                           <li key={f} className="flex items-center gap-2.5 text-xs sm:text-sm text-secondary">
-                            <Check className="w-4 h-4 text-status-green shrink-0 stroke-[2.5]" />
-                            <span>{f}</span>
+                            <Check className="w-4 h-4 text-neutral-400 dark:text-neutral-500 shrink-0 stroke-[2]" />
+                            <span>{renderBidiText(f)}</span>
                           </li>
                         ))}
                       </ul>

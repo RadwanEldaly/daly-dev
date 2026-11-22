@@ -7,6 +7,7 @@ import { WhatsAppIcon } from "@/components/ui/Icons";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { PackageTier } from "@/content/site";
 import { Faq } from "@/components/sections/Faq";
+import { renderBidiText } from "@/lib/format-bidi";
 import { cn } from "@/lib/utils";
 
 export function PricingView() {
@@ -80,7 +81,7 @@ export function PricingView() {
                           className="flex items-start gap-2.5 text-xs sm:text-sm text-secondary"
                         >
                           <Check className="w-4 h-4 text-whatsapp shrink-0 mt-0.5" />
-                          <span>{feature}</span>
+                          <span>{renderBidiText(feature)}</span>
                         </li>
                       ))}
                     </ul>

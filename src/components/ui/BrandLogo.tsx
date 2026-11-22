@@ -16,7 +16,10 @@ export function BrandLogo({
   const isFooter = size === "footer";
 
   return (
-    <div className={cn("flex items-center gap-2 select-none", className)}>
+    <span
+      dir="ltr"
+      className={cn("inline-flex items-center gap-2 select-none", className)}
+    >
       <span
         className={cn(
           "font-bold font-latin text-main leading-none",
@@ -27,7 +30,7 @@ export function BrandLogo({
       </span>
 
       {showText && (
-        <div className="flex flex-col text-start">
+        <span className="flex flex-col text-start">
           <span
             className={cn(
               "font-semibold font-latin tracking-tight text-main leading-tight",
@@ -41,8 +44,8 @@ export function BrandLogo({
               Software & Web Engineering Studio
             </span>
           )}
-        </div>
+        </span>
       )}
-    </div>
+    </span>
   );
 }

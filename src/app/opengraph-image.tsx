@@ -152,6 +152,9 @@ export default async function OGImage() {
           >
             <div
               style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "6px",
                 backgroundColor: "#141414",
                 border: "1px solid #262626",
                 padding: "8px 20px",
@@ -160,7 +163,9 @@ export default async function OGImage() {
                 fontSize: "16px",
               }}
             >
-              دومين .online مجاناً
+              <span>دومين</span>
+              <span dir="ltr">.online</span>
+              <span>مجاناً</span>
             </div>
             <div
               style={{

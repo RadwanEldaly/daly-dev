@@ -6,6 +6,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { SpeedAuditCta } from "@/components/ui/SpeedAuditCta";
+import { renderBidiText } from "@/lib/format-bidi";
 
 interface ServiceRowItem {
   id: string;
@@ -24,7 +25,7 @@ export function ServicesView() {
         {
           id: "ecommerce",
           title: "متاجر إلكترونية",
-          line: "سلة سريعة، دفع COD وInstaPay، ولوحة طلبات.",
+          line: "سلة سريعة، دفع عند الاستلام و InstaPay، ولوحة طلبات.",
           chips: ["Next.js", "COD", "InstaPay"],
           timeline: "5–7 أيام",
         },
@@ -139,7 +140,7 @@ export function ServicesView() {
                     </h2>
                   </div>
                   <p className="text-sm sm:text-base text-secondary leading-relaxed">
-                    {item.line}
+                    {renderBidiText(item.line)}
                   </p>
                 </div>
 

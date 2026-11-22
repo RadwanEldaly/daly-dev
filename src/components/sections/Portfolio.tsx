@@ -31,20 +31,23 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
   const items = featuredOnly ? rawItems.slice(0, 3) : rawItems;
 
   return (
-    <section id="projects" className="py-16 md:py-24 bg-bg border-b border-border transition-colors">
+    <section id="projects" className="py-20 lg:py-28 bg-bg transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         {/* Head */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14 lg:mb-16">
           <div>
+            <p className="text-xs text-muted font-medium uppercase tracking-wider mb-2">
+              {isAr ? "معرض الأعمال" : "Featured Work"}
+            </p>
             <RevealText
               as="h2"
               text={copy.title}
-              className="text-[clamp(1.75rem,3.2vw,2.5rem)] font-bold text-main leading-tight mb-2"
+              className="text-[clamp(1.75rem,3vw,2.75rem)] font-semibold text-main leading-tight mb-2"
             />
             <p className="text-base text-secondary">
               {isAr
                 ? "نماذج حقيقية من مواقع ومتاجر إلكترونية قمنا بتصميمها وبرمجتها لعملائنا."
-                : "Real production websites and e-commerce stores engineered for our clients."}
+                : "Production websites and e-commerce stores engineered for our clients."}
             </p>
           </div>
 
@@ -54,9 +57,9 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
           </Link>
         </div>
 
-        {/* 3 Case-Study Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {items.map((p, i) => {
+        {/* Pure CSS Sticky Stacked Cards */}
+        <div className="relative space-y-8 mb-12">
+          {items.map((p, idx) => {
             const m = META[p.slug] || {
               domain: `${p.slug}.online`,
               categoryAr: "متجر إلكتروني",
@@ -64,51 +67,67 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
             };
 
             return (
-              <FadeIn key={p.slug} delay={0.07 * i}>
-                <a
-                  href={`https://${m.domain}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="card-classic p-3.5 flex flex-col group block h-full"
-                >
-                  {/* Media Frame 16:10 */}
-                  <div className="relative aspect-[16/10] w-full rounded-lg overflow-hidden bg-surface-2 border border-border mb-3.5">
+              <div
+                key={p.slug}
+                style={{ "--stack-idx": idx } as React.CSSProperties}
+                className="stack-card card-classic p-5 sm:p-8 bg-surface rounded-[24px] shadow-sm flex flex-col justify-between"
+              >
+                {/* Large Browser Window Frame */}
+                <div className="rounded-[16px] border border-border bg-surface-2 overflow-hidden mb-6">
+                  <div className="h-9 px-4 bg-surface-2 border-b border-border flex items-center justify-between text-xs">
+                    <div className="flex items-center gap-1.5" aria-hidden="true">
+                      <span className="w-2 h-2 rounded-full bg-border-strong" />
+                      <span className="w-2 h-2 rounded-full bg-border-strong" />
+                      <span className="w-2 h-2 rounded-full bg-border-strong" />
+                    </div>
+                    <span className="font-mono text-[11px] text-muted truncate" dir="ltr">
+                      https://{m.domain}
+                    </span>
+                    <span className="w-2 h-2" />
+                  </div>
+
+                  <div className="relative aspect-[16/9] w-full bg-surface">
                     <Image
                       src={p.image || `/projects/${p.slug}.webp`}
                       alt={p.title}
                       fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
-                      className="object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                      sizes="(min-width: 1024px) 1100px, 100vw"
+                      className="object-cover object-top"
                     />
                   </div>
+                </div>
 
-                  {/* Info: Name, domain, category, arrow */}
-                  <div className="flex items-center justify-between gap-3 px-1 mt-auto">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <h3 className="font-bold text-main text-sm sm:text-base truncate font-latin">
-                          {p.title}
-                        </h3>
-                        <Arrow className="w-3.5 h-3.5 text-muted group-hover:text-brand transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 shrink-0" />
-                      </div>
-                      <p className="text-xs text-muted font-mono truncate mt-0.5" dir="ltr">
-                        {m.domain}
-                      </p>
-                    </div>
-
-                    <span className="shrink-0 text-xs font-medium px-2.5 py-1 rounded-md bg-surface-2 border border-border text-secondary">
-                      {isAr ? m.categoryAr : m.categoryEn}
-                    </span>
+                {/* Footer Meta: Name, Category · Domain, Arrow link (NO boxes!) */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                  <div>
+                    <h3 className="font-semibold text-lg sm:text-2xl text-main font-latin">
+                      {p.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-muted font-medium mt-1">
+                      <span>{isAr ? m.categoryAr : m.categoryEn}</span>
+                      <span className="mx-2">·</span>
+                      <span className="font-mono" dir="ltr">{m.domain}</span>
+                    </p>
                   </div>
-                </a>
-              </FadeIn>
+
+                  <a
+                    href={`https://${m.domain}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-main hover:text-secondary transition-colors self-start sm:self-auto group"
+                  >
+                    <span>{isAr ? "زيارة الموقع الحي" : "View Live Project"}</span>
+                    <Arrow className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+                  </a>
+                </div>
+              </div>
             );
           })}
         </div>
 
-        {/* Mobile View All Link */}
-        <div className="mt-8 text-center sm:hidden">
-          <Link href={portfolioHref} className="btn-secondary w-full">
+        {/* View All Projects Button after stack */}
+        <div className="text-center pt-4">
+          <Link href={portfolioHref} className="btn-secondary w-full sm:w-auto">
             <span>{copy.more}</span>
             <Arrow className="w-4 h-4 shrink-0" />
           </Link>

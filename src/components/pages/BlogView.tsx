@@ -20,10 +20,10 @@ export function BlogView() {
     <div className="py-6 bg-bg text-main">
       <div className="max-w-4xl mx-auto">
         <div className="mb-10 sm:mb-14 text-start">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-semibold mb-3">
-            <BookOpen className="w-3.5 h-3.5" />
+          <p className="text-xs font-medium text-secondary mb-3 flex items-center gap-1.5">
+            <BookOpen className="w-3.5 h-3.5 text-muted" />
             <span>{isAr ? "كتابات تقنية وهندسية" : "Engineering & Insights"}</span>
-          </span>
+          </p>
           <h2 className="text-3xl sm:text-4xl font-bold text-main tracking-tight mb-3">
             {isAr ? "مدونة Daly Dev" : "Daly Dev Blog"}
           </h2>
@@ -89,7 +89,7 @@ export function BlogView() {
                   >
                     <div className="flex items-center justify-between text-[11px] font-mono text-muted">
                       <span>{d.readingTime}</span>
-                      <span className="px-1.5 py-0.5 rounded bg-brand-soft text-brand text-[10px]">
+                      <span className="text-[11px] font-mono text-muted">
                         draft
                       </span>
                     </div>

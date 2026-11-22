@@ -133,8 +133,7 @@ export function ServicesView() {
               <div className="card-classic p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5 bg-surface">
                 {/* Title & Line */}
                 <div className="space-y-1.5 min-w-0 md:max-w-md lg:max-w-lg">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-brand" />
+                  <div>
                     <h2 className="text-xl sm:text-2xl font-bold text-main">
                       {item.title}
                     </h2>
@@ -144,21 +143,16 @@ export function ServicesView() {
                   </p>
                 </div>
 
-                {/* Chips & Timeline */}
+                {/* Stack & Timeline */}
                 <div className="flex flex-wrap items-center gap-3">
-                  <div className="flex items-center gap-1.5">
-                    {item.chips.map((chip) => (
-                      <span
-                        key={chip}
-                        className="px-2.5 py-1 rounded-md bg-surface-2 border border-border text-xs font-medium font-latin text-secondary"
-                      >
-                        {chip}
-                      </span>
-                    ))}
-                  </div>
+                  <span className="text-xs font-medium text-secondary font-latin">
+                    {item.chips.join(" · ")}
+                  </span>
 
-                  <div className="flex items-center gap-1 text-xs text-muted font-medium px-2.5 py-1 rounded-md bg-surface-2 border border-border">
-                    <Clock className="w-3.5 h-3.5 text-brand" />
+                  <span className="text-muted text-xs">·</span>
+
+                  <div className="flex items-center gap-1 text-xs text-muted font-medium">
+                    <Clock className="w-3.5 h-3.5 text-muted" />
                     <span>{item.timeline}</span>
                   </div>
 
@@ -181,9 +175,9 @@ export function ServicesView() {
       {/* Comparison Table: Daly Dev vs Traditional */}
       <FadeIn className="mb-16 sm:mb-20">
         <div className="text-center max-w-2xl mx-auto mb-8">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-semibold mb-2">
-            <span>{isAr ? "الفارق الهندسي" : "Engineering Difference"}</span>
-          </span>
+          <p className="text-xs font-medium text-secondary mb-2">
+            {isAr ? "الفارق الهندسي" : "Engineering Difference"}
+          </p>
           <h2 className="text-2xl sm:text-3xl font-bold text-main">
             {isAr ? "لماذا البرمجة بالكود وليست القوالب الجاهزة؟" : "Why Custom Code Beats Generic Templates"}
           </h2>

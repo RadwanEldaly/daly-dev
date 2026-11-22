@@ -5,48 +5,48 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import { RevealText } from "@/components/motion/RevealText";
 
 export function Process() {
-  const { content } = useLanguage();
+  const { content, locale } = useLanguage();
   const process = content.howWeWork;
+  const isAr = locale === "ar";
 
   return (
-    <section id="process" className="py-16 md:py-24 bg-surface-2 border-b border-border transition-colors">
+    <section id="process" className="py-20 lg:py-28 bg-surface-2 transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         {/* Head */}
-        <div className="max-w-2xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-surface text-brand border border-border mb-4">
-            <span>{process.badge}</span>
-          </div>
+        <div className="max-w-2xl mb-14 lg:mb-16">
+          <p className="text-xs text-muted font-medium uppercase tracking-wider mb-2">
+            {process.badge}
+          </p>
           <RevealText
             as="h2"
             text={process.title}
-            className="text-[clamp(1.75rem,3.2vw,2.5rem)] font-bold text-main leading-tight mb-3"
+            className="text-[clamp(1.75rem,3vw,2.75rem)] font-semibold text-main leading-tight mb-3"
           />
           <p className="text-base text-secondary">
             {process.subtitle}
           </p>
         </div>
 
-        {/* 4 Steps in a row on desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+        {/* Pure CSS Sticky Stacked Cards */}
+        <div className="relative space-y-6 sm:space-y-8">
           {process.steps.map((step, idx) => (
-            <FadeIn key={step.step} delay={0.08 * idx} className="h-full">
-              <div className="card-classic p-6 bg-surface h-full flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xl font-bold text-brand" dir="ltr">
-                      {step.step}
-                    </span>
-                    <span className="w-2 h-2 rounded-full bg-brand/30" />
-                  </div>
-                  <h3 className="text-base sm:text-lg font-bold text-main mb-2">
-                    {step.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-secondary leading-relaxed">
-                    {step.description}
-                  </p>
-                </div>
+            <div
+              key={step.step}
+              style={{ "--stack-idx": idx } as React.CSSProperties}
+              className="stack-card card-classic p-8 sm:p-12 bg-surface rounded-[24px] shadow-sm flex flex-col justify-between"
+            >
+              <div>
+                <span className="font-mono text-4xl sm:text-6xl font-semibold text-muted/30 block mb-6" dir="ltr">
+                  {step.step}
+                </span>
+                <h3 className="text-xl sm:text-3xl font-semibold text-main mb-3">
+                  {step.title}
+                </h3>
+                <p className="text-sm sm:text-base text-secondary leading-relaxed max-w-2xl">
+                  {step.description}
+                </p>
               </div>
-            </FadeIn>
+            </div>
           ))}
         </div>
       </div>

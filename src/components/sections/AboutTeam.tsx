@@ -43,9 +43,9 @@ export function AboutTeam() {
         {/* Head */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-surface-2 text-brand border border-border mb-3">
-              <span>{founder.badge}</span>
-            </div>
+            <p className="text-xs font-medium text-secondary mb-2">
+              {founder.badge}
+            </p>
             <RevealText
               as="h2"
               text={isAr ? "عن الاستوديو وفريق العمل" : "About Daly Dev & Team"}
@@ -104,7 +104,7 @@ export function AboutTeam() {
 
                   <Link
                     href={aboutHref}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-soft border border-brand/20 text-xs font-semibold text-brand hover:bg-brand hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-border text-xs font-medium text-secondary hover:text-main hover:border-border-strong transition-colors"
                   >
                     <span>{founder.storyLink}</span>
                     <ArrowIcon className="w-3.5 h-3.5 shrink-0" />
@@ -115,13 +115,13 @@ export function AboutTeam() {
           </div>
         </FadeIn>
 
-        {/* Team Grid (Plain responsive grid, NO pinning) */}
+        {/* Team Grid */}
         {activeMembers.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="flex sm:grid gap-4 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none pb-4 sm:pb-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {activeMembers.map((m, idx) => (
-              <FadeIn key={m.number} delay={0.06 * idx}>
-                <div className="card-classic p-5 bg-surface flex items-center gap-4">
-                  <div className="relative w-16 h-16 rounded-lg overflow-hidden border border-border bg-surface-2 shrink-0">
+              <FadeIn key={m.number} delay={0.06 * idx} className="w-[82vw] sm:w-auto shrink-0 sm:shrink snap-center">
+                <div className="card-classic p-5 bg-surface flex items-center gap-4 h-full">
+                  <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-border bg-surface-2 shrink-0">
                     {m.image ? (
                       <Image
                         src={m.image}
@@ -144,16 +144,9 @@ export function AboutTeam() {
                     <p className="text-xs text-secondary truncate font-latin mt-0.5">
                       {m.role}
                     </p>
-                    <div className="flex flex-wrap gap-1 mt-2">
-                      {m.specialties.slice(0, 3).map((s) => (
-                        <span
-                          key={s}
-                          className="px-2 py-0.5 rounded text-[11px] bg-surface-2 border border-border text-muted font-latin"
-                        >
-                          {s}
-                        </span>
-                      ))}
-                    </div>
+                    <p className="text-xs text-muted font-latin mt-2 truncate">
+                      {m.specialties.slice(0, 3).join(" · ")}
+                    </p>
                   </div>
                 </div>
               </FadeIn>

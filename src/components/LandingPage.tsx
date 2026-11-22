@@ -16,6 +16,7 @@ import { SpeedAuditSection } from "@/components/sections/SpeedAuditSection";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 
 interface LandingPageProps {
   locale: Locale;
@@ -33,6 +34,9 @@ export function LandingPage({ locale }: LandingPageProps) {
           }`}
           dir={isArabic ? "rtl" : "ltr"}
         >
+          {/* Smooth Scroll (desktop only, Lenis) */}
+          <SmoothScroll />
+
           {/* 1. Classic Sticky Navbar */}
           <Navbar />
 

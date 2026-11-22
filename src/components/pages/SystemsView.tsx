@@ -45,10 +45,10 @@ export function SystemsView() {
         <div className="card-classic bg-surface p-6 sm:p-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-3xl">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-semibold mb-2">
-                <Activity className="w-3.5 h-3.5" />
+              <p className="text-xs font-medium text-secondary mb-2 flex items-center gap-1.5">
+                <Activity className="w-3.5 h-3.5 text-muted" />
                 <span>{isAr ? "معايير المنظومات التشغيلية" : "Operational Standards"}</span>
-              </span>
+              </p>
               <p className="text-base sm:text-lg text-secondary leading-relaxed mt-2 font-medium">
                 {systemsPage.intro}
               </p>
@@ -91,19 +91,8 @@ export function SystemsView() {
                 )}
               >
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span
-                    className={cn(
-                      "inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold",
-                      isActive ? "bg-brand-soft text-brand" : "text-muted"
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        "w-1.5 h-1.5 rounded-full",
-                        isActive ? "bg-brand" : "bg-muted"
-                      )}
-                    />
-                    <span>{item.badge}</span>
+                  <span className="text-[11px] font-medium text-secondary">
+                    {item.badge}
                   </span>
 
                   <span className="text-[11px] font-mono text-muted">0{idx + 1}</span>
@@ -146,8 +135,7 @@ export function SystemsView() {
 
             {/* Active Indicator */}
             <div className="flex items-center gap-2 shrink-0">
-              <span className="w-2 h-2 rounded-full bg-whatsapp" />
-              <span className="text-[11px] text-secondary hidden sm:inline font-mono">System Active</span>
+              <span className="text-[11px] text-muted hidden sm:inline font-mono">System Active</span>
             </div>
           </div>
 
@@ -190,9 +178,9 @@ export function SystemsView() {
           {/* Left Column: Detailed Scope & Real Workflow */}
           <div className="lg:col-span-7 space-y-6">
             <div className="card-classic bg-surface p-6 sm:p-8">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-semibold mb-3">
-                <span>{isAr ? "نظرة عامة على النظام" : "System Overview"}</span>
-              </span>
+              <p className="text-xs font-medium text-secondary mb-2">
+                {isAr ? "نظرة عامة على النظام" : "System Overview"}
+              </p>
               <h3 className="text-xl sm:text-2xl font-bold text-main mt-1 mb-4 leading-snug">
                 {currentSystem.tagline}
               </h3>
@@ -223,7 +211,7 @@ export function SystemsView() {
               <div className="space-y-3">
                 {currentSystem.workflow.map((step, sIdx) => (
                   <div key={sIdx} className="flex items-start gap-3 text-xs sm:text-sm text-secondary">
-                    <span className="font-mono text-xs font-bold text-brand bg-surface border border-border px-2 py-0.5 rounded shrink-0">
+                    <span className="font-mono text-xs font-medium text-muted shrink-0">
                       0{sIdx + 1}
                     </span>
                     <p className="leading-relaxed">{step}</p>

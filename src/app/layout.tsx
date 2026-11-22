@@ -9,7 +9,7 @@ const defaultContent = siteContent.ar;
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0A1020" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
     { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
   ],
   width: "device-width",
@@ -98,11 +98,11 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
-      className={`${ibmPlexArabic.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${ibmPlexArabic.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
-        {/* Anti-FOUC inline theme script executing synchronously before paint */}
+        {/* Anti-FOUC inline theme script: Default to dark, respect stored user choice */}
         <script
           id="theme-script"
           dangerouslySetInnerHTML={{
@@ -110,15 +110,16 @@ export default function RootLayout({
               (function() {
                 try {
                   var stored = localStorage.getItem('daly-theme');
-                  var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                  if (stored === 'dark' || (!stored && systemDark)) {
-                    document.documentElement.classList.add('dark');
-                    document.documentElement.classList.remove('light');
-                  } else {
+                  if (stored === 'light') {
                     document.documentElement.classList.add('light');
                     document.documentElement.classList.remove('dark');
+                  } else {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.classList.remove('light');
                   }
-                } catch (e) {}
+                } catch (e) {
+                  document.documentElement.classList.add('dark');
+                }
               })();
             `,
           }}
@@ -133,7 +134,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="min-h-screen bg-bg text-main antialiased selection:bg-brand/10 selection:text-brand"
+        className="min-h-screen bg-bg text-main antialiased selection:bg-surface-2 selection:text-main"
         suppressHydrationWarning
       >
         <ThemeProvider>

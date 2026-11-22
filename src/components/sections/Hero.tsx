@@ -20,136 +20,157 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-full bg-bg py-16 sm:py-20 lg:py-28 border-b border-border transition-colors overflow-hidden"
+      className="relative w-full bg-bg pt-20 sm:pt-24 lg:pt-32 pb-0 overflow-hidden"
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Start column: Copy & CTAs */}
-          <div className="lg:col-span-7 flex flex-col items-start text-start">
-            {/* Small eyebrow badge */}
-            <FadeIn delay={0} immediate>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-surface-2 text-main border border-border mb-6">
-                <span className="w-2 h-2 rounded-full bg-whatsapp animate-pulse" />
-                <span>{copy.badge}</span>
-              </div>
-            </FadeIn>
+      {/* Single static white spotlight behind the text block */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[480px] lg:h-[560px] hero-spotlight -z-0"
+      />
 
-            {/* H1 Heading with highlight word in solid brand blue */}
-            <RevealText
-              as="h1"
-              immediate
-              text={copy.heading}
-              highlight={copy.highlight}
-              className="text-[clamp(2rem,4.2vw,3.25rem)] font-bold text-main leading-[1.2] lg:leading-[1.25] tracking-normal mb-5 [text-wrap:balance]"
-            />
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 relative z-10 flex flex-col items-center text-center">
+        {/* Centered Text Block: max ~820px, H1 is the very first element (no badge!) */}
+        <div className="max-w-[820px] mx-auto flex flex-col items-center">
+          <RevealText
+            as="h1"
+            immediate
+            text={copy.heading}
+            highlight={copy.highlight}
+            className="text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.1] sm:leading-[1.15] mb-5 [text-wrap:balance]"
+          />
 
-            {/* Sub line */}
-            <FadeIn delay={0.08} immediate>
-              <p className="text-base sm:text-lg text-secondary leading-relaxed max-w-xl mb-8">
-                {copy.sub}
-              </p>
-            </FadeIn>
+          <FadeIn delay={0.08} immediate>
+            <p className="text-base sm:text-lg text-secondary leading-relaxed max-w-[56ch] mx-auto mb-8">
+              {copy.sub}
+            </p>
+          </FadeIn>
 
-            {/* Two CTAs */}
-            <FadeIn delay={0.14} immediate>
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto mb-10">
-                <a
-                  href={whatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-whatsapp"
-                >
-                  <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
-                  <span>{copy.cta}</span>
-                </a>
-
-                <Link
-                  href={isAr ? "#projects" : "/en#projects"}
-                  className="btn-secondary"
-                >
-                  <span>{copy.secondary}</span>
-                  <Arrow className="w-4 h-4 shrink-0" />
-                </Link>
-              </div>
-            </FadeIn>
-
-            {/* Compact Proof Row (3 facts with green check icons) */}
-            <FadeIn delay={0.2} immediate>
-              <div className="pt-6 border-t border-border flex flex-wrap items-center gap-y-3 gap-x-6 w-full">
-                {copy.proof.map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-2 text-xs sm:text-sm text-secondary font-medium">
-                    <span className="w-4 h-4 rounded-full bg-whatsapp/10 text-whatsapp flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </FadeIn>
-          </div>
-
-          {/* End column: Static Product Visual (Browser window + real project screenshot + terminal) */}
-          <div className="lg:col-span-5 relative mt-4 lg:mt-0">
-            <FadeIn delay={0.12} immediate className="relative">
-              {/* Secondary project screenshot slightly offset behind */}
-              <div
-                aria-hidden="true"
-                className="absolute -top-4 -end-4 sm:-top-6 sm:-end-6 w-[85%] aspect-[16/10] rounded-xl border border-border bg-surface-2 opacity-50 overflow-hidden shadow-sm hidden sm:block pointer-events-none"
+          {/* Two Buttons: Primary white button (WhatsApp) + Secondary button */}
+          <FadeIn delay={0.14} immediate>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto mb-10">
+              <a
+                href={whatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary w-full sm:w-auto"
               >
+                <WhatsAppIcon className="w-4 h-4 fill-current shrink-0" />
+                <span>{copy.cta}</span>
+              </a>
+
+              <Link
+                href={isAr ? "#projects" : "/en#projects"}
+                className="btn-secondary w-full sm:w-auto"
+              >
+                <span>{copy.secondary}</span>
+                <Arrow className="w-4 h-4 shrink-0" />
+              </Link>
+            </div>
+          </FadeIn>
+
+          {/* Proof Row: 3 existing facts with small green check icons (no boxes!) */}
+          <FadeIn delay={0.2} immediate>
+            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 pb-12 lg:pb-16 text-xs sm:text-sm text-secondary font-medium">
+              {copy.proof.map((item, idx) => (
+                <div key={idx} className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-status-green shrink-0 stroke-[2.5]" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </FadeIn>
+        </div>
+
+        {/* Product Stage: Wide Browser Window Frame bleeding off the bottom edge */}
+        <div className="w-full max-w-[1040px] mx-auto relative mt-2">
+          <FadeIn delay={0.25} immediate className="relative">
+            {/* Desktop Corner 1: Smaller Project Screenshot (mg-home.webp) */}
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-8 -start-10 w-[300px] aspect-[16/10] rounded-[16px] border border-border bg-surface shadow-xl overflow-hidden hidden xl:block z-10"
+            >
+              <div className="h-7 px-3 bg-surface-2 border-b border-border flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-border" />
+                <span className="w-2 h-2 rounded-full bg-border" />
+                <span className="w-2 h-2 rounded-full bg-border" />
+                <span className="ms-2 font-mono text-[10px] text-muted truncate">mg-home.online</span>
+              </div>
+              <div className="relative aspect-[16/10] w-full">
                 <Image
                   src="/projects/mg-home.webp"
                   alt=""
                   fill
-                  sizes="(max-width: 1024px) 300px, 400px"
+                  sizes="300px"
                   className="object-cover object-top"
                 />
               </div>
+            </div>
 
-              {/* Main Browser Window Frame */}
-              <div className="relative rounded-xl border border-border bg-surface shadow-md overflow-hidden">
-                {/* Window Chrome Header (3 dots + real URL bar) */}
-                <div className="h-10 px-4 bg-surface-2 border-b border-border flex items-center gap-3">
-                  <div className="flex items-center gap-1.5" aria-hidden="true">
-                    <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                  </div>
-                  <div className="flex-1 max-w-[240px] mx-auto h-6 px-3 rounded-md bg-surface border border-border text-[11px] font-mono text-muted flex items-center justify-center truncate">
-                    dentista-clinic.store
-                  </div>
+            {/* Desktop Corner 2: Smaller Project Screenshot (aqua.webp) */}
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-8 -end-10 w-[300px] aspect-[16/10] rounded-[16px] border border-border bg-surface shadow-xl overflow-hidden hidden xl:block z-10"
+            >
+              <div className="h-7 px-3 bg-surface-2 border-b border-border flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-border" />
+                <span className="w-2 h-2 rounded-full bg-border" />
+                <span className="w-2 h-2 rounded-full bg-border" />
+                <span className="ms-2 font-mono text-[10px] text-muted truncate">aqua-filters.store</span>
+              </div>
+              <div className="relative aspect-[16/10] w-full">
+                <Image
+                  src="/projects/aqua.webp"
+                  alt=""
+                  fill
+                  sizes="300px"
+                  className="object-cover object-top"
+                />
+              </div>
+            </div>
+
+            {/* Main Stage Browser Frame */}
+            <div className="rounded-t-[16px] border-t border-x border-border bg-surface overflow-hidden shadow-2xl relative z-0">
+              {/* Browser Header Bar */}
+              <div className="h-10 px-4 bg-surface-2 border-b border-border flex items-center gap-3">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="w-2.5 h-2.5 rounded-full bg-border-strong" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-border-strong" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-border-strong" />
                 </div>
-
-                {/* Primary Real Project Screenshot */}
-                <div className="relative aspect-[16/10] w-full bg-surface-2">
-                  <Image
-                    src="/projects/dentista.webp"
-                    alt="Dentista Clinic E-Commerce Website"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 520px"
-                    className="object-cover object-top"
-                  />
+                <div className="flex-1 max-w-[280px] mx-auto h-6 px-3 rounded-md bg-surface border border-border text-[11px] font-mono text-muted flex items-center justify-center truncate" dir="ltr">
+                  dentista-clinic.store
                 </div>
               </div>
 
-              {/* Small static terminal card overlapping the bottom corner */}
-              <div
-                className="absolute -bottom-6 -start-4 sm:-start-6 z-10 p-3 sm:p-3.5 rounded-lg border border-border bg-dark-band text-dark-band-text shadow-lg max-w-[260px] sm:max-w-[280px]"
-                dir="ltr"
-              >
-                <div className="flex items-center gap-1.5 pb-2 mb-2 border-b border-white/10 text-[10px] font-mono text-dark-band-muted">
-                  <span className="w-2 h-2 rounded-full bg-whatsapp" />
-                  <span>terminal</span>
-                </div>
-                <div className="space-y-1 font-mono text-[11px] leading-tight">
-                  <p className="text-dark-band-muted">&gt; next build</p>
-                  <p className="text-whatsapp">✓ Compiled successfully</p>
-                  <p className="text-dark-band-text">▲ Deployed to edge</p>
-                  <p className="text-whatsapp font-bold">● Live in 0.8s</p>
-                </div>
+              {/* Real Project Screenshot: bleeding off the bottom */}
+              <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-surface">
+                <Image
+                  src="/projects/dentista.webp"
+                  alt="Daly Dev E-Commerce Platform"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 1040px, 100vw"
+                  className="object-cover object-top"
+                />
               </div>
-            </FadeIn>
-          </div>
+            </div>
+
+            {/* Terminal Card Overlapping Bottom Corner */}
+            <div
+              className="absolute bottom-4 start-4 sm:bottom-6 sm:start-8 z-20 p-4 rounded-xl border border-border bg-surface text-main shadow-2xl max-w-[260px] sm:max-w-[280px]"
+              dir="ltr"
+            >
+              <div className="space-y-1 font-mono text-[13px] leading-relaxed text-secondary">
+                <p className="text-muted">&gt; next build</p>
+                <p className="text-main">✓ Compiled successfully</p>
+                <p className="text-secondary">▲ Deployed to edge</p>
+                <p className="flex items-center gap-2 text-main font-medium">
+                  <span className="w-2 h-2 rounded-full bg-status-green animate-pulse" />
+                  <span>live</span>
+                </p>
+              </div>
+            </div>
+          </FadeIn>
         </div>
       </div>
     </section>

@@ -27,8 +27,8 @@ export function SpeedAuditCta() {
     <div className="card-classic bg-surface p-6 sm:p-8 text-start">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2 max-w-xl">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-brand-soft text-brand text-xs font-semibold">
-            <Gauge className="w-3.5 h-3.5" />
+          <div className="flex items-center gap-1.5 text-xs font-medium text-secondary">
+            <Gauge className="w-3.5 h-3.5 text-muted" />
             <span>{isAr ? "فحص سرعة مجاني" : "Free Speed Audit"}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-bold text-main">

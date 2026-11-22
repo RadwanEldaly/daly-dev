@@ -13,9 +13,8 @@ interface FadeInProps {
 }
 
 /**
- * Lightweight, performant FadeIn component.
- * Uses IntersectionObserver for a single subtle fade-up (opacity 0->1, translateY 12px->0, 400ms).
- * Strictly honors prefers-reduced-motion. No GSAP dependency.
+ * Single reveal effect: fade-up (opacity 0->1, translateY 16px->0, 600ms cubic-bezier(.16,1,.3,1)).
+ * Once, via IntersectionObserver, strictly honors prefers-reduced-motion. No GSAP.
  */
 export function FadeIn({
   children,
@@ -58,7 +57,7 @@ export function FadeIn({
     <div
       ref={ref}
       style={{
-        transitionDuration: "400ms",
+        transitionDuration: "600ms",
         transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
         transitionDelay: `${delay}s`,
       }}
@@ -66,7 +65,7 @@ export function FadeIn({
         "transition-all",
         isVisible
           ? "opacity-100 translate-y-0"
-          : "opacity-0 translate-y-3 motion-reduce:opacity-100 motion-reduce:translate-y-0",
+          : "opacity-0 translate-y-4 motion-reduce:opacity-100 motion-reduce:translate-y-0",
         className
       )}
     >

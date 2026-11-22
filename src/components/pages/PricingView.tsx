@@ -25,7 +25,6 @@ export function PricingView() {
                 key={idx}
                 className="flex items-center justify-center sm:justify-start gap-2.5 text-xs sm:text-sm font-semibold text-main"
               >
-                <span className="w-2 h-2 rounded-full bg-whatsapp shrink-0" />
                 <span>{item}</span>
               </div>
             ))}
@@ -48,10 +47,10 @@ export function PricingView() {
                   isHighlighted && "border-2 border-brand shadow-md md:col-span-2 lg:col-span-1"
                 )}
               >
-                {/* Highlighted Badge */}
+                {/* Popular Label */}
                 {isHighlighted && (
-                  <div className="absolute -top-3 start-6 inline-flex items-center px-3 py-0.5 rounded-full text-xs font-semibold bg-brand text-white shadow-xs">
-                    <span>{badgeLabel}</span>
+                  <div className="text-xs font-medium text-brand mb-2">
+                    {badgeLabel}
                   </div>
                 )}
 
@@ -80,9 +79,7 @@ export function PricingView() {
                           key={idx}
                           className="flex items-start gap-2.5 text-xs sm:text-sm text-secondary"
                         >
-                          <span className="w-4 h-4 rounded-full bg-whatsapp/10 text-whatsapp flex items-center justify-center shrink-0 mt-0.5">
-                            <Check className="w-2.5 h-2.5 stroke-[3]" />
-                          </span>
+                          <Check className="w-4 h-4 text-whatsapp shrink-0 mt-0.5" />
                           <span>{feature}</span>
                         </li>
                       ))}
@@ -112,9 +109,9 @@ export function PricingView() {
       {pricingPage.maintenancePlans && (
         <FadeIn className="mb-14 sm:mb-20">
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-semibold mb-2">
-              <span>{isAr ? "استمرارية ونمو" : "Continuity & Care"}</span>
-            </span>
+            <p className="text-xs font-medium text-secondary mb-2">
+              {isAr ? "استمرارية ونمو" : "Continuity & Care"}
+            </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-main mb-2">
               {isAr ? "خطط الصيانة والاستضافة" : "Maintenance & Hosting Plans"}
             </h2>
@@ -147,9 +144,7 @@ export function PricingView() {
                     <ul className="space-y-3 mb-8">
                       {plan.features.map((feat, idx) => (
                         <li key={idx} className="flex items-center gap-2.5 text-xs sm:text-sm text-secondary">
-                          <span className="w-4 h-4 rounded-full bg-whatsapp/10 text-whatsapp flex items-center justify-center shrink-0">
-                            <Check className="w-2.5 h-2.5 stroke-[3]" />
-                          </span>
+                          <Check className="w-4 h-4 text-whatsapp shrink-0" />
                           <span>{feat}</span>
                         </li>
                       ))}

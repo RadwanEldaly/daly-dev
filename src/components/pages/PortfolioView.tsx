@@ -87,8 +87,8 @@ export function PortfolioView() {
                         </span>
                       </div>
 
-                      {/* Live Category Indicator */}
-                      <span className="w-2 h-2 rounded-full shrink-0 bg-whatsapp" />
+                      {/* Category Label */}
+                      <span className="text-[11px] text-muted font-mono">{project.category}</span>
                     </div>
 
                     {/* Viewport Screenshot */}
@@ -107,11 +107,10 @@ export function PortfolioView() {
                   {/* Content Column */}
                   <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
                     <div className="space-y-4">
-                      {/* Eyebrow & Badges */}
+                      {/* Eyebrow */}
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-brand-soft text-brand border border-brand/20">
-                          <span className="w-1.5 h-1.5 rounded-full bg-brand" />
-                          <span>{project.clientType}</span>
+                        <span className="text-xs font-medium text-secondary">
+                          {project.clientType}
                         </span>
 
                         {project.url && (
@@ -164,17 +163,10 @@ export function PortfolioView() {
                         </div>
                       )}
 
-                      {/* Tech Chips */}
-                      <div className="flex flex-wrap gap-1.5 pt-2">
-                        {project.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="px-2.5 py-1 rounded-md bg-surface-2 border border-border text-xs font-medium text-secondary font-latin"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
+                      {/* Tech Stack */}
+                      <p className="text-xs text-muted font-latin pt-2">
+                        {project.tags.join(" · ")}
+                      </p>
                     </div>
 
                     {/* WhatsApp CTA Action */}

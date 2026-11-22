@@ -46,10 +46,9 @@ export function ContactView() {
           <FadeIn>
             <div className="card-classic bg-surface p-6 sm:p-8 lg:p-10">
               <div className="mb-8 pb-5 border-b border-border">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-semibold mb-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-brand" />
-                  <span>{isAr ? "طلب مشروع أو استشارة" : "Project Inquiry"}</span>
-                </span>
+                <p className="text-xs font-medium text-secondary mb-2">
+                  {isAr ? "طلب مشروع أو استشارة" : "Project Inquiry"}
+                </p>
                 <h2 className="text-2xl sm:text-3xl font-bold text-main">
                   {isAr ? "ابدأ مشروعك معنا" : "Start Your Project"}
                 </h2>

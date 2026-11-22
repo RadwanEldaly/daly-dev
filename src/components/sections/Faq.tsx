@@ -46,7 +46,7 @@ export function Faq() {
           </p>
         </div>
 
-        <div className="border-t border-border divide-y divide-border border-b bg-surface rounded-xl overflow-hidden shadow-xs">
+        <div className="card-classic overflow-hidden divide-y divide-border bg-surface">
           {copy.items.map((item, i) => {
             const isOpen = open === i;
             return (

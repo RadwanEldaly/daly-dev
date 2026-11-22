@@ -4,105 +4,63 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  Daly Dev — Classic Software Company Design System
-  Light theme (default):
-    bg:           #FFFFFF
-    surface-2:    #F6F8FB
-    surface-3:    #EEF2F6
-    border:       #E3E8EF
-    border-strong:#CBD5E1
-    text:         #0B1B3A
-    secondary:    #4A5873
-    muted:        #6B778C (>=4.5:1)
-    brand:        #1D4ED8
-    brand-hover:  #1E40AF
-    brand-soft:   rgba(29, 78, 216, 0.08)
-    whatsapp:     #16A34A
-    whatsapp-hover:#15803D
-    dark-band:    #0B1B3A
-    dark-text:    #E8EEFB
-    dark-muted:   #9BB0D3
-
-  Dark theme (secondary, readable):
-    bg:           #0A1020
-    surface:      #101A30
-    surface-2:    #14213D
-    border:       rgba(232, 238, 251, 0.14)
-    text:         #E8EEFB
-    secondary:    #B6C3DC
-    muted:        #8C9BB5
-    brand:        #3B82F6
-    dark-band:    #060B18
+  Daly Dev — American-grade Software Company System
+  Visual Direction: Pure black, one soft white spotlight, plain classic typography,
+  pure CSS sticky card stacks, generous spacing.
 */
 
 :root {
-  /* Light Theme (Default) */
-  --bg: #FFFFFF;
-  --surface: #FFFFFF;
-  --surface-2: #F6F8FB;
-  --surface-3: #EEF2F6;
-  --border: #E3E8EF;
-  --border-strong: #CBD5E1;
-  --text: #0B1B3A;
-  --text-2: #4A5873;
-  --text-3: #6B778C;
-  --brand: #1D4ED8;
-  --brand-hover: #1E40AF;
-  --brand-soft: rgba(29, 78, 216, 0.08);
-  --brand-border: rgba(29, 78, 216, 0.20);
-  --whatsapp: #16A34A;
-  --whatsapp-hover: #15803D;
-  --dark-band: #0B1B3A;
-  --dark-band-text: #E8EEFB;
-  --dark-band-muted: #9BB0D3;
+  /* Dark Theme (Default) */
+  --bg: #000000;
+  --surface: #0A0A0A;
+  --surface-2: #111111;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #FAFAFA;
+  --text-2: #A1A1AA;
+  --text-3: #8A8A93;
+
+  --btn-bg: #FFFFFF;
+  --btn-fg: #000000;
+  --btn-hover: #E4E4E7;
+
+  --whatsapp: #15803D;
+  --whatsapp-hover: #166534;
+  --status-green: #22C55E;
+
+  --spotlight: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255, 255, 255, 0.16), transparent 70%);
 }
 
 html.light {
   color-scheme: light;
-}
+  --bg: #FFFFFF;
+  --surface: #FAFAFA;
+  --surface-2: #F4F4F5;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.16);
+  --text: #0A0A0A;
+  --text-2: #52525B;
+  --text-3: #71717A;
 
-html.dark {
-  color-scheme: dark;
-  --bg: #0A1020;
-  --surface: #101A30;
-  --surface-2: #14213D;
-  --surface-3: #1C2E54;
-  --border: rgba(232, 238, 251, 0.14);
-  --border-strong: rgba(232, 238, 251, 0.28);
-  --text: #E8EEFB;
-  --text-2: #B6C3DC;
-  --text-3: #8C9BB5;
-  --brand: #3B82F6;
-  --brand-hover: #60A5FA;
-  --brand-soft: rgba(59, 130, 246, 0.18);
-  --brand-border: rgba(59, 130, 246, 0.35);
-  --whatsapp: #16A34A;
-  --whatsapp-hover: #15803D;
-  --dark-band: #060B18;
-  --dark-band-text: #E8EEFB;
-  --dark-band-muted: #9BB0D3;
+  --btn-bg: #0A0A0A;
+  --btn-fg: #FFFFFF;
+  --btn-hover: #27272A;
+
+  --spotlight: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0, 0, 0, 0.05), transparent 70%);
 }
 
 @theme {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
-  --color-surface-3: var(--surface-3);
   --color-border: var(--border);
-  --color-border-subtle: var(--border);
   --color-border-strong: var(--border-strong);
   --color-text-main: var(--text);
   --color-text-secondary: var(--text-2);
   --color-text-muted: var(--text-3);
-  --color-brand: var(--brand);
-  --color-brand-hover: var(--brand-hover);
-  --color-brand-soft: var(--brand-soft);
-  --color-brand-border: var(--brand-border);
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-hover: var(--whatsapp-hover);
-  --color-dark-band: var(--dark-band);
-  --color-dark-band-text: var(--dark-band-text);
-  --color-dark-band-muted: var(--dark-band-muted);
+  --color-status-green: var(--status-green);
 
   --font-arabic: var(--font-ibm-plex-arabic), system-ui, -apple-system, sans-serif;
   --font-latin: var(--font-inter), system-ui, -apple-system, sans-serif;
@@ -111,7 +69,6 @@ html.dark {
 
 /* Base Body & Layout */
 html {
-  scroll-behavior: smooth;
   background-color: var(--bg);
   color: var(--text);
   max-width: 100%;
@@ -123,25 +80,29 @@ html[lang="ar"],
   font-family: var(--font-ibm-plex-arabic), system-ui, -apple-system, sans-serif;
 }
 
-/* Ensure Arabic cursive script never suffers from negative letter-spacing */
+/* Arabic script: strictly avoid negative letter spacing */
 html[lang="ar"] h1:not(.font-latin),
 html[lang="ar"] h2:not(.font-latin),
 html[lang="ar"] h3:not(.font-latin),
-html[lang="ar"] h4:not(.font-latin),
 html[lang="ar"] p:not(.font-latin),
 html[lang="ar"] span:not(.font-latin):not(.font-mono),
 .locale-ar h1:not(.font-latin),
 .locale-ar h2:not(.font-latin),
 .locale-ar h3:not(.font-latin),
-.locale-ar h4:not(.font-latin),
 .locale-ar p:not(.font-latin),
 .locale-ar span:not(.font-latin):not(.font-mono) {
-  letter-spacing: normal;
+  letter-spacing: normal !important;
 }
 
 html[lang="en"],
 .locale-en {
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+/* English H1 tracking */
+html[lang="en"] h1,
+.locale-en h1 {
+  letter-spacing: -0.02em;
 }
 
 body {
@@ -162,23 +123,23 @@ body {
   box-sizing: border-box;
 }
 
-/* Anchors offset for 64px sticky navbar */
+/* Anchors offset for sticky navbar */
 [id] {
   scroll-margin-top: 5rem;
 }
 
-/* Focus-visible rings on interactive elements */
+/* Interactive focus rings */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 
-/* Standardized Buttons (Defined once, reused everywhere) */
+/* Plain Buttons: 44px height, radius 12px, no shadows, no gradients */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -186,21 +147,20 @@ summary:focus-visible {
   gap: 8px;
   height: 44px;
   padding: 0 20px;
-  border-radius: 8px;
-  font-weight: 600;
+  border-radius: 12px;
+  font-weight: 500;
   font-size: 14px;
   line-height: 1.25;
   white-space: nowrap;
-  background-color: var(--brand);
-  color: #FFFFFF;
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: background-color 0.15s ease, opacity 0.15s ease;
 }
 
 .btn-primary:hover {
-  background-color: var(--brand-hover);
+  background-color: var(--btn-hover);
 }
 
 .btn-secondary {
@@ -210,21 +170,20 @@ summary:focus-visible {
   gap: 8px;
   height: 44px;
   padding: 0 20px;
-  border-radius: 8px;
-  font-weight: 600;
+  border-radius: 12px;
+  font-weight: 500;
   font-size: 14px;
   line-height: 1.25;
   white-space: nowrap;
-  background-color: var(--surface);
+  background-color: transparent;
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .btn-secondary:hover {
   background-color: var(--surface-2);
-  border-color: var(--border-strong);
 }
 
 .btn-whatsapp {
@@ -234,8 +193,8 @@ summary:focus-visible {
   gap: 8px;
   height: 44px;
   padding: 0 20px;
-  border-radius: 8px;
-  font-weight: 600;
+  border-radius: 12px;
+  font-weight: 500;
   font-size: 14px;
   line-height: 1.25;
   white-space: nowrap;
@@ -244,14 +203,13 @@ summary:focus-visible {
   border: 1px solid transparent;
   cursor: pointer;
   transition: background-color 0.15s ease;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 }
 
 .btn-whatsapp:hover {
   background-color: var(--whatsapp-hover);
 }
 
-/* Arrow shift 2px towards reading direction on button hover */
+/* Arrow shift 2px on button hover */
 .btn-primary svg:last-child,
 .btn-secondary svg:last-child,
 .btn-whatsapp svg:last-child {
@@ -270,42 +228,44 @@ html[dir="rtl"] .btn-whatsapp:hover svg:last-child {
   transform: translateX(-2px);
 }
 
-/* Card hover: translateY(-2px), border -> border-strong, soft shadow */
+/* Card: radius 24px, 1px border, hover translateY(-2px) and border-strong */
 .card-classic {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 24px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .card-classic:hover {
   transform: translateY(-2px);
   border-color: var(--border-strong);
-  box-shadow: 0 8px 24px rgba(11, 27, 58, 0.08);
 }
 
-html.dark .card-classic:hover {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+/* Single static white spotlight */
+.hero-spotlight {
+  background-image: var(--spotlight);
 }
 
-/* Single motion effect: subtle one-time fade-up */
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
+/* Pure CSS Sticky Card Stacking */
+.stack-card {
+  position: sticky;
+  top: calc(5.5rem + var(--stack-idx, 0) * 1.5rem);
+  max-height: 75svh;
+  will-change: transform;
+}
+
+@supports (animation-timeline: view()) {
+  .stack-card {
+    transition: transform 0.2s ease, opacity 0.2s ease;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
-.animate-fade-up {
-  animation: fade-up 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
+  .stack-card {
+    position: static !important;
+    top: auto !important;
+    max-height: none !important;
+  }
   *, ::before, ::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;

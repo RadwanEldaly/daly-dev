@@ -8,6 +8,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { useNav } from "./NavContext";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { cn } from "@/lib/utils";
 
 interface NavItem {
@@ -28,6 +29,7 @@ export function Navbar() {
 
   const navLinks: NavItem[] = [
     { id: "services", href: `${base}/services`, hash: "#services", ar: "خدماتنا", en: "Services" },
+    { id: "process", href: `${base}/#process`, hash: "#process", ar: "كيف نعمل", en: "Process" },
     { id: "portfolio", href: `${base}/portfolio`, hash: "#projects", ar: "أعمالنا", en: "Work" },
     { id: "pricing", href: `${base}/pricing`, hash: "#packages", ar: "الأسعار", en: "Pricing" },
     { id: "about", href: `${base}/about`, hash: "#about", ar: "عن الاستوديو", en: "About" },
@@ -45,7 +47,7 @@ export function Navbar() {
       return;
     }
 
-    const sectionIds = ["services", "projects", "packages", "about"];
+    const sectionIds = ["services", "process", "projects", "packages", "about"];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -137,21 +139,18 @@ export function Navbar() {
   const contactHref = isAr ? "/contact" : "/en/contact";
 
   return (
-    <header className="sticky top-0 z-50 w-full h-16 bg-surface border-b border-border transition-colors">
+    <header className="sticky top-0 z-50 w-full h-16 bg-bg border-b border-border transition-colors">
       <nav
         aria-label={isAr ? "التنقل الرئيسي" : "Main Navigation"}
         className="max-w-[1200px] mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4"
       >
-        {/* Start side: Logo ("D" mark in brand blue token + Daly Dev) */}
+        {/* Start side: Logo (existing "D" mark in text colour + Daly Dev) */}
         <Link
           href={isAr ? "/" : "/en"}
           onClick={handleLogoClick}
-          className="flex items-center gap-2.5 font-latin font-bold text-base text-main shrink-0 group focus-visible:ring-2 focus-visible:ring-brand rounded-lg"
+          className="flex items-center gap-2 shrink-0 focus-visible:ring-2 focus-visible:ring-text rounded-lg"
         >
-          <span className="grid place-items-center w-8 h-8 rounded-lg bg-brand text-white text-sm font-bold transition-transform duration-150 group-hover:scale-105">
-            D
-          </span>
-          <span>Daly Dev</span>
+          <BrandLogo size="nav" />
         </Link>
 
         {/* Center: Existing nav links (Desktop) */}
@@ -165,8 +164,8 @@ export function Navbar() {
                 onClick={(e) => handleLinkClick(e, l)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-brand",
-                  active ? "text-brand font-semibold" : "text-secondary"
+                  "text-sm font-medium transition-colors hover:text-main",
+                  active ? "text-main font-semibold" : "text-secondary"
                 )}
               >
                 {isAr ? l.ar : l.en}
@@ -175,13 +174,13 @@ export function Navbar() {
           })}
         </div>
 
-        {/* End side: Language switch, Theme toggle, Primary CTA */}
+        {/* End side: Language switch, Theme toggle, Primary button */}
         <div className="hidden md:flex items-center gap-3">
-          <ThemeToggle className="w-9 h-9 rounded-lg border border-border text-secondary hover:text-main hover:bg-surface-2 transition-colors flex items-center justify-center" />
-          <LanguageSwitcher className="h-9 px-3 text-xs rounded-lg border border-border text-secondary hover:text-main hover:bg-surface-2 transition-colors" />
+          <ThemeToggle className="w-9 h-9 rounded-xl border border-border text-secondary hover:text-main hover:bg-surface-2 transition-colors flex items-center justify-center" />
+          <LanguageSwitcher className="h-9 px-3 text-xs rounded-xl border border-border text-secondary hover:text-main hover:bg-surface-2 transition-colors" />
           <Link
             href={contactHref}
-            className="btn-primary !h-9 !px-4 !text-xs !rounded-lg"
+            className="btn-primary !h-9 !px-4 !text-xs !rounded-xl"
           >
             <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
           </Link>
@@ -198,7 +197,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-nav-panel"
             aria-label={isAr ? (open ? "إغلاق القائمة" : "فتح القائمة") : (open ? "Close menu" : "Open menu")}
-            className="w-9 h-9 rounded-lg border border-border flex items-center justify-center text-main hover:bg-surface-2 transition-colors"
+            className="w-9 h-9 rounded-lg border border-border flex items-center justify-center text-main hover:bg-surface-2 transition-colors cursor-pointer"
           >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -213,7 +212,7 @@ export function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label={isAr ? "قائمة التنقل" : "Navigation Menu"}
-          className="md:hidden absolute top-16 inset-x-0 bg-surface border-b border-border p-4 shadow-lg animate-fade-up"
+          className="md:hidden absolute top-16 inset-x-0 bg-bg border-b border-border p-4 shadow-lg"
         >
           <div className="flex flex-col gap-1 pb-4 border-b border-border">
             {navLinks.map((l) => {
@@ -226,8 +225,8 @@ export function Navbar() {
                   className={cn(
                     "flex items-center h-10 px-3 rounded-lg text-sm font-medium transition-colors",
                     active
-                      ? "text-brand bg-brand-soft font-semibold"
-                      : "text-main hover:bg-surface-2"
+                      ? "text-main font-semibold"
+                      : "text-secondary hover:text-main hover:bg-surface-2"
                   )}
                 >
                   {isAr ? l.ar : l.en}

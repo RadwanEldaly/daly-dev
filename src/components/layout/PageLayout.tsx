@@ -44,9 +44,9 @@ function PageLayoutInner({
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           {badge && (
             <FadeIn delay={0} immediate>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-surface text-brand border border-border mb-4">
-                <span>{badge}</span>
-              </div>
+              <p className="text-xs font-medium text-secondary mb-3">
+                {badge}
+              </p>
             </FadeIn>
           )}
 

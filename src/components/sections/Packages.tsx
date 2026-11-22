@@ -18,15 +18,18 @@ export function Packages() {
   const pricingHref = isAr ? "/pricing" : "/en/pricing";
 
   return (
-    <section id="packages" className="py-16 md:py-24 bg-surface-2 border-b border-border transition-colors">
+    <section id="packages" className="py-20 lg:py-28 bg-surface-2 transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         {/* Head */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14 lg:mb-16">
           <div>
+            <p className="text-xs text-muted font-medium uppercase tracking-wider mb-2">
+              {isAr ? "الأسعار والباقات" : "Pricing & Scope"}
+            </p>
             <RevealText
               as="h2"
               text={copy.title}
-              className="text-[clamp(1.75rem,3.2vw,2.5rem)] font-bold text-main leading-tight mb-2"
+              className="text-[clamp(1.75rem,3vw,2.75rem)] font-semibold text-main leading-tight mb-2"
             />
             <p className="text-base text-secondary">
               {isAr
@@ -41,37 +44,44 @@ export function Packages() {
           </Link>
         </div>
 
-        {/* 3 Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* 3 Columns (Desktop grid / Mobile horizontal snap row) */}
+        <div className="flex md:grid md:grid-cols-3 gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pb-4 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {copy.items.map((tier, i) => {
             const source = content.packages.items.find((t) => t.id === tier.id);
             const popular = Boolean(source?.isPopular);
 
             return (
-              <FadeIn key={tier.id} delay={0.06 * i} className="h-full">
+              <FadeIn
+                key={tier.id}
+                delay={0.06 * i}
+                className="w-[82vw] sm:w-[70vw] md:w-auto shrink-0 snap-center h-full"
+              >
                 <div
                   className={cn(
-                    "card-classic p-6 sm:p-8 flex flex-col justify-between h-full bg-surface",
-                    popular && "border-2 border-brand relative shadow-md"
+                    "card-classic p-6 sm:p-8 flex flex-col justify-between h-full bg-surface rounded-[24px]",
+                    popular && "border-strong ring-1 ring-border-strong"
                   )}
                 >
-                  {popular && (
-                    <span className="absolute -top-3 start-6 px-3 py-0.5 rounded-full text-xs font-semibold bg-brand text-white shadow-xs">
-                      {copy.popular}
-                    </span>
-                  )}
-
                   <div>
-                    <h3 className="text-xl font-bold text-main mb-1">{tier.name}</h3>
-                    <p className="text-xs sm:text-sm text-secondary mb-6">{tier.line}</p>
+                    {/* Popular text label (plain small text line, NO box/badge!) */}
+                    {popular && (
+                      <span className="text-xs text-muted font-medium block mb-1">
+                        {copy.popular}
+                      </span>
+                    )}
 
-                    <div className="pt-4 border-t border-border mb-6">
+                    <h3 className="text-xl sm:text-2xl font-semibold text-main mb-1">
+                      {tier.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-secondary mb-6 leading-relaxed">
+                      {tier.line}
+                    </p>
+
+                    <div className="pt-4 border-t border-border mb-8">
                       <ul className="space-y-3">
                         {tier.features.map((f) => (
                           <li key={f} className="flex items-center gap-2.5 text-xs sm:text-sm text-secondary">
-                            <span className="w-4 h-4 rounded-full bg-whatsapp/10 text-whatsapp flex items-center justify-center shrink-0">
-                              <Check className="w-2.5 h-2.5 stroke-[3]" />
-                            </span>
+                            <Check className="w-4 h-4 text-status-green shrink-0 stroke-[2.5]" />
                             <span>{f}</span>
                           </li>
                         ))}
@@ -79,7 +89,7 @@ export function Packages() {
                     </div>
                   </div>
 
-                  <div className="pt-6">
+                  <div>
                     <a
                       href={buildWhatsAppUrl(source?.whatsappMessage ?? "")}
                       target="_blank"
@@ -96,9 +106,9 @@ export function Packages() {
           })}
         </div>
 
-        {/* Note and Link to pricing */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-border">
-          <p className="text-xs sm:text-sm text-muted">{copy.note}</p>
+        {/* Note and Link */}
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-muted">
+          <p>{copy.note}</p>
           <Link href={pricingHref} className="btn-secondary w-full sm:w-auto">
             <span>{copy.more}</span>
             <Arrow className="w-4 h-4 shrink-0" />

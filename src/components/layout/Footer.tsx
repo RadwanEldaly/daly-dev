@@ -138,7 +138,7 @@ export function Footer() {
               <li>
                 <Link href={blogHref} className="text-secondary hover:text-brand transition-colors flex items-center gap-1.5">
                   <span>{isAr ? "المدونة" : "Blog"}</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded bg-brand-soft text-brand font-mono">new</span>
+                  <span className="text-[10px] text-muted font-mono">(new)</span>
                 </Link>
               </li>
             </ul>

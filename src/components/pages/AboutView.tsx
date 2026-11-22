@@ -123,9 +123,9 @@ export function AboutView() {
 
             {/* Founder Long Narrative */}
             <div className="lg:col-span-7 space-y-4 text-start">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-semibold">
-                <span>{aboutPage.badge}</span>
-              </span>
+              <p className="text-xs font-medium text-secondary">
+                {aboutPage.badge}
+              </p>
               <h3 className="text-2xl sm:text-3xl font-bold text-main leading-tight">
                 {aboutPage.storyHeading}
               </h3>
@@ -143,9 +143,9 @@ export function AboutView() {
       {/* Principles / Values */}
       <FadeIn className="mb-12 sm:mb-16">
         <div className="max-w-2xl mb-8">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-semibold mb-2">
-            <span>{aboutPage.principlesBadge}</span>
-          </span>
+          <p className="text-xs font-medium text-secondary mb-2">
+            {aboutPage.principlesBadge}
+          </p>
           <h3 className="text-2xl sm:text-3xl font-bold text-main">
             {aboutPage.principlesTitle}
           </h3>

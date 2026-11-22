@@ -13,9 +13,9 @@ interface RevealTextProps {
 }
 
 /**
- * Simplified RevealText component.
- * Single-element fade-up without complex word-splitting or GSAP.
- * Renders highlighted text in solid primary brand blue (no gradients).
+ * Clean RevealText component.
+ * Highlights word in full text-main while the rest can be text-secondary.
+ * Fade-up 600ms cubic-bezier(.16,1,.3,1).
  */
 export function RevealText({
   text,
@@ -62,7 +62,7 @@ export function RevealText({
     <Tag
       ref={ref}
       style={{
-        transitionDuration: "400ms",
+        transitionDuration: "600ms",
         transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
         transitionDelay: `${delay}s`,
       }}
@@ -70,7 +70,7 @@ export function RevealText({
         "transition-all",
         isVisible
           ? "opacity-100 translate-y-0"
-          : "opacity-0 translate-y-3 motion-reduce:opacity-100 motion-reduce:translate-y-0",
+          : "opacity-0 translate-y-4 motion-reduce:opacity-100 motion-reduce:translate-y-0",
         className
       )}
     >
@@ -84,7 +84,11 @@ export function RevealText({
         return (
           <span
             key={i}
-            className={cn(isHighlighted && "text-brand font-bold")}
+            className={cn(
+              isHighlighted
+                ? "text-main font-semibold"
+                : "text-secondary font-semibold"
+            )}
           >
             {w}{" "}
           </span>

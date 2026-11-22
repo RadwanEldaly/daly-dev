@@ -16,22 +16,22 @@ export function BrandLogo({
   const isFooter = size === "footer";
 
   return (
-    <div className={cn("flex items-center gap-2.5 select-none", className)}>
-      <div
+    <div className={cn("flex items-center gap-2 select-none", className)}>
+      <span
         className={cn(
-          "rounded-lg bg-brand text-white flex items-center justify-center font-bold font-latin shrink-0 transition-colors",
-          isFooter ? "w-10 h-10 text-xl" : "w-8 h-8 text-sm"
+          "font-bold font-latin text-main leading-none",
+          isFooter ? "text-2xl" : "text-lg"
         )}
       >
         D
-      </div>
+      </span>
 
       {showText && (
         <div className="flex flex-col text-start">
           <span
             className={cn(
-              "font-bold font-latin tracking-tight text-main leading-tight",
-              isFooter ? "text-lg sm:text-xl" : "text-base"
+              "font-semibold font-latin tracking-tight text-main leading-tight",
+              isFooter ? "text-lg" : "text-base"
             )}
           >
             Daly Dev

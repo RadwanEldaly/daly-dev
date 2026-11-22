@@ -111,8 +111,10 @@ export function TeamStack() {
          ========================================================= */}
         <FadeIn className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-8 sm:mb-10">
           <div>
-            <div className="flex items-center gap-2 mb-2 font-mono text-xs text-neutral-400 dark:text-neutral-500 font-semibold tracking-wider uppercase">
-              <span>{isAr ? "[ 01 · القيادة وفريق العمل // ]" : "[ 01 · THE TEAM // ]"}</span>
+            <div className="mb-2">
+              <span className="text-xs sm:text-[13px] font-medium text-neutral-500 dark:text-neutral-400">
+                {isAr ? "فريق العمل" : "Leadership & Team"}
+              </span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-main">
               {copy.title || (isAr ? "فريق العمل" : "The team")}
@@ -122,10 +124,10 @@ export function TeamStack() {
           {/* Member Counter & Previous / Next Square Buttons */}
           <div className="flex items-center gap-3.5 self-start sm:self-end">
             <span
-              className="font-mono text-xs sm:text-sm font-semibold tracking-wider text-muted select-none"
+              className="text-xs sm:text-sm font-medium text-neutral-500 select-none"
               dir="ltr"
             >
-              0{activeIdx + 1} / 0{members.length}
+              {isAr ? `${activeIdx + 1} من ${members.length}` : `${activeIdx + 1} of ${members.length}`}
             </span>
 
             <div className="flex items-center gap-1.5" dir="ltr">
@@ -201,12 +203,12 @@ export function TeamStack() {
                 </div>
               )}
 
-              {/* Corner Tag: Location & ID (Bottom-Start) */}
+              {/* Corner Tag: Location (Bottom-Start) */}
               <div
-                className="absolute bottom-4 start-4 sm:bottom-5 sm:start-5 z-20 font-mono text-[11px] text-white/95 bg-black/65 backdrop-blur-md px-2.5 py-1 rounded-sm border border-white/15"
+                className="absolute bottom-4 start-4 sm:bottom-5 sm:start-5 z-20 text-[11px] font-medium text-white/90 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10"
                 dir="ltr"
               >
-                [ 0{currentMember.number} · CAIRO, EG ]
+                Cairo, EG
               </div>
             </div>
 
@@ -221,13 +223,13 @@ export function TeamStack() {
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="flex flex-col justify-between h-full"
                 >
-                  {/* Top: Monospace Role + Display Name + Authentic Focus Description */}
+                  {/* Top: Role + Display Name + Authentic Focus Description */}
                   <div>
                     <span
-                      className="font-mono text-[11px] font-semibold tracking-wider text-muted uppercase block mb-2"
+                      className="text-xs font-medium text-neutral-500 dark:text-neutral-400 block mb-2"
                       dir="ltr"
                     >
-                      [ {currentMember.role} ]
+                      {currentMember.role}
                     </span>
 
                     <h3 className="text-3xl sm:text-4xl font-semibold tracking-tight text-main mb-3.5">
@@ -242,8 +244,8 @@ export function TeamStack() {
 
                     {/* Middle: Structured Skill Chips/Tags (Monochrome 1px Monospace Pills) */}
                     <div className="mt-6 pt-6 border-t border-black/[0.06] dark:border-white/[0.08]">
-                      <span className="font-mono text-[10px] sm:text-[11px] font-semibold text-muted uppercase tracking-wider block mb-3">
-                        {isAr ? "المهارات والأنظمة //" : "SPECIALTIES & ARCHITECTURE //"}
+                      <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400 block mb-3">
+                        {isAr ? "المهارات والأنظمة" : "Specialties & Architecture"}
                       </span>
 
                       <div className="flex flex-wrap gap-2">
@@ -262,8 +264,8 @@ export function TeamStack() {
 
                   {/* Bottom: Interactive Member Switcher Rail */}
                   <div className="pt-6 mt-8 border-t border-black/[0.08] dark:border-white/[0.1]">
-                    <span className="font-mono text-[10px] sm:text-[11px] font-semibold text-muted uppercase tracking-wider block mb-3">
-                      {isAr ? "أعضاء الفريق //" : "SELECT MEMBER //"}
+                    <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400 block mb-3">
+                      {isAr ? "أعضاء الفريق" : "Team Members"}
                     </span>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -302,12 +304,9 @@ export function TeamStack() {
 
                             {/* Name & Role */}
                             <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-1.5">
-                                <span className="font-mono text-[10px] text-muted">0{idx + 1}</span>
-                                <span className="text-xs sm:text-sm font-semibold truncate text-main">
-                                  {m.name}
-                                </span>
-                              </div>
+                              <span className="text-xs sm:text-sm font-semibold truncate text-main block">
+                                {m.name}
+                              </span>
                               <p className="text-[11px] text-secondary truncate font-mono" dir="ltr">
                                 {m.role}
                               </p>

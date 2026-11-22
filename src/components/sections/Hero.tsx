@@ -142,9 +142,6 @@ export function Hero() {
             <div className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs text-neutral-500 font-medium">
               {copy.proof.map((item, idx) => (
                 <div key={idx} className="flex items-center gap-2">
-                  <span className="font-mono text-[10px] text-neutral-400 dark:text-neutral-500 font-semibold" dir="ltr">
-                    0{idx + 1}
-                  </span>
                   <span>{renderBidiText(item)}</span>
                   {idx < copy.proof.length - 1 && (
                     <span className="text-neutral-300 dark:text-neutral-700 select-none">·</span>

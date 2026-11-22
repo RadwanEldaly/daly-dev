@@ -158,9 +158,6 @@ export function AboutView() {
               className="card-classic bg-surface p-6 flex flex-col justify-between"
             >
               <div>
-                <span className="font-mono text-xs font-bold text-brand block mb-2">
-                  {principle.number}
-                </span>
                 <h4 className="text-lg font-bold text-main mb-2">
                   {principle.title}
                 </h4>

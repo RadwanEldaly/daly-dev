@@ -73,8 +73,8 @@ export function WorkShowcase() {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         {/* Understated Section Header */}
         <FadeIn className="text-center max-w-[680px] mx-auto mb-10 sm:mb-12">
-          <span className="font-mono text-xs font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider block mb-2">
-            {isAr ? "01 / مشاريع مختارة //" : "01 / SELECTED WORK //"}
+          <span className="text-xs sm:text-[13px] font-medium text-neutral-500 dark:text-neutral-400 block mb-2">
+            {isAr ? "مشاريع مختارة" : "Selected Work"}
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-main [text-wrap:balance]">
             {isAr ? "مشاريع حقيقية سريعة وفعّالة" : "Built for speed & conversion"}
@@ -85,7 +85,7 @@ export function WorkShowcase() {
         <FadeIn delay={0.06} className="mb-8">
           <div className="flex items-center justify-start sm:justify-center border-b border-black/[0.08] dark:border-white/[0.08] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <div className="flex items-center gap-6 sm:gap-10 px-2">
-              {SHOWCASE_TABS.map((tab, idx) => {
+              {SHOWCASE_TABS.map((tab) => {
                 const isActive = tab.id === activeTabId;
                 return (
                   <button
@@ -93,16 +93,13 @@ export function WorkShowcase() {
                     type="button"
                     onClick={() => setActiveTabId(tab.id)}
                     className={cn(
-                      "relative pb-3.5 text-xs sm:text-sm font-mono transition-colors select-none cursor-pointer whitespace-nowrap shrink-0",
+                      "relative pb-3.5 text-xs sm:text-sm font-medium transition-colors select-none cursor-pointer whitespace-nowrap shrink-0",
                       isActive
                         ? "text-black dark:text-white font-semibold"
                         : "text-neutral-500 hover:text-black dark:hover:text-white"
                     )}
                   >
-                    <span className="flex items-center gap-2">
-                      <span className="text-[11px] opacity-60">0{idx + 1} //</span>
-                      <span>{isAr ? tab.titleAr : tab.titleEn}</span>
-                    </span>
+                    <span>{isAr ? tab.titleAr : tab.titleEn}</span>
 
                     {/* Razor-thin 1.5px sliding indicator */}
                     {isActive && (
@@ -124,13 +121,11 @@ export function WorkShowcase() {
           <div className="w-full bg-[#09090B] p-1.5 sm:p-2 rounded-[16px] border border-black/15 dark:border-white/15 shadow-md ring-1 ring-inset ring-white/10 text-white">
             {/* Ultra-Thin Bezel Top Bar (h-9) */}
             <div className="h-9 px-3.5 bg-[#09090B] flex items-center justify-between text-xs border-b border-white/[0.06] mb-1.5">
-              {/* Minimalist Indicators */}
+              {/* Live Indicator */}
               <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-                <span className="w-2 h-2 rounded-full bg-neutral-700" />
-                <span className="w-2 h-2 rounded-full bg-neutral-700" />
-                <span className="w-2 h-2 rounded-full bg-neutral-700" />
-                <span className="ms-2 font-mono text-[10px] text-neutral-500 uppercase tracking-widest hidden sm:inline">
-                  [ LIVE ]
+                <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 animate-pulse" />
+                <span className="text-[11px] font-medium text-neutral-400 hidden sm:inline">
+                  {isAr ? "مباشر" : "Live"}
                 </span>
               </div>
 

@@ -232,8 +232,8 @@ export function Services() {
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12 lg:mb-16">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="font-mono text-xs uppercase tracking-widest text-muted">
-                02 // {isAr ? "القدرات الهندسية" : "Capabilities"}
+              <span className="text-xs sm:text-[13px] font-medium text-neutral-500 dark:text-neutral-400">
+                {isAr ? "القدرات الهندسية" : "Capabilities"}
               </span>
             </div>
             <RevealText
@@ -263,8 +263,6 @@ export function Services() {
           <span className="absolute -bottom-1.5 -end-1.5 font-mono text-[11px] text-neutral-400 dark:text-neutral-600 select-none pointer-events-none">+</span>
 
           {copy.items.map((s, i) => {
-            const indexStr = `0${i + 1}`;
-
             return (
               <FadeIn
                 key={s.id}
@@ -272,11 +270,8 @@ export function Services() {
                 className="border-b border-e border-neutral-200 dark:border-neutral-800 p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative group hover:bg-neutral-50/50 dark:hover:bg-neutral-900/30 transition-colors"
               >
                 <div>
-                  {/* Card Header: Index Number & Title */}
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xs font-semibold uppercase tracking-widest text-muted" dir="ltr">
-                      {indexStr}
-                    </span>
+                  {/* Card Header: Action Link */}
+                  <div className="flex items-center justify-end mb-4">
                     <Link
                       href={servicesHref}
                       className="p-1 rounded-md text-muted hover:text-main transition-colors"

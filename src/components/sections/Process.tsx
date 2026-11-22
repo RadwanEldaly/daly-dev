@@ -36,8 +36,8 @@ export function Process() {
               className="stack-card card-classic p-8 sm:p-12 bg-surface rounded-[24px] shadow-sm flex flex-col justify-between"
             >
               <div>
-                <span className="font-mono text-4xl sm:text-6xl font-semibold text-muted/30 block mb-6" dir="ltr">
-                  {step.step}
+                <span className="font-mono text-2xl sm:text-3xl font-medium text-neutral-400 dark:text-neutral-600 block mb-4" dir="ltr">
+                  {idx + 1}
                 </span>
                 <h3 className="text-xl sm:text-3xl font-semibold text-main mb-3">
                   {step.title}

@@ -42,8 +42,8 @@ export function TechStrip() {
         <FadeIn className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x lg:rtl:divide-x-reverse divide-black/[0.08] dark:divide-white/[0.08]">
           {/* Left Column (span 7): Tech Stack Rail */}
           <div className="lg:col-span-7 py-5 sm:py-6 lg:pe-8 flex flex-col sm:flex-row items-center sm:items-center justify-between gap-4">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted shrink-0">
-              {isAr ? "نُطوّر باستخدام //" : "ENGINEERED WITH //"}
+            <span className="text-xs sm:text-[13px] font-medium text-neutral-500 dark:text-neutral-400 shrink-0">
+              {isAr ? "نُطوّر باستخدام" : "Engineered with"}
             </span>
 
             <div

@@ -1,11 +1,7 @@
 "use client";
 
-import { ReactNode, useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface FadeInProps {
   children: ReactNode;
@@ -16,41 +12,64 @@ interface FadeInProps {
   immediate?: boolean;
 }
 
-/** Same API as before, now driven by GSAP + ScrollTrigger. */
+/**
+ * Lightweight, performant FadeIn component.
+ * Uses IntersectionObserver for a single subtle fade-up (opacity 0->1, translateY 12px->0, 400ms).
+ * Strictly honors prefers-reduced-motion. No GSAP dependency.
+ */
 export function FadeIn({
   children,
   delay = 0,
-  duration = 0.55,
-  direction = "up",
   className,
   immediate = false,
 }: FadeInProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(immediate);
 
   useEffect(() => {
+    if (immediate) {
+      setIsVisible(true);
+      return;
+    }
+
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIsVisible(true);
+      return;
+    }
+
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
 
-    const y = direction === "up" ? 32 : direction === "down" ? -32 : 0;
-    const x = direction === "left" ? 32 : direction === "right" ? -32 : 0;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -40px 0px", threshold: 0.1 }
+    );
 
-    const ctx = gsap.context(() => {
-      gsap.from(el, {
-        opacity: 0,
-        x,
-        y,
-        delay: delay + (immediate && document.documentElement.dataset.pre ? 1.5 : 0),
-        duration: duration + 0.35,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: immediate ? undefined : { trigger: el, start: "top 90%", once: true },
-      });
-    }, el);
-    return () => ctx.revert();
-  }, [delay, duration, direction, immediate]);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [immediate]);
 
   return (
-    <div ref={ref} className={cn(className)}>
+    <div
+      ref={ref}
+      style={{
+        transitionDuration: "400ms",
+        transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+        transitionDelay: `${delay}s`,
+      }}
+      className={cn(
+        "transition-all",
+        isVisible
+          ? "opacity-100 translate-y-0"
+          : "opacity-0 translate-y-3 motion-reduce:opacity-100 motion-reduce:translate-y-0",
+        className
+      )}
+    >
       {children}
     </div>
   );

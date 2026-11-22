@@ -33,22 +33,12 @@ export function Navbar() {
     { id: "about", href: `${base}/about`, hash: "#about", ar: "عن الاستوديو", en: "About" },
   ];
 
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // Compact navbar when scrollY >= 80; smooth transition, never hides
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY >= 80);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // IntersectionObserver on on-page section IDs when on home page
+  // In-page active section observer
   useEffect(() => {
     if (!isHome) {
       setActiveSection("");
@@ -73,10 +63,7 @@ export function Navbar() {
           }
         });
       },
-      {
-        rootMargin: "-20% 0px -55% 0px",
-        threshold: 0,
-      }
+      { rootMargin: "-20% 0px -60% 0px", threshold: 0 }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -89,24 +76,23 @@ export function Navbar() {
     setIsMobileMenuOpen(false);
   }, [pathname, setIsMobileMenuOpen]);
 
-  // ESC key closes mobile dropdown
+  // ESC key closes mobile dropdown and returns focus
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && open) {
         setOpen(false);
         setIsMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, setIsMobileMenuOpen]);
 
-  // Focus management when dropdown opens
+  // Focus trap / initial focus on open
   useEffect(() => {
     if (open && dropdownRef.current) {
-      const firstFocusable = dropdownRef.current.querySelector<HTMLElement>(
-        "a, button, input"
-      );
+      const firstFocusable = dropdownRef.current.querySelector<HTMLElement>("a, button");
       firstFocusable?.focus();
     }
   }, [open]);
@@ -115,6 +101,9 @@ export function Navbar() {
     const next = !open;
     setOpen(next);
     setIsMobileMenuOpen(next);
+    if (!next) {
+      menuButtonRef.current?.focus();
+    }
   };
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -148,29 +137,25 @@ export function Navbar() {
   const contactHref = isAr ? "/contact" : "/en/contact";
 
   return (
-    <header className="fixed top-3 md:top-4 left-1/2 -translate-x-1/2 z-[100] w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-[800px] pointer-events-none">
-      {/* Floating Pill Bar */}
+    <header className="sticky top-0 z-50 w-full h-16 bg-surface border-b border-border transition-colors">
       <nav
         aria-label={isAr ? "التنقل الرئيسي" : "Main Navigation"}
-        className={cn(
-          "pointer-events-auto relative mx-auto flex items-center justify-between rounded-full border border-subtle bg-surface/85 backdrop-blur-md shadow-md shadow-black/5 dark:shadow-black/25 transition-all duration-300 ease-out",
-          scrolled ? "h-[46px] px-3 md:px-4" : "h-[52px] px-3.5 md:px-5"
-        )}
+        className="max-w-[1200px] mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4"
       >
-        {/* 1. Logo (D badge + Daly Dev wordmark) */}
+        {/* Start side: Logo ("D" mark in brand blue token + Daly Dev) */}
         <Link
           href={isAr ? "/" : "/en"}
           onClick={handleLogoClick}
-          className="flex items-center gap-2 font-latin font-bold text-sm sm:text-base tracking-tight shrink-0 text-main group"
+          className="flex items-center gap-2.5 font-latin font-bold text-base text-main shrink-0 group focus-visible:ring-2 focus-visible:ring-brand rounded-lg"
         >
-          <span className="grid place-items-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-cobalt-light to-cobalt text-white text-xs sm:text-sm font-black transition-transform duration-200 group-hover:scale-105 shadow-xs">
+          <span className="grid place-items-center w-8 h-8 rounded-lg bg-brand text-white text-sm font-bold transition-transform duration-150 group-hover:scale-105">
             D
           </span>
-          <span className="hidden sm:inline">Daly Dev</span>
+          <span>Daly Dev</span>
         </Link>
 
-        {/* 2. Desktop Nav Links */}
-        <div className="hidden md:flex items-center gap-1 lg:gap-1.5">
+        {/* Center: Existing nav links (Desktop) */}
+        <div className="hidden md:flex items-center gap-6 lg:gap-8">
           {navLinks.map((l) => {
             const active = isLinkActive(l);
             return (
@@ -180,64 +165,57 @@ export function Navbar() {
                 onClick={(e) => handleLinkClick(e, l)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative px-2.5 py-1 text-xs sm:text-sm font-semibold rounded-full transition-colors",
-                  active
-                    ? "text-brand bg-brand-soft"
-                    : "text-secondary hover:text-main hover:bg-surface-2/60"
+                  "text-sm font-medium transition-colors hover:text-brand",
+                  active ? "text-brand font-semibold" : "text-secondary"
                 )}
               >
-                <span>{isAr ? l.ar : l.en}</span>
+                {isAr ? l.ar : l.en}
               </Link>
             );
           })}
         </div>
 
-        {/* 3, 4, 5. Desktop Right: Theme Toggle + Language Switch + Primary CTA */}
-        <div className="hidden md:flex items-center gap-2">
-          <ThemeToggle className="rounded-full w-8 h-8 p-1.5 text-secondary hover:text-main" />
-          <LanguageSwitcher className="rounded-full h-8 px-2.5 text-xs" />
+        {/* End side: Language switch, Theme toggle, Primary CTA */}
+        <div className="hidden md:flex items-center gap-3">
+          <ThemeToggle className="w-9 h-9 rounded-lg border border-border text-secondary hover:text-main hover:bg-surface-2 transition-colors flex items-center justify-center" />
+          <LanguageSwitcher className="h-9 px-3 text-xs rounded-lg border border-border text-secondary hover:text-main hover:bg-surface-2 transition-colors" />
           <Link
             href={contactHref}
-            className="btn-primary !h-8 !px-3.5 !text-xs !rounded-full whitespace-nowrap"
+            className="btn-primary !h-9 !px-4 !text-xs !rounded-lg"
           >
             <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
           </Link>
         </div>
 
-        {/* Mobile Right (< 768px): Primary CTA + Menu Button */}
-        <div className="flex md:hidden items-center gap-2 pointer-events-auto">
-          <Link
-            href={contactHref}
-            className="btn-primary !h-8 !px-3 !text-xs !rounded-full whitespace-nowrap"
-          >
-            <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
-          </Link>
-
+        {/* Mobile controls (< md) */}
+        <div className="flex md:hidden items-center gap-2">
+          <ThemeToggle className="w-8 h-8 rounded-lg border border-border text-secondary hover:text-main flex items-center justify-center" />
+          <LanguageSwitcher className="h-8 px-2 text-xs rounded-lg border border-border text-secondary hover:text-main" />
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={handleToggleMenu}
             aria-expanded={open}
-            aria-controls="mobile-dropdown-panel"
+            aria-controls="mobile-nav-panel"
             aria-label={isAr ? (open ? "إغلاق القائمة" : "فتح القائمة") : (open ? "Close menu" : "Open menu")}
-            className="grid place-items-center w-8 h-8 rounded-full bg-surface-2 text-main border border-subtle transition-colors"
+            className="w-9 h-9 rounded-lg border border-border flex items-center justify-center text-main hover:bg-surface-2 transition-colors"
           >
-            {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Dropdown Panel directly under the floating pill */}
+      {/* Mobile full-width panel under the bar */}
       {open && (
         <div
-          id="mobile-dropdown-panel"
+          id="mobile-nav-panel"
           ref={dropdownRef}
           role="dialog"
           aria-modal="true"
           aria-label={isAr ? "قائمة التنقل" : "Navigation Menu"}
-          className="md:hidden pointer-events-auto mt-2 w-full rounded-2xl border border-subtle bg-surface/95 backdrop-blur-xl p-4 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200"
+          className="md:hidden absolute top-16 inset-x-0 bg-surface border-b border-border p-4 shadow-lg animate-fade-up"
         >
-          {/* Links list */}
-          <div className="flex flex-col gap-1.5 pb-3 border-b border-subtle">
+          <div className="flex flex-col gap-1 pb-4 border-b border-border">
             {navLinks.map((l) => {
               const active = isLinkActive(l);
               return (
@@ -246,28 +224,29 @@ export function Navbar() {
                   href={isHome ? l.hash : l.href}
                   onClick={(e) => handleLinkClick(e, l)}
                   className={cn(
-                    "flex items-center justify-between h-10 px-3 rounded-xl text-sm font-semibold transition-colors",
+                    "flex items-center h-10 px-3 rounded-lg text-sm font-medium transition-colors",
                     active
-                      ? "text-brand bg-brand-soft"
+                      ? "text-brand bg-brand-soft font-semibold"
                       : "text-main hover:bg-surface-2"
                   )}
                 >
-                  <span>{isAr ? l.ar : l.en}</span>
-                  {active && <span className="w-2 h-2 rounded-full bg-accent" />}
+                  {isAr ? l.ar : l.en}
                 </Link>
               );
             })}
           </div>
 
-          {/* Controls: Theme & Language */}
-          <div className="flex items-center justify-between pt-3 px-1">
-            <span className="text-xs text-secondary font-medium">
-              {isAr ? "المظهر واللغة:" : "Theme & Language:"}
-            </span>
-            <div className="flex items-center gap-2">
-              <LanguageSwitcher className="rounded-full h-8 px-2.5 text-xs" />
-              <ThemeToggle className="rounded-full w-8 h-8 p-1.5" />
-            </div>
+          <div className="pt-3">
+            <Link
+              href={contactHref}
+              onClick={() => {
+                setOpen(false);
+                setIsMobileMenuOpen(false);
+              }}
+              className="btn-primary w-full !h-10 !text-sm"
+            >
+              <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
+            </Link>
           </div>
         </div>
       )}

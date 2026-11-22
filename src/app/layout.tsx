@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { ibmPlexArabic, inter } from "./fonts";
+import { ibmPlexArabic, inter, jetbrainsMono } from "./fonts";
 import "./globals.css";
 import { siteContent } from "@/content/site";
 import { Analytics } from "@/components/analytics/Analytics";
@@ -9,8 +9,8 @@ const defaultContent = siteContent.ar;
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#060B1F" },
-    { media: "(prefers-color-scheme: light)", color: "#F4F7FE" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A1020" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -98,29 +98,10 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
-      className={`${ibmPlexArabic.variable} ${inter.variable}`}
+      className={`${ibmPlexArabic.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
-        {/* Synchronous preloader check to prevent repeat flash */}
-        <script
-          id="preloader-check"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var seen = sessionStorage.getItem('daly-preloader-seen');
-                  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                  if (seen === '1' || reduced) {
-                    document.documentElement.setAttribute('data-preloader', 'skip');
-                  } else {
-                    document.documentElement.dataset.pre = '1';
-                  }
-                } catch (e) {}
-              })();
-            `,
-          }}
-        />
         {/* Anti-FOUC inline theme script executing synchronously before paint */}
         <script
           id="theme-script"
@@ -130,12 +111,12 @@ export default function RootLayout({
                 try {
                   var stored = localStorage.getItem('daly-theme');
                   var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                  if (stored === 'light' || (!stored && !systemDark)) {
-                    document.documentElement.classList.add('light');
-                    document.documentElement.classList.remove('dark');
-                  } else {
+                  if (stored === 'dark' || (!stored && systemDark)) {
                     document.documentElement.classList.add('dark');
                     document.documentElement.classList.remove('light');
+                  } else {
+                    document.documentElement.classList.add('light');
+                    document.documentElement.classList.remove('dark');
                   }
                 } catch (e) {}
               })();
@@ -152,7 +133,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="min-h-screen bg-bg text-main antialiased selection:bg-brand-soft selection:text-brand"
+        className="min-h-screen bg-bg text-main antialiased selection:bg-brand/10 selection:text-brand"
         suppressHydrationWarning
       >
         <ThemeProvider>

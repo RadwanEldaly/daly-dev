@@ -118,130 +118,123 @@ export function ServicesView() {
       ];
 
   return (
-    <div className="section-y bg-bg text-main">
-      <div className="container-x">
-        {/* Services Rows List */}
-        <div className="space-y-4 sm:space-y-5 mb-16 sm:mb-20">
-          {services.map((item, idx) => {
-            const whatsAppUrl = buildWhatsAppUrl(
-              isAr
-                ? `السلام عليكم، حابب أطلب خدمة ${item.title} مع Daly Dev.`
-                : `Hello, I'd like to order ${item.title} with Daly Dev.`
-            );
+    <div className="py-6 bg-bg text-main">
+      {/* Services Rows List */}
+      <div className="space-y-5 mb-16 sm:mb-20">
+        {services.map((item, idx) => {
+          const whatsAppUrl = buildWhatsAppUrl(
+            isAr
+              ? `السلام عليكم، حابب أطلب خدمة ${item.title} مع Daly Dev.`
+              : `Hello, I'd like to order ${item.title} with Daly Dev.`
+          );
 
-            return (
-              <FadeIn key={item.id} delay={0.05 * idx}>
-                <div className="rounded-2xl border border-subtle bg-surface p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5 hover:border-border-strong transition-colors">
-                  {/* Title & Line */}
-                  <div className="space-y-1.5 min-w-0 md:max-w-md lg:max-w-lg">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-[#19E3C8]" />
-                      <h2 className="text-xl sm:text-2xl font-bold text-main">
-                        {item.title}
-                      </h2>
-                    </div>
-                    <p className="text-sm sm:text-base text-secondary leading-relaxed">
-                      {item.line}
-                    </p>
+          return (
+            <FadeIn key={item.id} delay={0.05 * idx}>
+              <div className="card-classic p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5 bg-surface">
+                {/* Title & Line */}
+                <div className="space-y-1.5 min-w-0 md:max-w-md lg:max-w-lg">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-brand" />
+                    <h2 className="text-xl sm:text-2xl font-bold text-main">
+                      {item.title}
+                    </h2>
                   </div>
-
-                  {/* 3 Chips & Timeline */}
-                  <div className="flex flex-wrap items-center gap-3">
-                    <div className="flex items-center gap-1.5">
-                      {item.chips.map((chip) => (
-                        <span
-                          key={chip}
-                          className="px-2.5 py-1 rounded-md bg-surface-2 border border-subtle text-xs font-mono font-medium text-secondary"
-                        >
-                          {chip}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center gap-1.5 text-xs text-muted font-medium px-2 py-1 rounded bg-surface-2/60">
-                      <Clock className="w-3.5 h-3.5 text-[#5B86FF]" />
-                      <span>{item.timeline}</span>
-                    </div>
-                  </div>
-
-                  {/* CTA Action */}
-                  <div className="shrink-0 pt-2 md:pt-0">
-                    <a
-                      href={whatsAppUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-primary w-full md:w-auto"
-                      data-magnetic
-                    >
-                      <WhatsAppIcon className="w-4 h-4 fill-current shrink-0" />
-                      <span>{isAr ? "اطلب على واتساب" : "Order on WhatsApp"}</span>
-                    </a>
-                  </div>
+                  <p className="text-sm sm:text-base text-secondary leading-relaxed">
+                    {item.line}
+                  </p>
                 </div>
-              </FadeIn>
-            );
-          })}
+
+                {/* Chips & Timeline */}
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex items-center gap-1.5">
+                    {item.chips.map((chip) => (
+                      <span
+                        key={chip}
+                        className="px-2.5 py-1 rounded-md bg-surface-2 border border-border text-xs font-medium font-latin text-secondary"
+                      >
+                        {chip}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center gap-1 text-xs text-muted font-medium px-2.5 py-1 rounded-md bg-surface-2 border border-border">
+                    <Clock className="w-3.5 h-3.5 text-brand" />
+                    <span>{item.timeline}</span>
+                  </div>
+
+                  <a
+                    href={whatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-whatsapp !h-9 !px-4 !text-xs !rounded-lg"
+                  >
+                    <WhatsAppIcon className="w-3.5 h-3.5 fill-current shrink-0 text-white" />
+                    <span>{isAr ? "طلب الخدمة" : "Order Service"}</span>
+                  </a>
+                </div>
+              </div>
+            </FadeIn>
+          );
+        })}
+      </div>
+
+      {/* Comparison Table: Daly Dev vs Traditional */}
+      <FadeIn className="mb-16 sm:mb-20">
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-semibold mb-2">
+            <span>{isAr ? "الفارق الهندسي" : "Engineering Difference"}</span>
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-bold text-main">
+            {isAr ? "لماذا البرمجة بالكود وليست القوالب الجاهزة؟" : "Why Custom Code Beats Generic Templates"}
+          </h2>
         </div>
 
-        {/* 3-Row Architecture Comparison Matrix */}
-        <FadeIn>
-          <div className="section-head text-center max-w-2xl mx-auto">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border-strong bg-surface text-xs font-semibold text-main mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#19E3C8]" />
-              <span>{isAr ? "الفارق الهندسي" : "Engineering Difference"}</span>
-            </span>
-            <h3 className="section-title text-[clamp(1.75rem,5vw,2.75rem)]">
-              {isAr ? "ليه تختار Daly Dev؟" : "Why Daly Dev?"}
-            </h3>
-          </div>
-
-          <div className="rounded-2xl border border-subtle bg-surface overflow-hidden shadow-sm">
-            <div className="overflow-x-auto">
-              <table className="w-full text-start text-xs sm:text-sm">
-                <thead>
-                  <tr className="border-b border-subtle bg-surface-2">
-                    <th className="py-4 px-4 sm:px-6 text-start font-semibold text-main">
-                      {isAr ? "وجه المقارنة" : "Criteria"}
-                    </th>
-                    <th className="py-4 px-4 sm:px-6 text-start font-bold text-brand bg-brand-soft">
-                      Daly Dev (Next.js)
-                    </th>
-                    <th className="py-4 px-4 sm:px-6 text-start font-semibold text-muted">
-                      {isAr ? "الوكالات التقليدية" : "Traditional Agencies"}
-                    </th>
+        <div className="card-classic overflow-hidden bg-surface">
+          <div className="overflow-x-auto">
+            <table className="w-full text-start text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-border bg-surface-2">
+                  <th className="py-4 px-4 sm:px-6 font-bold text-main text-start w-1/3">
+                    {isAr ? "معيار المقارنة" : "Comparison Aspect"}
+                  </th>
+                  <th className="py-4 px-4 sm:px-6 font-bold text-brand text-start w-1/3 bg-brand-soft/40">
+                    Daly Dev
+                  </th>
+                  <th className="py-4 px-4 sm:px-6 font-bold text-muted text-start w-1/3">
+                    {isAr ? "القوالب والشركات التقليدية" : "Traditional Agencies"}
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {comparisonRows.map((row, idx) => (
+                  <tr key={idx} className="hover:bg-surface-2/40 transition-colors">
+                    <td className="py-4 px-4 sm:px-6 font-semibold text-main">
+                      {row.aspect}
+                    </td>
+                    <td className="py-4 px-4 sm:px-6 text-main font-medium bg-brand-soft/10">
+                      <div className="flex items-center gap-2">
+                        <Check className="w-4 h-4 text-whatsapp shrink-0" />
+                        <span>{row.dalyDev}</span>
+                      </div>
+                    </td>
+                    <td className="py-4 px-4 sm:px-6 text-secondary">
+                      <div className="flex items-center gap-2">
+                        <X className="w-4 h-4 text-muted shrink-0" />
+                        <span>{row.traditional}</span>
+                      </div>
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-subtle">
-                  {comparisonRows.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-surface-2/40 transition-colors">
-                      <td className="py-4 px-4 sm:px-6 font-bold text-main">
-                        {row.aspect}
-                      </td>
-                      <td className="py-4 px-4 sm:px-6 text-secondary bg-brand-soft/50">
-                        <div className="flex items-center gap-2 font-medium">
-                          <Check className="w-4 h-4 text-brand shrink-0" />
-                          <span>{row.dalyDev}</span>
-                        </div>
-                      </td>
-                      <td className="py-4 px-4 sm:px-6 text-muted">
-                        <div className="flex items-center gap-2">
-                          <X className="w-4 h-4 text-secondary/50 shrink-0" />
-                          <span>{row.traditional}</span>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </FadeIn>
+        </div>
+      </FadeIn>
 
-        {/* Free Speed Audit Lead Magnet */}
-        <FadeIn className="mt-14 sm:mt-20">
-          <SpeedAuditCta />
-        </FadeIn>
-      </div>
+      {/* Speed Audit Card */}
+      <FadeIn>
+        <SpeedAuditCta />
+      </FadeIn>
     </div>
   );
 }

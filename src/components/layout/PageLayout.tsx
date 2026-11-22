@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Locale } from "@/content/site";
 import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
 import { NavProvider } from "@/components/layout/NavContext";
@@ -10,11 +8,10 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { SplitText } from "@/components/motion/SplitText";
 import { cn } from "@/lib/utils";
 
 interface PageLayoutInnerProps {
-  breadcrumb: string;
+  breadcrumb?: string;
   badge?: string;
   title: string;
   subtitle: string;
@@ -23,7 +20,6 @@ interface PageLayoutInnerProps {
 }
 
 function PageLayoutInner({
-  breadcrumb,
   badge,
   title,
   subtitle,
@@ -32,9 +28,6 @@ function PageLayoutInner({
 }: PageLayoutInnerProps) {
   const { locale } = useLanguage();
   const isAr = locale === "ar";
-  const homeHref = isAr ? "/" : "/en";
-  const homeLabel = isAr ? "الرئيسية" : "Home";
-  const ChevronIcon = isAr ? ChevronLeft : ChevronRight;
 
   return (
     <div
@@ -46,90 +39,59 @@ function PageLayoutInner({
       {/* Header Navbar */}
       <Navbar />
 
-      {/* Page Hero Header with Architectural Precision Grid */}
-      <div className="relative border-b border-subtle bg-surface text-main pt-20 sm:pt-24 pb-10 sm:pb-14 md:pb-16 overflow-hidden workshop-grid-dark">
-        {/* Soft Signal Sun Ambient Glow */}
-        <div
-          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-          aria-hidden="true"
-        >
-          <div className="absolute top-0 start-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(255,106,61,0.12),transparent_70%)]" />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb Navigation */}
-          <FadeIn delay={0} immediate={true}>
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm text-secondary/70 mb-5 sm:mb-6">
-              <Link
-                href={homeHref}
-                className="hover:text-brand transition-colors"
-              >
-                {homeLabel}
-              </Link>
-              <ChevronIcon className="w-3.5 h-3.5 opacity-60 shrink-0" />
-              <span className="text-main font-medium">{breadcrumb}</span>
-            </nav>
-          </FadeIn>
-
-          {/* Eyebrow badge */}
+      {/* Page Header (H1 + one-line intro on surface-2, no breadcrumb, no glow/grid) */}
+      <div className="bg-surface-2 border-b border-border py-14 sm:py-16 md:py-20 transition-colors">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           {badge && (
-            <FadeIn delay={0.05} immediate={true}>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-surface-2 text-brand border border-subtle mb-4 shadow-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
+            <FadeIn delay={0} immediate>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-surface text-brand border border-border mb-4">
                 <span>{badge}</span>
-              </span>
+              </div>
             </FadeIn>
           )}
 
-          {/* Page Title */}
-          <FadeIn delay={0.1} immediate={true}>
+          <FadeIn delay={0.05} immediate>
             <h1
               className={cn(
-                "text-2xl sm:text-3xl md:text-5xl font-bold text-main mb-4 [text-wrap:balance]",
-                isAr ? "leading-[1.32] tracking-normal" : "leading-[1.14] tracking-tight"
+                "text-2xl sm:text-3xl md:text-5xl font-bold text-main mb-3 [text-wrap:balance]",
+                isAr ? "leading-[1.3] tracking-normal" : "leading-[1.15] tracking-tight"
               )}
             >
               {title}
             </h1>
           </FadeIn>
 
-          {/* Page Subtitle */}
-          <FadeIn delay={0.15} immediate={true}>
-            <p className="text-sm sm:text-base md:text-lg text-secondary max-w-3xl leading-[1.8]">
+          <FadeIn delay={0.1} immediate>
+            <p className="text-sm sm:text-base md:text-lg text-secondary max-w-2xl leading-relaxed">
               {subtitle}
             </p>
           </FadeIn>
         </div>
       </div>
 
-      {/* Main Content Area */}
-      <main className="flex-1">
+      {/* Main Page Content */}
+      <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 py-12 sm:py-16">
         {children}
-        {showFinalCta && <FinalCta />}
       </main>
 
-      {/* Footer */}
+      {/* Final CTA Section */}
+      {showFinalCta && <FinalCta />}
+
+      {/* Global Footer */}
       <Footer />
 
-      {/* Floating WhatsApp CTA */}
+      {/* Floating WhatsApp Quick Action */}
       <FloatingWhatsApp />
     </div>
   );
 }
 
-interface PageLayoutProps {
-  locale: Locale;
-  breadcrumb: string;
-  badge?: string;
-  title: string;
-  subtitle: string;
-  children: React.ReactNode;
-  showFinalCta?: boolean;
-}
-
-export function PageLayout(props: PageLayoutProps) {
+export function PageLayout({
+  locale,
+  ...props
+}: PageLayoutInnerProps & { locale: Locale }) {
   return (
-    <LanguageProvider locale={props.locale}>
+    <LanguageProvider locale={locale}>
       <NavProvider>
         <PageLayoutInner {...props} />
       </NavProvider>

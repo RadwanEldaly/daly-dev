@@ -17,16 +17,16 @@ export function BlogView() {
   const drafts = posts.filter((p) => p.draft);
 
   return (
-    <div className="py-12 sm:py-16 md:py-20 bg-bg text-main">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="py-6 bg-bg text-main">
+      <div className="max-w-4xl mx-auto">
         <div className="mb-10 sm:mb-14 text-start">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-brand-soft text-brand text-xs font-semibold mb-3">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-semibold mb-3">
             <BookOpen className="w-3.5 h-3.5" />
             <span>{isAr ? "كتابات تقنية وهندسية" : "Engineering & Insights"}</span>
           </span>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-main tracking-tight mb-3">
+          <h2 className="text-3xl sm:text-4xl font-bold text-main tracking-tight mb-3">
             {isAr ? "مدونة Daly Dev" : "Daly Dev Blog"}
-          </h1>
+          </h2>
           <p className="text-sm sm:text-base text-secondary max-w-2xl leading-relaxed">
             {isAr
               ? "مقالات متخصصة وموجزة عن تطوير المواقع السريعة، تجارة إلكترونية، وتحسين محركات البحث في مصر."
@@ -38,7 +38,7 @@ export function BlogView() {
           <div className="space-y-6">
             {publicPosts.map((post: BlogPost) => (
               <FadeIn key={post.slug}>
-                <article className="p-6 sm:p-8 rounded-2xl border border-subtle bg-surface card-glass transition-all">
+                <article className="p-6 sm:p-8 card-classic bg-surface">
                   <div className="flex items-center gap-3 text-xs text-muted font-mono mb-2">
                     <span>{post.date}</span>
                     <span>·</span>
@@ -47,9 +47,9 @@ export function BlogView() {
                       <span>{post.readingTime}</span>
                     </span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-main mb-2">
+                  <h3 className="text-xl sm:text-2xl font-bold text-main mb-2">
                     {post.title}
-                  </h2>
+                  </h3>
                   <p className="text-sm text-secondary leading-relaxed mb-4">
                     {post.excerpt}
                   </p>
@@ -66,7 +66,7 @@ export function BlogView() {
           </div>
         ) : (
           <FadeIn>
-            <div className="p-8 sm:p-12 rounded-2xl border border-brand-border bg-surface text-start card-glass space-y-6">
+            <div className="p-8 sm:p-12 card-classic bg-surface text-start space-y-6">
               <div className="space-y-2">
                 <span className="text-xs font-mono font-bold text-brand uppercase tracking-wider">
                   {isAr ? "قريباً في المدونة" : "Coming Soon"}
@@ -85,7 +85,7 @@ export function BlogView() {
                 {drafts.map((d) => (
                   <div
                     key={d.slug}
-                    className="p-4 rounded-xl bg-surface-2 border border-subtle space-y-2"
+                    className="p-4 rounded-lg bg-surface-2 border border-border space-y-2"
                   >
                     <div className="flex items-center justify-between text-[11px] font-mono text-muted">
                       <span>{d.readingTime}</span>

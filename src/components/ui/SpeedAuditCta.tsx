@@ -24,9 +24,9 @@ export function SpeedAuditCta() {
   };
 
   return (
-    <div className="rounded-2xl border border-brand-border bg-surface p-6 sm:p-8 card-glass text-start">
+    <div className="card-classic bg-surface p-6 sm:p-8 text-start">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="space-y-1.5 max-w-xl">
+        <div className="space-y-2 max-w-xl">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-brand-soft text-brand text-xs font-semibold">
             <Gauge className="w-3.5 h-3.5" />
             <span>{isAr ? "فحص سرعة مجاني" : "Free Speed Audit"}</span>
@@ -41,18 +41,18 @@ export function SpeedAuditCta() {
           </p>
         </div>
 
-        <form onSubmit={handleAudit} className="flex flex-col sm:flex-row gap-2 w-full md:w-auto shrink-0">
+        <form onSubmit={handleAudit} className="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto shrink-0">
           <input
             type="text"
             required
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder={isAr ? "رابط موقعك (domain.com)" : "yourdomain.com"}
-            className="h-11 px-3.5 rounded-xl bg-surface-2 border border-subtle text-xs sm:text-sm text-main placeholder:text-muted focus:outline-hidden focus:border-signal w-full sm:w-64 font-mono"
+            className="h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-xs sm:text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand w-full sm:w-64 font-mono"
             dir="ltr"
           />
-          <button type="submit" className="btn-primary h-11 text-xs sm:text-sm font-bold whitespace-nowrap">
-            <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-ink" />
+          <button type="submit" className="btn-whatsapp h-11 text-xs sm:text-sm whitespace-nowrap">
+            <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
             <span>{isAr ? "افحص موقعك مجاناً" : "Audit My Site"}</span>
             <Arrow className="w-3.5 h-3.5 shrink-0" />
           </button>

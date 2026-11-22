@@ -1,24 +1,22 @@
 "use client";
 
-import { Fragment, useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface RevealTextProps {
   text: string;
   as?: "h1" | "h2" | "h3";
   className?: string;
-  /** Play right away (hero) instead of on scroll. */
   immediate?: boolean;
   delay?: number;
-  /** Highlight word by string match or index with Signal gradient */
   highlight?: string | number;
 }
 
-/** Word-by-word masked reveal. Splits by words, so Arabic letter joining is never broken. */
+/**
+ * Simplified RevealText component.
+ * Single-element fade-up without complex word-splitting or GSAP.
+ * Renders highlighted text in solid primary brand blue (no gradients).
+ */
 export function RevealText({
   text,
   as: Tag = "h2",
@@ -28,27 +26,54 @@ export function RevealText({
   highlight,
 }: RevealTextProps) {
   const ref = useRef<HTMLHeadingElement>(null);
+  const [isVisible, setIsVisible] = useState(immediate);
 
   useEffect(() => {
+    if (immediate) {
+      setIsVisible(true);
+      return;
+    }
+
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIsVisible(true);
+      return;
+    }
+
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      gsap.from(el.querySelectorAll(".rt-w > span"), {
-        yPercent: 115,
-        duration: 1,
-        delay: delay + (immediate && document.documentElement.dataset.pre ? 1.5 : 0),
-        ease: "power4.out",
-        stagger: 0.06,
-        scrollTrigger: immediate ? undefined : { trigger: el, start: "top 88%", once: true },
-      });
-    }, el);
-    return () => ctx.revert();
-  }, [text, immediate, delay]);
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -30px 0px", threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [immediate]);
 
   const words = text.split(" ");
 
   return (
-    <Tag ref={ref} className={className} aria-label={text}>
+    <Tag
+      ref={ref}
+      style={{
+        transitionDuration: "400ms",
+        transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+        transitionDelay: `${delay}s`,
+      }}
+      className={cn(
+        "transition-all",
+        isVisible
+          ? "opacity-100 translate-y-0"
+          : "opacity-0 translate-y-3 motion-reduce:opacity-100 motion-reduce:translate-y-0",
+        className
+      )}
+    >
       {words.map((w, i) => {
         const isHighlighted =
           highlight !== undefined &&
@@ -57,17 +82,12 @@ export function RevealText({
             : w.replace(/[.,،]/g, "") === highlight.replace(/[.,،]/g, ""));
 
         return (
-          <Fragment key={i}>
-            <span className="rt-w" aria-hidden="true">
-              <span
-                className={cn(
-                  isHighlighted && "text-accent font-bold"
-                )}
-              >
-                {w}
-              </span>
-            </span>{" "}
-          </Fragment>
+          <span
+            key={i}
+            className={cn(isHighlighted && "text-brand font-bold")}
+          >
+            {w}{" "}
+          </span>
         );
       })}
     </Tag>

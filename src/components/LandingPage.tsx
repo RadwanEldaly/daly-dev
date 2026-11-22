@@ -5,12 +5,14 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { NavProvider } from "@/components/layout/NavContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
+import { TechStrip } from "@/components/sections/TechStrip";
+import { Services } from "@/components/sections/Services";
+import { Process } from "@/components/sections/Process";
 import { Portfolio } from "@/components/sections/Portfolio";
-import { Marquee } from "@/components/motion/Marquee";
-import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { Preloader } from "@/components/motion/Preloader";
-import { Cursor } from "@/components/motion/Cursor";
-import { landingCopy } from "@/content/landing";
+import { Packages } from "@/components/sections/Packages";
+import { AboutTeam } from "@/components/sections/AboutTeam";
+import { Faq } from "@/components/sections/Faq";
+import { SpeedAuditSection } from "@/components/sections/SpeedAuditSection";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
@@ -31,27 +33,44 @@ export function LandingPage({ locale }: LandingPageProps) {
           }`}
           dir={isArabic ? "rtl" : "ltr"}
         >
-          <Preloader />
-          <SmoothScroll />
-          <Cursor />
+          {/* 1. Classic Sticky Navbar */}
           <Navbar />
 
-          {/* Slim 4-Block Homepage Architecture */}
           <main className="flex-1">
-            {/* 1. Hero */}
+            {/* 2. Hero */}
             <Hero />
 
-            {/* 2. Full-bleed Signal Marquee Strip */}
-            <Marquee items={landingCopy[locale].marquee} />
+            {/* 3. Tech Strip */}
+            <TechStrip />
 
-            {/* 3. 3 Featured Projects with link to /portfolio */}
+            {/* 4. Services */}
+            <Services />
+
+            {/* 5. Process */}
+            <Process />
+
+            {/* 6. Portfolio (Featured 3 projects) */}
             <Portfolio featuredOnly />
 
-            {/* 4. Full-bleed Signal Final CTA */}
+            {/* 7. Stats band: Skipped as instructed (unverified numbers) */}
+
+            {/* 8. Packages */}
+            <Packages />
+
+            {/* 9. About & Team */}
+            <AboutTeam />
+
+            {/* 10. FAQ */}
+            <Faq />
+
+            {/* 11. Speed Audit Lead Magnet */}
+            <SpeedAuditSection />
+
+            {/* 12. Final CTA */}
             <FinalCta />
           </main>
 
-          {/* Footer */}
+          {/* 13. Footer */}
           <Footer />
 
           {/* Floating WhatsApp Quick Action */}

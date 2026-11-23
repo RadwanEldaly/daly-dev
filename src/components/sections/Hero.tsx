@@ -22,10 +22,16 @@ export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  // Performance: Pause video when scrolled out of viewport
+  // Performance: Autoplay and pause video when scrolled out of viewport
   useEffect(() => {
-    const heroEl = heroRef.current;
     const videoEl = videoRef.current;
+    if (videoEl) {
+      videoEl.defaultMuted = true;
+      videoEl.muted = true;
+      videoEl.play().catch(() => {});
+    }
+
+    const heroEl = heroRef.current;
     if (!heroEl || !videoEl) return;
 
     const observer = new IntersectionObserver(
@@ -62,18 +68,19 @@ export function Hero() {
         {/* Light Mode: Zero-cost pure CSS gradient */}
         <div className="absolute inset-0 dark:hidden bg-[radial-gradient(ellipse_80%_60%_at_50%_-15%,rgba(0,0,0,0.05),transparent_70%)]" />
 
-        {/* Mobile Dark Mode (<768px): Pure CSS ambient glow */}
-        <div className="absolute inset-0 hidden dark:block md:dark:hidden bg-[radial-gradient(ellipse_75%_55%_at_50%_-10%,rgba(255,255,255,0.12),transparent_70%)]" />
+        {/* Ambient Dark Mode Glow Backdrop */}
+        <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(ellipse_75%_55%_at_50%_-10%,rgba(255,255,255,0.10),transparent_70%)]" />
 
-        {/* Desktop Dark Mode (>=768px): Clean video without filter or mix-blend overhead */}
+        {/* Video: Enabled across all devices (Mobile & Desktop) in Dark Mode */}
         <video
           ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
-          preload="metadata"
-          className="hidden md:dark:block w-full h-full object-cover object-center pointer-events-none opacity-70"
+          preload="auto"
+          poster="/hero/beam-poster.webp"
+          className="hidden dark:block w-full h-full object-cover object-center pointer-events-none opacity-70"
           style={{
             contain: "strict",
             transform: "translate3d(0, 0, 0)",

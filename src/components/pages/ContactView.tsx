@@ -7,6 +7,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { submitContactForm } from "@/app/actions/contact";
+import { trackCustomEvent } from "@/components/analytics/Analytics";
 
 export function ContactView() {
   const { content, locale } = useLanguage();
@@ -34,6 +35,7 @@ export function ContactView() {
     const formData = new FormData(e.currentTarget);
     startTransition(async () => {
       await submitContactForm(formData);
+      trackCustomEvent("Lead", { form: "contact_inquiry" });
       setSubmitted(true);
     });
   };

@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 
 export function trackCustomEvent(eventName: string, params: Record<string, unknown> = {}) {
@@ -15,14 +17,42 @@ export function trackCustomEvent(eventName: string, params: Record<string, unkno
   // Meta Pixel
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   if (typeof (window as any).fbq === "function") {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (window as any).fbq("trackCustom", eventName, params);
+    const standardEvents = [
+      "PageView",
+      "Lead",
+      "Contact",
+      "ViewContent",
+      "Search",
+      "InitiateCheckout",
+      "CompleteRegistration",
+    ];
+    if (standardEvents.includes(eventName)) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (window as any).fbq("track", eventName, params);
+    } else {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (window as any).fbq("trackCustom", eventName, params);
+    }
   }
+}
+
+function MetaPixelRouteTracker() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    if (typeof window !== "undefined" && typeof (window as any).fbq === "function") {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (window as any).fbq("track", "PageView");
+    }
+  }, [pathname]);
+
+  return null;
 }
 
 export function Analytics() {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
-  const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+  const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || "1790569415498833";
   const gadsId = process.env.NEXT_PUBLIC_GADS_ID;
 
   if (!gaId && !metaPixelId && !gadsId) {
@@ -72,6 +102,7 @@ export function Analytics() {
       {/* Meta Pixel */}
       {metaPixelId ? (
         <>
+          <MetaPixelRouteTracker />
           <Script id="meta-pixel" strategy="afterInteractive">
             {`
               !function(f,b,e,v,n,t,s)

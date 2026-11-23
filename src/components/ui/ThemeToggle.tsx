@@ -8,9 +8,10 @@ import { cn } from "@/lib/utils";
 
 interface ThemeToggleProps {
   className?: string;
+  variant?: "default" | "notch";
 }
 
-export function ThemeToggle({ className }: ThemeToggleProps) {
+export function ThemeToggle({ className, variant = "default" }: ThemeToggleProps) {
   const { resolvedTheme, toggleTheme } = useTheme();
   const { content } = useLanguage();
   const [mounted, setMounted] = useState(false);
@@ -23,6 +24,38 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
   const label = isDark
     ? content.navigation.themeToggleLabel.light
     : content.navigation.themeToggleLabel.dark;
+
+  if (variant === "notch") {
+    if (!mounted) {
+      return (
+        <div
+          className={cn(
+            "w-7 h-7 rounded-full bg-white/10 shrink-0",
+            className
+          )}
+        />
+      );
+    }
+
+    return (
+      <button
+        type="button"
+        onClick={toggleTheme}
+        aria-label={label}
+        title={label}
+        className={cn(
+          "w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white border-0 flex items-center justify-center transition-colors cursor-pointer shrink-0",
+          className
+        )}
+      >
+        {isDark ? (
+          <Sun className="w-3.5 h-3.5 text-white transition-transform duration-200" />
+        ) : (
+          <Moon className="w-3.5 h-3.5 text-white transition-transform duration-200" />
+        )}
+      </button>
+    );
+  }
 
   if (!mounted) {
     return (

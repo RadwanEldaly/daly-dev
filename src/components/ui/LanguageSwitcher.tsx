@@ -6,9 +6,10 @@ import { cn } from "@/lib/utils";
 
 interface LanguageSwitcherProps {
   className?: string;
+  variant?: "default" | "notch";
 }
 
-export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
+export function LanguageSwitcher({ className, variant = "default" }: LanguageSwitcherProps) {
   const { locale, content } = useLanguage();
   const pathname = usePathname() || "/";
   const isArabic = locale === "ar";
@@ -32,6 +33,23 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
 
   const label = content.navigation.langSwitchLabel;
   const ariaLabel = isArabic ? "Switch language to English" : "تغيير اللغة إلى العربية";
+
+  if (variant === "notch") {
+    return (
+      <a
+        href={targetPath}
+        onClick={handleSwitch}
+        aria-label={ariaLabel}
+        title={ariaLabel}
+        className={cn(
+          "h-7 px-2.5 text-[11px] font-semibold font-latin rounded-full bg-white/10 hover:bg-white/20 text-white border-0 inline-flex items-center justify-center transition-colors select-none cursor-pointer shrink-0",
+          className
+        )}
+      >
+        <span>{label}</span>
+      </a>
+    );
+  }
 
   return (
     <a

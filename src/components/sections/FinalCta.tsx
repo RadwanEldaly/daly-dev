@@ -40,13 +40,13 @@ export function FinalCta() {
               rel="noopener noreferrer"
               className="btn-whatsapp w-full sm:w-auto"
             >
-              <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
+              <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-current" />
               <span>{copy.button}</span>
             </a>
 
             <Link
               href={contactHref}
-              className="h-11 px-5 rounded-lg border border-white/20 text-dark-band-text hover:bg-white/10 transition-colors inline-flex items-center justify-center gap-2 font-semibold text-sm w-full sm:w-auto group"
+              className="btn-secondary w-full sm:w-auto"
             >
               <span>{copy.secondary}</span>
               <Arrow className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />

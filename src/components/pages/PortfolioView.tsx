@@ -42,7 +42,7 @@ export function PortfolioView() {
               className={cn(
                 "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all select-none cursor-pointer",
                 isSelected
-                  ? "bg-brand text-white shadow-xs"
+                  ? "bg-white text-black shadow-xs font-bold"
                   : "bg-surface border border-border text-secondary hover:text-main hover:border-border-strong"
               )}
             >
@@ -177,7 +177,7 @@ export function PortfolioView() {
                         rel="noopener noreferrer"
                         className="btn-whatsapp w-full !h-10 !text-xs"
                       >
-                        <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
+                        <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-current" />
                         <span>{isAr ? "طلب مشروع مماثل" : "Request a Similar Project"}</span>
                       </a>
                     </div>

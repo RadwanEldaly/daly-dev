@@ -52,7 +52,7 @@ export function SpeedAuditCta() {
             dir="ltr"
           />
           <button type="submit" className="btn-whatsapp h-11 text-xs sm:text-sm whitespace-nowrap">
-            <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
+            <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-current" />
             <span>{isAr ? "افحص موقعك مجاناً" : "Audit My Site"}</span>
             <Arrow className="w-3.5 h-3.5 shrink-0" />
           </button>

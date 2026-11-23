@@ -61,7 +61,7 @@ export function SystemsView() {
                 rel="noopener noreferrer"
                 className="btn-whatsapp"
               >
-                <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
+                <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-current" />
                 <span>{isAr ? "استشارة تقنية لمنظومتك" : "Consult Software Architect"}</span>
               </a>
             </div>
@@ -270,7 +270,7 @@ export function SystemsView() {
                   rel="noopener noreferrer"
                   className="btn-whatsapp w-full"
                 >
-                  <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
+                  <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-current" />
                   <span>{isAr ? "طلب منظومة مماثلة لشركتك" : "Build a Similar System"}</span>
                 </a>
               </div>

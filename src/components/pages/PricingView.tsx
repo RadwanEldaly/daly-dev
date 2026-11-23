@@ -96,7 +96,7 @@ export function PricingView() {
                     rel="noopener noreferrer"
                     className="w-full btn-whatsapp"
                   >
-                    <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
+                    <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-current" />
                     <span>{tier.ctaText}</span>
                   </a>
                 </div>
@@ -105,67 +105,6 @@ export function PricingView() {
           );
         })}
       </div>
-
-      {/* Maintenance Plans */}
-      {pricingPage.maintenancePlans && (
-        <FadeIn className="mb-14 sm:mb-20">
-          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-            <p className="text-xs font-medium text-secondary mb-2">
-              {isAr ? "استمرارية ونمو" : "Continuity & Care"}
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-main mb-2">
-              {isAr ? "خطط الصيانة والاستضافة" : "Maintenance & Hosting Plans"}
-            </h2>
-            <p className="text-xs sm:text-sm text-secondary">
-              {isAr
-                ? "نضمن بقاء موقعك سريعاً، آمناً، ومُحدّثاً بدون انقطاع أو أعطال فنية."
-                : "Keep your website secure, blazing fast, and reliably running 24/7."}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {pricingPage.maintenancePlans.map((plan) => {
-              const planWhatsAppUrl = buildWhatsAppUrl(
-                isAr
-                  ? `السلام عليكم، حابب أستفسر عن ${plan.name} لموقعي.`
-                  : `Hello, I would like to inquire about the ${plan.name} for my website.`
-              );
-
-              return (
-                <div
-                  key={plan.id}
-                  className="card-classic bg-surface p-6 sm:p-8 flex flex-col justify-between"
-                >
-                  <div>
-                    <h3 className="text-xl font-bold text-main mb-1.5">{plan.name}</h3>
-                    <p className="text-xs sm:text-sm text-secondary leading-relaxed mb-6">
-                      {plan.tagline}
-                    </p>
-
-                    <ul className="space-y-3 mb-8">
-                      {plan.features.map((feat, idx) => (
-                        <li key={idx} className="flex items-center gap-2.5 text-xs sm:text-sm text-secondary">
-                          <Check className="w-4 h-4 text-whatsapp shrink-0" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <a
-                    href={planWhatsAppUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary w-full"
-                  >
-                    <span>{isAr ? "طلب خطة الصيانة" : "Request Maintenance"}</span>
-                  </a>
-                </div>
-              );
-            })}
-          </div>
-        </FadeIn>
-      )}
 
       {/* Embedded FAQ */}
       <Faq />

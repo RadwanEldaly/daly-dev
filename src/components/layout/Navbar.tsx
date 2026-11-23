@@ -332,8 +332,8 @@ export function Navbar() {
 
                         {/* Controls */}
                         <div className="flex items-center gap-1.5">
-                          <ThemeToggle className="w-7 h-7 rounded-full text-white/80 hover:text-white hover:bg-white/15 flex items-center justify-center transition-colors" />
-                          <LanguageSwitcher className="h-7 px-2 text-[11px] rounded-full text-white/80 hover:text-white hover:bg-white/15 border-0 transition-colors" />
+                          <ThemeToggle className="w-7 h-7 rounded-full !bg-white/10 hover:!bg-white/20 !text-white !border-0 flex items-center justify-center transition-colors" />
+                          <LanguageSwitcher className="h-7 px-2 text-[11px] rounded-full !bg-white/10 hover:!bg-white/20 !text-white !border-0 transition-colors" />
                           <Link
                             href={contactHref}
                             className="h-7 px-3 rounded-full bg-white text-black font-semibold text-xs inline-flex items-center gap-1 hover:bg-neutral-200 transition-colors"
@@ -452,8 +452,8 @@ export function Navbar() {
               {/* Theme & Language Controls */}
               <div className="flex items-center justify-between pt-3 pb-4 border-t border-white/10">
                 <div className="flex items-center gap-2">
-                  <ThemeToggle className="w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-colors" />
-                  <LanguageSwitcher className="h-8 px-2.5 text-xs rounded-lg bg-white/10 text-white border-0 hover:bg-white/20 transition-colors" />
+                  <ThemeToggle className="w-8 h-8 rounded-lg !bg-white/10 !text-white !border-0 flex items-center justify-center hover:!bg-white/20 transition-colors" />
+                  <LanguageSwitcher className="h-8 px-2.5 text-xs rounded-lg !bg-white/10 !text-white !border-0 hover:!bg-white/20 transition-colors" />
                 </div>
                 <span className="font-mono text-[11px] text-white/50">Daly Dev v2.0</span>
               </div>

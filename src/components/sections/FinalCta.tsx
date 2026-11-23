@@ -18,16 +18,16 @@ export function FinalCta() {
   const whatsAppUrl = buildWhatsAppUrl(content.finalCta.ctaMessage);
 
   return (
-    <section className="py-20 sm:py-28 bg-dark-band text-dark-band-text transition-colors">
+    <section className="py-20 sm:py-28 bg-neutral-100 dark:bg-[#0A0A0A] text-neutral-900 dark:text-white border-t border-b border-black/[0.08] dark:border-white/[0.08] transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 text-center flex flex-col items-center">
         <RevealText
           as="h2"
           text={copy.headline}
-          className="text-[clamp(2rem,5vw,3.75rem)] font-bold text-dark-band-text leading-[1.2] mb-6 [text-wrap:balance]"
+          className="text-[clamp(2rem,5vw,3.75rem)] font-bold text-neutral-950 dark:text-white leading-[1.2] mb-6 [text-wrap:balance]"
         />
 
         <FadeIn delay={0.1} className="w-full sm:w-auto">
-          <p className="text-base sm:text-lg text-dark-band-muted max-w-xl mx-auto mb-10 leading-relaxed">
+          <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-xl mx-auto mb-10 leading-relaxed">
             {isAr
               ? "تواصل معنا مباشرة عبر واتساب لمناقشة فكرتك والبدء في تنفيذ مشروعك خلال أيام."
               : "Chat directly with us on WhatsApp to discuss your project and get started in days."}

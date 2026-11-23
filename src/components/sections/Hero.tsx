@@ -125,7 +125,7 @@ export function Hero() {
               {/* Primary CTA: Sleek tight pill focal point */}
               <Link
                 href={contactHref}
-                className="h-10 sm:h-11 px-5 rounded-full bg-white text-neutral-950 hover:bg-neutral-200 border border-black/10 dark:border-white/10 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 transition-all duration-200 group cursor-pointer shadow-xs w-full sm:w-auto"
+                className="h-10 sm:h-11 px-5 rounded-full bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 hover:bg-neutral-800 dark:hover:bg-neutral-200 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 transition-all duration-200 group cursor-pointer shadow-xs w-full sm:w-auto"
               >
                 <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
                 <DirectionArrow className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />

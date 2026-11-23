@@ -96,7 +96,7 @@ export function PricingView() {
                     rel="noopener noreferrer"
                     className="w-full btn-whatsapp"
                   >
-                    <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-current" />
+                    <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
                     <span>{tier.ctaText}</span>
                   </a>
                 </div>

@@ -139,9 +139,8 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 
-/* Action Buttons: 44px height, radius 12px, high-contrast monochrome */
-.btn-primary,
-.btn-whatsapp {
+/* Plain Buttons: 44px height, radius 12px, no shadows, no gradients */
+.btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -153,32 +152,17 @@ summary:focus-visible {
   font-size: 14px;
   line-height: 1.25;
   white-space: nowrap;
-  background-color: var(--btn-bg) !important;
-  color: var(--btn-fg) !important;
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
   border: 1px solid transparent;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
   cursor: pointer;
-  transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
 }
 
-.btn-primary:hover,
-.btn-whatsapp:hover {
-  background-color: var(--btn-hover) !important;
-  color: var(--btn-fg) !important;
+.btn-primary:hover {
+  background-color: var(--btn-hover);
 }
 
-.btn-primary:active,
-.btn-whatsapp:active {
-  transform: scale(0.98);
-}
-
-.btn-primary svg,
-.btn-whatsapp svg {
-  color: currentColor !important;
-  fill: currentColor;
-}
-
-/* Secondary Buttons: Crisp border & high contrast in both themes */
 .btn-secondary {
   display: inline-flex;
   align-items: center;
@@ -191,40 +175,38 @@ summary:focus-visible {
   font-size: 14px;
   line-height: 1.25;
   white-space: nowrap;
-  background-color: #FFFFFF !important;
-  color: #0A0A0A !important;
-  border: 1.5px solid rgba(0, 0, 0, 0.22) !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  background-color: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .btn-secondary:hover {
-  background-color: #F4F4F5 !important;
-  border-color: #0A0A0A !important;
+  background-color: var(--surface-2);
 }
 
-.btn-secondary:active {
-  transform: scale(0.98);
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.25;
+  white-space: nowrap;
+  background-color: var(--whatsapp);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
-.btn-secondary svg {
-  color: currentColor !important;
-  fill: currentColor;
-}
-
-/* Dark mode styling for secondary buttons to keep them solid white with black text */
-:root:not(.light) .btn-secondary,
-html.dark .btn-secondary {
-  background-color: #FFFFFF !important;
-  color: #000000 !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-}
-
-:root:not(.light) .btn-secondary:hover,
-html.dark .btn-secondary:hover {
-  background-color: #E4E4E7 !important;
-  color: #000000 !important;
+.btn-whatsapp:hover {
+  background-color: var(--whatsapp-hover);
 }
 
 /* Arrow shift 2px on button hover */

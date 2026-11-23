@@ -40,7 +40,7 @@ export function FinalCta() {
               rel="noopener noreferrer"
               className="btn-whatsapp w-full sm:w-auto"
             >
-              <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-current" />
+              <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
               <span>{copy.button}</span>
             </a>
 

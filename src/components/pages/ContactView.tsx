@@ -79,7 +79,7 @@ export function ContactView() {
                       rel="noopener noreferrer"
                       className="btn-whatsapp w-full sm:w-auto"
                     >
-                      <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-current" />
+                      <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
                       <span>{isAr ? "أو تحدث معنا فوراً على واتساب" : "Or Chat Directly on WhatsApp"}</span>
                     </a>
                   </div>
@@ -238,7 +238,7 @@ export function ContactView() {
                   rel="noopener noreferrer"
                   className="btn-whatsapp w-full !h-9 !text-xs mt-2"
                 >
-                  <WhatsAppIcon className="w-3.5 h-3.5 fill-current shrink-0 text-current" />
+                  <WhatsAppIcon className="w-3.5 h-3.5 fill-current shrink-0 text-white" />
                   <span>{isAr ? "محادثة فورية على واتساب" : "Chat on WhatsApp"}</span>
                 </a>
               </div>

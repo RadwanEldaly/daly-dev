@@ -74,17 +74,6 @@ export function AboutView() {
 
               {/* External Verified Proof Links */}
               <div className="flex flex-wrap items-center justify-center gap-2 pt-3">
-                {brand.linkedinUrl && (
-                  <a
-                    href={brand.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-border text-xs font-semibold text-brand hover:bg-brand-soft transition-colors"
-                  >
-                    <LinkedInIcon className="w-3.5 h-3.5" />
-                    <span>LinkedIn</span>
-                  </a>
-                )}
                 {brand.googleBusinessUrl && (
                   <a
                     href={brand.googleBusinessUrl}

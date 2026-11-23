@@ -163,7 +163,7 @@ export function ServicesView() {
                     rel="noopener noreferrer"
                     className="btn-whatsapp !h-9 !px-4 !text-xs !rounded-lg"
                   >
-                    <WhatsAppIcon className="w-3.5 h-3.5 fill-current shrink-0 text-current" />
+                    <WhatsAppIcon className="w-3.5 h-3.5 fill-current shrink-0 text-white" />
                     <span>{isAr ? "طلب الخدمة" : "Order Service"}</span>
                   </a>
                 </div>

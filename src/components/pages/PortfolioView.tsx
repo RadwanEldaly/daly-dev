@@ -177,7 +177,7 @@ export function PortfolioView() {
                         rel="noopener noreferrer"
                         className="btn-whatsapp w-full !h-10 !text-xs"
                       >
-                        <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-current" />
+                        <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
                         <span>{isAr ? "طلب مشروع مماثل" : "Request a Similar Project"}</span>
                       </a>
                     </div>

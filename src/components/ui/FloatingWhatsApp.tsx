@@ -40,12 +40,10 @@ export function FloatingWhatsApp() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={content.floatingWhatsApp.ariaLabel}
-        className="h-10 px-3.5 sm:px-4 rounded-full border border-black/15 dark:border-white/20 bg-white text-black shadow-[0_12px_32px_-8px_rgba(0,0,0,0.25)] flex items-center justify-center gap-2 font-medium text-xs sm:text-sm transition-all duration-200 hover:bg-neutral-100 dark:hover:bg-neutral-200 hover:scale-[1.02] cursor-pointer"
+        title={content.floatingWhatsApp.buttonText}
+        className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#25D366] text-white shadow-[0_4px_16px_rgba(37,211,102,0.35)] hover:shadow-[0_6px_20px_rgba(37,211,102,0.5)] flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer group"
       >
-        <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-current" />
-        <span className="hidden sm:inline-block">
-          {content.floatingWhatsApp.buttonText}
-        </span>
+        <WhatsAppIcon className="w-5 h-5 sm:w-6 sm:h-6 fill-current text-white shrink-0 transition-transform duration-200 group-hover:scale-110" />
       </a>
     </aside>
   );

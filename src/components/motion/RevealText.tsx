@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
+import {
+  EASE_OUT_EXPO,
+  DURATION_TEXT,
+  DURATION_REDUCED,
+  VIEWPORT_CONFIG,
+} from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
 
 interface RevealTextProps {
@@ -13,9 +19,9 @@ interface RevealTextProps {
 }
 
 /**
- * Mobile-proof RevealText component.
- * Highlights word in full text-main while the rest can be text-secondary.
- * Uses rootMargin: "60px 0px -15px 0px", threshold: 0.01, immediate viewport check, and 1200ms fallback.
+ * Standardized RevealText component.
+ * Uses Framer Motion with EASE_OUT_EXPO, GPU-only transforms, and mobile-proof viewport detection.
+ * Strictly avoids tight clipping to preserve Arabic descenders and dots.
  */
 export function RevealText({
   text,
@@ -25,73 +31,36 @@ export function RevealText({
   delay = 0,
   highlight,
 }: RevealTextProps) {
-  const ref = useRef<HTMLHeadingElement>(null);
-  const [isVisible, setIsVisible] = useState(immediate);
+  const shouldReduce = useReducedMotion();
+  const MotionTag = motion[Tag] || motion.h2;
 
-  useEffect(() => {
-    if (immediate) {
-      setIsVisible(true);
-      return;
-    }
-
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      setIsVisible(true);
-      return;
-    }
-
-    const el = ref.current;
-    if (!el) return;
-
-    // Immediate check if element is already within viewport
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 60 && rect.bottom > -60) {
-      setIsVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
+  const variants: Variants = {
+    hidden: {
+      opacity: 0,
+      y: shouldReduce ? 0 : 14,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: shouldReduce ? DURATION_REDUCED : DURATION_TEXT,
+        delay,
+        ease: EASE_OUT_EXPO,
       },
-      { rootMargin: "60px 0px -15px 0px", threshold: 0.01 }
-    );
-
-    observer.observe(el);
-
-    // Safety fallback timeout
-    const timer = setTimeout(() => {
-      setIsVisible(true);
-    }, 1200);
-
-    return () => {
-      observer.disconnect();
-      clearTimeout(timer);
-    };
-  }, [immediate]);
+    },
+  };
 
   const words = text.split(" ");
 
   return (
-    <Tag
-      ref={ref}
-      style={{
-        transitionDuration: "450ms",
-        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
-        transitionDelay: `${delay}s`,
-      }}
-      className={cn(
-        "transition-[opacity,transform]",
-        isVisible
-          ? "opacity-100 translate-y-0"
-          : "opacity-0 translate-y-4 motion-reduce:opacity-100 motion-reduce:translate-y-0",
-        className
-      )}
+    <MotionTag
+      variants={variants}
+      initial="hidden"
+      animate={immediate ? "visible" : undefined}
+      whileInView={immediate ? undefined : "visible"}
+      viewport={immediate ? undefined : VIEWPORT_CONFIG}
+      style={{ willChange: "transform, opacity" }}
+      className={className}
     >
       {words.map((w, i) => {
         const isHighlighted =
@@ -113,6 +82,6 @@ export function RevealText({
           </span>
         );
       })}
-    </Tag>
+    </MotionTag>
   );
 }

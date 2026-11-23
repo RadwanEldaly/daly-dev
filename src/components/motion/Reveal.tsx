@@ -1,0 +1,293 @@
+"use client";
+
+import React, { ReactNode } from "react";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { cn } from "@/lib/utils";
+
+/**
+ * Shared Motion Constants:
+ * - Ultra-fast exponential ease-out curve (instant start, silky deceleration).
+ * - Fast, crisp durations (0.42s text, 0.48s cards, 0.55s hairlines, 0.2s reduced).
+ * - Viewport trigger with amount="some" so elements trigger immediately on mobile.
+ */
+export const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
+
+export const DURATION_TEXT = 0.42;
+export const DURATION_CARD = 0.48;
+export const DURATION_HAIRLINE = 0.55;
+export const DURATION_REDUCED = 0.2;
+
+export const VIEWPORT_CONFIG = {
+  once: true,
+  amount: "some" as const,
+  margin: "0px 0px -20px 0px",
+};
+
+// =========================================================================
+// Primitive 1: <Reveal> (Headings, Text Blocks & General Sections)
+// =========================================================================
+
+export interface RevealProps {
+  children: ReactNode;
+  delay?: number;
+  duration?: number;
+  yOffset?: number;
+  className?: string;
+  immediate?: boolean;
+  as?: "div" | "h1" | "h2" | "h3" | "h4" | "p" | "span" | "section" | "article";
+}
+
+export function Reveal({
+  children,
+  delay = 0,
+  duration = DURATION_TEXT,
+  yOffset = 14,
+  className,
+  immediate = false,
+  as = "div",
+}: RevealProps) {
+  const shouldReduce = useReducedMotion();
+  const MotionTag = motion[as] || motion.div;
+
+  const variants: Variants = {
+    hidden: {
+      opacity: 0,
+      y: shouldReduce ? 0 : yOffset,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: shouldReduce ? DURATION_REDUCED : duration,
+        delay,
+        ease: EASE_OUT_EXPO,
+      },
+    },
+  };
+
+  return (
+    <MotionTag
+      variants={variants}
+      initial="hidden"
+      animate={immediate ? "visible" : undefined}
+      whileInView={immediate ? undefined : "visible"}
+      viewport={immediate ? undefined : VIEWPORT_CONFIG}
+      style={{ willChange: "transform, opacity" }}
+      className={className}
+    >
+      {children}
+    </MotionTag>
+  );
+}
+
+// =========================================================================
+// Primitive 2: <CardReveal> (Service Cards, Showcases, Pricing & Team)
+// =========================================================================
+
+export interface CardRevealProps {
+  children: ReactNode;
+  delay?: number;
+  duration?: number;
+  yOffset?: number;
+  scaleOffset?: number;
+  className?: string;
+  immediate?: boolean;
+}
+
+export function CardReveal({
+  children,
+  delay = 0,
+  duration = DURATION_CARD,
+  yOffset = 18,
+  scaleOffset = 0.985,
+  className,
+  immediate = false,
+}: CardRevealProps) {
+  const shouldReduce = useReducedMotion();
+
+  const variants: Variants = {
+    hidden: {
+      opacity: 0,
+      y: shouldReduce ? 0 : yOffset,
+      scale: shouldReduce ? 1 : scaleOffset,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: shouldReduce ? DURATION_REDUCED : duration,
+        delay,
+        ease: EASE_OUT_EXPO,
+      },
+    },
+  };
+
+  return (
+    <motion.div
+      variants={variants}
+      initial="hidden"
+      animate={immediate ? "visible" : undefined}
+      whileInView={immediate ? undefined : "visible"}
+      viewport={immediate ? undefined : VIEWPORT_CONFIG}
+      style={{ willChange: "transform, opacity" }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+// =========================================================================
+// Primitive 3: <StaggerGrid> & <StaggerItem> (Grids & Card Lists)
+// =========================================================================
+
+export interface StaggerGridProps {
+  children: ReactNode;
+  delay?: number;
+  stagger?: number;
+  className?: string;
+  immediate?: boolean;
+  as?: "div" | "ul" | "section";
+}
+
+export function StaggerGrid({
+  children,
+  delay = 0,
+  stagger = 0.055,
+  className,
+  immediate = false,
+  as = "div",
+}: StaggerGridProps) {
+  const MotionTag = motion[as] || motion.div;
+
+  const containerVariants: Variants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: stagger,
+        delayChildren: delay,
+      },
+    },
+  };
+
+  return (
+    <MotionTag
+      variants={containerVariants}
+      initial="hidden"
+      animate={immediate ? "visible" : undefined}
+      whileInView={immediate ? undefined : "visible"}
+      viewport={immediate ? undefined : VIEWPORT_CONFIG}
+      className={className}
+    >
+      {children}
+    </MotionTag>
+  );
+}
+
+export interface StaggerItemProps {
+  children: ReactNode;
+  className?: string;
+  yOffset?: number;
+  scaleOffset?: number;
+  duration?: number;
+  as?: "div" | "li";
+}
+
+export function StaggerItem({
+  children,
+  className,
+  yOffset = 16,
+  scaleOffset = 0.985,
+  duration = DURATION_CARD,
+  as = "div",
+}: StaggerItemProps) {
+  const shouldReduce = useReducedMotion();
+  const MotionTag = motion[as] || motion.div;
+
+  const itemVariants: Variants = {
+    hidden: {
+      opacity: 0,
+      y: shouldReduce ? 0 : yOffset,
+      scale: shouldReduce ? 1 : scaleOffset,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: shouldReduce ? DURATION_REDUCED : duration,
+        ease: EASE_OUT_EXPO,
+      },
+    },
+  };
+
+  return (
+    <MotionTag
+      variants={itemVariants}
+      style={{ willChange: "transform, opacity" }}
+      className={className}
+    >
+      {children}
+    </MotionTag>
+  );
+}
+
+// =========================================================================
+// Primitive 4: <HairlineReveal> (Architectural 1px Section Dividers)
+// =========================================================================
+
+export interface HairlineRevealProps {
+  className?: string;
+  delay?: number;
+  duration?: number;
+  orientation?: "horizontal" | "vertical";
+  immediate?: boolean;
+}
+
+export function HairlineReveal({
+  className,
+  delay = 0,
+  duration = DURATION_HAIRLINE,
+  orientation = "horizontal",
+  immediate = false,
+}: HairlineRevealProps) {
+  const shouldReduce = useReducedMotion();
+  const isHorizontal = orientation === "horizontal";
+
+  const variants: Variants = {
+    hidden: {
+      opacity: 0,
+      scaleX: isHorizontal ? 0 : 1,
+      scaleY: isHorizontal ? 1 : 0,
+    },
+    visible: {
+      opacity: 1,
+      scaleX: 1,
+      scaleY: 1,
+      transition: {
+        duration: shouldReduce ? DURATION_REDUCED : duration,
+        delay,
+        ease: EASE_OUT_EXPO,
+      },
+    },
+  };
+
+  return (
+    <motion.div
+      variants={variants}
+      initial="hidden"
+      animate={immediate ? "visible" : undefined}
+      whileInView={immediate ? undefined : "visible"}
+      viewport={immediate ? undefined : VIEWPORT_CONFIG}
+      style={{
+        willChange: "transform, opacity",
+      }}
+      className={cn(
+        isHorizontal ? "origin-left rtl:origin-right" : "origin-top",
+        className
+      )}
+      aria-hidden="true"
+    />
+  );
+}

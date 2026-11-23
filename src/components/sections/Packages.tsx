@@ -6,6 +6,7 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { RevealText } from "@/components/motion/RevealText";
+import { StaggerGrid, StaggerItem } from "@/components/motion/Reveal";
 import { renderBidiText } from "@/lib/format-bidi";
 import { useLanguage } from "@/context/LanguageContext";
 import { landingCopy } from "@/content/landing";
@@ -46,15 +47,14 @@ export function Packages() {
         </div>
 
         {/* 3 Columns (Desktop grid / Mobile horizontal snap row) */}
-        <div className="flex md:grid md:grid-cols-3 gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pb-4 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {copy.items.map((tier, i) => {
+        <StaggerGrid className="flex md:grid md:grid-cols-3 gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pb-4 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {copy.items.map((tier) => {
             const source = content.packages.items.find((t) => t.id === tier.id);
             const popular = Boolean(source?.isPopular);
 
             return (
-              <FadeIn
+              <StaggerItem
                 key={tier.id}
-                delay={0.06 * i}
                 className="w-[82vw] sm:w-[70vw] md:w-auto shrink-0 snap-center h-full"
               >
                 <div
@@ -102,10 +102,10 @@ export function Packages() {
                     </a>
                   </div>
                 </div>
-              </FadeIn>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGrid>
 
         {/* Note and Link */}
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-muted">

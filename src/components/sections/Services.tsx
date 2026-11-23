@@ -7,6 +7,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { landingCopy } from "@/content/landing";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { RevealText } from "@/components/motion/RevealText";
+import { StaggerGrid, StaggerItem } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
 
 /**
@@ -255,18 +256,17 @@ export function Services() {
         </div>
 
         {/* Swiss Architectural Hairline Grid with Crosshairs */}
-        <div className="relative border-t border-s border-neutral-200 dark:border-neutral-800 grid grid-cols-1 md:grid-cols-2">
+        <StaggerGrid className="relative border-t border-s border-neutral-200 dark:border-neutral-800 grid grid-cols-1 md:grid-cols-2">
           {/* Subtle + Crosshairs at outer intersections */}
           <span className="absolute -top-1.5 -start-1.5 font-mono text-[11px] text-neutral-400 dark:text-neutral-600 select-none pointer-events-none">+</span>
           <span className="absolute -top-1.5 -end-1.5 font-mono text-[11px] text-neutral-400 dark:text-neutral-600 select-none pointer-events-none">+</span>
           <span className="absolute -bottom-1.5 -start-1.5 font-mono text-[11px] text-neutral-400 dark:text-neutral-600 select-none pointer-events-none">+</span>
           <span className="absolute -bottom-1.5 -end-1.5 font-mono text-[11px] text-neutral-400 dark:text-neutral-600 select-none pointer-events-none">+</span>
 
-          {copy.items.map((s, i) => {
+          {copy.items.map((s) => {
             return (
-              <FadeIn
+              <StaggerItem
                 key={s.id}
-                delay={0.05 * i}
                 className="border-b border-e border-neutral-200 dark:border-neutral-800 p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative group hover:bg-neutral-50/50 dark:hover:bg-neutral-900/30 transition-colors"
               >
                 <div>
@@ -304,10 +304,10 @@ export function Services() {
                   <span>{isAr ? "عرض المواصفات" : "View Specs"}</span>
                   <Arrow className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
                 </Link>
-              </FadeIn>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGrid>
 
         {/* Mobile View All Link */}
         <div className="mt-8 text-center sm:hidden">

@@ -8,6 +8,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { landingCopy } from "@/content/landing";
 import type { TeamMember } from "@/content/site";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { CardReveal, EASE_OUT_EXPO } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
 
 export function TeamStack() {
@@ -147,7 +148,7 @@ export function TeamStack() {
         {/* =========================================================
             2. MAIN 12-COLUMN SPLIT SPOTLIGHT STAGE
            ========================================================= */}
-        <FadeIn delay={0.08}>
+        <CardReveal delay={0.08}>
           <div className="border border-black/[0.08] dark:border-white/[0.1] bg-neutral-50/50 dark:bg-[#0A0A0A] rounded-[18px] overflow-hidden shadow-xs grid grid-cols-1 lg:grid-cols-12 transition-colors">
             {/* PORTRAIT COLUMN (5 cols on desktop) */}
             <div
@@ -169,7 +170,7 @@ export function TeamStack() {
                   }}
                   transition={{
                     duration: 0.35,
-                    ease: [0.22, 1, 0.36, 1],
+                    ease: EASE_OUT_EXPO,
                   }}
                   className="absolute inset-0 w-full h-full"
                 >
@@ -211,7 +212,7 @@ export function TeamStack() {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
                   className="flex flex-col justify-between h-full"
                 >
                   {/* Top: Role + Display Name + Authentic Focus Description */}
@@ -311,7 +312,7 @@ export function TeamStack() {
               </AnimatePresence>
             </div>
           </div>
-        </FadeIn>
+        </CardReveal>
     </section>
   );
 }

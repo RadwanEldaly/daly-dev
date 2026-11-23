@@ -53,9 +53,9 @@ export const metadata: Metadata = {
     description: defaultContent.seo.description,
   },
   icons: {
-    icon: "/brand/logo.png",
-    shortcut: "/brand/logo.png",
-    apple: "/brand/logo.png",
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
   },
 };
 

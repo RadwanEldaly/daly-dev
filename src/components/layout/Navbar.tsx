@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { ArrowUpLeft, ArrowUpRight, X } from "lucide-react";
@@ -288,11 +289,19 @@ export function Navbar() {
                   className="flex items-center gap-2 ps-3.5 pe-2.5 py-1 text-white hover:text-neutral-300 transition-colors shrink-0"
                   aria-label="Daly Dev Home"
                 >
-                  <span dir="ltr" className="font-bold font-latin text-sm tracking-tight text-white flex items-center gap-1.5">
-                    <span>D</span>
-                    <span className="hidden sm:inline font-medium text-xs text-white/70">Daly Dev</span>
+                  <span dir="ltr" className="flex items-center gap-2">
+                    <Image
+                      src="/brand/mark.png"
+                      alt="Daly Dev"
+                      width={18}
+                      height={18}
+                      className="shrink-0 object-contain"
+                    />
+                    <span className="hidden sm:inline font-bold font-latin text-xs tracking-tight text-white/90">
+                      Daly Dev
+                    </span>
                   </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-white/70 animate-pulse ms-1" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-white/70 animate-pulse ms-0.5" />
                 </Link>
 
                 <div className="h-3.5 w-px bg-white/20 shrink-0" />

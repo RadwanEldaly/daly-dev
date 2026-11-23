@@ -13,7 +13,7 @@ export const contentType = "image/png";
 export default async function OGImage() {
   let logoDataUrl = "";
   try {
-    const logoFilePath = path.join(process.cwd(), "public", "brand", "logo.png");
+    const logoFilePath = path.join(process.cwd(), "public", "brand", "mark.png");
     if (fs.existsSync(logoFilePath)) {
       const fileBuffer = fs.readFileSync(logoFilePath);
       logoDataUrl = `data:image/png;base64,${fileBuffer.toString("base64")}`;
@@ -81,8 +81,11 @@ export default async function OGImage() {
                 width={100}
                 height={100}
                 style={{
-                  borderRadius: "50%",
+                  borderRadius: "24px",
                   border: "1px solid #262626",
+                  backgroundColor: "#111111",
+                  padding: "16px",
+                  objectFit: "contain",
                 }}
               />
             ) : (

@@ -28,23 +28,25 @@ export function RevealText({
   as: Tag = "h2",
   className,
   immediate = false,
-  delay = 0,
+  delay = 0.08,
   highlight,
 }: RevealTextProps) {
   const shouldReduce = useReducedMotion();
   const MotionTag = motion[Tag] || motion.h2;
 
+  const effectiveDelay = immediate ? (delay !== 0.08 ? delay : 0) : delay;
+
   const variants: Variants = {
     hidden: {
       opacity: 0,
-      y: shouldReduce ? 0 : 14,
+      y: shouldReduce ? 0 : 16,
     },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
         duration: shouldReduce ? DURATION_REDUCED : DURATION_TEXT,
-        delay,
+        delay: effectiveDelay,
         ease: EASE_OUT_EXPO,
       },
     },

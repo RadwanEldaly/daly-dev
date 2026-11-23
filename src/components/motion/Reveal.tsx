@@ -6,21 +6,22 @@ import { cn } from "@/lib/utils";
 
 /**
  * Shared Motion Constants:
- * - Ultra-fast exponential ease-out curve (instant start, silky deceleration).
- * - Fast, crisp durations (0.42s text, 0.48s cards, 0.55s hairlines, 0.2s reduced).
- * - Viewport trigger with amount="some" so elements trigger immediately on mobile.
+ * - Exponential ease-out curve (instant start, silky deceleration).
+ * - Fast, crisp durations (0.45s text, 0.50s cards, 0.55s hairlines, 0.2s reduced).
+ * - Calibrated viewport trigger with -90px margin and amount: 0.12 so animations
+ *   ONLY fire when the user genuinely scrolls the element into view (no premature firing).
  */
 export const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
-export const DURATION_TEXT = 0.42;
-export const DURATION_CARD = 0.48;
+export const DURATION_TEXT = 0.45;
+export const DURATION_CARD = 0.50;
 export const DURATION_HAIRLINE = 0.55;
 export const DURATION_REDUCED = 0.2;
 
 export const VIEWPORT_CONFIG = {
   once: true,
-  amount: "some" as const,
-  margin: "0px 0px -20px 0px",
+  amount: 0.12,
+  margin: "0px 0px -90px 0px",
 };
 
 // =========================================================================
@@ -39,15 +40,17 @@ export interface RevealProps {
 
 export function Reveal({
   children,
-  delay = 0,
+  delay = 0.1,
   duration = DURATION_TEXT,
-  yOffset = 14,
+  yOffset = 18,
   className,
   immediate = false,
   as = "div",
 }: RevealProps) {
   const shouldReduce = useReducedMotion();
   const MotionTag = motion[as] || motion.div;
+
+  const effectiveDelay = immediate ? (delay !== 0.1 ? delay : 0) : delay;
 
   const variants: Variants = {
     hidden: {
@@ -59,7 +62,7 @@ export function Reveal({
       y: 0,
       transition: {
         duration: shouldReduce ? DURATION_REDUCED : duration,
-        delay,
+        delay: effectiveDelay,
         ease: EASE_OUT_EXPO,
       },
     },
@@ -96,14 +99,16 @@ export interface CardRevealProps {
 
 export function CardReveal({
   children,
-  delay = 0,
+  delay = 0.12,
   duration = DURATION_CARD,
-  yOffset = 18,
+  yOffset = 20,
   scaleOffset = 0.985,
   className,
   immediate = false,
 }: CardRevealProps) {
   const shouldReduce = useReducedMotion();
+
+  const effectiveDelay = immediate ? (delay !== 0.12 ? delay : 0) : delay;
 
   const variants: Variants = {
     hidden: {
@@ -117,7 +122,7 @@ export function CardReveal({
       scale: 1,
       transition: {
         duration: shouldReduce ? DURATION_REDUCED : duration,
-        delay,
+        delay: effectiveDelay,
         ease: EASE_OUT_EXPO,
       },
     },
@@ -153,8 +158,8 @@ export interface StaggerGridProps {
 
 export function StaggerGrid({
   children,
-  delay = 0,
-  stagger = 0.055,
+  delay = 0.1,
+  stagger = 0.08,
   className,
   immediate = false,
   as = "div",
@@ -197,7 +202,7 @@ export interface StaggerItemProps {
 export function StaggerItem({
   children,
   className,
-  yOffset = 16,
+  yOffset = 18,
   scaleOffset = 0.985,
   duration = DURATION_CARD,
   as = "div",
@@ -247,7 +252,7 @@ export interface HairlineRevealProps {
 
 export function HairlineReveal({
   className,
-  delay = 0,
+  delay = 0.1,
   duration = DURATION_HAIRLINE,
   orientation = "horizontal",
   immediate = false,

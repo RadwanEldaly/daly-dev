@@ -138,8 +138,9 @@ export function Navbar() {
     setIsMobileDrawerOpen(false);
     setIsHovered(false);
 
-    if (isHome) {
-      const target = document.querySelector(item.hash);
+    // Only "process" is an in-page section on the homepage
+    if (item.id === "process" && isHome) {
+      const target = document.querySelector("#process");
       if (target) {
         e.preventDefault();
         target.scrollIntoView({ behavior: "smooth" });
@@ -148,12 +149,12 @@ export function Navbar() {
   };
 
   const isLinkActive = (item: NavItem) => {
-    if (isHome) {
-      return activeSection === item.id;
+    if (item.id === "process") {
+      return isHome && activeSection === "process";
     }
     const cleanCurrent = pathname.replace(/\/$/, "");
     const cleanTarget = item.href.replace(/\/$/, "");
-    return cleanCurrent === cleanTarget || cleanCurrent.startsWith(`${cleanTarget}/`);
+    return cleanCurrent === cleanTarget || (cleanTarget !== "" && cleanCurrent.startsWith(`${cleanTarget}/`));
   };
 
   const contactHref = isAr ? "/contact" : "/en/contact";
@@ -203,7 +204,7 @@ export function Navbar() {
               return (
                 <Link
                   key={l.id}
-                  href={isHome ? l.hash : l.href}
+                  href={l.id === "process" && isHome ? l.hash : l.href}
                   onClick={(e) => handleLinkClick(e, l)}
                   aria-current={active ? "page" : undefined}
                   className={cn(
@@ -313,7 +314,7 @@ export function Navbar() {
                           return (
                             <Link
                               key={l.id}
-                              href={isHome ? l.hash : l.href}
+                              href={l.id === "process" && isHome ? l.hash : l.href}
                               onClick={(e) => handleLinkClick(e, l)}
                               className={cn(
                                 "px-2.5 py-1 rounded-full text-xs font-medium transition-colors",
@@ -432,7 +433,7 @@ export function Navbar() {
                   return (
                     <Link
                       key={l.id}
-                      href={isHome ? l.hash : l.href}
+                      href={l.id === "process" && isHome ? l.hash : l.href}
                       onClick={(e) => handleLinkClick(e, l)}
                       className={cn(
                         "flex items-center justify-between h-11 px-3.5 rounded-xl text-sm font-medium transition-colors",

@@ -179,7 +179,8 @@ export function Navbar() {
         transition={springConfig}
         className={cn(
           "sticky top-0 z-40 w-full h-16 bg-white/95 dark:bg-black/90 border-b border-black/[0.08] dark:border-white/[0.08] transition-colors",
-          isScrolled && "pointer-events-none"
+          isScrolled && "pointer-events-none",
+          isMobileDrawerOpen && "z-[60]"
         )}
       >
         <nav
@@ -380,10 +381,10 @@ export function Navbar() {
       </AnimatePresence>
 
       {/* =========================================================
-          Mobile Touch Drawer Card (Anchored from the Notch)
+          Mobile Touch Drawer Card (Anchored from Top Bar or Notch)
          ========================================================= */}
       <AnimatePresence>
-        {isScrolled && isMobileDrawerOpen && (
+        {isMobileDrawerOpen && (
           <>
             {/* Backdrop Overlay */}
             <motion.div

@@ -3,67 +3,68 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Fast & smooth initial visit preloader counter (0 -> 100).
+ * Fast & smooth preloader counter (0 -> 100).
  * Pure vanilla RAF animation (zero external deps, 60/120fps native performance).
- * Runs once per session via sessionStorage key "daly-preloader-seen".
+ * Anchors startTime to the first actual frame so no numbers are skipped.
  * Skips for prefers-reduced-motion.
  */
 export function Preloader() {
   const root = useRef<HTMLDivElement>(null);
   const num = useRef<HTMLSpanElement>(null);
   const [done, setDone] = useState(false);
+  const [count, setCount] = useState(0);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let isSeen = false;
-    try {
-      isSeen = sessionStorage.getItem("daly-preloader-seen") === "1";
-    } catch {
-      // ignore
-    }
 
-    if (isReduced || isSeen) {
+    if (isReduced) {
       setDone(true);
       return;
     }
 
-    try {
-      sessionStorage.setItem("daly-preloader-seen", "1");
-    } catch {
-      // ignore
-    }
-
-    const duration = 800; // 0.8s count (fast and smooth)
-    const startTime = performance.now();
+    const duration = 850; // 0.85s count (fast, deliberate, and smooth)
+    let startTime: number | null = null;
     let animId: number;
     let exitTimeoutId: ReturnType<typeof setTimeout>;
 
-    const easeOutQuad = (t: number) => t * (2 - t);
+    // Smooth cubic ease-out
+    const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
-    function step(currentTime: number) {
-      const elapsed = currentTime - startTime;
+    function step(timestamp: number) {
+      if (startTime === null) {
+        startTime = timestamp;
+      }
+      const elapsed = timestamp - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      const eased = easeOutQuad(progress);
-      const currentVal = Math.round(eased * 100);
+      const eased = easeOutCubic(progress);
+      const currentVal = Math.min(100, Math.round(eased * 100));
 
       if (num.current) {
         num.current.textContent = String(currentVal);
       }
+      setCount(currentVal);
 
       if (progress < 1) {
         animId = requestAnimationFrame(step);
       } else {
-        // Fast & smooth slide-up exit
-        if (root.current) {
-          root.current.style.transition =
-            "transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1)";
-          root.current.style.transform = "translateY(-100%)";
-          root.current.style.opacity = "0";
+        if (num.current) {
+          num.current.textContent = "100";
         }
+        setCount(100);
+
+        // Brief 120ms pause on 100 before sleek slide-up
         exitTimeoutId = setTimeout(() => {
-          setDone(true);
-        }, 420);
+          if (root.current) {
+            root.current.style.transition =
+              "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+            root.current.style.transform = "translateY(-100%)";
+            root.current.style.opacity = "0";
+          }
+          setTimeout(() => {
+            setDone(true);
+          }, 460);
+        }, 120);
       }
     }
 
@@ -99,7 +100,7 @@ export function Preloader() {
           ref={num}
           className="font-latin font-bold leading-none tracking-tighter tabular-nums text-[clamp(4.5rem,18vw,12rem)] text-main"
         >
-          0
+          {count}
         </span>
       </div>
     </div>

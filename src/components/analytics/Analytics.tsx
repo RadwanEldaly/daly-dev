@@ -7,6 +7,16 @@ import Script from "next/script";
 export function trackCustomEvent(eventName: string, params: Record<string, unknown> = {}) {
   if (typeof window === "undefined") return;
 
+  // Google Tag Manager / dataLayer
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  if (Array.isArray((window as any).dataLayer)) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (window as any).dataLayer.push({
+      event: eventName,
+      ...params,
+    });
+  }
+
   // Google Analytics & Google Ads
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   if (typeof (window as any).gtag === "function") {
@@ -36,6 +46,23 @@ export function trackCustomEvent(eventName: string, params: Record<string, unkno
   }
 }
 
+function GTMRouteTracker() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    if (typeof window !== "undefined" && Array.isArray((window as any).dataLayer)) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (window as any).dataLayer.push({
+        event: "page_view",
+        page_path: pathname,
+      });
+    }
+  }, [pathname]);
+
+  return null;
+}
+
 function MetaPixelRouteTracker() {
   const pathname = usePathname();
 
@@ -51,16 +78,43 @@ function MetaPixelRouteTracker() {
 }
 
 export function Analytics() {
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "GTM-KLW5BN49";
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
   const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || "1790569415498833";
   const gadsId = process.env.NEXT_PUBLIC_GADS_ID;
 
-  if (!gaId && !metaPixelId && !gadsId) {
+  if (!gtmId && !gaId && !metaPixelId && !gadsId) {
     return null;
   }
 
   return (
     <>
+      {/* Google Tag Manager (GTM) */}
+      {gtmId ? (
+        <>
+          <GTMRouteTracker />
+          <Script
+            src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+            strategy="afterInteractive"
+          />
+          <Script id="google-tag-manager" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `}
+          </Script>
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+            />
+          </noscript>
+        </>
+      ) : null}
       {/* Google Analytics 4 */}
       {gaId ? (
         <>

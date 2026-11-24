@@ -19,32 +19,28 @@ export function Packages() {
   return (
     <section id="packages" className="py-20 lg:py-28 bg-surface-2 transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        {/* Head */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14 lg:mb-16">
-          <div>
-            <p className="text-xs text-muted font-medium uppercase tracking-wider mb-2">
-              {isAr ? "الأسعار والباقات" : "Pricing & Scope"}
-            </p>
-            <RevealText
-              as="h2"
-              text={copy.title}
-              className="text-[clamp(1.75rem,3vw,2.75rem)] font-semibold text-main leading-tight mb-2"
-            />
-            <p className="text-base text-secondary">
-              {isAr
-                ? "باقات واضحة ومحددة تناسب مختلف أحجام الأنشطة التجارية والمشروعات."
-                : "Transparent, scoped packages designed for growing businesses and startups."}
-            </p>
+        {/* Centered Header matching Finlytix & Services */}
+        <div className="text-center max-w-2xl mx-auto mb-14 lg:mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-border bg-surface text-xs font-medium text-secondary mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-whatsapp" />
+            <span>{isAr ? "الأسعار والباقات" : "Pricing"}</span>
           </div>
 
-          <Link href={pricingHref} className="btn-secondary shrink-0 hidden sm:inline-flex">
-            <span>{copy.more}</span>
-            <Arrow className="w-4 h-4 shrink-0" />
-          </Link>
+          <RevealText
+            as="h2"
+            text={copy.title}
+            className="text-[clamp(1.85rem,3.4vw,2.85rem)] font-semibold text-main leading-tight mb-3"
+          />
+
+          <p className="text-sm sm:text-base text-secondary leading-relaxed">
+            {isAr
+              ? "باقات واضحة ومحددة تناسب مختلف أحجام الأنشطة التجارية والمشروعات."
+              : "Transparent, scoped packages designed for growing businesses and startups."}
+          </p>
         </div>
 
-        {/* 1 Column < 1024px (max 560px centered), 3 Columns >= 1024px */}
-        <StaggerGrid className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 max-w-[560px] lg:max-w-none mx-auto items-stretch">
+        {/* 1 Column < 1024px (max 560px centered), 3 Columns >= 1024px (items-center so center card stands taller) */}
+        <StaggerGrid className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-7 max-w-[560px] lg:max-w-none mx-auto items-center">
           {copy.items.map((item, idx) => {
             const source = content.packages.items.find((t) => t.id === item.id);
             const tierData: PackageTier = {
@@ -66,14 +62,17 @@ export function Packages() {
             };
 
             return (
-              <StaggerItem key={item.id} className="h-full">
+              <StaggerItem key={item.id} className="w-full">
                 <PricingCard
                   tier={tierData}
                   index={idx}
                   source="pricing_card"
                   ctaLabel={copy.cta}
                   popularBadgeLabel={copy.popular}
-                  includesLabel={content.packages.packageIncludesLabel || (isAr ? "الباقة تشمل:" : "Includes:")}
+                  includesLabel={
+                    content.packages.packageIncludesLabel ||
+                    (isAr ? "الباقة تشمل:" : "Includes:")
+                  }
                   isAr={isAr}
                 />
               </StaggerItem>
@@ -81,8 +80,8 @@ export function Packages() {
           })}
         </StaggerGrid>
 
-        {/* Note and Link */}
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-muted">
+        {/* Note and Comparison Link */}
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-muted">
           <p>{copy.note}</p>
           <Link href={pricingHref} className="btn-secondary w-full sm:w-auto">
             <span>{copy.more}</span>

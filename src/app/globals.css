@@ -215,29 +215,91 @@ summary:focus-visible {
     color: #FFFFFF;
     border: 1px solid transparent;
     cursor: pointer;
-    transition: background-color 0.15s ease;
+    transition: background-color 0.15s ease, transform 0.1s ease;
   }
 
   .btn-whatsapp:hover {
     background-color: var(--whatsapp-hover);
   }
 
+  /* WhatsApp Outline Variant */
+  .btn-whatsapp-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.25;
+    background-color: transparent;
+    color: #22C55E;
+    border: 1px solid #22C55E;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+
+  html.light .btn-whatsapp-outline {
+    color: #15803D;
+    border-color: #15803D;
+  }
+
+  .btn-whatsapp-outline:hover {
+    background-color: rgba(34, 197, 94, 0.08);
+  }
+
+  html.light .btn-whatsapp-outline:hover {
+    background-color: rgba(21, 128, 61, 0.08);
+  }
+
+  /* Button Sizes: sm 40px, md 44px (default), lg 48px */
+  .btn-sm {
+    height: 40px !important;
+    padding: 0 16px !important;
+    font-size: 13px !important;
+  }
+
+  .btn-md {
+    height: 44px !important;
+    padding: 0 20px !important;
+    font-size: 14px !important;
+  }
+
+  .btn-lg {
+    height: 48px !important;
+    padding: 0 24px !important;
+    font-size: 15px !important;
+  }
+
+  /* Active Press Feedback (1px translateY) */
+  .btn-primary:active,
+  .btn-secondary:active,
+  .btn-whatsapp:active,
+  .btn-whatsapp-outline:active {
+    transform: translateY(1px);
+  }
+
   /* Arrow shift 2px on button hover */
   .btn-primary svg:last-child,
   .btn-secondary svg:last-child,
-  .btn-whatsapp svg:last-child {
+  .btn-whatsapp svg:last-child,
+  .btn-whatsapp-outline svg:last-child {
     transition: transform 0.2s ease;
   }
 
   .btn-primary:hover svg:last-child,
   .btn-secondary:hover svg:last-child,
-  .btn-whatsapp:hover svg:last-child {
+  .btn-whatsapp:hover svg:last-child,
+  .btn-whatsapp-outline:hover svg:last-child {
     transform: translateX(2px);
   }
 
   html[dir="rtl"] .btn-primary:hover svg:last-child,
   html[dir="rtl"] .btn-secondary:hover svg:last-child,
-  html[dir="rtl"] .btn-whatsapp:hover svg:last-child {
+  html[dir="rtl"] .btn-whatsapp:hover svg:last-child,
+  html[dir="rtl"] .btn-whatsapp-outline:hover svg:last-child {
     transform: translateX(-2px);
   }
 

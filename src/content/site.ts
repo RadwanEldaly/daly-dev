@@ -30,6 +30,8 @@ export interface PackageTier {
   name: string;
   tagline: string;
   price?: string;
+  priceLabel?: string;
+  timeline?: string;
   features: string[];
   ctaText: string;
   whatsappMessage: string;

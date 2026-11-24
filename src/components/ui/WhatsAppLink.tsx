@@ -15,7 +15,11 @@ export type WhatsAppSource =
   | "services"
   | "portfolio_card"
   | "systems"
-  | "speed_audit";
+  | "speed_audit"
+  | "not_found_ar"
+  | "not_found_en"
+  | "error_ar"
+  | "error_en";
 
 interface WhatsAppLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;

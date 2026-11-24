@@ -175,20 +175,20 @@ export function Hero() {
           {/* Elevated, De-Cluttered CTA Actions */}
           <FadeIn delay={0.12} immediate>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto mb-8 sm:mb-12">
-              {/* Primary CTA: Sleek tight pill focal point */}
+              {/* Primary CTA: Standard 12px radius, md/lg scale */}
               <Link
                 href={contactHref}
-                className="h-10 sm:h-11 px-5 rounded-full bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 hover:bg-neutral-800 dark:hover:bg-neutral-200 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 transition-all duration-200 group cursor-pointer shadow-xs w-full sm:w-auto"
+                className="h-11 sm:h-12 px-6 rounded-xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 hover:bg-neutral-800 dark:hover:bg-neutral-200 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all duration-200 group cursor-pointer shadow-xs w-full sm:w-auto active:translate-y-[1px]"
               >
                 <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
                 <DirectionArrow className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
               </Link>
 
-              {/* Secondary Action: Lightweight Ghost Action Link */}
+              {/* Secondary Action: Standard 12px radius */}
               <WhatsAppLink
                 href={whatsAppUrl}
                 source="hero"
-                className="h-10 sm:h-11 px-4 rounded-full text-[13.5px] font-medium text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
+                className="h-11 sm:h-12 px-5 rounded-xl text-sm font-semibold text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] border border-border transition-colors inline-flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto active:translate-y-[1px]"
               >
                 <WhatsAppIcon className="w-4 h-4 text-current shrink-0" />
                 <span>{isAr ? "تواصل عبر واتساب" : "Chat on WhatsApp"}</span>

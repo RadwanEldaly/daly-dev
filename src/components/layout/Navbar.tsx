@@ -36,6 +36,7 @@ export function Navbar() {
     { id: "portfolio", href: `${base}/portfolio`, hash: "#projects", ar: "أعمالنا", en: "Work" },
     { id: "pricing", href: `${base}/pricing`, hash: "#packages", ar: "الأسعار", en: "Pricing" },
     { id: "about", href: `${base}/about`, hash: "#about", ar: "عن الاستوديو", en: "About" },
+    { id: "contact", href: `${base}/contact`, hash: "#contact", ar: "تواصل معنا", en: "Contact" },
   ];
 
   const [isScrolled, setIsScrolled] = useState(false);

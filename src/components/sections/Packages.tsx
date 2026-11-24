@@ -1,17 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Check, ArrowUpLeft, ArrowUpRight } from "lucide-react";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { WhatsAppIcon } from "@/components/ui/Icons";
-import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
-import { FadeIn } from "@/components/ui/FadeIn";
+import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import { RevealText } from "@/components/motion/RevealText";
 import { StaggerGrid, StaggerItem } from "@/components/motion/Reveal";
-import { renderBidiText } from "@/lib/format-bidi";
 import { useLanguage } from "@/context/LanguageContext";
 import { landingCopy } from "@/content/landing";
-import { cn } from "@/lib/utils";
+import { PricingCard } from "@/components/ui/PricingCard";
+import type { PackageTier } from "@/content/site";
 
 export function Packages() {
   const { content, locale } = useLanguage();
@@ -47,62 +43,39 @@ export function Packages() {
           </Link>
         </div>
 
-        {/* 3 Columns (Desktop grid / Mobile horizontal snap row) */}
-        <StaggerGrid className="flex md:grid md:grid-cols-3 gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pb-4 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {copy.items.map((tier) => {
-            const source = content.packages.items.find((t) => t.id === tier.id);
-            const popular = Boolean(source?.isPopular);
+        {/* 1 Column < 1024px (max 560px centered), 3 Columns >= 1024px */}
+        <StaggerGrid className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 max-w-[560px] lg:max-w-none mx-auto items-stretch">
+          {copy.items.map((item, idx) => {
+            const source = content.packages.items.find((t) => t.id === item.id);
+            const tierData: PackageTier = {
+              id: item.id,
+              name: item.name,
+              tagline: item.line,
+              features: item.features,
+              ctaText: copy.cta,
+              whatsappMessage:
+                source?.whatsappMessage ||
+                (isAr
+                  ? `السلام عليكم، حابب أستفسر عن باقة ${item.name} من Daly Dev.`
+                  : `Hello, I'd like to ask about the ${item.name} package from Daly Dev.`),
+              isPopular: source?.isPopular ?? item.id === "business-pro",
+              popularBadge: source?.popularBadge,
+              price: source?.price,
+              priceLabel: source?.priceLabel,
+              timeline: source?.timeline,
+            };
 
             return (
-              <StaggerItem
-                key={tier.id}
-                className="w-[82vw] sm:w-[70vw] md:w-auto shrink-0 snap-center h-full"
-              >
-                <div
-                  className={cn(
-                    "card-classic p-6 sm:p-8 flex flex-col justify-between h-full bg-surface rounded-[24px]",
-                    popular && "border-border-strong ring-1 ring-border-strong"
-                  )}
-                >
-                  <div>
-                    {/* Popular text label (plain small text line, NO box/badge!) */}
-                    {popular && (
-                      <span className="text-xs text-muted font-medium block mb-1">
-                        {copy.popular}
-                      </span>
-                    )}
-
-                    <h3 className="text-xl sm:text-2xl font-semibold text-main mb-1">
-                      {tier.name}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-secondary mb-6 leading-relaxed">
-                      {tier.line}
-                    </p>
-
-                    <div className="pt-4 border-t border-border mb-8">
-                      <ul className="space-y-3">
-                        {tier.features.map((f) => (
-                          <li key={f} className="flex items-center gap-2.5 text-xs sm:text-sm text-secondary">
-                            <Check className="w-4 h-4 text-neutral-400 dark:text-neutral-500 shrink-0 stroke-[2]" />
-                            <span>{renderBidiText(f)}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div>
-                    <WhatsAppLink
-                      href={buildWhatsAppUrl(source?.whatsappMessage ?? "")}
-                      source="pricing_card"
-                      plan={tier.id}
-                      className="btn-whatsapp w-full"
-                    >
-                      <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
-                      <span>{copy.cta}</span>
-                    </WhatsAppLink>
-                  </div>
-                </div>
+              <StaggerItem key={item.id} className="h-full">
+                <PricingCard
+                  tier={tierData}
+                  index={idx}
+                  source="pricing_card"
+                  ctaLabel={copy.cta}
+                  popularBadgeLabel={copy.popular}
+                  includesLabel={content.packages.packageIncludesLabel || (isAr ? "الباقة تشمل:" : "Includes:")}
+                  isAr={isAr}
+                />
               </StaggerItem>
             );
           })}

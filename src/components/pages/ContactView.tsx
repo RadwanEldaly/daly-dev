@@ -10,6 +10,39 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { submitContactForm } from "@/app/actions/contact";
 import { trackCustomEvent } from "@/components/analytics/Analytics";
 
+interface SelectOption {
+  value: string;
+  label: string;
+}
+
+const PROJECT_TYPE_OPTIONS: Record<"ar" | "en", SelectOption[]> = {
+  ar: [
+    { value: "متجر إلكتروني", label: "متجر إلكتروني مخصص (Next.js / Shopify)" },
+    { value: "موقع شركة أو خدمات", label: "موقع تعريفي للشركة أو العيادة" },
+    { value: "صفحة هبوط إعلانية", label: "صفحة هبوط إعلانية سريعة (Landing Page)" },
+    { value: "منظومة إدارية أو سوفتوير خاص", label: "تطوير منظومة أو نظام مالي/إداري مخصص" },
+  ],
+  en: [
+    { value: "Online Store", label: "Custom E-Commerce (Next.js / Shopify)" },
+    { value: "Corporate Website", label: "Corporate or Clinic Website" },
+    { value: "Landing Page", label: "High-Converting Landing Page" },
+    { value: "Custom Software", label: "Custom Management System" },
+  ],
+};
+
+const BUDGET_OPTIONS: Record<"ar" | "en", SelectOption[]> = {
+  ar: [
+    { value: "باقة انطلاق (من 7,000 إلى 15,000 ج.م)", label: "باقة انطلاق (من 7,000 إلى 15,000 ج.م)" },
+    { value: "باقة أعمال متقدمة (من 15,000 إلى 30,000 ج.م)", label: "باقة أعمال متقدمة (من 15,000 إلى 30,000 ج.م)" },
+    { value: "مشروع مخصص أو متجر كبير (+30,000 ج.م)", label: "مشروع مخصص أو متجر كبير (+30,000 ج.م)" },
+  ],
+  en: [
+    { value: "Starter ($300 - $600)", label: "Starter ($300 - $600)" },
+    { value: "Growth ($600 - $1,200)", label: "Growth ($600 - $1,200)" },
+    { value: "Custom Enterprise (+$1,200)", label: "Custom Enterprise (+$1,200)" },
+  ],
+};
+
 export function ContactView() {
   const { content, locale } = useLanguage();
   const { brand } = content;
@@ -19,14 +52,14 @@ export function ContactView() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<{ name?: string; whatsapp?: string }>({});
 
-  // Form State
-  const defaultBudget = isAr
-    ? "باقة انطلاق (من 7,000 إلى 15,000 ج.م)"
-    : "Starter ($300 - $600)";
+  const projectTypes = PROJECT_TYPE_OPTIONS[locale as "ar" | "en"] || PROJECT_TYPE_OPTIONS.ar;
+  const budgetOptions = BUDGET_OPTIONS[locale as "ar" | "en"] || BUDGET_OPTIONS.ar;
+
+  // Form State: DALY-022 defaults to first option's value
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
-  const [projectType, setProjectType] = useState(isAr ? "متجر إلكتروني" : "Online Store");
-  const [budget, setBudget] = useState(defaultBudget);
+  const [projectType, setProjectType] = useState(projectTypes[0].value);
+  const [budget, setBudget] = useState(budgetOptions[0].value);
   const [message, setMessage] = useState("");
 
   // Prefilled WhatsApp Fallback
@@ -228,18 +261,11 @@ export function ContactView() {
                       onChange={(e) => setProjectType(e.target.value)}
                       className="w-full h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-sm text-main focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
                     >
-                      <option value={isAr ? "متجر إلكتروني" : "Online Store"}>
-                        {isAr ? "متجر إلكتروني مخصص (Next.js / Shopify)" : "Custom E-Commerce (Next.js / Shopify)"}
-                      </option>
-                      <option value={isAr ? "موقع شركة أو خدمات" : "Corporate Website"}>
-                        {isAr ? "موقع تعريفي للشركة أو العيادة" : "Corporate or Clinic Website"}
-                      </option>
-                      <option value={isAr ? "صفحة هبوط إعلانية" : "Landing Page"}>
-                        {isAr ? "صفحة هبوط إعلانية سريعة (Landing Page)" : "High-Converting Landing Page"}
-                      </option>
-                      <option value={isAr ? "منظومة إدارية أو سوفتوير خاص" : "Custom Software"}>
-                        {isAr ? "تطوير منظومة أو نظام مالي/إداري مخصص" : "Custom Management System"}
-                      </option>
+                      {projectTypes.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
@@ -255,15 +281,11 @@ export function ContactView() {
                       onChange={(e) => setBudget(e.target.value)}
                       className="w-full h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-sm text-main focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
                     >
-                      <option value={isAr ? "باقة انطلاق (من 7,000 إلى 15,000 ج.م)" : "Starter ($300 - $600)"}>
-                        {isAr ? "باقة انطلاق (من 7,000 إلى 15,000 ج.م)" : "Starter ($300 - $600)"}
-                      </option>
-                      <option value={isAr ? "باقة أعمال متقدمة (من 15,000 إلى 30,000 ج.م)" : "Growth ($600 - $1,200)"}>
-                        {isAr ? "باقة أعمال متقدمة (من 15,000 إلى 30,000 ج.م)" : "Growth ($600 - $1,200)"}
-                      </option>
-                      <option value={isAr ? "مشروع مخصص أو متجر كبير (+30,000 ج.م)" : "Custom Enterprise (+$1,200)"}>
-                        {isAr ? "مشروع مخصص أو متجر كبير (+30,000 ج.م)" : "Custom Enterprise (+$1,200)"}
-                      </option>
+                      {budgetOptions.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
@@ -324,7 +346,7 @@ export function ContactView() {
                 <WhatsAppLink
                   href={buildWhatsAppUrl(isAr ? "السلام عليكم، حابب أستفسر عن تطوير موقع مع Daly Dev." : "Hello, I'd like to consult about web development.")}
                   source="contact_sidebar"
-                  className="btn-whatsapp w-full !h-9 !text-xs mt-2"
+                  className="btn-whatsapp btn-md w-full mt-2"
                 >
                   <WhatsAppIcon className="w-3.5 h-3.5 fill-current shrink-0 text-white" />
                   <span>{isAr ? "محادثة فورية على واتساب" : "Chat on WhatsApp"}</span>

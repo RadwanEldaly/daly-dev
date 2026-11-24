@@ -111,6 +111,11 @@ export function Footer() {
                   {isAr ? "تطوير Shopify" : "Shopify Dev"}
                 </Link>
               </li>
+              <li>
+                <Link href={isAr ? "/systems" : "/en/systems"} className="text-secondary hover:text-brand transition-colors">
+                  {isAr ? "منظومات أعمال وسوفتوير" : "Web ERP & Systems"}
+                </Link>
+              </li>
             </ul>
           </div>
 

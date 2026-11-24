@@ -6,7 +6,7 @@ import { PricingView } from "@/components/pages/PricingView";
 const content = siteContent.ar;
 
 export const metadata: Metadata = {
-  title: `الباقات والأسعار الشفافة | ${content.brand.name}`,
+  title: "الباقات والأسعار الشفافة",
   description: content.pricingPage.subtitle,
   alternates: {
     canonical: "/pricing",

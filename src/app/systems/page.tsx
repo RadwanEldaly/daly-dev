@@ -6,7 +6,7 @@ import { SystemsView } from "@/components/pages/SystemsView";
 const content = siteContent.ar;
 
 export const metadata: Metadata = {
-  title: `الأنظمة السحابية ولوحات التحكم | ${content.brand.name}`,
+  title: "الأنظمة السحابية ولوحات التحكم",
   description: content.systemsPage.subtitle,
   alternates: {
     canonical: "/systems",

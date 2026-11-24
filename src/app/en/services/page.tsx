@@ -6,7 +6,7 @@ import { ServicesView } from "@/components/pages/ServicesView";
 const content = siteContent.en;
 
 export const metadata: Metadata = {
-  title: `Core Services | ${content.brand.name}`,
+  title: "Core Services",
   description: content.servicesPage.subtitle,
   alternates: {
     canonical: "/en/services",

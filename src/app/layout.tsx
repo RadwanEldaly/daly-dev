@@ -117,6 +117,17 @@ export default function RootLayout({
                     document.documentElement.classList.add('dark');
                     document.documentElement.classList.remove('light');
                   }
+                  if (window.location.pathname.startsWith('/en')) {
+                    document.documentElement.lang = 'en';
+                    document.documentElement.dir = 'ltr';
+                    document.documentElement.classList.add('locale-en');
+                    document.documentElement.classList.remove('locale-ar');
+                  } else {
+                    document.documentElement.lang = 'ar';
+                    document.documentElement.dir = 'rtl';
+                    document.documentElement.classList.add('locale-ar');
+                    document.documentElement.classList.remove('locale-en');
+                  }
                 } catch (e) {
                   document.documentElement.classList.add('dark');
                 }
@@ -124,6 +135,9 @@ export default function RootLayout({
             `,
           }}
         />
+        <noscript>
+          <style>{`#site-preloader { display: none !important; }`}</style>
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

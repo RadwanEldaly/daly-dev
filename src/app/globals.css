@@ -24,6 +24,10 @@
   --btn-fg: #000000;
   --btn-hover: #E4E4E7;
 
+  --brand: var(--text);
+  --brand-border: var(--border-strong);
+  --subtle: var(--border);
+
   --whatsapp: #15803D;
   --whatsapp-hover: #166534;
   --status-green: #22C55E;
@@ -46,6 +50,10 @@ html.light {
   --btn-fg: #FFFFFF;
   --btn-hover: #27272A;
 
+  --brand: var(--text);
+  --brand-border: var(--border-strong);
+  --subtle: var(--border);
+
   --spotlight: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0, 0, 0, 0.05), transparent 70%);
 }
 
@@ -55,6 +63,9 @@ html.light {
   --color-surface-2: var(--surface-2);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-brand: var(--brand);
+  --color-brand-border: var(--brand-border);
+  --color-subtle: var(--subtle);
   --color-text-main: var(--text);
   --color-text-secondary: var(--text-2);
   --color-text-muted: var(--text-3);

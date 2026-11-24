@@ -6,7 +6,7 @@ import { SystemsView } from "@/components/pages/SystemsView";
 const content = siteContent.en;
 
 export const metadata: Metadata = {
-  title: `Enterprise Systems & Dashboards | ${content.brand.name}`,
+  title: "Enterprise Systems & Dashboards",
   description: content.systemsPage.subtitle,
   alternates: {
     canonical: "/en/systems",

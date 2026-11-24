@@ -6,7 +6,7 @@ import { BlogView } from "@/components/pages/BlogView";
 const content = siteContent.en;
 
 export const metadata: Metadata = {
-  title: `Tech Blog | ${content.brand.name}`,
+  title: "Tech Blog",
   description: "Concise, engineering-focused articles on fast web development and e-commerce.",
   alternates: {
     canonical: "/en/blog",

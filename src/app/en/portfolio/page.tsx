@@ -6,7 +6,7 @@ import { PortfolioView } from "@/components/pages/PortfolioView";
 const content = siteContent.en;
 
 export const metadata: Metadata = {
-  title: `Case Studies & Portfolio | ${content.brand.name}`,
+  title: "Case Studies & Portfolio",
   description: content.portfolioPage.subtitle,
   alternates: {
     canonical: "/en/portfolio",

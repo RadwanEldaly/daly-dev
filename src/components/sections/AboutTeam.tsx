@@ -2,26 +2,47 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Globe, ShoppingBag, ExternalLink, ArrowUpLeft, ArrowUpRight } from "lucide-react";
+import { Globe, ExternalLink, ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { RevealText } from "@/components/motion/RevealText";
 import { FounderAvatar } from "@/components/ui/FounderAvatar";
-import { LinkedInIcon, GitHubIcon } from "@/components/ui/Icons";
+import { LinkedInIcon, GitHubIcon, ShopifyIcon } from "@/components/ui/Icons";
+import { cn } from "@/lib/utils";
 import type { FounderLink, TeamMember } from "@/content/site";
 
-function getLinkIcon(iconName: FounderLink["iconName"]) {
+function getLinkBranding(iconName: FounderLink["iconName"]) {
   switch (iconName) {
     case "portfolio":
-      return Globe;
+      return {
+        Icon: Globe,
+        iconColor: "text-blue-500",
+        hoverClasses: "hover:text-blue-500 hover:border-blue-500/40 hover:bg-blue-500/5",
+      };
     case "shopify":
-      return ShoppingBag;
+      return {
+        Icon: ShopifyIcon,
+        iconColor: "text-[#95BF47]",
+        hoverClasses: "hover:text-[#008060] dark:hover:text-[#95BF47] hover:border-[#95BF47]/40 hover:bg-[#95BF47]/5",
+      };
     case "linkedin":
-      return LinkedInIcon;
+      return {
+        Icon: LinkedInIcon,
+        iconColor: "text-[#0A66C2]",
+        hoverClasses: "hover:text-[#0A66C2] hover:border-[#0A66C2]/40 hover:bg-[#0A66C2]/5",
+      };
     case "github":
-      return GitHubIcon;
+      return {
+        Icon: GitHubIcon,
+        iconColor: "text-neutral-900 dark:text-white",
+        hoverClasses: "hover:text-black dark:hover:text-white hover:border-neutral-500/40 hover:bg-neutral-500/5",
+      };
     default:
-      return ExternalLink;
+      return {
+        Icon: ExternalLink,
+        iconColor: "text-secondary",
+        hoverClasses: "hover:text-main hover:border-border-strong",
+      };
   }
 }
 
@@ -87,16 +108,20 @@ export function AboutTeam() {
 
                 <div className="pt-4 border-t border-border flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3">
                   {founder.links.map((link) => {
-                    const Icon = getLinkIcon(link.iconName);
+                    const branding = getLinkBranding(link.iconName);
+                    const Icon = branding.Icon;
                     return (
                       <a
                         key={link.label}
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-medium text-secondary hover:text-brand hover:border-brand transition-colors"
+                        className={cn(
+                          "inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-medium text-secondary transition-all duration-150",
+                          branding.hoverClasses
+                        )}
                       >
-                        <Icon className="w-3.5 h-3.5 text-muted transition-colors" />
+                        <Icon className={cn("w-3.5 h-3.5 shrink-0 transition-colors", branding.iconColor)} />
                         <span>{link.label}</span>
                       </a>
                     );

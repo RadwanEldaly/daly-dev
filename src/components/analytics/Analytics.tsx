@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 
@@ -48,8 +48,13 @@ export function trackCustomEvent(eventName: string, params: Record<string, unkno
 
 function GTMRouteTracker() {
   const pathname = usePathname();
+  const isFirstMount = useRef(true);
 
   useEffect(() => {
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      return;
+    }
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (typeof window !== "undefined" && Array.isArray((window as any).dataLayer)) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -65,8 +70,13 @@ function GTMRouteTracker() {
 
 function MetaPixelRouteTracker() {
   const pathname = usePathname();
+  const isFirstMount = useRef(true);
 
   useEffect(() => {
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      return;
+    }
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (typeof window !== "undefined" && typeof (window as any).fbq === "function") {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any

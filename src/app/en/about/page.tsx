@@ -6,7 +6,7 @@ import { AboutView } from "@/components/pages/AboutView";
 const content = siteContent.en;
 
 export const metadata: Metadata = {
-  title: `About the Studio & Founder | ${content.brand.name}`,
+  title: "About the Studio & Founder",
   description: content.aboutPage.subtitle,
   alternates: {
     canonical: "/en/about",

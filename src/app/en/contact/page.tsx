@@ -6,7 +6,7 @@ import { ContactView } from "@/components/pages/ContactView";
 const content = siteContent.en;
 
 export const metadata: Metadata = {
-  title: `Contact Us & Start Your Project | ${content.brand.name}`,
+  title: "Contact Us & Start Your Project",
   description: content.contactPage.subtitle,
   alternates: {
     canonical: "/en/contact",

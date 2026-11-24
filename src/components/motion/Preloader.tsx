@@ -16,6 +16,15 @@ export function Preloader() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+
+    // Skip for returning visitors within the same session
+    try {
+      if (sessionStorage.getItem("daly-preloaded")) {
+        setDone(true);
+        return;
+      }
+    } catch {}
+
     const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (isReduced) {
@@ -62,6 +71,9 @@ export function Preloader() {
             root.current.style.opacity = "0";
           }
           setTimeout(() => {
+            try {
+              sessionStorage.setItem("daly-preloaded", "1");
+            } catch {}
             setDone(true);
           }, 460);
         }, 120);

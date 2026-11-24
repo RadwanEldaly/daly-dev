@@ -6,7 +6,7 @@ import { PortfolioView } from "@/components/pages/PortfolioView";
 const content = siteContent.ar;
 
 export const metadata: Metadata = {
-  title: `سابقة الأعمال ودراسات الحالة | ${content.brand.name}`,
+  title: "سابقة الأعمال ودراسات الحالة",
   description: content.portfolioPage.subtitle,
   alternates: {
     canonical: "/portfolio",

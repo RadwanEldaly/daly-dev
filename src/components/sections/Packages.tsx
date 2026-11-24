@@ -60,7 +60,7 @@ export function Packages() {
                 <div
                   className={cn(
                     "card-classic p-6 sm:p-8 flex flex-col justify-between h-full bg-surface rounded-[24px]",
-                    popular && "border-strong ring-1 ring-border-strong"
+                    popular && "border-border-strong ring-1 ring-border-strong"
                   )}
                 >
                   <div>

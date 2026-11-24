@@ -1,25 +1,46 @@
 "use client";
 
 import Image from "next/image";
-import { Globe, ShoppingBag, ExternalLink } from "lucide-react";
+import { Globe, ExternalLink } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { TeamStack } from "@/components/sections/TeamStack";
-import { LinkedInIcon, GitHubIcon } from "@/components/ui/Icons";
+import { LinkedInIcon, GitHubIcon, ShopifyIcon } from "@/components/ui/Icons";
 import { FounderLink } from "@/content/site";
+import { cn } from "@/lib/utils";
 
-function getLinkIcon(iconName: FounderLink["iconName"]) {
+function getLinkBranding(iconName: FounderLink["iconName"]) {
   switch (iconName) {
     case "portfolio":
-      return Globe;
+      return {
+        Icon: Globe,
+        iconColor: "text-blue-500",
+        hoverClasses: "hover:text-blue-500 hover:border-blue-500/40 hover:bg-blue-500/5",
+      };
     case "shopify":
-      return ShoppingBag;
+      return {
+        Icon: ShopifyIcon,
+        iconColor: "text-[#95BF47]",
+        hoverClasses: "hover:text-[#008060] dark:hover:text-[#95BF47] hover:border-[#95BF47]/40 hover:bg-[#95BF47]/5",
+      };
     case "linkedin":
-      return LinkedInIcon;
+      return {
+        Icon: LinkedInIcon,
+        iconColor: "text-[#0A66C2]",
+        hoverClasses: "hover:text-[#0A66C2] hover:border-[#0A66C2]/40 hover:bg-[#0A66C2]/5",
+      };
     case "github":
-      return GitHubIcon;
+      return {
+        Icon: GitHubIcon,
+        iconColor: "text-neutral-900 dark:text-white",
+        hoverClasses: "hover:text-black dark:hover:text-white hover:border-neutral-500/40 hover:bg-neutral-500/5",
+      };
     default:
-      return ExternalLink;
+      return {
+        Icon: ExternalLink,
+        iconColor: "text-secondary",
+        hoverClasses: "hover:text-main hover:border-border-strong",
+      };
   }
 }
 
@@ -53,19 +74,23 @@ export function AboutView() {
                 {founder.role}
               </p>
 
-              {/* Direct Social & Professional Links */}
+              {/* Direct Social & Professional Links with Authentic Platform Branding */}
               <div className="flex flex-wrap items-center justify-center gap-2">
                 {founder.links.map((link) => {
-                  const Icon = getLinkIcon(link.iconName);
+                  const branding = getLinkBranding(link.iconName);
+                  const Icon = branding.Icon;
                   return (
                     <a
                       key={link.label}
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-medium text-secondary hover:text-main hover:border-border-strong transition-colors"
+                      className={cn(
+                        "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs font-medium text-secondary transition-all duration-150",
+                        branding.hoverClasses
+                      )}
                     >
-                      <Icon className="w-3.5 h-3.5 text-brand" />
+                      <Icon className={cn("w-3.5 h-3.5 shrink-0 transition-colors", branding.iconColor)} />
                       <span>{link.label}</span>
                     </a>
                   );
@@ -79,9 +104,9 @@ export function AboutView() {
                     href={brand.googleBusinessUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-border text-xs font-medium text-secondary hover:text-brand transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-border text-xs font-medium text-secondary hover:text-[#4285F4] hover:border-[#4285F4]/40 hover:bg-[#4285F4]/5 transition-colors"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <ExternalLink className="w-3.5 h-3.5 text-[#4285F4]" />
                     <span>Google Business</span>
                   </a>
                 )}
@@ -90,9 +115,9 @@ export function AboutView() {
                     href={brand.behanceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-border text-xs font-medium text-secondary hover:text-brand transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-border text-xs font-medium text-secondary hover:text-[#1769FF] hover:border-[#1769FF]/40 hover:bg-[#1769FF]/5 transition-colors"
                   >
-                    <span className="font-bold font-latin">Bē</span>
+                    <span className="font-bold font-latin text-[#1769FF]">Bē</span>
                     <span>Behance</span>
                   </a>
                 )}
@@ -101,9 +126,9 @@ export function AboutView() {
                     href={brand.upworkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-border text-xs font-medium text-secondary hover:text-brand transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-border text-xs font-medium text-secondary hover:text-[#14A800] hover:border-[#14A800]/40 hover:bg-[#14A800]/5 transition-colors"
                   >
-                    <span className="font-bold font-latin">Up</span>
+                    <span className="font-bold font-latin text-[#14A800]">Up</span>
                     <span>Upwork</span>
                   </a>
                 )}

@@ -6,7 +6,7 @@ import { BlogView } from "@/components/pages/BlogView";
 const content = siteContent.ar;
 
 export const metadata: Metadata = {
-  title: `المدونة التقنية | ${content.brand.name}`,
+  title: "المدونة التقنية",
   description: "مقالات متخصصة وموجزة عن تطوير وبرمجة المواقع والمتاجر الإلكترونية في مصر.",
   alternates: {
     canonical: "/blog",

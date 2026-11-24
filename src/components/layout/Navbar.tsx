@@ -239,6 +239,8 @@ export function Navbar() {
               type="button"
               onClick={() => setIsMobileDrawerOpen((prev) => !prev)}
               aria-label={isAr ? "القائمة" : "Menu"}
+              aria-expanded={isMobileDrawerOpen}
+              aria-controls="mobile-nav-drawer"
               className="w-9 h-9 rounded-lg border border-black/[0.08] dark:border-white/[0.08] flex items-center justify-center text-main hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
             >
               {isMobileDrawerOpen ? (
@@ -408,6 +410,10 @@ export function Navbar() {
 
             {/* Floating Drawer Card */}
             <motion.div
+              id="mobile-nav-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label={isAr ? "قائمة التنقل" : "Navigation Menu"}
               ref={drawerRef}
               initial={{ y: -20, opacity: 0, scale: 0.96 }}
               animate={{ y: 0, opacity: 1, scale: 1 }}
@@ -464,7 +470,7 @@ export function Navbar() {
                   <ThemeToggle variant="notch" className="w-8 h-8 rounded-lg" />
                   <LanguageSwitcher variant="notch" className="h-8 px-2.5 text-xs rounded-lg" />
                 </div>
-                <span className="font-mono text-[11px] text-white/50">Daly Dev v2.0</span>
+                <span className="font-mono text-[11px] text-white/50">{isAr ? "استوديو هندسة ويب" : "Software Studio"}</span>
               </div>
 
               {/* CTA Button */}

@@ -15,12 +15,16 @@ export function ContactView() {
   const isAr = locale === "ar";
   const [isPending, startTransition] = useTransition();
   const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // Form State
+  const defaultBudget = isAr
+    ? "باقة انطلاق (من 7,000 إلى 15,000 ج.م)"
+    : "Starter ($300 - $600)";
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [projectType, setProjectType] = useState(isAr ? "متجر إلكتروني" : "Online Store");
-  const [budget, setBudget] = useState(isAr ? "من 10,000 إلى 25,000 ج.م" : "Standard Scope");
+  const [budget, setBudget] = useState(defaultBudget);
   const [message, setMessage] = useState("");
 
   // Prefilled WhatsApp Fallback
@@ -32,11 +36,32 @@ export function ContactView() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setErrorMessage(null);
     const formData = new FormData(e.currentTarget);
     startTransition(async () => {
-      await submitContactForm(formData);
-      trackCustomEvent("Lead", { form: "contact_inquiry" });
-      setSubmitted(true);
+      const res = await submitContactForm(formData);
+      if (res.ok) {
+        trackCustomEvent("Lead", { form: "contact_inquiry" });
+        setSubmitted(true);
+      } else {
+        if (res.error === "INVALID_PHONE") {
+          setErrorMessage(
+            isAr
+              ? "يرجى إدخال رقم هاتف / واتساب صحيح للتواصل (مثال: 01012345678 أو مع كود الدولة)."
+              : "Please enter a valid phone or WhatsApp number."
+          );
+        } else if (res.error === "INVALID_NAME") {
+          setErrorMessage(
+            isAr ? "يرجى كتابة اسمك الكريم." : "Please enter your name."
+          );
+        } else {
+          setErrorMessage(
+            isAr
+              ? "تعذر إرسال النموذج مؤقتاً عبر البريد. يمكنك مراسلتنا فوراً عبر واتساب بضغطة واحدة بالأسفل."
+              : "Could not send form right now. You can chat with us directly on WhatsApp below."
+          );
+        }
+      }
     });
   };
 
@@ -62,7 +87,7 @@ export function ContactView() {
               </div>
 
               {submitted ? (
-                <div className="p-8 rounded-xl bg-surface-2 border border-border text-center space-y-4">
+                <div role="status" aria-live="polite" className="p-8 rounded-xl bg-surface-2 border border-border text-center space-y-4">
                   <div className="w-12 h-12 rounded-full bg-whatsapp/10 text-whatsapp flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-6 h-6 text-whatsapp" />
                   </div>
@@ -87,7 +112,7 @@ export function ContactView() {
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
                   {/* Honeypot field */}
                   <div className="hidden" aria-hidden="true">
                     <input
@@ -98,16 +123,42 @@ export function ContactView() {
                     />
                   </div>
 
+                  {/* Error Notification Banner */}
+                  {errorMessage && (
+                    <div
+                      role="alert"
+                      aria-live="assertive"
+                      className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-start space-y-2.5"
+                    >
+                      <p className="text-xs sm:text-sm font-semibold text-red-600 dark:text-red-400">
+                        {errorMessage}
+                      </p>
+                      <div>
+                        <a
+                          href={fallbackWhatsAppUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-whatsapp !h-9 !text-xs inline-flex"
+                        >
+                          <WhatsAppIcon className="w-3.5 h-3.5 fill-current shrink-0 text-white" />
+                          <span>{isAr ? "إرسال الطلب عبر واتساب مباشرة" : "Send Directly via WhatsApp"}</span>
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
                   {/* Name & WhatsApp Number */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs font-bold text-main block mb-1.5">
+                      <label htmlFor="contact-name" className="text-xs font-bold text-main block mb-1.5">
                         {isAr ? "الاسم الكريم *" : "Your Name *"}
                       </label>
                       <input
+                        id="contact-name"
                         type="text"
                         name="name"
                         required
+                        autoComplete="name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder={isAr ? "مثال: أحمد محمد" : "e.g. John Doe"}
@@ -116,13 +167,16 @@ export function ContactView() {
                     </div>
 
                     <div>
-                      <label className="text-xs font-bold text-main block mb-1.5">
+                      <label htmlFor="contact-whatsapp" className="text-xs font-bold text-main block mb-1.5">
                         {isAr ? "رقم الهاتف / واتساب *" : "Phone / WhatsApp *"}
                       </label>
                       <input
+                        id="contact-whatsapp"
                         type="tel"
-                        name="phone"
+                        name="whatsapp"
                         required
+                        autoComplete="tel"
+                        inputMode="tel"
                         value={whatsapp}
                         onChange={(e) => setWhatsapp(e.target.value)}
                         placeholder="01xxxxxxxxx"
@@ -134,10 +188,11 @@ export function ContactView() {
 
                   {/* Project Type */}
                   <div>
-                    <label className="text-xs font-bold text-main block mb-1.5">
+                    <label htmlFor="contact-project-type" className="text-xs font-bold text-main block mb-1.5">
                       {isAr ? "نوع المشروع المطلوب" : "Project Type"}
                     </label>
                     <select
+                      id="contact-project-type"
                       name="projectType"
                       value={projectType}
                       onChange={(e) => setProjectType(e.target.value)}
@@ -160,10 +215,11 @@ export function ContactView() {
 
                   {/* Budget Scope */}
                   <div>
-                    <label className="text-xs font-bold text-main block mb-1.5">
+                    <label htmlFor="contact-budget" className="text-xs font-bold text-main block mb-1.5">
                       {isAr ? "الميزانية التقديرية" : "Estimated Budget"}
                     </label>
                     <select
+                      id="contact-budget"
                       name="budget"
                       value={budget}
                       onChange={(e) => setBudget(e.target.value)}
@@ -183,10 +239,11 @@ export function ContactView() {
 
                   {/* Notes / Message */}
                   <div>
-                    <label className="text-xs font-bold text-main block mb-1.5">
+                    <label htmlFor="contact-message" className="text-xs font-bold text-main block mb-1.5">
                       {isAr ? "ملاحظات أو روابط مراجع" : "Project Notes or References"}
                     </label>
                     <textarea
+                      id="contact-message"
                       name="message"
                       rows={4}
                       value={message}

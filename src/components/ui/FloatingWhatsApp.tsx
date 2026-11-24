@@ -5,6 +5,7 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { useNav } from "@/components/layout/NavContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { trackCustomEvent } from "@/components/analytics/Analytics";
 
 export function FloatingWhatsApp() {
   const { isMobileMenuOpen } = useNav();
@@ -33,7 +34,8 @@ export function FloatingWhatsApp() {
   return (
     <aside
       aria-label={content.floatingWhatsApp.ariaLabel}
-      className="fixed bottom-5 end-4 sm:bottom-6 sm:end-6 z-40 transition-all duration-300 animate-fade-up"
+      style={{ bottom: "calc(1.25rem + env(safe-area-inset-bottom, 0px))" }}
+      className="fixed end-4 sm:end-6 z-40 transition-all duration-300 animate-fade-up"
     >
       <a
         href={whatsAppUrl}
@@ -41,7 +43,8 @@ export function FloatingWhatsApp() {
         rel="noopener noreferrer"
         aria-label={content.floatingWhatsApp.ariaLabel}
         title={content.floatingWhatsApp.buttonText}
-        className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#25D366] text-white shadow-[0_4px_16px_rgba(37,211,102,0.35)] hover:shadow-[0_6px_20px_rgba(37,211,102,0.5)] flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer group"
+        onClick={() => trackCustomEvent("Contact", { method: "whatsapp_floating" })}
+        className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white shadow-[0_4px_16px_rgba(21,128,61,0.35)] hover:shadow-[0_6px_20px_rgba(21,128,61,0.5)] flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer group"
       >
         <WhatsAppIcon className="w-5 h-5 sm:w-6 sm:h-6 fill-current text-white shrink-0 transition-transform duration-200 group-hover:scale-110" />
       </a>

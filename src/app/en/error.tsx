@@ -25,7 +25,7 @@ export default function ErrorEn({
   return (
     <div className="min-h-[70vh] flex items-center justify-center py-20 px-4 bg-bg text-main text-center">
       <div className="max-w-md mx-auto space-y-6">
-        <span className="font-mono text-5xl sm:text-6xl font-bold tracking-tighter text-red-500/60 block">
+        <span className="text-5xl sm:text-6xl font-bold tracking-tighter text-red-500/60 block">
           500
         </span>
 

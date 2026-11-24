@@ -2,19 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import {
-  Server,
-  Database,
-  Cpu,
-  Layers,
-  Activity,
-  CheckCircle2,
-  Lock,
-  ArrowUpLeft,
-  ArrowUpRight,
-  ShieldCheck,
-  Zap,
-} from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { WhatsAppIcon } from "@/components/ui/Icons";
@@ -26,7 +13,6 @@ export function SystemsView() {
   const { content, locale } = useLanguage();
   const { systemsPage } = content;
   const isAr = locale === "ar";
-  const ArrowIcon = isAr ? ArrowUpLeft : ArrowUpRight;
 
   const [activeId, setActiveId] = useState<string>(systemsPage.items[0]?.id || "eldaly-wood");
 
@@ -46,11 +32,7 @@ export function SystemsView() {
         <div className="card-classic bg-surface p-6 sm:p-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-3xl">
-              <p className="text-xs font-medium text-secondary mb-2 flex items-center gap-1.5">
-                <Activity className="w-3.5 h-3.5 text-muted" />
-                <span>{isAr ? "معايير المنظومات التشغيلية" : "Operational Standards"}</span>
-              </p>
-              <p className="text-base sm:text-lg text-secondary leading-relaxed mt-2 font-medium">
+              <p className="text-base sm:text-lg text-secondary leading-relaxed font-medium">
                 {systemsPage.intro}
               </p>
             </div>
@@ -71,12 +53,12 @@ export function SystemsView() {
 
       {/* System Selector Tab Strip */}
       <div className="mb-8 sm:mb-12">
-        <label className="block text-xs font-semibold text-muted uppercase tracking-wider mb-4 font-mono">
+        <label className="block text-xs font-semibold text-muted mb-4">
           {systemsPage.tabLabel}
         </label>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          {systemsPage.items.map((item, idx) => {
+          {systemsPage.items.map((item) => {
             const isActive = item.id === activeId;
             return (
               <button
@@ -86,16 +68,14 @@ export function SystemsView() {
                 className={cn(
                   "text-start p-4 sm:p-5 rounded-xl border transition-all duration-200 cursor-pointer select-none",
                   isActive
-                    ? "bg-surface border-brand shadow-xs"
+                    ? "bg-surface border-brand"
                     : "bg-surface-2 border-border hover:border-border-strong text-secondary"
                 )}
               >
-                <div className="flex items-center justify-between gap-2 mb-2">
+                <div className="mb-2">
                   <span className="text-[11px] font-medium text-secondary">
                     {item.badge}
                   </span>
-
-                  <span className="text-[11px] font-mono text-muted">0{idx + 1}</span>
                 </div>
 
                 <h3 className="text-sm sm:text-base font-bold text-main mb-1 line-clamp-1">
@@ -117,26 +97,9 @@ export function SystemsView() {
         <div className="card-classic bg-surface text-main overflow-hidden">
           {/* Browser / System Header */}
           <div className="px-4 sm:px-6 py-3 border-b border-border bg-surface-2 flex items-center justify-between gap-4 text-xs">
-            {/* Traffic dots */}
-            <div className="flex items-center gap-2 shrink-0" aria-hidden="true">
-              <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-              <span className="ms-2 font-mono text-[11px] text-muted hidden sm:inline" dir="ltr">
-                {currentSystem.slug}.app.dalydev.internal
-              </span>
-            </div>
-
-            {/* Secure SSL Pill */}
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-surface border border-border text-[11px] text-whatsapp font-mono" dir="ltr">
-              <Lock className="w-3 h-3 shrink-0" />
-              <span>256-Bit TLS · Low Latency (24ms)</span>
-            </div>
-
-            {/* Active Indicator */}
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="text-[11px] text-muted hidden sm:inline font-mono">System Active</span>
-            </div>
+            <span className="font-mono text-[11px] text-muted truncate" dir="ltr">
+              {currentSystem.slug}.app.dalydev.internal
+            </span>
           </div>
 
           {/* Viewport Screenshot Screen */}
@@ -155,7 +118,7 @@ export function SystemsView() {
           <div className="px-4 sm:px-6 py-4 bg-surface-2 border-t border-border grid grid-cols-2 sm:grid-cols-4 gap-4">
             {currentSystem.metrics.map((metric, i) => (
               <div key={i} className="flex flex-col">
-                <span className="text-[11px] text-muted uppercase tracking-wider mb-0.5 font-mono">
+                <span className="text-xs text-muted mb-0.5">
                   {metric.label}
                 </span>
                 <div className="flex items-baseline gap-2">
@@ -178,24 +141,20 @@ export function SystemsView() {
           {/* Left Column: Detailed Scope & Real Workflow */}
           <div className="lg:col-span-7 space-y-6">
             <div className="card-classic bg-surface p-6 sm:p-8">
-              <p className="text-xs font-medium text-secondary mb-2">
-                {isAr ? "نظرة عامة على النظام" : "System Overview"}
-              </p>
-              <h3 className="text-xl sm:text-2xl font-bold text-main mt-1 mb-4 leading-snug">
+              <h3 className="text-xl sm:text-2xl font-bold text-main mb-4 leading-snug">
                 {currentSystem.tagline}
               </h3>
               <p className="text-sm sm:text-base text-secondary leading-relaxed mb-6">
                 {currentSystem.description}
               </p>
 
-              <h4 className="text-xs font-semibold text-muted uppercase tracking-wider mb-3 font-mono">
+              <h4 className="text-xs font-semibold text-muted mb-3">
                 {isAr ? "الميزات الوظيفية المدمجة:" : "Core Functional Modules:"}
               </h4>
               <ul className="space-y-2.5">
                 {currentSystem.keyFeatures.map((feat, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-secondary">
-                    <CheckCircle2 className="w-4 h-4 text-brand shrink-0 mt-0.5" />
-                    <span>{feat}</span>
+                  <li key={idx} className="text-xs sm:text-sm text-secondary leading-relaxed">
+                    {feat}
                   </li>
                 ))}
               </ul>
@@ -203,19 +162,15 @@ export function SystemsView() {
 
             {/* Real-world Operational Workflow */}
             <div className="card-classic bg-surface-2 p-6 sm:p-8">
-              <h4 className="text-sm font-bold text-main uppercase tracking-wider mb-4 flex items-center gap-2 font-mono">
-                <Zap className="w-4 h-4 text-brand" />
-                <span>{isAr ? "دورة العمل الحقيقية داخل المنظومة" : "Live Operational Lifecycle"}</span>
+              <h4 className="text-sm font-bold text-main mb-4">
+                {isAr ? "دورة العمل الحقيقية داخل المنظومة" : "Operational Lifecycle"}
               </h4>
 
               <div className="space-y-3">
                 {currentSystem.workflow.map((step, sIdx) => (
-                  <div key={sIdx} className="flex items-start gap-3 text-xs sm:text-sm text-secondary">
-                    <span className="font-mono text-xs font-medium text-muted shrink-0">
-                      0{sIdx + 1}
-                    </span>
-                    <p className="leading-relaxed">{step}</p>
-                  </div>
+                  <p key={sIdx} className="text-xs sm:text-sm text-secondary leading-relaxed">
+                    {step}
+                  </p>
                 ))}
               </div>
             </div>
@@ -224,46 +179,34 @@ export function SystemsView() {
           {/* Right Column: Architectural Stack & Security Specs */}
           <div className="lg:col-span-5 space-y-6">
             <div className="card-classic bg-surface p-6 sm:p-8 space-y-6">
-              <h4 className="text-sm font-bold text-main uppercase tracking-wider border-b border-border pb-3 font-mono">
+              <h4 className="text-sm font-bold text-main pb-2">
                 {isAr ? "البنية التقنية والمواصفات" : "Architectural Specifications"}
               </h4>
 
               <div className="space-y-4 text-xs sm:text-sm">
-                <div className="flex items-start gap-3">
-                  <Server className="w-4 h-4 text-brand shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-muted block text-xs">{isAr ? "الواجهة والفرونت إند" : "Frontend Architecture"}</span>
-                    <span className="font-semibold text-main font-latin">{currentSystem.architecture.frontend}</span>
-                  </div>
+                <div>
+                  <span className="text-muted block text-xs">{isAr ? "الواجهة والفرونت إند" : "Frontend Architecture"}</span>
+                  <span className="font-semibold text-main font-latin">{currentSystem.architecture.frontend}</span>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <Database className="w-4 h-4 text-brand shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-muted block text-xs">{isAr ? "قواعد البيانات" : "Database & Engine"}</span>
-                    <span className="font-semibold text-main font-latin">{currentSystem.architecture.database}</span>
-                  </div>
+                <div>
+                  <span className="text-muted block text-xs">{isAr ? "قواعد البيانات" : "Database & Engine"}</span>
+                  <span className="font-semibold text-main font-latin">{currentSystem.architecture.database}</span>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <Cpu className="w-4 h-4 text-brand shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-muted block text-xs">{isAr ? "الخوادم والباك إند" : "Backend Architecture"}</span>
-                    <span className="font-semibold text-main font-latin">{currentSystem.architecture.backend}</span>
-                  </div>
+                <div>
+                  <span className="text-muted block text-xs">{isAr ? "الخوادم والباك إند" : "Backend Architecture"}</span>
+                  <span className="font-semibold text-main font-latin">{currentSystem.architecture.backend}</span>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <ShieldCheck className="w-4 h-4 text-brand shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-muted block text-xs">{isAr ? "المزامنة اللحظية" : "Realtime Engine"}</span>
-                    <span className="font-semibold text-main font-latin">{currentSystem.architecture.realtime}</span>
-                  </div>
+                <div>
+                  <span className="text-muted block text-xs">{isAr ? "المزامنة اللحظية" : "Realtime Engine"}</span>
+                  <span className="font-semibold text-main font-latin">{currentSystem.architecture.realtime}</span>
                 </div>
               </div>
 
               {/* Action Button */}
-              <div className="pt-4 border-t border-border">
+              <div className="pt-2">
                 <WhatsAppLink
                   href={consultationWhatsAppUrl}
                   source="systems"

@@ -33,10 +33,10 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-surface-2 border-t border-border pt-16 pb-4 overflow-hidden transition-colors">
+    <footer className="bg-surface-2 pt-16 pb-6 overflow-hidden transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         {/* 4-Column Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-border">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12">
           {/* Column 1: Brand & Blurb (span 5) */}
           <div className="lg:col-span-5 space-y-4">
             <Link href={homeHref} className="inline-block focus-visible:ring-2 focus-visible:ring-brand rounded-lg">
@@ -208,10 +208,9 @@ export function Footer() {
             <button
               type="button"
               onClick={scrollToTop}
-              className="font-mono text-xs text-secondary hover:text-main transition-colors cursor-pointer shrink-0"
-              dir="ltr"
+              className="text-xs text-secondary hover:text-main transition-colors cursor-pointer shrink-0"
             >
-              Back to top ↑
+              {isAr ? "العودة للأعلى ↑" : "Back to top ↑"}
             </button>
           </div>
         </div>

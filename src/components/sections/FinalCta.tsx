@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpLeft, ArrowUpRight, Check } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
@@ -15,31 +14,26 @@ export function FinalCta({ includeSpeedAudit = false }: { includeSpeedAudit?: bo
   const { content, locale } = useLanguage();
   const copy = landingCopy[locale].cta;
   const isAr = locale === "ar";
-  const Arrow = isAr ? ArrowUpLeft : ArrowUpRight;
   const contactHref = isAr ? "/contact" : "/en/contact";
   const whatsAppUrl = buildWhatsAppUrl(content.finalCta.ctaMessage);
 
   const commitments = isAr
     ? [
-        { num: "01", label: "تسليم خلال 3–7 أيام" },
-        { num: "02", label: "30 يوم تعديلات مجانية" },
-        { num: "03", label: "الكود ملكك بالكامل" },
+        "تسليم خلال 3 إلى 7 أيام عمل",
+        "30 يوم تعديلات مجانية بعد التسليم",
+        "الكود وملكية الموقع لك بالكامل",
       ]
     : [
-        { num: "01", label: "Delivery in 3–7 days" },
-        { num: "02", label: "30 days free revisions" },
-        { num: "03", label: "100% code ownership" },
+        "Delivery in 3 to 7 business days",
+        "30 days of free revisions after launch",
+        "Full code and domain ownership",
       ];
 
   return (
-    <section className="py-14 lg:py-20 bg-bg text-main transition-colors">
+    <section className="py-16 lg:py-24 bg-bg text-main transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Start Column: Eyebrow + Heading + One-line Sub */}
           <div className="lg:col-span-6">
-            <p className="font-mono text-xs uppercase tracking-widest text-muted mb-3">
-              {isAr ? "04 — ابدأ الآن" : "04 — START NOW"}
-            </p>
             <RevealText
               as="h2"
               text={copy.headline}
@@ -54,27 +48,15 @@ export function FinalCta({ includeSpeedAudit = false }: { includeSpeedAudit?: bo
             </FadeIn>
           </div>
 
-          {/* End Column: 3 Hairline Commitments + 56px CTAs */}
           <div className="lg:col-span-6 space-y-8">
             <FadeIn delay={0.1}>
-              <div className="border-b border-border">
-                {commitments.map((item) => (
-                  <div
-                    key={item.num}
-                    className="border-t border-border py-4 flex items-center justify-between gap-4"
-                  >
-                    <div className="flex items-center gap-4">
-                      <span className="font-mono text-xs text-muted tabular-nums" dir="ltr">
-                        {item.num}
-                      </span>
-                      <span className="text-sm sm:text-base font-medium text-main">
-                        {item.label}
-                      </span>
-                    </div>
-                    <Check className="w-4 h-4 text-[#15803D] shrink-0" />
-                  </div>
+              <ul className="space-y-3.5">
+                {commitments.map((label) => (
+                  <li key={label} className="text-sm sm:text-base font-medium text-main">
+                    {label}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </FadeIn>
 
             <FadeIn delay={0.14}>
@@ -82,7 +64,7 @@ export function FinalCta({ includeSpeedAudit = false }: { includeSpeedAudit?: bo
                 <WhatsAppLink
                   href={whatsAppUrl}
                   source="final_cta"
-                  className="btn-whatsapp !h-14 !px-6 !text-base w-full sm:w-auto"
+                  className="btn-whatsapp !h-13 !px-6 !text-base w-full sm:w-auto"
                 >
                   <WhatsAppIcon className="w-5 h-5 fill-current shrink-0 text-white" />
                   <span>{copy.button}</span>
@@ -90,17 +72,15 @@ export function FinalCta({ includeSpeedAudit = false }: { includeSpeedAudit?: bo
 
                 <Link
                   href={contactHref}
-                  className="btn-secondary !h-14 !px-6 !text-base w-full sm:w-auto group"
+                  className="btn-secondary !h-13 !px-6 !text-base w-full sm:w-auto"
                 >
                   <span>{copy.secondary}</span>
-                  <Arrow className="w-4 h-4 shrink-0" />
                 </Link>
               </div>
             </FadeIn>
           </div>
         </div>
 
-        {/* SpeedAuditCard merged inside FinalCta (no own background band) */}
         {includeSpeedAudit && (
           <FadeIn delay={0.18} className="w-full mt-14 sm:mt-16">
             <SpeedAuditCta />

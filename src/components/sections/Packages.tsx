@@ -22,9 +22,6 @@ export function Packages() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14 lg:mb-16">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-muted mb-3" dir="ltr">
-              {isAr ? "02 — الباقات والأسعار" : "02 — PRICING"}
-            </p>
             <RevealText
               as="h2"
               text={copy.title}

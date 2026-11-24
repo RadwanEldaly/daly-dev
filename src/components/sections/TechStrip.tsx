@@ -26,14 +26,10 @@ export function TechStrip() {
   const isAr = locale === "ar";
 
   return (
-    <section className="w-full py-10 sm:py-12 bg-bg text-main transition-colors">
+    <section className="w-full py-16 sm:py-20 bg-bg text-main transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        {/* Eyebrow Label */}
-        <p
-          className="text-center font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em] text-muted mb-6"
-          dir={isAr ? "rtl" : "ltr"}
-        >
-          {isAr ? "نُطوّر بتقنيات حديثة" : "BUILT WITH MODERN TECHNOLOGY"}
+        <p className="text-center text-xs sm:text-sm text-muted font-medium mb-8">
+          {isAr ? "نُطوّر بتقنيات حديثة" : "Built with modern technology"}
         </p>
 
         {/* Screen-Reader Accessible Single List */}
@@ -46,7 +42,6 @@ export function TechStrip() {
         {/* Pure CSS Infinite Marquee (LTR track so -50% seam never flips) */}
         <div className="tech-marquee-viewport py-2" aria-hidden="true">
           <div className="tech-marquee-track" dir="ltr">
-            {/* Group 1 (4x repeated > 1440px) */}
             <div className="flex items-center shrink-0">
               {REPEATED_GROUP.map((tech, i) => {
                 const Icon = tech.icon;
@@ -62,7 +57,6 @@ export function TechStrip() {
               })}
             </div>
 
-            {/* Group 2 (Identical duplicate for seamless -50% loop) */}
             <div className="tech-marquee-dup flex items-center shrink-0">
               {REPEATED_GROUP.map((tech, i) => {
                 const Icon = tech.icon;
@@ -80,29 +74,29 @@ export function TechStrip() {
           </div>
         </div>
 
-        {/* Bottom 2-Column Stats */}
-        <FadeIn className="mt-8 pt-6 border-t border-border">
-          <div className="grid grid-cols-2 divide-x rtl:divide-x-reverse divide-border max-w-xl mx-auto text-center">
+        {/* Bottom 2-Column Stats (no dividers) */}
+        <FadeIn className="mt-10 pt-4">
+          <div className="grid grid-cols-2 gap-6 max-w-xl mx-auto text-center">
             <div className="px-4">
               <span
-                className="font-mono text-sm sm:text-base font-bold text-main tracking-tight uppercase block"
+                className="text-lg sm:text-xl font-bold text-main block"
                 dir="ltr"
               >
-                <CountUp target={99} suffix="+ SCORE" />
+                <CountUp target={99} suffix="+ Score" />
               </span>
-              <span className="text-xs text-muted block mt-0.5">
+              <span className="text-xs sm:text-sm text-muted block mt-1">
                 {isAr ? "أداء فائق معتمد" : "Verified Performance"}
               </span>
             </div>
 
             <div className="px-4">
               <span
-                className="font-mono text-sm sm:text-base font-bold text-main tracking-tight uppercase block"
+                className="text-lg sm:text-xl font-bold text-main block"
                 dir="ltr"
               >
-                <CountUp target={100} suffix="% HAND-CODED" />
+                <CountUp target={100} suffix="% Hand-Coded" />
               </span>
-              <span className="text-xs text-muted block mt-0.5">
+              <span className="text-xs sm:text-sm text-muted block mt-1">
                 {isAr ? "كود مخصص 100%" : "Custom Engineering"}
               </span>
             </div>

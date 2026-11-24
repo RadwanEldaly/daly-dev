@@ -38,7 +38,7 @@ export function FloatingWhatsApp() {
       aria-label={content.floatingWhatsApp.ariaLabel}
       title={content.floatingWhatsApp.buttonText}
       style={{ bottom: "calc(1.25rem + env(safe-area-inset-bottom, 0px))" }}
-      className="fixed end-4 sm:end-6 z-40 w-12 h-12 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer group shadow-sm"
+      className="fixed end-4 sm:end-6 z-40 w-12 h-12 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer group"
     >
       <WhatsAppIcon className="w-6 h-6 fill-current text-white shrink-0 transition-transform duration-200 group-hover:scale-110" />
     </WhatsAppLink>

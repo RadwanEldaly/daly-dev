@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Gauge, ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { trackCustomEvent } from "@/components/analytics/Analytics";
@@ -11,7 +10,6 @@ export function SpeedAuditCta() {
   const { locale } = useLanguage();
   const isAr = locale === "ar";
   const [url, setUrl] = useState("");
-  const Arrow = isAr ? ArrowUpLeft : ArrowUpRight;
 
   const handleAudit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,10 +29,6 @@ export function SpeedAuditCta() {
     <div className="card-classic bg-surface p-6 sm:p-8 text-start">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2 max-w-xl">
-          <div className="flex items-center gap-1.5 text-xs font-medium text-secondary">
-            <Gauge className="w-3.5 h-3.5 text-muted" />
-            <span>{isAr ? "فحص سرعة مجاني" : "Free Speed Audit"}</span>
-          </div>
           <h3 className="text-lg sm:text-xl font-bold text-main">
             {isAr ? "شاكك إن موقعك بطيء وبيضيّع منك عملاء؟" : "Wondering if your slow site is losing you sales?"}
           </h3>
@@ -59,7 +53,6 @@ export function SpeedAuditCta() {
           <button type="submit" className="btn-whatsapp h-11 text-xs sm:text-sm whitespace-nowrap">
             <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
             <span>{isAr ? "افحص موقعك مجاناً" : "Audit My Site"}</span>
-            <Arrow className="w-3.5 h-3.5 shrink-0" />
           </button>
         </form>
       </div>

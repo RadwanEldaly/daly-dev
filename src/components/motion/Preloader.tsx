@@ -99,11 +99,10 @@ export function Preloader() {
         <span className="font-latin font-bold text-sm sm:text-base tracking-tight text-main">
           Daly Dev
         </span>
-        <span className="w-2 h-2 rounded-full bg-status-green animate-pulse" />
       </div>
 
       <div className="flex items-baseline justify-between w-full" dir="ltr">
-        <span className="text-xs sm:text-sm font-mono text-muted tracking-wider uppercase">
+        <span className="text-xs sm:text-sm text-muted">
           Loading
         </span>
         <span

@@ -50,23 +50,17 @@ export function ServicesView() {
   return (
     <div>
       {/* Light Band: 6 Expandable Runbook Service Rows */}
-      <section className="section-light py-12 sm:py-16 border-b border-border">
+      <section className="section-light py-12 sm:py-16">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted mb-6">
-            {isAr ? "01 — اختار خدمتك" : "01 — Pick a service"}
-          </p>
           <ServiceRows items={servicesPage.catalog} isAr={isAr} source="services" />
         </div>
       </section>
 
       {/* Dark Band: Custom Code vs Templates Comparison */}
-      <section className="section-dark py-16 sm:py-24 border-b border-border">
+      <section className="section-dark py-16 sm:py-24">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <FadeIn>
             <div className="max-w-2xl mb-10">
-              <p className="font-mono text-xs uppercase tracking-widest text-muted mb-2">
-                {isAr ? "02 — الفارق الهندسي" : "02 — ENGINEERING DIFFERENCE"}
-              </p>
               <h2 className="text-2xl sm:text-4xl font-bold text-main tracking-tight">
                 {isAr
                   ? "لماذا البرمجة بالكود وليست القوالب الجاهزة؟"
@@ -78,7 +72,7 @@ export function ServicesView() {
               <table className="w-full text-start text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b border-border bg-surface-2">
-                    <th className="py-4 px-4 sm:px-6 font-mono text-xs uppercase tracking-wider text-muted text-start w-1/3">
+                    <th className="py-4 px-4 sm:px-6 text-xs font-medium text-muted text-start w-1/3">
                       {isAr ? "معيار المقارنة" : "Comparison Aspect"}
                     </th>
                     <th className="py-4 px-4 sm:px-6 font-bold text-main text-start w-1/3">
@@ -89,9 +83,9 @@ export function ServicesView() {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border">
+                <tbody>
                   {comparisonRows.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-surface-2/60 transition-colors">
+                    <tr key={idx} className="border-t border-border hover:bg-surface-2/60 transition-colors">
                       <td className="py-4 px-4 sm:px-6 font-semibold text-main">
                         {row.aspect}
                       </td>

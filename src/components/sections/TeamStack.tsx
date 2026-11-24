@@ -104,11 +104,6 @@ export function TeamStack() {
          ========================================================= */}
         <FadeIn className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-8 sm:mb-10">
           <div>
-            <div className="mb-2">
-              <span className="text-xs sm:text-[13px] font-medium text-muted">
-                {isAr ? "فريق العمل" : "Leadership & Team"}
-              </span>
-            </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-main">
               {copy.title || (isAr ? "فريق العمل" : "The team")}
             </h2>
@@ -128,7 +123,7 @@ export function TeamStack() {
                 type="button"
                 onClick={() => paginate(-1)}
                 aria-label={isAr ? "العضو السابق" : "Previous member"}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-md border border-border bg-surface text-main hover:bg-text-main hover:text-bg flex items-center justify-center transition-all duration-200 cursor-pointer shadow-xs"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-[10px] border border-border bg-surface text-main hover:bg-text-main hover:text-bg flex items-center justify-center transition-colors duration-200 cursor-pointer"
               >
                 <PrevArrow className="w-4 h-4 shrink-0" />
               </button>
@@ -137,7 +132,7 @@ export function TeamStack() {
                 type="button"
                 onClick={() => paginate(1)}
                 aria-label={isAr ? "العضو التالي" : "Next member"}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-md border border-border bg-surface text-main hover:bg-text-main hover:text-bg flex items-center justify-center transition-all duration-200 cursor-pointer shadow-xs"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-[10px] border border-border bg-surface text-main hover:bg-text-main hover:text-bg flex items-center justify-center transition-colors duration-200 cursor-pointer"
               >
                 <NextArrow className="w-4 h-4 shrink-0" />
               </button>
@@ -149,10 +144,10 @@ export function TeamStack() {
             2. MAIN 12-COLUMN SPLIT SPOTLIGHT STAGE
            ========================================================= */}
         <CardReveal delay={0.08}>
-          <div className="border border-border bg-surface rounded-[18px] overflow-hidden shadow-xs grid grid-cols-1 lg:grid-cols-12 transition-colors">
+          <div className="border border-border bg-surface rounded-[14px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-colors">
             {/* PORTRAIT COLUMN (5 cols on desktop) */}
             <div
-              className="lg:col-span-5 relative border-b lg:border-b-0 lg:border-e border-border overflow-hidden group select-none min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] bg-neutral-900"
+              className="lg:col-span-5 relative overflow-hidden group select-none min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] bg-neutral-900"
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
@@ -185,23 +180,6 @@ export function TeamStack() {
                 </motion.div>
               </AnimatePresence>
 
-              {/* Bottom Scrim for Monospace Tag Legibility */}
-              <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/85 via-black/40 to-transparent pointer-events-none z-10" />
-
-              {/* Corner Tag: Role Badge (Top-Start) */}
-              {currentMember.badge && (
-                <div className="absolute top-4 start-4 sm:top-5 sm:start-5 z-20 font-mono text-[10px] text-white/90 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-sm border border-white/10 uppercase tracking-wider">
-                  {currentMember.badge}
-                </div>
-              )}
-
-              {/* Corner Tag: Location (Bottom-Start) */}
-              <div
-                className="absolute bottom-4 start-4 sm:bottom-5 sm:start-5 z-20 text-[11px] font-medium text-white/90 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10"
-                dir="ltr"
-              >
-                Cairo, EG
-              </div>
             </div>
 
             {/* DOSSIER / DETAILS COLUMN (7 cols on desktop) */}
@@ -234,28 +212,20 @@ export function TeamStack() {
                       </p>
                     )}
 
-                    {/* Middle: Structured Skill Chips/Tags (Monochrome 1px Monospace Pills) */}
-                    <div className="mt-6 pt-6 border-t border-border">
-                      <span className="text-xs font-medium text-muted block mb-3">
+                    {/* Specialties */}
+                    <div className="mt-7">
+                      <span className="text-xs font-medium text-muted block mb-2">
                         {isAr ? "المهارات والأنظمة" : "Specialties & Architecture"}
                       </span>
 
-                      <div className="flex flex-wrap gap-2">
-                        {currentMember.specialties.map((skill) => (
-                          <span
-                            key={skill}
-                            className="px-3 py-1.5 rounded-md border border-border bg-surface-2 text-xs font-mono font-medium text-main hover:border-border-strong transition-colors select-none"
-                            dir="ltr"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
+                      <p className="text-sm text-main leading-relaxed" dir="ltr">
+                        {currentMember.specialties.join(" / ")}
+                      </p>
                     </div>
                   </div>
 
                   {/* Bottom: Interactive Member Switcher Rail */}
-                  <div className="pt-6 mt-8 border-t border-border">
+                  <div className="pt-6 mt-8">
                     <span className="text-xs font-medium text-muted block mb-3">
                       {isAr ? "أعضاء الفريق" : "Team Members"}
                     </span>
@@ -269,21 +239,21 @@ export function TeamStack() {
                             type="button"
                             onClick={() => selectMember(idx)}
                             className={cn(
-                              "relative p-2.5 rounded-lg border text-start transition-all duration-200 flex items-center gap-3 cursor-pointer select-none",
+                              "relative p-2.5 rounded-[10px] border text-start transition-colors duration-200 flex items-center gap-3 cursor-pointer select-none",
                               isActive
-                                ? "border-border-strong bg-surface-2 shadow-xs text-main"
+                                ? "border-border-strong bg-surface-2 text-main"
                                 : "border-border bg-transparent hover:bg-surface-2/60 text-secondary"
                             )}
                           >
                             {isActive && (
                               <motion.div
                                 layoutId="team-switcher-bar"
-                                className="absolute inset-0 rounded-lg ring-1 ring-inset ring-border-strong pointer-events-none"
+                                className="absolute inset-0 rounded-[10px] ring-1 ring-inset ring-border-strong pointer-events-none"
                                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
                               />
                             )}
 
-                            {/* Tiny Monochrome Thumbnail */}
+                            {/* Thumbnail */}
                             <div className="relative w-9 h-9 rounded-md overflow-hidden bg-surface-2 shrink-0 border border-border">
                               <Image
                                 src={m.image || "/founder.webp"}
@@ -299,7 +269,7 @@ export function TeamStack() {
                               <span className="text-xs sm:text-sm font-semibold truncate text-main block">
                                 {m.name}
                               </span>
-                              <p className="text-[11px] text-secondary truncate font-mono" dir="ltr">
+                              <p className="text-[11px] text-secondary truncate" dir="ltr">
                                 {m.role}
                               </p>
                             </div>

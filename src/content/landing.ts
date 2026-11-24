@@ -51,7 +51,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       items: [
         { id: "ecommerce", title: "متاجر إلكترونية", line: "سلة ومخزون ولوحة طلبات." },
         { id: "corporate", title: "مواقع شركات", line: "حضور احترافي وSEO." },
-        { id: "landing-pages", title: "صفحات هبوط", line: "تحويل أعلى لإعلاناتك." },
+        { id: "landing-pages", title: "صفحات هبوط", line: "مصممة لتحويل زوار الإعلانات لطلبات." },
         { id: "shopify", title: "Shopify", line: "تخصيص وتطوير الثيمات." },
       ],
     },
@@ -63,9 +63,9 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       note: "الدومين مجاني للسنة الأولى.",
       popular: "الأكثر طلباً",
       items: [
-        { id: "landing-page", name: "صفحة هبوط", line: "لمنتج أو حملة", features: ["صفحة سريعة وعالية التحويل", "دومين .online مجاني", "واتساب مباشر"] },
+        { id: "landing-page", name: "صفحة هبوط", line: "لمنتج أو حملة", features: ["صفحة سريعة جاهزة لاستقبال طلبات الإعلانات", "دومين .online مجاني", "واتساب مباشر"] },
         { id: "business-pro", name: "موقع شركة", line: "للشركات والعيادات", features: ["عدة صفحات", "SEO أساسي", "لوحة تحكم سهلة"] },
-        { id: "ecommerce", name: "متجر", line: "بيع وإدارة أوردرات", features: ["سلة ذكية", "الدفع عند الاستلام و InstaPay", "إدارة المخزون"] },
+        { id: "ecommerce", name: "متجر", line: "بيع وإدارة أوردرات", features: ["سلة شراء سريعة", "الدفع عند الاستلام و InstaPay", "إدارة المخزون"] },
       ],
     },
     faq: {
@@ -97,7 +97,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       items: [
         { id: "ecommerce", title: "Online stores", line: "Cart, stock, order panel." },
         { id: "corporate", title: "Company sites", line: "Pro presence and SEO." },
-        { id: "landing-pages", title: "Landing pages", line: "Higher ad conversion." },
+        { id: "landing-pages", title: "Landing pages", line: "Built to turn ad clicks into orders." },
         { id: "shopify", title: "Shopify", line: "Theme customization." },
       ],
     },
@@ -109,9 +109,9 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       note: "Domain is free for year one.",
       popular: "Most popular",
       items: [
-        { id: "landing-page", name: "Landing page", line: "One product or campaign", features: ["Fast, high-converting page", "Free .online domain", "Direct WhatsApp"] },
+        { id: "landing-page", name: "Landing page", line: "One product or campaign", features: ["Fast page ready for ad traffic and orders", "Free .online domain", "Direct WhatsApp"] },
         { id: "business-pro", name: "Company site", line: "Companies and clinics", features: ["Multi-page site", "Basic SEO", "Easy dashboard"] },
-        { id: "ecommerce", name: "Store", line: "Sell and manage orders", features: ["Smart cart", "COD and InstaPay", "Stock management"] },
+        { id: "ecommerce", name: "Store", line: "Sell and manage orders", features: ["Fast shopping cart", "COD and InstaPay", "Stock management"] },
       ],
     },
     faq: {

@@ -42,7 +42,7 @@ export function LanguageSwitcher({ className, variant = "default" }: LanguageSwi
         aria-label={ariaLabel}
         title={ariaLabel}
         className={cn(
-          "h-7 px-2.5 text-[11px] font-semibold font-latin rounded-full bg-white/10 hover:bg-white/20 text-white border-0 inline-flex items-center justify-center transition-colors select-none cursor-pointer shrink-0",
+          "h-7 px-2.5 text-[11px] font-semibold font-latin rounded-[10px] bg-white/10 hover:bg-white/20 text-white inline-flex items-center justify-center transition-colors select-none cursor-pointer shrink-0",
           className
         )}
       >

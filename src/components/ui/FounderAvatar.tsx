@@ -12,7 +12,7 @@ export function FounderAvatar({ imagePath, name }: FounderAvatarProps) {
   const [hasError, setHasError] = useState(false);
 
   return (
-    <div className="relative w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 lg:w-44 lg:h-44 shrink-0 rounded-xl overflow-hidden border border-subtle bg-surface shadow-sm">
+    <div className="relative w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 lg:w-44 lg:h-44 shrink-0 rounded-xl overflow-hidden border border-subtle bg-surface">
       {!hasError ? (
         <Image
           src={imagePath}

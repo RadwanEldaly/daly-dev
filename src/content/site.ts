@@ -494,7 +494,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       badgeDomainNote: "دومين .online مجاناً للسنة الأولى",
       heading: "نحوّل مشروعك إلى متجر إلكتروني أو موقع سريع يجذب عملاء أكتر",
       subheading:
-        "تصميم وبرمجة مخصصة بأحدث التقنيات، متوافقة مع الموبايل، مع ربط الدفع عند الاستلام (COD) و InstaPay — بالإضافة إلى دومين .online مجاناً لأول سنة باسم براندك.",
+        "تصميم وبرمجة مخصصة بأحدث التقنيات، متوافقة مع الموبايل، مع ربط الدفع عند الاستلام (COD) و InstaPay، بالإضافة إلى دومين .online مجاناً لأول سنة باسم براندك.",
       primaryCtaText: "تواصل معنا عبر واتساب",
       primaryCtaMessage:
         "السلام عليكم، محتاج أستفسر عن تصميم وبرمجة موقع لمشروعي مع Daly Dev.",
@@ -503,7 +503,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       mockupUrl: "yourbrand.online",
       previewHeader: {
         title: "نماذج من الأعمال السابقة",
-        subtitle: "Next.js · Shopify · InstaPay & COD",
+        subtitle: "Next.js, Shopify, InstaPay & COD",
       },
       previewCards: {
         dentista: { name: "Dentista", label: "متجر مستلزمات أسنان" },
@@ -529,7 +529,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       items: [
         {
           id: "speed",
-          title: "سرعة تحميل فائقة على باقات الموبايل",
+          title: "يفتح بسرعة على باقات الموبايل",
           description:
             "مواقع مبنية بـ Next.js و React، تفتح في أقل من ثانية حتى مع ضعف الإنترنت لضمان عدم خسارة أي عميل محتمل.",
         },
@@ -583,7 +583,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           description:
             "صفحات سريعة مصممة لحملات فيسبوك وجوجل لرفع معدل التحويل واستقبال الطلبات فوراً.",
           deliverables: [
-            "سرعة فتح فائقة لأقل تكلفة نقرة",
+            "يفتح بسرعة على الموبايل لتقليل تكلفة النقرة",
             "تصميم لزيادة التحويل المباشر",
             "ربط فوري بواتساب وميتا بيكسل",
             "متوافق تماماً مع الهواتف الذكية",
@@ -605,7 +605,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
     },
     projects: {
       badge: "سابقة الأعمال",
-      title: "مشاريع تم بناؤها بأعلى معايير السرعة والإتقان",
+      title: "مشاريع شغالة في السوق ومصممة للسرعة",
       subtitle: "نماذج حقيقية لمتاجر وتطبيقات ويب قمنا بتنفيذها وتطويرها في السوق",
       featuredLabel: "مشروع مميز",
       visitWebsiteLabel: "زيارة الموقع",
@@ -714,7 +714,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
         {
           number: "01",
           name: "رضوان الدالي",
-          role: "Founder · Web Developer",
+          role: "Founder & Web Developer",
           image: "/founder.webp",
           initials: "RE",
           badge: "مؤسس الاستوديو",
@@ -911,7 +911,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       contactTitle: "تواصل مباشر",
       chatText: "محادثة واتساب سريعة",
       location: "القاهرة، مصر",
-      bottomTagline: "Daly Dev · تصميم وبرمجة المواقع والمتاجر الإلكترونية",
+      bottomTagline: "Daly Dev | تصميم وبرمجة المواقع والمتاجر الإلكترونية",
       copyright: "© 2026 Daly Dev. جميع الحقوق محفوظة.",
     },
     floatingWhatsApp: {
@@ -955,7 +955,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
         {
           id: "corporate",
           title: "مواقع شركات",
-          line: "حضور رقمي احترافي وتهيئة SEO وسرعة تحميل فائقة.",
+          line: "موقع واضح لشركتك يظهر في نتائج بحث جوجل ويفتح بسرعة.",
           chips: ["Next.js", "SEO", "React"],
           timeline: "5–8 أيام",
         },
@@ -993,7 +993,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           id: "ecommerce",
           number: "01",
           title: "المتاجر الإلكترونية المخصصة (Next.js & React)",
-          tagline: "بنية برمجية فائقة السرعة تفتح في أقل من ثانية وتتحمل آلاف الزوار متزامنين",
+          tagline: "موقع يفتح في أقل من ثانية ويتحمل ضغط الزيارات وقت الحملات الإعلانية",
           description:
             "نطوّر متاجرك الإلكترونية باستخدام Next.js و Tailwind CSS، مع سلة مشتريات منزلقة ذكية لا تتطلب إعادة تحميل الصفحة، وربط كامل مع InstaPay والدفع عند الاستلام.",
           features: [
@@ -1117,7 +1117,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
     },
     portfolioPage: {
       badge: "معرض الأعمال ودراسات الحالة",
-      title: "مشاريع حقيقية تعمل في السوق بأعلى معايير الجودة",
+      title: "مشاريع حقيقية تعمل في السوق المصري والخليجي",
       subtitle:
         "نماذج من المتاجر وتطبيقات الويب التي بنيناها وطورناها لعملائنا في مصر والمنطقة العربية، مصممة لتحقيق نتائج فعلية.",
       filterAll: "جميع المشاريع",
@@ -1378,7 +1378,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
         {
           name: "Shopify Liquid",
           category: "E-Commerce",
-          description: "تطوير سيكشنز مخصصة وتعديل ثيمات شوبيفاي بأعلى معايير الأداء.",
+          description: "تطوير أقسام مخصصة وتعديل ثيمات شوبيفاي لمتاجر الملابس والمبيعات.",
         },
         {
           name: "TypeScript",
@@ -1438,7 +1438,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           name: "باقة البداية (Landing Page)",
           tagline: "مثالية للمنتج الفردي، إطلاق العروض الخاصة، أو الحملات الإعلانية المباشرة",
           features: [
-            "صفحة هبوط مخصصة فائقة السرعة ومتوافقة 100% مع الموبايل",
+            "صفحة هبوط مخصصة تفتح بسرعة على الموبايل",
             "دومين .online مجاني للسنة الأولى باسم براندك",
             "زر واتساب ذكي لاستقبال الطلبات والاستفسارات بلمسة واحدة",
             "تهيئة Meta Pixel و Google Tag Manager لتتبع الإعلانات",
@@ -1738,7 +1738,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       badgeDomainNote: "Free .online domain for year one",
       heading: "We turn your business into a fast e-commerce store or website that attracts more clients",
       subheading:
-        "Custom design and engineering with modern technologies, mobile-first, integrated with Cash on Delivery (COD) and InstaPay — plus a free .online domain for the first year.",
+        "Custom design and engineering with modern technologies, mobile-first, integrated with Cash on Delivery (COD) and InstaPay, plus a free .online domain for the first year.",
       primaryCtaText: "Chat on WhatsApp",
       primaryCtaMessage:
         "Hello, I'd like to inquire about website design and development with Daly Dev.",
@@ -1747,7 +1747,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       mockupUrl: "yourbrand.online",
       previewHeader: {
         title: "Selected Recent Projects",
-        subtitle: "Next.js · Shopify · InstaPay & COD",
+        subtitle: "Next.js, Shopify, InstaPay & COD",
       },
       previewCards: {
         dentista: { name: "Dentista", label: "Dental Clinic Store" },
@@ -1825,7 +1825,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           id: "landing-pages",
           title: "High-Converting Ad Pages",
           description:
-            "Blazing-fast landing pages crafted for Facebook and Google Ads to elevate conversion rates.",
+            "Fast landing pages built for Facebook and Google Ads to turn clicks into orders.",
           deliverables: [
             "Sub-second Ad Landing Speed",
             "Conversion-Focused UX",
@@ -1842,7 +1842,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
             "Custom Liquid Sections",
             "Slide-out Cart Drawer",
             "Mobile Performance Tweaks",
-            "Bespoke Theme Layouts",
+            "Custom Theme Layouts",
           ],
         },
       ],
@@ -1958,7 +1958,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
         {
           number: "01",
           name: "Radwan Eldaly",
-          role: "Founder · Web Developer",
+          role: "Founder & Web Developer",
           image: "/founder.webp",
           initials: "RE",
           badge: "Studio Founder",
@@ -2155,7 +2155,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       contactTitle: "Direct Contact",
       chatText: "Quick WhatsApp Chat",
       location: "Cairo, Egypt",
-      bottomTagline: "Daly Dev · High-Performance Web & E-Commerce Engineering",
+      bottomTagline: "Daly Dev | High-Performance Web & E-Commerce Engineering",
       copyright: "© 2026 Daly Dev. All rights reserved.",
     },
     floatingWhatsApp: {
@@ -2167,7 +2167,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       title: "Daly Dev | Web & E-Commerce Development Studio in Egypt",
       tagline: "Professional Web & E-Commerce Engineering",
       description:
-        "Custom design and engineering with modern technologies (Next.js & Shopify), 100% mobile-first, integrated with Cash on Delivery (COD) and InstaPay — plus a free .online domain for the first year.",
+        "Custom design and engineering with modern technologies (Next.js & Shopify), 100% mobile-first, integrated with Cash on Delivery (COD) and InstaPay, plus a free .online domain for the first year.",
       keywords: [
         "web design egypt",
         "ecommerce development egypt",
@@ -2183,7 +2183,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       badge: "Engineering Services",
       title: "Advanced Software Solutions Engineered to Scale Your Business",
       subtitle:
-        "We reject bloated, sluggish WordPress templates. We engineer bespoke, secure, ultra-fast web applications that increase conversions and provide your customers with frictionless journeys.",
+        "We skip heavy WordPress templates and write clean, fast web applications that load quickly on mobile data and make ordering straightforward.",
       intro:
         "At Daly Dev, we prioritize authentic business metrics: high-speed loading, authoritative brand design, and intuitive checkout experiences aligned with Egyptian consumer behavior.",
       catalog: [
@@ -2251,7 +2251,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
             "Complete technical support and handover training",
           ],
           techStack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS"],
-          idealFor: "Growing retail brands and local merchants requiring an elevated sales funnel",
+          idealFor: "Growing retail brands and local merchants who want more online orders",
           timeline: "5 to 7 business days",
         },
         {
@@ -2262,7 +2262,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           description:
             "If your store is on Shopify, we help you overcome template constraints by authoring bespoke Liquid sections, instant cart drawers, and fine-tuning mobile conversion paths.",
           features: [
-            "Bespoke Liquid section authoring tailored to your exact branding",
+            "Custom Liquid sections built for your store's branding",
             "High-converting slide-out Cart Drawer with free shipping indicators",
             "Viewport and layout bug fixes across all mobile screen dimensions",
             "Advertising pixel and tracking script integration without performance penalty",
@@ -2284,7 +2284,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           description:
             "A corporate website is your primary business asset. We design elegant, fast websites for companies, clinics, and consultancies with Google SEO optimization and rapid booking forms.",
           features: [
-            "Bespoke visual identity reflecting institutional credibility",
+            "Custom visual layout built around your company's services",
             "On-page and technical SEO architecture to rank in local Google searches",
             "Direct inquiry and consultation scheduling routing to WhatsApp & email",
             "Full bilingual Arabic & English support with balanced typography",
@@ -2332,7 +2332,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
         },
         {
           aspect: "Regional UX & Checkout Habits",
-          dalyDev: "Tailored for Egyptian buyers (seamless InstaPay, COD, Smart Drawer)",
+          dalyDev: "Built for Egyptian buyers (InstaPay, Cash on Delivery, fast cart drawer)",
           traditional: "Generic translated templates creating buyer confusion and cart abandonment",
         },
         {
@@ -2635,7 +2635,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       ],
       ctaHeadline: "Let's discuss your upcoming venture",
       ctaDescription:
-        "Message us directly on WhatsApp to explore how we can elevate your digital presence with speed and precision.",
+        "Message us directly on WhatsApp to discuss your website, store, or ad campaign.",
     },
     pricingPage: {
       badge: "Transparent Pricing",
@@ -2680,7 +2680,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           name: "Starter Landing Page",
           tagline: "Engineered for single-product launches, direct campaigns, and targeted advertising",
           features: [
-            "Bespoke single-page experience loading in under 1 second",
+            "Custom single-page site loading in under 1 second",
             "Free .online domain for year one under your brand",
             "Smart WhatsApp routing button for instant inquiry and order capture",
             "Meta Pixel and Google Tag Manager conversion setup",
@@ -2818,7 +2818,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
     systemsPage: {
       badge: "Enterprise Systems & Dashboards",
       title: "Engineered Internal Systems & Real-Time Operational Dashboards",
-      subtitle: "We build bespoke ERP engines, high-speed operational dashboards, inventory management systems, and marketing analytics platforms designed specifically around your real business workflow.",
+      subtitle: "We build custom ERP tools, sales and inventory dashboards, and internal systems around your actual daily workflow.",
       intro: "Growing businesses cannot scale on messy Excel spreadsheets or rigid legacy software. At Daly Dev, we build custom web-based operating platforms with granular role permissions, instant WhatsApp automation, and real-time synchronization between branches and warehouses.",
       tabLabel: "Select a system to inspect its dashboard interface and technical specifications:",
       items: [

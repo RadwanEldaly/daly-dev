@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Phone, Clock, MapPin, Send, CheckCircle2 } from "lucide-react";
+import { Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { WhatsAppIcon } from "@/components/ui/Icons";
@@ -242,7 +242,7 @@ export function ContactView() {
                         className="w-full h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand font-mono"
                       />
                       {fieldErrors.whatsapp && (
-                        <p id="whatsapp-error" role="alert" className="text-xs text-red-500 mt-1 font-medium font-mono">
+                        <p id="whatsapp-error" role="alert" className="text-xs text-red-500 mt-1 font-medium">
                           {fieldErrors.whatsapp}
                         </p>
                       )}
@@ -328,7 +328,7 @@ export function ContactView() {
         <div className="lg:col-span-5 space-y-6">
           <FadeIn delay={0.1}>
             <div className="card-classic bg-surface p-6 sm:p-8 space-y-6">
-              <h3 className="text-lg font-bold text-main pb-4 border-b border-border">
+              <h3 className="text-lg font-bold text-main pb-1">
                 {isAr ? "قنوات التواصل المباشر" : "Direct Channels"}
               </h3>
 
@@ -365,14 +365,11 @@ export function ContactView() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <Clock className="w-4 h-4 text-brand shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-xs text-muted block">{isAr ? "ساعات العمل" : "Working Hours"}</span>
-                    <span className="text-sm text-secondary">
-                      {isAr ? "السبت - الخميس: 9:00 ص - 7:00 م" : "Sat - Thu: 9:00 AM - 7:00 PM"}
-                    </span>
-                  </div>
+                <div>
+                  <span className="text-xs text-muted block">{isAr ? "ساعات العمل" : "Working Hours"}</span>
+                  <span className="text-sm text-secondary">
+                    {isAr ? "السبت - الخميس: 9:00 ص - 7:00 م" : "Sat - Thu: 9:00 AM - 7:00 PM"}
+                  </span>
                 </div>
 
                 <div className="flex items-start gap-3">

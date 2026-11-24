@@ -44,7 +44,7 @@ function PageLayoutInner({
       <Navbar />
 
       {/* Page Header (Dark) */}
-      <div className="section-dark border-b border-border py-14 sm:py-16 md:py-20 transition-colors">
+      <div className="section-dark py-14 sm:py-16 md:py-20 transition-colors">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           {badge && (
             <FadeIn delay={0} immediate>
@@ -76,7 +76,7 @@ function PageLayoutInner({
       {/* Main Page Content */}
       <main
         className={cn(
-          "flex-1 w-full border-b border-border",
+          "flex-1 w-full",
           contentTheme === "dark" ? "section-dark" : "section-light",
           !fullBleed && "py-12 sm:py-16"
         )}
@@ -92,7 +92,7 @@ function PageLayoutInner({
 
       {/* Final CTA Section (Dark) */}
       {showFinalCta && (
-        <div className="section-dark border-b border-border">
+        <div className="section-dark">
           <FinalCta />
         </div>
       )}

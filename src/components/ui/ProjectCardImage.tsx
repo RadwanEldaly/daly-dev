@@ -51,7 +51,7 @@ export function ProjectCardImage({
       ) : (
         /* Clean minimal placeholder */
         <div className="flex-1 w-full flex flex-col items-center justify-center bg-surface">
-          <span className="text-3xl font-bold font-latin tracking-wider text-brand">
+          <span className="text-3xl font-bold font-latin text-brand">
             {initials}
           </span>
           <span className="text-xs text-muted mt-1">

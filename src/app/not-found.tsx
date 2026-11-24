@@ -7,8 +7,8 @@ export default function RootNotFound() {
     <html lang="ar" dir="rtl" className="locale-ar">
       <body className={`${readexPro.variable} bg-bg text-main antialiased min-h-screen flex items-center justify-center p-6 text-center`}>
         <div className="max-w-md mx-auto space-y-6">
-          <span className="font-mono text-7xl font-bold tracking-tighter text-muted/40 block">404</span>
-          <h1 className="text-2xl font-bold">الصفحة غير موجودة · Page Not Found</h1>
+          <span className="text-7xl font-bold tracking-tighter text-muted/40 block">404</span>
+          <h1 className="text-2xl font-bold">الصفحة غير موجودة / Page Not Found</h1>
           <p className="text-secondary text-sm leading-relaxed">
             عذراً، الرابط المطلوب غير موجود أو تم نقله.
             <br />

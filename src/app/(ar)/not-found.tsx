@@ -10,7 +10,7 @@ export default function NotFoundAr() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center py-20 px-4 bg-bg text-main text-center">
       <div className="max-w-md mx-auto space-y-6">
-        <span className="font-mono text-7xl sm:text-8xl font-bold tracking-tighter text-muted/40 block tabular-nums">
+        <span className="text-7xl sm:text-8xl font-bold tracking-tighter text-muted/40 block tabular-nums">
           404
         </span>
 

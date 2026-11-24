@@ -16,7 +16,7 @@ export function PricingView() {
       {/* Guarantee Strip */}
       {pricingPage.guarantees && (
         <FadeIn className="mb-10 sm:mb-14">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 p-4 sm:p-5 rounded-xl bg-surface border border-border shadow-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 p-4 sm:p-5 rounded-xl bg-surface border border-border">
             {pricingPage.guarantees.map((item, idx) => (
               <div
                 key={idx}

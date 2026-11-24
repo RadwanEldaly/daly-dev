@@ -36,9 +36,6 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
         {/* Head */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14 lg:mb-16">
           <div>
-            <p className="text-xs text-muted font-medium uppercase tracking-wider mb-2">
-              {isAr ? "معرض الأعمال" : "Featured Work"}
-            </p>
             <RevealText
               as="h2"
               text={copy.title}
@@ -70,20 +67,14 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
               <div
                 key={p.slug}
                 style={{ "--stack-idx": idx } as React.CSSProperties}
-                className="stack-card card-classic p-5 sm:p-8 bg-surface rounded-[24px] shadow-sm flex flex-col justify-between"
+                className="stack-card card-classic p-5 sm:p-8 bg-surface rounded-[16px] flex flex-col justify-between"
               >
-                {/* Large Browser Window Frame */}
-                <div className="rounded-[16px] border border-border bg-surface-2 overflow-hidden mb-6">
+                {/* Browser Window Frame */}
+                <div className="rounded-[12px] border border-border bg-surface-2 overflow-hidden mb-6">
                   <div className="h-9 px-4 bg-surface-2 border-b border-border flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-1.5" aria-hidden="true">
-                      <span className="w-2 h-2 rounded-full bg-border-strong" />
-                      <span className="w-2 h-2 rounded-full bg-border-strong" />
-                      <span className="w-2 h-2 rounded-full bg-border-strong" />
-                    </div>
                     <span className="font-mono text-[11px] text-muted truncate" dir="ltr">
                       https://{m.domain}
                     </span>
-                    <span className="w-2 h-2" />
                   </div>
 
                   <div className="relative aspect-[16/9] w-full bg-surface">
@@ -97,15 +88,14 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
                   </div>
                 </div>
 
-                {/* Footer Meta: Name, Category · Domain, Arrow link (NO boxes!) */}
+                {/* Footer Meta: Name, Category, Domain, Arrow link */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
                   <div>
                     <h3 className="font-semibold text-lg sm:text-2xl text-main font-latin">
                       {p.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-muted font-medium mt-1">
+                    <p className="text-xs sm:text-sm text-muted font-medium mt-1 flex items-center gap-3">
                       <span>{isAr ? m.categoryAr : m.categoryEn}</span>
-                      <span className="mx-2">·</span>
                       <span className="font-mono" dir="ltr">{m.domain}</span>
                     </p>
                   </div>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ExternalLink, Lock } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { WhatsAppIcon } from "@/components/ui/Icons";
@@ -43,7 +43,7 @@ export function PortfolioView() {
               className={cn(
                 "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all select-none cursor-pointer",
                 isSelected
-                  ? "bg-neutral-950 text-white shadow-xs font-bold"
+                  ? "bg-neutral-950 text-white font-bold"
                   : "bg-surface border border-border text-secondary hover:text-main hover:border-border-strong"
               )}
             >
@@ -73,27 +73,15 @@ export function PortfolioView() {
                   <div className="lg:col-span-7 bg-surface-2 p-4 sm:p-6 lg:p-8 flex flex-col justify-center border-b lg:border-b-0 lg:border-e border-border">
                     {/* Browser Chrome Header */}
                     <div className="flex items-center justify-between pb-3 mb-3 border-b border-border text-xs">
-                      {/* Traffic light dots */}
-                      <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-                        <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                      </div>
+                      <span className="truncate max-w-[240px] sm:max-w-[300px] text-[11px] sm:text-xs text-secondary font-mono" dir="ltr">
+                        https://{project.domain}
+                      </span>
 
-                      {/* SSL URL Bar */}
-                      <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-surface border border-border text-[11px] sm:text-xs text-secondary font-mono">
-                        <Lock className="w-3 h-3 text-whatsapp shrink-0" />
-                        <span className="truncate max-w-[200px] sm:max-w-[260px]">
-                          https://{project.domain}
-                        </span>
-                      </div>
-
-                      {/* Category Label */}
-                      <span className="text-[11px] text-muted font-mono">{project.category}</span>
+                      <span className="text-[11px] text-muted">{project.category}</span>
                     </div>
 
                     {/* Viewport Screenshot */}
-                    <div className="relative aspect-[16/10] w-full rounded-lg overflow-hidden bg-surface border border-border shadow-xs">
+                    <div className="relative aspect-[16/10] w-full rounded-lg overflow-hidden bg-surface border border-border">
                       <Image
                         src={project.image}
                         alt={project.title}
@@ -166,12 +154,12 @@ export function PortfolioView() {
 
                       {/* Tech Stack */}
                       <p className="text-xs text-muted font-latin pt-2">
-                        {project.tags.join(" · ")}
+                        {project.tags.join(" / ")}
                       </p>
                     </div>
 
                     {/* WhatsApp CTA Action */}
-                    <div className="pt-6 mt-6 border-t border-border">
+                    <div className="pt-6 mt-6">
                       <WhatsAppLink
                         href={projectWhatsAppUrl}
                         source="portfolio_card"

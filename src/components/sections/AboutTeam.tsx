@@ -69,14 +69,11 @@ export function AboutTeam() {
   );
 
   return (
-    <section id="about" className="py-16 md:py-24 bg-bg border-b border-border transition-colors">
+    <section id="about" className="py-16 md:py-24 bg-bg transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         {/* Head */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
           <div>
-            <p className="text-xs font-medium text-secondary mb-2">
-              {founder.badge}
-            </p>
             <RevealText
               as="h2"
               text={isAr ? "عن الاستوديو وفريق العمل" : "About Daly Dev & Team"}
@@ -116,7 +113,7 @@ export function AboutTeam() {
                   {founder.bio}
                 </p>
 
-                <div className="pt-4 border-t border-border flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3">
+                <div className="pt-4 flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3">
                   {founder.links.map((link) => {
                     const branding = getLinkBranding(link.iconName);
                     const Icon = branding.Icon;
@@ -182,7 +179,7 @@ export function AboutTeam() {
                       {m.role}
                     </p>
                     <p className="text-xs text-muted font-latin mt-2 truncate">
-                      {m.specialties.slice(0, 3).join(" · ")}
+                      {m.specialties.slice(0, 3).join(" / ")}
                     </p>
                   </div>
                 </div>

@@ -46,11 +46,11 @@ export function Faq() {
           </p>
         </div>
 
-        <div className="card-classic overflow-hidden divide-y divide-border bg-surface">
+        <div className="card-classic overflow-hidden bg-surface">
           {copy.items.map((item, i) => {
             const isOpen = open === i;
             return (
-              <div key={i} className="px-5 sm:px-6">
+              <div key={i} className={cn("px-5 sm:px-6", i > 0 && "border-t border-border")}>
                 <button
                   type="button"
                   id={`faq-q-${i}`}

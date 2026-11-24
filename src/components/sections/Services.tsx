@@ -15,20 +15,14 @@ export function Services() {
   const servicesHref = isAr ? "/services" : "/en/services";
 
   return (
-    <section id="services" className="py-20 lg:py-28 bg-bg text-main transition-colors">
+    <section id="services" className="py-16 sm:py-24 lg:py-32 bg-bg text-main transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        {/* Runbook-style Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 lg:mb-16">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-muted mb-3">
-              {isAr ? "01 — اختار خدمتك" : "01 — Pick a service"}
-            </p>
-            <RevealText
-              as="h2"
-              text={copy.title}
-              className="text-[clamp(2rem,4.5vw,3.5rem)] font-bold text-main leading-[1.1] tracking-tight"
-            />
-          </div>
+          <RevealText
+            as="h2"
+            text={copy.title}
+            className="text-[clamp(2rem,4.5vw,3.5rem)] font-bold text-main leading-[1.2]"
+          />
 
           <Link href={servicesHref} className="btn-secondary shrink-0 self-start sm:self-auto">
             <span>{copy.more}</span>
@@ -36,7 +30,6 @@ export function Services() {
           </Link>
         </div>
 
-        {/* 6 Expandable Hairline Service Rows */}
         <ServiceRows items={content.servicesPage.catalog} isAr={isAr} source="services" />
       </div>
     </section>

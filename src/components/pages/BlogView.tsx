@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Clock, ArrowUpLeft, ArrowUpRight, BookOpen } from "lucide-react";
+import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { blogPosts, BlogPost } from "@/content/blog";
@@ -20,10 +20,6 @@ export function BlogView() {
     <div className="py-6 bg-bg text-main">
       <div className="max-w-4xl mx-auto">
         <div className="mb-10 sm:mb-14 text-start">
-          <p className="text-xs font-medium text-secondary mb-3 flex items-center gap-1.5">
-            <BookOpen className="w-3.5 h-3.5 text-muted" />
-            <span>{isAr ? "كتابات تقنية وهندسية" : "Engineering & Insights"}</span>
-          </p>
           <h2 className="text-3xl sm:text-4xl font-bold text-main tracking-tight mb-3">
             {isAr ? "مدونة Daly Dev" : "Daly Dev Blog"}
           </h2>
@@ -39,13 +35,9 @@ export function BlogView() {
             {publicPosts.map((post: BlogPost) => (
               <FadeIn key={post.slug}>
                 <article className="p-6 sm:p-8 card-classic bg-surface">
-                  <div className="flex items-center gap-3 text-xs text-muted font-mono mb-2">
+                  <div className="flex items-center gap-3 text-xs text-muted mb-2">
                     <span>{post.date}</span>
-                    <span>·</span>
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3 h-3" />
-                      <span>{post.readingTime}</span>
-                    </span>
+                    <span>{post.readingTime}</span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-main mb-2">
                     {post.title}
@@ -68,7 +60,7 @@ export function BlogView() {
           <FadeIn>
             <div className="p-8 sm:p-12 card-classic bg-surface text-start space-y-6">
               <div className="space-y-2">
-                <span className="text-xs font-mono font-bold text-brand uppercase tracking-wider">
+                <span className="text-xs font-medium text-brand">
                   {isAr ? "قريباً في المدونة" : "Coming Soon"}
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold text-main">
@@ -87,9 +79,9 @@ export function BlogView() {
                     key={d.slug}
                     className="p-4 rounded-lg bg-surface-2 border border-border space-y-2"
                   >
-                    <div className="flex items-center justify-between text-[11px] font-mono text-muted">
+                    <div className="flex items-center justify-between text-[11px] text-muted">
                       <span>{d.readingTime}</span>
-                      <span className="text-[11px] font-mono text-muted">
+                      <span className="text-[11px] text-muted">
                         draft
                       </span>
                     </div>

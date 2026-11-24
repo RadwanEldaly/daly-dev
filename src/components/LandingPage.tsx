@@ -44,47 +44,47 @@ export function LandingPage({ locale }: LandingPageProps) {
             <Hero />
 
             {/* 2. TechStrip = light */}
-            <div className="section-light border-y border-border">
+            <div className="section-light">
               <TechStrip />
             </div>
 
             {/* 3. WorkShowcase = dark */}
-            <div className="section-dark border-b border-border">
+            <div className="section-dark">
               <WorkShowcase />
             </div>
 
             {/* 4. Services = light */}
-            <div className="section-light border-b border-border">
+            <div className="section-light">
               <Services />
             </div>
 
             {/* 5. Process = dark */}
-            <div className="section-dark border-b border-border">
+            <div className="section-dark">
               <Process />
             </div>
 
             {/* 6. Portfolio = light */}
-            <div className="section-light border-b border-border">
+            <div className="section-light">
               <Portfolio featuredOnly />
             </div>
 
             {/* 7. Packages = dark */}
-            <div className="section-dark border-b border-border">
+            <div className="section-dark">
               <Packages />
             </div>
 
             {/* 8. AboutTeam = light */}
-            <div className="section-light border-b border-border">
+            <div className="section-light">
               <AboutTeam />
             </div>
 
             {/* 9. Faq = dark */}
-            <div className="section-dark border-b border-border">
+            <div className="section-dark">
               <Faq />
             </div>
 
             {/* 10. FinalCta (+ SpeedAuditCta merged inside) = light */}
-            <div className="section-light border-b border-border">
+            <div className="section-light">
               <FinalCta includeSpeedAudit />
             </div>
           </main>

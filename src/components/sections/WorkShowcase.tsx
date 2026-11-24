@@ -72,11 +72,7 @@ export function WorkShowcase() {
       className="w-full py-16 sm:py-24 bg-bg text-main transition-colors"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        {/* Understated Section Header */}
         <FadeIn className="text-center max-w-[680px] mx-auto mb-10 sm:mb-12">
-          <span className="text-xs sm:text-[13px] font-medium text-muted block mb-2">
-            {isAr ? "مشاريع مختارة" : "Selected Work"}
-          </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-main [text-wrap:balance]">
             {isAr ? "مشاريع حقيقية سريعة وفعّالة" : "Built for speed & conversion"}
           </h2>
@@ -117,31 +113,18 @@ export function WorkShowcase() {
           </div>
         </FadeIn>
 
-        {/* Sleek Slim Obsidian Black Studio Bezel */}
+        {/* Slim Browser Frame */}
         <CardReveal delay={0.08} className="relative max-w-[1040px] mx-auto">
-          <div className="w-full bg-[#09090B] p-1.5 sm:p-2 rounded-[16px] border border-white/15 shadow-md ring-1 ring-inset ring-white/10 text-white">
-            {/* Ultra-Thin Bezel Top Bar (h-9) */}
+          <div className="w-full bg-[#09090B] p-1.5 sm:p-2 rounded-[16px] border border-white/15 text-white">
+            {/* Bezel Top Bar */}
             <div className="h-9 px-3.5 bg-[#09090B] flex items-center justify-between text-xs border-b border-white/[0.06] mb-1.5">
-              {/* Live Indicator */}
-              <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-                <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 animate-pulse" />
-                <span className="text-[11px] font-medium text-neutral-400 hidden sm:inline">
-                  {isAr ? "مباشر" : "Live"}
-                </span>
-              </div>
+              <span dir="ltr" className="font-mono text-[11px] text-neutral-400 truncate">
+                https://{currentTab.domain}
+              </span>
 
-              {/* Domain Pill */}
-              <div className="flex items-center gap-1.5 px-3 py-0.5 rounded-md bg-neutral-900 border border-white/10">
-                <span className="w-1.5 h-1.5 rounded-full bg-white/70 animate-pulse" />
-                <span dir="ltr" className="font-mono text-[11px] text-neutral-400">
-                  {currentTab.domain}
-                </span>
-              </div>
-
-              {/* Right Action Link */}
               <Link
                 href={isAr ? currentTab.link : `/en${currentTab.link}`}
-                className="font-mono text-[11px] text-neutral-400 hover:text-white transition-colors flex items-center gap-1 shrink-0"
+                className="text-xs text-neutral-300 hover:text-white transition-colors flex items-center gap-1 shrink-0"
               >
                 <span className="hidden sm:inline">{isAr ? "تفاصيل المشروع" : "View Case Study"}</span>
                 <Arrow className="w-3.5 h-3.5" />

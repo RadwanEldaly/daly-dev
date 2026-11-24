@@ -295,8 +295,8 @@ export function Navbar() {
                 transition={springConfig}
                 className={cn(
                   "relative flex items-center h-11 rounded-full",
-                  "bg-neutral-900/95 text-white",
-                  "border border-white/15 shadow-[0_8px_30px_rgba(0,0,0,0.22)] backdrop-blur-xl",
+                  "bg-neutral-950 text-white",
+                  "border border-white/15",
                   "transition-colors duration-200"
                 )}
               >
@@ -313,13 +313,13 @@ export function Navbar() {
                       alt="Daly Dev"
                       width={18}
                       height={18}
+                      style={{ width: "auto", height: "auto" }}
                       className="shrink-0 object-contain"
                     />
                     <span className="hidden sm:inline font-bold font-latin text-xs tracking-tight text-white/90">
                       Daly Dev
                     </span>
                   </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-white/70 animate-pulse ms-0.5" />
                 </Link>
 
                 <div className="h-3.5 w-px bg-white/20 shrink-0" />
@@ -421,7 +421,7 @@ export function Navbar() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.15 }}
               onClick={() => setIsMobileDrawerOpen(false)}
-              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs md:hidden"
+              className="fixed inset-0 z-40 bg-black/60 md:hidden"
             />
 
             {/* Floating Drawer Card */}
@@ -437,15 +437,15 @@ export function Navbar() {
               transition={springConfig}
               className={cn(
                 "fixed top-16 inset-x-3 z-50 md:hidden",
-                "max-w-md mx-auto rounded-[24px] p-5",
-                "bg-neutral-900/95 text-white",
-                "border border-white/15 shadow-xl backdrop-blur-md"
+                "max-w-md mx-auto rounded-2xl p-5",
+                "bg-neutral-950 text-white",
+                "border border-white/15"
               )}
               dir={isAr ? "rtl" : "ltr"}
             >
               {/* Header inside drawer */}
               <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10 text-xs text-white/60">
-                <span className="font-mono uppercase tracking-wider">
+                <span>
                   {isAr ? "التنقل السريع" : "Navigation"}
                 </span>
                 <button
@@ -484,9 +484,9 @@ export function Navbar() {
               {/* Language Control */}
               <div className="flex items-center justify-between pt-3 pb-4 border-t border-white/10">
                 <div className="flex items-center gap-2">
-                  <LanguageSwitcher variant="notch" className="h-8 px-2.5 text-xs rounded-lg" />
+                  <LanguageSwitcher variant="notch" className="h-9 px-3 text-xs rounded-lg" />
                 </div>
-                <span className="font-mono text-[11px] text-white/50">{isAr ? "استوديو هندسة ويب" : "Software Studio"}</span>
+                <span className="text-xs text-white/50">{isAr ? "استوديو هندسة ويب" : "Software Studio"}</span>
               </div>
 
               {/* CTA Button */}

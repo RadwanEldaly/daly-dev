@@ -66,7 +66,7 @@ export function AboutView() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Founder Image & Quick Bio */}
             <div className="lg:col-span-5 flex flex-col items-center text-center">
-              <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-xl overflow-hidden border border-border mb-5 bg-surface-2 shadow-xs">
+              <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-xl overflow-hidden border border-border mb-5 bg-surface-2">
                 <Image
                   src={founder.imagePath}
                   alt={founder.name}
@@ -149,9 +149,6 @@ export function AboutView() {
 
             {/* Founder Long Narrative */}
             <div className="lg:col-span-7 space-y-4 text-start">
-              <p className="text-xs font-medium text-secondary">
-                {aboutPage.badge}
-              </p>
               <h3 className="text-2xl sm:text-3xl font-bold text-main leading-tight">
                 {aboutPage.storyHeading}
               </h3>
@@ -169,9 +166,6 @@ export function AboutView() {
       {/* Principles / Values */}
       <FadeIn className="mb-12 sm:mb-16">
         <div className="max-w-2xl mb-8">
-          <p className="text-xs font-medium text-secondary mb-2">
-            {aboutPage.principlesBadge}
-          </p>
           <h3 className="text-2xl sm:text-3xl font-bold text-main">
             {aboutPage.principlesTitle}
           </h3>

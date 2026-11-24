@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect } from "react";
+import React, { createContext, useContext } from "react";
 import { Locale, SiteContentData, getSiteContent } from "@/content/site";
 
 interface LanguageContextType {
@@ -21,18 +21,6 @@ export function LanguageProvider({
   children: React.ReactNode;
 }) {
   const content = getSiteContent(locale);
-
-  useEffect(() => {
-    document.documentElement.lang = locale;
-    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
-    if (locale === "ar") {
-      document.documentElement.classList.add("locale-ar");
-      document.documentElement.classList.remove("locale-en");
-    } else {
-      document.documentElement.classList.add("locale-en");
-      document.documentElement.classList.remove("locale-ar");
-    }
-  }, [locale]);
 
   return (
     <LanguageContext.Provider value={{ locale, content }}>

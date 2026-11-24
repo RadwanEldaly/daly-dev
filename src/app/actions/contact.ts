@@ -1,47 +1,57 @@
 "use server";
 
-export interface ContactActionResult {
-  ok: boolean;
-  error?: "SPAM_DETECTED" | "INVALID_NAME" | "INVALID_PHONE" | "CONFIG_ERROR" | "SEND_FAILED";
-}
+export type ContactActionResult =
+  | { ok: true }
+  | { ok: false; error: "validation" | "config" | "send"; field?: string };
 
 export async function submitContactForm(formData: FormData): Promise<ContactActionResult> {
-  // Honeypot field for spam prevention
+  // Honeypot field for spam prevention (silent success)
   const honeypot = formData.get("website_url_hp");
   if (honeypot) {
-    // Spam bot detected, return silent rejection
-    return { ok: false, error: "SPAM_DETECTED" };
+    return { ok: true };
   }
 
-  const name = (formData.get("name") as string)?.trim().replace(/[\r\n]+/g, " ");
-  // Support both whatsapp and phone field names for resilience
-  const rawPhone = ((formData.get("whatsapp") || formData.get("phone")) as string)?.trim().replace(/[\r\n]+/g, " ") || "";
-  const projectType = (formData.get("projectType") as string)?.trim().slice(0, 100) || "General";
-  const budget = (formData.get("budget") as string)?.trim().slice(0, 100) || "Unspecified";
-  const message = (formData.get("message") as string)?.trim().slice(0, 2000) || "";
-  const details = (formData.get("details") as string)?.trim().slice(0, 2000) || "";
+  const rawName = (formData.get("name") as string) || "";
+  const name = rawName.trim().replace(/[\r\n]+/g, " ");
 
-  // Validation
-  if (!name || name.length < 2 || name.length > 100) {
-    return { ok: false, error: "INVALID_NAME" };
+  const rawWhatsapp = ((formData.get("whatsapp") || formData.get("phone")) as string) || "";
+  const rawCleanPhone = rawWhatsapp.trim().replace(/[\r\n]+/g, " ");
+
+  const rawProjectType = (formData.get("projectType") as string) || "General";
+  const projectType = rawProjectType.trim().replace(/[\r\n]+/g, " ").slice(0, 80);
+
+  const rawBudget = (formData.get("budget") as string) || "Unspecified";
+  const budget = rawBudget.trim().replace(/[\r\n]+/g, " ").slice(0, 100);
+
+  const rawMessage = (formData.get("message") as string) || "";
+  const message = rawMessage.trim();
+
+  // Server-side validation: name required, 2-80 chars
+  if (!name || name.length < 2 || name.length > 80) {
+    return { ok: false, error: "validation", field: "name" };
   }
 
-  // Normalize phone (strip spaces, dashes, parentheses)
-  const cleanPhone = rawPhone.replace(/[\s\-\(\)\.]+/g, "");
-  // Egyptian or international mobile: at least 8 digits, at most 16 digits
-  const phoneRegex = /^(\+?20|0)?1[0125]\d{8}$/;
-  const intlRegex = /^\+?[0-9]{8,16}$/;
-  if (!phoneRegex.test(cleanPhone) && !intlRegex.test(cleanPhone)) {
-    return { ok: false, error: "INVALID_PHONE" };
+  // Whatsapp validation: strip spaces, +, -, parentheses
+  const cleanPhone = rawCleanPhone.replace(/[\s\-\+\(\)]/g, "");
+  // Accept Egyptian mobiles: ^(?:\+?20|0)?1[0125]\d{8}$
+  const egyptianPhoneRegex = /^(?:20|0)?1[0125]\d{8}$/;
+  if (!cleanPhone || !egyptianPhoneRegex.test(cleanPhone)) {
+    return { ok: false, error: "validation", field: "whatsapp" };
   }
 
-  const submissionId = Math.random().toString(36).substring(2, 9);
-  console.log(`[Contact Action] Lead received: id=${submissionId}, name_len=${name.length}, phone_len=${cleanPhone.length}`);
+  // Message validation: <= 2000 chars
+  if (message.length > 2000) {
+    return { ok: false, error: "validation", field: "message" };
+  }
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
-    console.warn(`[Contact Action] RESEND_API_KEY is not configured on the server.`);
-    return { ok: false, error: "CONFIG_ERROR" };
+    if (process.env.NODE_ENV === "production") {
+      return { ok: false, error: "config" };
+    }
+    // In development: log message containing NO personal data and return ok: true
+    console.log("[contact] RESEND_API_KEY is unset in development (mock send ok)");
+    return { ok: true };
   }
 
   try {
@@ -57,20 +67,19 @@ export async function submitContactForm(formData: FormData): Promise<ContactActi
       body: JSON.stringify({
         from: fromEmail,
         to: [toEmail],
-        subject: `New Project Inquiry #${submissionId}: ${name} - ${projectType}`,
-        text: `Lead ID: ${submissionId}\nName: ${name}\nWhatsApp / Phone: ${cleanPhone}\nProject Type: ${projectType}\nBudget Range: ${budget}\nMessage: ${message}\nDetails: ${details}`,
+        subject: `New Project Inquiry: ${name} - ${projectType}`,
+        text: `Name: ${name}\nWhatsApp: ${cleanPhone}\nProject Type: ${projectType}\nBudget Range: ${budget}\nMessage: ${message}`,
       }),
     });
 
     if (!res.ok) {
-      const errText = await res.text();
-      console.error(`[Contact Action] Resend API error (${res.status}):`, errText);
-      return { ok: false, error: "SEND_FAILED" };
+      console.error(`[contact] Resend error status: ${res.status}`);
+      return { ok: false, error: "send" };
     }
 
     return { ok: true };
   } catch (err) {
-    console.error("[Contact Action] Submission exception:", err);
-    return { ok: false, error: "SEND_FAILED" };
+    console.error("[contact] Submission error (fetch failed)");
+    return { ok: false, error: "send" };
   }
 }

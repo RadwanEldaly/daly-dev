@@ -150,106 +150,109 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 
-/* Plain Buttons: 44px height, radius 12px, no shadows, no gradients */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 20px;
-  border-radius: 12px;
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 1.25;
-  white-space: nowrap;
-  background-color: var(--btn-bg);
-  color: var(--btn-fg);
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: background-color 0.15s ease, opacity 0.15s ease;
-}
+@layer components {
 
-.btn-primary:hover {
-  background-color: var(--btn-hover);
-}
+  /* Plain Buttons: 44px height, radius 12px, no shadows, no gradients */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.25;
+    white-space: nowrap;
+    background-color: var(--btn-bg);
+    color: var(--btn-fg);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+  }
 
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 20px;
-  border-radius: 12px;
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 1.25;
-  white-space: nowrap;
-  background-color: transparent;
-  color: var(--text);
-  border: 1px solid var(--border-strong);
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
+  .btn-primary:hover {
+    background-color: var(--btn-hover);
+  }
 
-.btn-secondary:hover {
-  background-color: var(--surface-2);
-}
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.25;
+    white-space: nowrap;
+    background-color: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
 
-.btn-whatsapp {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 20px;
-  border-radius: 12px;
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 1.25;
-  white-space: nowrap;
-  background-color: var(--whatsapp);
-  color: #FFFFFF;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
+  .btn-secondary:hover {
+    background-color: var(--surface-2);
+  }
 
-.btn-whatsapp:hover {
-  background-color: var(--whatsapp-hover);
-}
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.25;
+    white-space: nowrap;
+    background-color: var(--whatsapp);
+    color: #FFFFFF;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
 
-/* Arrow shift 2px on button hover */
-.btn-primary svg:last-child,
-.btn-secondary svg:last-child,
-.btn-whatsapp svg:last-child {
-  transition: transform 0.2s ease;
-}
+  .btn-whatsapp:hover {
+    background-color: var(--whatsapp-hover);
+  }
 
-.btn-primary:hover svg:last-child,
-.btn-secondary:hover svg:last-child,
-.btn-whatsapp:hover svg:last-child {
-  transform: translateX(2px);
-}
+  /* Arrow shift 2px on button hover */
+  .btn-primary svg:last-child,
+  .btn-secondary svg:last-child,
+  .btn-whatsapp svg:last-child {
+    transition: transform 0.2s ease;
+  }
 
-html[dir="rtl"] .btn-primary:hover svg:last-child,
-html[dir="rtl"] .btn-secondary:hover svg:last-child,
-html[dir="rtl"] .btn-whatsapp:hover svg:last-child {
-  transform: translateX(-2px);
-}
+  .btn-primary:hover svg:last-child,
+  .btn-secondary:hover svg:last-child,
+  .btn-whatsapp:hover svg:last-child {
+    transform: translateX(2px);
+  }
 
-/* Card: radius 24px, 1px border, hover translateY(-2px) and border-strong */
-.card-classic {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
+  html[dir="rtl"] .btn-primary:hover svg:last-child,
+  html[dir="rtl"] .btn-secondary:hover svg:last-child,
+  html[dir="rtl"] .btn-whatsapp:hover svg:last-child {
+    transform: translateX(-2px);
+  }
 
-.card-classic:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
+  /* Card: radius 24px, 1px border, hover translateY(-2px) and border-strong */
+  .card-classic {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .card-classic:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+  }
 }
 
 /* Single static white spotlight */
@@ -277,7 +280,10 @@ html[dir="rtl"] .btn-whatsapp:hover svg:last-child {
     top: auto !important;
     max-height: none !important;
   }
-  *, ::before, ::after {
+
+  *,
+  ::before,
+  ::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;

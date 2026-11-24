@@ -16,6 +16,7 @@ export function ContactView() {
   const [isPending, startTransition] = useTransition();
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<{ name?: string; whatsapp?: string }>({});
 
   // Form State
   const defaultBudget = isAr
@@ -37,6 +38,7 @@ export function ContactView() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage(null);
+    setFieldErrors({});
     const formData = new FormData(e.currentTarget);
     startTransition(async () => {
       const res = await submitContactForm(formData);
@@ -44,16 +46,24 @@ export function ContactView() {
         trackCustomEvent("Lead", { form: "contact_inquiry" });
         setSubmitted(true);
       } else {
-        if (res.error === "INVALID_PHONE") {
-          setErrorMessage(
-            isAr
-              ? "يرجى إدخال رقم هاتف / واتساب صحيح للتواصل (مثال: 01012345678 أو مع كود الدولة)."
-              : "Please enter a valid phone or WhatsApp number."
-          );
-        } else if (res.error === "INVALID_NAME") {
-          setErrorMessage(
-            isAr ? "يرجى كتابة اسمك الكريم." : "Please enter your name."
-          );
+        if (res.error === "validation") {
+          if (res.field === "whatsapp") {
+            setFieldErrors({
+              whatsapp: isAr
+                ? "يرجى إدخال رقم هاتف أو واتساب مصري صحيح (مثال: 01012345678)."
+                : "Please enter a valid Egyptian mobile number (e.g. 01012345678).",
+            });
+          } else if (res.field === "name") {
+            setFieldErrors({
+              name: isAr
+                ? "يرجى كتابة اسمك الكريم (من 2 إلى 80 حرفاً)."
+                : "Please enter your name (2–80 characters).",
+            });
+          } else {
+            setErrorMessage(
+              isAr ? "يرجى التحقق من صحة البيانات المدخلة." : "Please check your inputs."
+            );
+          }
         } else {
           setErrorMessage(
             isAr
@@ -160,10 +170,20 @@ export function ContactView() {
                         required
                         autoComplete="name"
                         value={name}
-                        onChange={(e) => setName(e.target.value)}
+                        onChange={(e) => {
+                          setName(e.target.value);
+                          if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: undefined }));
+                        }}
+                        aria-invalid={Boolean(fieldErrors.name)}
+                        aria-describedby={fieldErrors.name ? "name-error" : undefined}
                         placeholder={isAr ? "مثال: أحمد محمد" : "e.g. John Doe"}
                         className="w-full h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
                       />
+                      {fieldErrors.name && (
+                        <p id="name-error" role="alert" className="text-xs text-red-500 mt-1 font-medium">
+                          {fieldErrors.name}
+                        </p>
+                      )}
                     </div>
 
                     <div>
@@ -178,11 +198,21 @@ export function ContactView() {
                         autoComplete="tel"
                         inputMode="tel"
                         value={whatsapp}
-                        onChange={(e) => setWhatsapp(e.target.value)}
+                        onChange={(e) => {
+                          setWhatsapp(e.target.value);
+                          if (fieldErrors.whatsapp) setFieldErrors((prev) => ({ ...prev, whatsapp: undefined }));
+                        }}
+                        aria-invalid={Boolean(fieldErrors.whatsapp)}
+                        aria-describedby={fieldErrors.whatsapp ? "whatsapp-error" : undefined}
                         placeholder="01xxxxxxxxx"
                         dir="ltr"
                         className="w-full h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand font-mono"
                       />
+                      {fieldErrors.whatsapp && (
+                        <p id="whatsapp-error" role="alert" className="text-xs text-red-500 mt-1 font-medium font-mono">
+                          {fieldErrors.whatsapp}
+                        </p>
+                      )}
                     </div>
                   </div>
 

@@ -72,7 +72,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
                 {/* Browser Window Frame */}
                 <div className="rounded-[12px] border border-border bg-surface-2 overflow-hidden mb-6">
                   <div className="h-9 px-4 bg-surface-2 border-b border-border flex items-center justify-between text-xs">
-                    <span className="font-mono text-[11px] text-muted truncate" dir="ltr">
+                    <span className="tabular-nums text-[11px] text-muted truncate" dir="ltr">
                       https://{m.domain}
                     </span>
                   </div>
@@ -96,7 +96,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
                     </h3>
                     <p className="text-xs sm:text-sm text-muted font-medium mt-1 flex items-center gap-3">
                       <span>{isAr ? m.categoryAr : m.categoryEn}</span>
-                      <span className="font-mono" dir="ltr">{m.domain}</span>
+                      <span className="tabular-nums" dir="ltr">{m.domain}</span>
                     </p>
                   </div>
 

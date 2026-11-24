@@ -47,7 +47,7 @@ export function SpeedAuditCta() {
             onChange={(e) => setUrl(e.target.value)}
             aria-label={isAr ? "رابط موقعك لفحص السرعة" : "Your website domain for speed audit"}
             placeholder={isAr ? "رابط موقعك (domain.com)" : "yourdomain.com"}
-            className="h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-xs sm:text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand w-full sm:w-64 font-mono"
+            className="h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-xs sm:text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand w-full sm:w-64 tabular-nums"
             dir="ltr"
           />
           <button type="submit" className="btn-whatsapp h-11 text-xs sm:text-sm whitespace-nowrap">

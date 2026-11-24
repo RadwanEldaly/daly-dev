@@ -52,7 +52,7 @@ export function ServicesView() {
       {/* Light Band: 6 Expandable Runbook Service Rows */}
       <section className="section-light py-12 sm:py-16">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <ServiceRows items={servicesPage.catalog} isAr={isAr} source="services" />
+          <ServiceRows items={servicesPage.catalog} isAr={isAr} source="services" surface="light" />
         </div>
       </section>
 

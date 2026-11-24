@@ -60,7 +60,7 @@ function HeroProjectBrowser({ isAr }: { isAr: boolean }) {
     <div className="w-full rounded-[14px] border border-white/15 bg-[#0A0A0A] overflow-hidden">
       {/* Simple Browser Top Bar */}
       <div className="h-9 px-4 bg-[#111111] border-b border-white/10 flex items-center justify-between">
-        <span className="font-mono text-[11px] text-neutral-400 truncate" dir="ltr">
+        <span className="tabular-nums text-[11px] text-neutral-400 truncate" dir="ltr">
           https://{current.domain}
         </span>
       </div>

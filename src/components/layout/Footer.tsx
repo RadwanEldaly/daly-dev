@@ -173,7 +173,7 @@ export function Footer() {
             <div className="space-y-2.5 text-[15px]">
               <a
                 href={`tel:${brand.phoneRaw}`}
-                className="flex items-center gap-2 text-secondary hover:text-main transition-colors font-mono text-xs sm:text-sm"
+                className="flex items-center gap-2 text-secondary hover:text-main transition-colors tabular-nums text-xs sm:text-sm"
                 dir="ltr"
               >
                 <Phone className="w-3.5 h-3.5 text-muted shrink-0" />

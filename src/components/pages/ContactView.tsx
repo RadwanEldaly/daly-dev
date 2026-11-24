@@ -239,7 +239,7 @@ export function ContactView() {
                         aria-describedby={fieldErrors.whatsapp ? "whatsapp-error" : undefined}
                         placeholder="01xxxxxxxxx"
                         dir="ltr"
-                        className="w-full h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand font-mono"
+                        className="w-full h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand tabular-nums"
                       />
                       {fieldErrors.whatsapp && (
                         <p id="whatsapp-error" role="alert" className="text-xs text-red-500 mt-1 font-medium">
@@ -359,7 +359,7 @@ export function ContactView() {
                   <Phone className="w-4 h-4 text-brand shrink-0 mt-0.5" />
                   <div>
                     <span className="text-xs text-muted block">{isAr ? "الهاتف المباشر" : "Direct Phone"}</span>
-                    <a href={`tel:${brand.phoneRaw}`} className="font-mono text-sm font-semibold text-main hover:text-brand" dir="ltr">
+                    <a href={`tel:${brand.phoneRaw}`} className="tabular-nums text-sm font-semibold text-main hover:text-brand" dir="ltr">
                       {brand.phoneFormatted}
                     </a>
                   </div>

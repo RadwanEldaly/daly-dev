@@ -30,7 +30,7 @@ export function Services() {
           </Link>
         </div>
 
-        <ServiceRows items={content.servicesPage.catalog} isAr={isAr} source="services" />
+        <ServiceRows items={content.servicesPage.catalog} isAr={isAr} source="services" surface="light" />
       </div>
     </section>
   );

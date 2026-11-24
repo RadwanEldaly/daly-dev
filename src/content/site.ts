@@ -87,6 +87,8 @@ export interface ComparisonRow {
   traditional: string;
 }
 
+import type { TechId } from "./tech";
+
 export interface ServiceCatalogItem {
   id:
     | "ecommerce"
@@ -97,6 +99,8 @@ export interface ServiceCatalogItem {
     | "sales-systems";
   title: string;
   line: string;
+  techIds: TechId[];
+  expandedSummary: string;
   chips: string[];
   timeline: string;
 }
@@ -949,43 +953,61 @@ export const siteContent: Record<Locale, SiteContentData> = {
           id: "ecommerce",
           title: "متاجر إلكترونية",
           line: "سلة ومخزون ولوحة طلبات مع دفع عند الاستلام و InstaPay.",
+          techIds: ["nextjs", "instapay"],
+          expandedSummary:
+            "إطار عمل React بنبني بيه المواقع والمتاجر. الصفحات بتتجهز من السيرفر، فبتفتح بسرعة وبتظهر كويس في محركات البحث، مع ربط الدفع عند الاستلام وتأكيد تحويلات InstaPay.",
           chips: ["Next.js", "COD", "InstaPay"],
-          timeline: "5–7 أيام",
+          timeline: "من 5 إلى 7 أيام",
         },
         {
           id: "corporate",
           title: "مواقع شركات",
           line: "موقع واضح لشركتك يظهر في نتائج بحث جوجل ويفتح بسرعة.",
+          techIds: ["nextjs", "tailwindcss"],
+          expandedSummary:
+            "إطار عمل React بنبني بيه المواقع والمتاجر. الصفحات بتتجهز من السيرفر، فبتفتح بسرعة وبتظهر كويس في محركات البحث، وبنصمم الواجهات بـ Tailwind CSS بشكل متسق على الموبايل والتابلت والكمبيوتر.",
           chips: ["Next.js", "SEO", "React"],
-          timeline: "5–8 أيام",
+          timeline: "من 5 إلى 8 أيام",
         },
         {
           id: "landing-pages",
           title: "صفحات هبوط",
-          line: "صفحات تحويل أعلى لإعلاناتك مع ربط مباشر بواتساب.",
+          line: "صفحات مصممة لتحويل زوار الإعلانات لطلبات مع ربط مباشر بواتساب.",
+          techIds: ["nextjs", "meta", "whatsapp"],
+          expandedSummary:
+            "نبني الصفحة بـ Next.js عشان تفتح بسرعة على باقات الموبايل، ونربطها بـ Meta Pixel لقياس زيارات وطلبات الإعلانات، مع أزرار WhatsApp جاهزة لاستقبال الطلبات فوراً.",
           chips: ["Next.js", "Pixel", "WhatsApp"],
-          timeline: "3–4 أيام",
+          timeline: "من 3 إلى 4 أيام",
         },
         {
           id: "shopify",
           title: "تطوير Shopify",
           line: "تخصيص ثيمات Liquid وتطوير سلة منزلقة سريعة.",
+          techIds: ["shopify"],
+          expandedSummary:
+            "منصة متاجر جاهزة. بنخصص الثيم بلغة Liquid وبنبني سلة منزلقة بدل ما تستخدم قالب جاهز زي ما هو، مع تحسين عرض المنتجات على الموبايل.",
           chips: ["Shopify", "Liquid", "Cart Drawer"],
-          timeline: "3–5 أيام",
+          timeline: "من 3 إلى 5 أيام",
         },
         {
           id: "google-ads",
           title: "إعلانات جوجل",
           line: "حملات إعلانية مستهدفة تجلب عملاء مؤهلين وعائداً قابلاً للقياس.",
+          techIds: ["google-ads", "google-tag-manager"],
+          expandedSummary:
+            "بنجهز حملات البحث وPerformance Max ونربط التتبع بـ Google Tag Manager، عشان تعرف كل حملة جابت كام عميل.",
           chips: ["Search", "Performance Max", "Tracking"],
-          timeline: "2–3 أيام",
+          timeline: "من 2 إلى 3 أيام",
         },
         {
           id: "sales-systems",
           title: "أنظمة المبيعات والداشبورد",
           line: "تتبع العملاء المحتملين والمبيعات والتقارير في لوحة تحكم واحدة.",
+          techIds: ["nextjs", "supabase", "typescript"],
+          expandedSummary:
+            "نبني الواجهة بـ Next.js، ونستخدم Supabase لقاعدة البيانات وتسجيل الدخول في الأنظمة واللوحات اللي محتاجة بيانات مخزنة، وبنكتب الكود كله بـ TypeScript عشان الأخطاء تظهر وإحنا بنشتغل، مش بعد ما الموقع يوصل لك.",
           chips: ["CRM", "Pipeline", "Reports"],
-          timeline: "7–14 يوم",
+          timeline: "من 7 إلى 14 يوماً",
         },
       ],
       items: [
@@ -2191,20 +2213,29 @@ export const siteContent: Record<Locale, SiteContentData> = {
           id: "ecommerce",
           title: "Online Stores",
           line: "Fast cart, stock control, COD & InstaPay checkout.",
+          techIds: ["nextjs", "instapay"],
+          expandedSummary:
+            "A React framework we use to build websites and stores. Pages are prepared on the server so they load quickly and index cleanly in search engines, integrated with Cash on Delivery and InstaPay confirmation.",
           chips: ["Next.js", "COD", "InstaPay"],
           timeline: "5–7 days",
         },
         {
           id: "corporate",
           title: "Company Sites",
-          line: "Authoritative digital presence, Core SEO, and blazing speed.",
+          line: "Clear company presence, Core SEO, and fast mobile loading.",
+          techIds: ["nextjs", "tailwindcss"],
+          expandedSummary:
+            "We build pages in Next.js so they are server-rendered for speed and search visibility, and style interfaces with Tailwind CSS for consistent layouts across mobile, tablet, and desktop.",
           chips: ["Next.js", "SEO", "React"],
           timeline: "5–8 days",
         },
         {
           id: "landing-pages",
           title: "Landing Pages",
-          line: "High-converting ad pages with direct WhatsApp routing.",
+          line: "Ad landing pages built to turn clicks into WhatsApp orders.",
+          techIds: ["nextjs", "meta", "whatsapp"],
+          expandedSummary:
+            "Built with Next.js to open fast on mobile data, wired with Meta Pixel to track ad visits and orders, and connected to pre-filled WhatsApp order buttons.",
           chips: ["Next.js", "Pixel", "WhatsApp"],
           timeline: "3–4 days",
         },
@@ -2212,6 +2243,9 @@ export const siteContent: Record<Locale, SiteContentData> = {
           id: "shopify",
           title: "Shopify Dev",
           line: "Custom Liquid themes and fast slide-out Cart Drawer.",
+          techIds: ["shopify"],
+          expandedSummary:
+            "A hosted e-commerce platform. We customize the theme in Liquid and build a slide-out cart drawer instead of leaving you with an out-of-the-box template.",
           chips: ["Shopify", "Liquid", "Cart Drawer"],
           timeline: "3–5 days",
         },
@@ -2219,6 +2253,9 @@ export const siteContent: Record<Locale, SiteContentData> = {
           id: "google-ads",
           title: "Google Ads",
           line: "Targeted campaigns that bring qualified leads and measurable ROI.",
+          techIds: ["google-ads", "google-tag-manager"],
+          expandedSummary:
+            "We set up Search and Performance Max campaigns and connect conversion tracking through Google Tag Manager so you can see how many leads each campaign brings.",
           chips: ["Search", "Performance Max", "Tracking"],
           timeline: "2–3 days",
         },
@@ -2226,6 +2263,9 @@ export const siteContent: Record<Locale, SiteContentData> = {
           id: "sales-systems",
           title: "Sales Systems & Dashboards",
           line: "Track leads, pipelines, and sales reports in one dashboard.",
+          techIds: ["nextjs", "supabase", "typescript"],
+          expandedSummary:
+            "We build the interface with Next.js, use Supabase for the database and authentication in systems that store operational records, and write the codebase in TypeScript so errors are caught during development rather than after launch.",
           chips: ["CRM", "Pipeline", "Reports"],
           timeline: "7–14 days",
         },

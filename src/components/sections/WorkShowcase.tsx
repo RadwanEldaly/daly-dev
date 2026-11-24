@@ -118,7 +118,7 @@ export function WorkShowcase() {
           <div className="w-full bg-[#09090B] p-1.5 sm:p-2 rounded-[16px] border border-white/15 text-white">
             {/* Bezel Top Bar */}
             <div className="h-9 px-3.5 bg-[#09090B] flex items-center justify-between text-xs border-b border-white/[0.06] mb-1.5">
-              <span dir="ltr" className="font-mono text-[11px] text-neutral-400 truncate">
+              <span dir="ltr" className="tabular-nums text-[11px] text-neutral-400 truncate">
                 https://{currentTab.domain}
               </span>
 

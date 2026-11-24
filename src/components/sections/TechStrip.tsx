@@ -1,107 +1,78 @@
 "use client";
 
 import { useLanguage } from "@/context/LanguageContext";
-import { FadeIn } from "@/components/ui/FadeIn";
-import { CountUp } from "@/components/motion/CountUp";
-import {
-  NextjsIcon,
-  ShopifyIcon,
-  SupabaseIcon,
-  TypeScriptIcon,
-  TailwindIcon,
-} from "@/components/ui/Icons";
+import { TechLogo } from "@/components/ui/TechLogo";
+import { getTech, type TechId } from "@/content/tech";
+import { cn } from "@/lib/utils";
 
-const TECH_STACK = [
-  { name: "Next.js", icon: NextjsIcon },
-  { name: "Shopify", icon: ShopifyIcon },
-  { name: "Supabase", icon: SupabaseIcon },
-  { name: "TypeScript", icon: TypeScriptIcon },
-  { name: "Tailwind CSS", icon: TailwindIcon },
+const MARQUEE_TECH_IDS: TechId[] = [
+  "nextjs",
+  "shopify",
+  "supabase",
+  "typescript",
+  "tailwindcss",
 ];
 
-const REPEATED_GROUP = [...TECH_STACK, ...TECH_STACK, ...TECH_STACK, ...TECH_STACK];
+// Repeat 4x per group (~3,400px+ wide) so 1920px and 2560px viewports never show empty edges.
+const REPEATED_GROUP: TechId[] = [
+  ...MARQUEE_TECH_IDS,
+  ...MARQUEE_TECH_IDS,
+  ...MARQUEE_TECH_IDS,
+  ...MARQUEE_TECH_IDS,
+];
+
+function MarqueeItem({ id, isExtra }: { id: TechId; isExtra: boolean }) {
+  const tech = getTech(id);
+
+  return (
+    <div
+      className={cn(
+        "inline-flex items-center px-6 sm:px-8 text-[20px] sm:text-[22px] font-medium text-main select-none shrink-0",
+        isExtra && "tech-marquee-extra"
+      )}
+    >
+      <span className="inline-flex items-center gap-2.5">
+        <TechLogo id={id} size={30} surface="light" withLabel />
+        <span>{tech.name}</span>
+      </span>
+    </div>
+  );
+}
 
 export function TechStrip() {
   const { locale } = useLanguage();
   const isAr = locale === "ar";
 
   return (
-    <section className="w-full py-16 sm:py-20 bg-bg text-main transition-colors">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <p className="text-center text-xs sm:text-sm text-muted font-medium mb-8">
+    <section className="w-full py-14 sm:py-18 bg-bg text-main transition-colors">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 mb-8">
+        <p className="text-center text-sm sm:text-base text-secondary font-normal">
           {isAr ? "نُطوّر بتقنيات حديثة" : "Built with modern technology"}
         </p>
 
         {/* Screen-Reader Accessible Single List */}
         <ul className="sr-only">
-          {TECH_STACK.map((t) => (
-            <li key={t.name}>{t.name}</li>
+          {MARQUEE_TECH_IDS.map((id) => (
+            <li key={id}>{getTech(id).name}</li>
           ))}
         </ul>
+      </div>
 
-        {/* Pure CSS Infinite Marquee (LTR track so -50% seam never flips) */}
-        <div className="tech-marquee-viewport py-2" aria-hidden="true">
-          <div className="tech-marquee-track" dir="ltr">
-            <div className="flex items-center shrink-0">
-              {REPEATED_GROUP.map((tech, i) => {
-                const Icon = tech.icon;
-                return (
-                  <div
-                    key={`g1-${i}`}
-                    className="inline-flex items-center gap-2.5 px-6 sm:px-8 text-xl sm:text-2xl font-medium text-muted hover:text-main transition-colors duration-200 select-none shrink-0"
-                  >
-                    <Icon className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-                    <span className="tracking-tight">{tech.name}</span>
-                  </div>
-                );
-              })}
-            </div>
+      {/* Full-width Seamless CSS Marquee (dir="ltr" so -50% seam is identical in AR & EN) */}
+      <div className="tech-marquee-viewport py-2 w-full" aria-hidden="true">
+        <div className="tech-marquee-track" dir="ltr">
+          <div className="flex items-center shrink-0">
+            {REPEATED_GROUP.map((id, i) => (
+              <MarqueeItem key={`g1-${i}`} id={id} isExtra={i >= MARQUEE_TECH_IDS.length} />
+            ))}
+          </div>
 
-            <div className="tech-marquee-dup flex items-center shrink-0">
-              {REPEATED_GROUP.map((tech, i) => {
-                const Icon = tech.icon;
-                return (
-                  <div
-                    key={`g2-${i}`}
-                    className="inline-flex items-center gap-2.5 px-6 sm:px-8 text-xl sm:text-2xl font-medium text-muted hover:text-main transition-colors duration-200 select-none shrink-0"
-                  >
-                    <Icon className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-                    <span className="tracking-tight">{tech.name}</span>
-                  </div>
-                );
-              })}
-            </div>
+          <div className="tech-marquee-dup flex items-center shrink-0">
+            {REPEATED_GROUP.map((id, i) => (
+              <MarqueeItem key={`g2-${i}`} id={id} isExtra={true} />
+            ))}
           </div>
         </div>
-
-        {/* Bottom 2-Column Stats (no dividers) */}
-        <FadeIn className="mt-10 pt-4">
-          <div className="grid grid-cols-2 gap-6 max-w-xl mx-auto text-center">
-            <div className="px-4">
-              <span
-                className="text-lg sm:text-xl font-bold text-main block"
-                dir="ltr"
-              >
-                <CountUp target={99} suffix="+ Score" />
-              </span>
-              <span className="text-xs sm:text-sm text-muted block mt-1">
-                {isAr ? "أداء فائق معتمد" : "Verified Performance"}
-              </span>
-            </div>
-
-            <div className="px-4">
-              <span
-                className="text-lg sm:text-xl font-bold text-main block"
-                dir="ltr"
-              >
-                <CountUp target={100} suffix="% Hand-Coded" />
-              </span>
-              <span className="text-xs sm:text-sm text-muted block mt-1">
-                {isAr ? "كود مخصص 100%" : "Custom Engineering"}
-              </span>
-            </div>
-          </div>
-        </FadeIn>
       </div>
     </section>
   );

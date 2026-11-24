@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { readexPro, jetbrainsMono } from "@/app/fonts";
+import { readexPro, geistSans } from "@/app/fonts";
 import "@/app/globals.css";
 import { siteContent } from "@/content/site";
 import { Analytics } from "@/components/analytics/Analytics";
@@ -68,7 +68,7 @@ export default function ArabicRootLayout({
     <html
       lang="ar"
       dir="rtl"
-      className={`locale-ar ${readexPro.variable} ${jetbrainsMono.variable}`}
+      className={`locale-ar ${geistSans.variable} ${readexPro.variable}`}
       suppressHydrationWarning
     >
       <head>

@@ -73,7 +73,7 @@ export function PortfolioView() {
                   <div className="lg:col-span-7 bg-surface-2 p-4 sm:p-6 lg:p-8 flex flex-col justify-center border-b lg:border-b-0 lg:border-e border-border">
                     {/* Browser Chrome Header */}
                     <div className="flex items-center justify-between pb-3 mb-3 border-b border-border text-xs">
-                      <span className="truncate max-w-[240px] sm:max-w-[300px] text-[11px] sm:text-xs text-secondary font-mono" dir="ltr">
+                      <span className="truncate max-w-[240px] sm:max-w-[300px] text-[11px] sm:text-xs text-secondary tabular-nums" dir="ltr">
                         https://{project.domain}
                       </span>
 

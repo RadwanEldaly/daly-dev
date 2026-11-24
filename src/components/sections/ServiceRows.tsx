@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import type { ServiceCatalogItem } from "@/content/site";
+import { getTech } from "@/content/tech";
+import { TechLogo } from "@/components/ui/TechLogo";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -13,9 +15,15 @@ interface ServiceRowsProps {
   items: ServiceCatalogItem[];
   isAr: boolean;
   source?: "services" | "hero";
+  surface?: "light" | "dark";
 }
 
-export function ServiceRows({ items, isAr, source = "services" }: ServiceRowsProps) {
+export function ServiceRows({
+  items,
+  isAr,
+  source = "services",
+  surface = "light",
+}: ServiceRowsProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const Arrow = isAr ? ArrowUpLeft : ArrowUpRight;
 
@@ -76,23 +84,44 @@ export function ServiceRows({ items, isAr, source = "services" }: ServiceRowsPro
               )}
             >
               <div className="overflow-hidden">
-                <div className="pb-8 pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-                  <div className="space-y-2">
-                    <p className="text-sm sm:text-base text-secondary leading-relaxed max-w-2xl">
-                      {isAr
-                        ? `تشمل التنفيذ الكامل باستخدام ${item.chips.join(" و ")}، والتسليم: ${item.timeline}.`
-                        : `Includes full build with ${item.chips.join(", ")}. Delivery: ${item.timeline}.`}
-                    </p>
+                <div className="pb-8 pt-2 space-y-5 max-w-3xl">
+                  {/* 1. Related technology logos (32-40px) with names */}
+                  <div className="flex flex-wrap items-center gap-6">
+                    {item.techIds.map((techId) => {
+                      const tech = getTech(techId);
+                      return (
+                        <div key={techId} className="inline-flex items-center gap-2.5">
+                          <TechLogo id={techId} size={34} surface={surface} withLabel />
+                          <span className="text-sm sm:text-base font-medium text-main">
+                            {tech.name}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
 
-                  <WhatsAppLink
-                    href={whatsAppUrl}
-                    source={source}
-                    className="btn-whatsapp shrink-0 self-start sm:self-auto"
-                  >
-                    <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
-                    <span>{isAr ? "اطلب الخدمة" : "Order Service"}</span>
-                  </WhatsAppLink>
+                  {/* 2. Short factual paragraph (2-3 sentences) */}
+                  <p className="text-sm sm:text-base text-secondary leading-relaxed">
+                    {renderBidiText(item.expandedSummary)}
+                  </p>
+
+                  {/* 3. Delivery time as plain text */}
+                  <p className="text-sm font-medium text-main">
+                    {isAr ? "مدة التسليم: " : "Delivery: "}
+                    {renderBidiText(item.timeline)}
+                  </p>
+
+                  {/* 4. WhatsApp button */}
+                  <div>
+                    <WhatsAppLink
+                      href={whatsAppUrl}
+                      source={source}
+                      className="btn-whatsapp"
+                    >
+                      <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
+                      <span>{isAr ? "اطلب الخدمة" : "Order Service"}</span>
+                    </WhatsAppLink>
+                  </div>
                 </div>
               </div>
             </div>

@@ -91,10 +91,9 @@
   --color-whatsapp-hover: var(--whatsapp-hover);
   --color-status-green: var(--status-green);
 
-  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
-  --font-arabic: var(--font-sans), system-ui, -apple-system, sans-serif;
-  --font-latin: var(--font-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--font-geist-sans), var(--font-readex), system-ui, -apple-system, sans-serif;
+  --font-arabic: var(--font-geist-sans), var(--font-readex), system-ui, -apple-system, sans-serif;
+  --font-latin: var(--font-geist-sans), var(--font-readex), system-ui, -apple-system, sans-serif;
 }
 
 /* Base Body & Layout */
@@ -116,7 +115,7 @@ p {
 
 html[lang="ar"],
 .locale-ar {
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-geist-sans), var(--font-readex), system-ui, sans-serif;
   line-height: 1.8;
 }
 
@@ -136,26 +135,28 @@ html[lang="ar"] h1:not(.font-latin),
 html[lang="ar"] h2:not(.font-latin),
 html[lang="ar"] h3:not(.font-latin),
 html[lang="ar"] p:not(.font-latin),
-html[lang="ar"] span:not(.font-latin):not(.font-mono),
+html[lang="ar"] span:not(.font-latin),
 .locale-ar h1:not(.font-latin),
 .locale-ar h2:not(.font-latin),
 .locale-ar h3:not(.font-latin),
 .locale-ar p:not(.font-latin),
-.locale-ar span:not(.font-latin):not(.font-mono) {
+.locale-ar span:not(.font-latin) {
   letter-spacing: normal !important;
 }
 
 html[lang="en"],
 .locale-en {
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-geist-sans), var(--font-readex), system-ui, sans-serif;
 }
 
 /* English headings tracking */
 html[lang="en"] h1,
 html[lang="en"] h2,
+html[lang="en"] h3,
 .locale-en h1,
-.locale-en h2 {
-  letter-spacing: -0.02em;
+.locale-en h2,
+.locale-en h3 {
+  letter-spacing: -0.03em;
 }
 
 body {
@@ -403,7 +404,7 @@ summary:focus-visible {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: tech-marquee 40s linear infinite;
+  animation: tech-marquee 45s linear infinite;
 }
 
 @media (hover: hover) {
@@ -421,10 +422,12 @@ summary:focus-visible {
     width: 100%;
     flex-wrap: wrap;
     justify-content: center;
+    row-gap: 1rem;
     animation: none !important;
     will-change: auto;
   }
-  .tech-marquee-dup {
+  .tech-marquee-dup,
+  .tech-marquee-extra {
     display: none !important;
   }
   .stack-card {

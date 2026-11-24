@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { TechName } from "@/components/ui/TechLogo";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -97,7 +98,7 @@ export function SystemsView() {
         <div className="card-classic bg-surface text-main overflow-hidden">
           {/* Browser / System Header */}
           <div className="px-4 sm:px-6 py-3 border-b border-border bg-surface-2 flex items-center justify-between gap-4 text-xs">
-            <span className="font-mono text-[11px] text-muted truncate" dir="ltr">
+            <span className="tabular-nums text-[11px] text-muted truncate" dir="ltr">
               {currentSystem.slug}.app.dalydev.internal
             </span>
           </div>
@@ -185,13 +186,19 @@ export function SystemsView() {
 
               <div className="space-y-4 text-xs sm:text-sm">
                 <div>
-                  <span className="text-muted block text-xs">{isAr ? "الواجهة والفرونت إند" : "Frontend Architecture"}</span>
-                  <span className="font-semibold text-main font-latin">{currentSystem.architecture.frontend}</span>
+                  <span className="text-muted block text-xs mb-1">{isAr ? "الواجهة والفرونت إند" : "Frontend Architecture"}</span>
+                  <div className="flex flex-wrap items-center gap-4 font-semibold text-main">
+                    <TechName id="nextjs" size={20} />
+                    <TechName id="typescript" size={20} />
+                    <TechName id="tailwindcss" size={20} />
+                  </div>
                 </div>
 
                 <div>
-                  <span className="text-muted block text-xs">{isAr ? "قواعد البيانات" : "Database & Engine"}</span>
-                  <span className="font-semibold text-main font-latin">{currentSystem.architecture.database}</span>
+                  <span className="text-muted block text-xs mb-1">{isAr ? "قواعد البيانات" : "Database & Engine"}</span>
+                  <div className="flex flex-wrap items-center gap-4 font-semibold text-main">
+                    <TechName id="supabase" size={20} />
+                  </div>
                 </div>
 
                 <div>

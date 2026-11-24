@@ -41,6 +41,8 @@ export default function EnglishServicesPage() {
       badge={content.servicesPage.badge}
       title={content.servicesPage.title}
       subtitle={content.servicesPage.subtitle}
+      fullBleed
+      contentTheme="dark"
     >
       <ServicesView />
     </PageLayout>

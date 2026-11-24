@@ -35,28 +35,6 @@ export function ThemeAndJsonLdHead({ locale }: { locale: Locale }) {
 
   return (
     <>
-      {/* Anti-FOUC inline theme script: Default to dark, respect stored user choice */}
-      <script
-        id="theme-script"
-        dangerouslySetInnerHTML={{
-          __html: `
-            (function() {
-              try {
-                var stored = localStorage.getItem('daly-theme');
-                if (stored === 'light') {
-                  document.documentElement.classList.add('light');
-                  document.documentElement.classList.remove('dark');
-                } else {
-                  document.documentElement.classList.add('dark');
-                  document.documentElement.classList.remove('light');
-                }
-              } catch (e) {
-                document.documentElement.classList.add('dark');
-              }
-            })();
-          `,
-        }}
-      />
       <noscript>
         <style>{`#site-preloader { display: none !important; }`}</style>
       </noscript>

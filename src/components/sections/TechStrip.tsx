@@ -33,17 +33,17 @@ export function TechStrip() {
       ];
 
   return (
-    <section className="w-full bg-white dark:bg-black border-y border-black/[0.08] dark:border-white/[0.08] transition-colors">
+    <section className="w-full bg-bg text-main transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <FadeIn className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x lg:rtl:divide-x-reverse divide-black/[0.08] dark:divide-white/[0.08]">
+        <FadeIn className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x lg:rtl:divide-x-reverse divide-border">
           {/* Left Column (span 8): Tech Stack Rail */}
           <div className="lg:col-span-8 py-5 sm:py-6 lg:pe-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <span className="text-xs sm:text-[13px] font-medium text-neutral-500 dark:text-neutral-400 shrink-0">
+            <span className="text-xs sm:text-[13px] font-medium text-muted shrink-0">
               {isAr ? "نُطوّر باستخدام" : "Engineered with"}
             </span>
 
             <div
-              className="flex flex-wrap items-center justify-center sm:justify-end gap-x-5 sm:gap-x-6 gap-y-2.5 text-xs font-mono text-neutral-400 dark:text-neutral-500"
+              className="flex flex-wrap items-center justify-center sm:justify-end gap-x-5 sm:gap-x-6 gap-y-2.5 text-xs font-mono text-muted"
               dir="ltr"
             >
               {TECH_STACK.map((tech) => {
@@ -51,7 +51,7 @@ export function TechStrip() {
                 return (
                   <div
                     key={tech.name}
-                    className="inline-flex items-center gap-1.5 opacity-65 hover:opacity-100 text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-all duration-200 select-none group cursor-default"
+                    className="inline-flex items-center gap-1.5 opacity-75 hover:opacity-100 text-secondary hover:text-main transition-all duration-200 select-none group cursor-default"
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
                     <span className="text-[12px] font-medium tracking-tight">{tech.name}</span>
@@ -63,7 +63,7 @@ export function TechStrip() {
 
           {/* Right Column (span 4): Unique Engineering Metrics (Breathable 2-col on mobile, spacious on desktop) */}
           <div className="lg:col-span-4 py-4 sm:py-6 lg:ps-8 flex items-center justify-center lg:justify-end">
-            <div className="w-full grid grid-cols-2 divide-x rtl:divide-x-reverse divide-black/[0.08] dark:divide-white/[0.08]">
+            <div className="w-full grid grid-cols-2 divide-x rtl:divide-x-reverse divide-border">
               {metrics.map((m, idx) => (
                 <div
                   key={idx}
@@ -77,7 +77,7 @@ export function TechStrip() {
                   >
                     {m.code}
                   </span>
-                  <span className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate mt-0.5">
+                  <span className="text-[11px] text-muted truncate mt-0.5">
                     {m.label}
                   </span>
                 </div>

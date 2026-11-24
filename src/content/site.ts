@@ -87,11 +87,26 @@ export interface ComparisonRow {
   traditional: string;
 }
 
+export interface ServiceCatalogItem {
+  id:
+    | "ecommerce"
+    | "corporate"
+    | "landing-pages"
+    | "shopify"
+    | "google-ads"
+    | "sales-systems";
+  title: string;
+  line: string;
+  chips: string[];
+  timeline: string;
+}
+
 export interface ServicesPageContent {
   badge: string;
   title: string;
   subtitle: string;
   intro: string;
+  catalog: ServiceCatalogItem[];
   items: ServiceDetailItem[];
   comparisonTitle: string;
   comparisonSubtitle: string;
@@ -323,10 +338,6 @@ export interface SiteContentData {
       mainNav: string;
     };
     langSwitchLabel: string;
-    themeToggleLabel: {
-      light: string;
-      dark: string;
-    };
   };
   hero: {
     badge: string;
@@ -477,10 +488,6 @@ export const siteContent: Record<Locale, SiteContentData> = {
         mainNav: "القائمة الرئيسية",
       },
       langSwitchLabel: "EN",
-      themeToggleLabel: {
-        light: "التبديل إلى الوضع النهاري",
-        dark: "التبديل إلى الوضع الليلي",
-      },
     },
     hero: {
       badge: "حلول برمجية وتجارة إلكترونية للسوق المصري",
@@ -937,6 +944,50 @@ export const siteContent: Record<Locale, SiteContentData> = {
         "نحن لا نستخدم قوالب ووردبريس بطيئة؛ نبني لك كوداً مخصصاً فائق السرعة والأمان يرفع معدلات التحويل ويمنح عميلك تجربة سلسة.",
       intro:
         "في Daly Dev نركز على القيمة الحقيقية: موقع سريع، شكل براند موثوق، وتجربة شراء بدون تعقيد تناسب سلوك المستهلك المصري.",
+      catalog: [
+        {
+          id: "ecommerce",
+          title: "متاجر إلكترونية",
+          line: "سلة ومخزون ولوحة طلبات مع دفع عند الاستلام و InstaPay.",
+          chips: ["Next.js", "COD", "InstaPay"],
+          timeline: "5–7 أيام",
+        },
+        {
+          id: "corporate",
+          title: "مواقع شركات",
+          line: "حضور رقمي احترافي وتهيئة SEO وسرعة تحميل فائقة.",
+          chips: ["Next.js", "SEO", "React"],
+          timeline: "5–8 أيام",
+        },
+        {
+          id: "landing-pages",
+          title: "صفحات هبوط",
+          line: "صفحات تحويل أعلى لإعلاناتك مع ربط مباشر بواتساب.",
+          chips: ["Next.js", "Pixel", "WhatsApp"],
+          timeline: "3–4 أيام",
+        },
+        {
+          id: "shopify",
+          title: "تطوير Shopify",
+          line: "تخصيص ثيمات Liquid وتطوير سلة منزلقة سريعة.",
+          chips: ["Shopify", "Liquid", "Cart Drawer"],
+          timeline: "3–5 أيام",
+        },
+        {
+          id: "google-ads",
+          title: "إعلانات جوجل",
+          line: "حملات إعلانية مستهدفة تجلب عملاء مؤهلين وعائداً قابلاً للقياس.",
+          chips: ["Search", "Performance Max", "Tracking"],
+          timeline: "2–3 أيام",
+        },
+        {
+          id: "sales-systems",
+          title: "أنظمة المبيعات والداشبورد",
+          line: "تتبع العملاء المحتملين والمبيعات والتقارير في لوحة تحكم واحدة.",
+          chips: ["CRM", "Pipeline", "Reports"],
+          timeline: "7–14 يوم",
+        },
+      ],
       items: [
         {
           id: "ecommerce",
@@ -1681,10 +1732,6 @@ export const siteContent: Record<Locale, SiteContentData> = {
         mainNav: "Main Navigation",
       },
       langSwitchLabel: "عربي",
-      themeToggleLabel: {
-        light: "Switch to Light Mode",
-        dark: "Switch to Dark Mode",
-      },
     },
     hero: {
       badge: "Web & E-Commerce Solutions for Egypt",
@@ -2139,6 +2186,50 @@ export const siteContent: Record<Locale, SiteContentData> = {
         "We reject bloated, sluggish WordPress templates. We engineer bespoke, secure, ultra-fast web applications that increase conversions and provide your customers with frictionless journeys.",
       intro:
         "At Daly Dev, we prioritize authentic business metrics: high-speed loading, authoritative brand design, and intuitive checkout experiences aligned with Egyptian consumer behavior.",
+      catalog: [
+        {
+          id: "ecommerce",
+          title: "Online Stores",
+          line: "Fast cart, stock control, COD & InstaPay checkout.",
+          chips: ["Next.js", "COD", "InstaPay"],
+          timeline: "5–7 days",
+        },
+        {
+          id: "corporate",
+          title: "Company Sites",
+          line: "Authoritative digital presence, Core SEO, and blazing speed.",
+          chips: ["Next.js", "SEO", "React"],
+          timeline: "5–8 days",
+        },
+        {
+          id: "landing-pages",
+          title: "Landing Pages",
+          line: "High-converting ad pages with direct WhatsApp routing.",
+          chips: ["Next.js", "Pixel", "WhatsApp"],
+          timeline: "3–4 days",
+        },
+        {
+          id: "shopify",
+          title: "Shopify Dev",
+          line: "Custom Liquid themes and fast slide-out Cart Drawer.",
+          chips: ["Shopify", "Liquid", "Cart Drawer"],
+          timeline: "3–5 days",
+        },
+        {
+          id: "google-ads",
+          title: "Google Ads",
+          line: "Targeted campaigns that bring qualified leads and measurable ROI.",
+          chips: ["Search", "Performance Max", "Tracking"],
+          timeline: "2–3 days",
+        },
+        {
+          id: "sales-systems",
+          title: "Sales Systems & Dashboards",
+          line: "Track leads, pipelines, and sales reports in one dashboard.",
+          chips: ["CRM", "Pipeline", "Reports"],
+          timeline: "7–14 days",
+        },
+      ],
       items: [
         {
           id: "ecommerce",

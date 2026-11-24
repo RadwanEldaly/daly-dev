@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "motion/react";
 import { ArrowUpLeft, ArrowUpRight, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { useNav } from "./NavContext";
 import { BrandLogo } from "@/components/ui/BrandLogo";
@@ -199,7 +198,7 @@ export function Navbar() {
         }}
         transition={springConfig}
         className={cn(
-          "sticky top-0 z-40 w-full h-16 bg-white/95 dark:bg-black/90 border-b border-black/[0.08] dark:border-white/[0.08] transition-colors",
+          "sticky top-0 z-40 w-full h-16 bg-black/95 text-white border-b border-white/[0.08] transition-colors",
           isScrolled && "pointer-events-none",
           isMobileDrawerOpen && "z-[60]"
         )}
@@ -228,8 +227,8 @@ export function Navbar() {
                   onClick={(e) => handleLinkClick(e, l)}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "text-sm font-medium transition-colors hover:text-main",
-                    active ? "text-main font-semibold" : "text-secondary"
+                    "text-sm font-medium transition-colors hover:text-white",
+                    active ? "text-white font-semibold" : "text-neutral-400"
                   )}
                 >
                   {isAr ? l.ar : l.en}
@@ -238,10 +237,9 @@ export function Navbar() {
             })}
           </div>
 
-          {/* End Side: Theme, Language, Primary CTA */}
+          {/* End Side: Language, Primary CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <ThemeToggle className="w-9 h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] text-secondary hover:text-main hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors flex items-center justify-center" />
-            <LanguageSwitcher className="h-9 px-3 text-xs rounded-xl border border-black/[0.08] dark:border-white/[0.08] text-secondary hover:text-main hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors" />
+            <LanguageSwitcher className="h-9 px-3 text-xs rounded-xl border border-white/[0.10] text-neutral-300 hover:text-white hover:bg-white/[0.06] transition-colors" />
             <Link
               href={contactHref}
               className="btn-primary !h-9 !px-4 !text-xs !rounded-xl"
@@ -252,22 +250,21 @@ export function Navbar() {
 
           {/* Mobile hamburger (< md) */}
           <div className="flex md:hidden items-center gap-2">
-            <ThemeToggle className="w-8 h-8 rounded-lg border border-black/[0.08] dark:border-white/[0.08] text-secondary hover:text-main flex items-center justify-center" />
-            <LanguageSwitcher className="h-8 px-2 text-xs rounded-lg border border-black/[0.08] dark:border-white/[0.08] text-secondary hover:text-main" />
+            <LanguageSwitcher className="h-8 px-2 text-xs rounded-lg border border-white/[0.10] text-neutral-300 hover:text-white" />
             <button
               type="button"
               onClick={toggleDrawer}
               aria-label={isAr ? "القائمة" : "Menu"}
               aria-expanded={isMobileDrawerOpen}
               aria-controls="mobile-nav-drawer"
-              className="w-9 h-9 rounded-lg border border-black/[0.08] dark:border-white/[0.08] flex items-center justify-center text-main hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-lg border border-white/[0.10] flex items-center justify-center text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
             >
               {isMobileDrawerOpen ? (
                 <X className="w-4 h-4" />
               ) : (
                 <div className="flex flex-col justify-center items-center gap-[4.5px] w-4 h-4" aria-hidden="true">
-                  <span className="w-3.5 h-[1.5px] bg-neutral-900 dark:bg-white rounded-full transition-colors" />
-                  <span className="w-3.5 h-[1.5px] bg-neutral-900 dark:bg-white rounded-full transition-colors" />
+                  <span className="w-3.5 h-[1.5px] bg-white rounded-full transition-colors" />
+                  <span className="w-3.5 h-[1.5px] bg-white rounded-full transition-colors" />
                 </div>
               )}
             </button>
@@ -362,7 +359,6 @@ export function Navbar() {
 
                         {/* Controls */}
                         <div className="flex items-center gap-1.5">
-                          <ThemeToggle variant="notch" />
                           <LanguageSwitcher variant="notch" />
                           <Link
                             href={contactHref}
@@ -485,10 +481,9 @@ export function Navbar() {
                 })}
               </div>
 
-              {/* Theme & Language Controls */}
+              {/* Language Control */}
               <div className="flex items-center justify-between pt-3 pb-4 border-t border-white/10">
                 <div className="flex items-center gap-2">
-                  <ThemeToggle variant="notch" className="w-8 h-8 rounded-lg" />
                   <LanguageSwitcher variant="notch" className="h-8 px-2.5 text-xs rounded-lg" />
                 </div>
                 <span className="font-mono text-[11px] text-white/50">{isAr ? "استوديو هندسة ويب" : "Software Studio"}</span>

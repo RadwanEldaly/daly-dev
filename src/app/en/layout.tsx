@@ -3,7 +3,6 @@ import { ibmPlexArabic, inter, jetbrainsMono } from "@/app/fonts";
 import "@/app/globals.css";
 import { siteContent } from "@/content/site";
 import { Analytics } from "@/components/analytics/Analytics";
-import { ThemeProvider } from "@/context/ThemeContext";
 import { ThemeAndJsonLdHead } from "@/components/layout/ThemeAndJsonLdHead";
 
 const defaultContent = siteContent.en;
@@ -69,7 +68,7 @@ export default function EnglishRootLayout({
     <html
       lang="en"
       dir="ltr"
-      className={`dark locale-en ${ibmPlexArabic.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`locale-en ${ibmPlexArabic.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -79,10 +78,8 @@ export default function EnglishRootLayout({
         className="min-h-screen bg-bg text-main antialiased selection:bg-surface-2 selection:text-main"
         suppressHydrationWarning
       >
-        <ThemeProvider>
-          {children}
-          <Analytics />
-        </ThemeProvider>
+        {children}
+        <Analytics />
       </body>
     </html>
   );

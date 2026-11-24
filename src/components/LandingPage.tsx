@@ -46,44 +46,64 @@ export function LandingPage({ locale }: LandingPageProps) {
           <Navbar />
 
           <main className="flex-1">
-            {/* 2. Hero */}
+            {/* 2. Hero (Dark) */}
             <Hero />
 
-            {/* 3. Tech Strip */}
-            <TechStrip />
+            {/* 3. Tech Strip (Light) */}
+            <div className="section-light border-b border-border">
+              <TechStrip />
+            </div>
 
-            {/* 3.5 Dedicated Selected Work Showcase */}
-            <WorkShowcase />
+            {/* 3.5 Dedicated Selected Work Showcase (Light) */}
+            <div className="section-light border-b border-border">
+              <WorkShowcase />
+            </div>
 
-            {/* 4. Services */}
-            <Services />
+            {/* 4. Services (Dark) */}
+            <div className="section-dark border-b border-border">
+              <Services />
+            </div>
 
-            {/* 5. Process */}
-            <Process />
+            {/* 5. Process (Dark) */}
+            <div className="section-dark border-b border-border">
+              <Process />
+            </div>
 
-            {/* 6. Portfolio (Featured 3 projects) */}
-            <Portfolio featuredOnly />
+            {/* 6. Portfolio (Featured 3 projects - Light) */}
+            <div className="section-light border-b border-border">
+              <Portfolio featuredOnly />
+            </div>
 
-            {/* 7. Stats band: Skipped as instructed (unverified numbers) */}
+            {/* 8. Packages (Light) */}
+            <div className="section-light border-b border-border">
+              <Packages />
+            </div>
 
-            {/* 8. Packages */}
-            <Packages />
+            {/* 9. About & Team (Dark) */}
+            <div className="section-dark border-b border-border">
+              <AboutTeam />
+            </div>
 
-            {/* 9. About & Team */}
-            <AboutTeam />
+            {/* 10. FAQ (Light) */}
+            <div className="section-light border-b border-border">
+              <Faq />
+            </div>
 
-            {/* 10. FAQ */}
-            <Faq />
+            {/* 11. Speed Audit Lead Magnet (Light) */}
+            <div className="section-light border-b border-border">
+              <SpeedAuditSection />
+            </div>
 
-            {/* 11. Speed Audit Lead Magnet */}
-            <SpeedAuditSection />
-
-            {/* 12. Final CTA */}
-            <FinalCta />
+            {/* 12. Final CTA (Dark) */}
+            <div className="section-dark border-b border-border">
+              <FinalCta />
+            </div>
           </main>
 
-          {/* 13. Footer */}
-          <Footer />
+          {/* 13. Footer (Dark) */}
+          <div className="section-dark">
+            <Footer />
+          </div>
 
           {/* Floating WhatsApp Quick Action */}
           <FloatingWhatsApp />

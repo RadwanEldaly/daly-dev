@@ -1,87 +1,15 @@
 "use client";
 
-import { Check, X, Clock } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { WhatsAppIcon } from "@/components/ui/Icons";
-import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { SpeedAuditCta } from "@/components/ui/SpeedAuditCta";
-import { renderBidiText } from "@/lib/format-bidi";
-
-interface ServiceRowItem {
-  id: string;
-  title: string;
-  line: string;
-  chips: string[];
-  timeline: string;
-}
+import { ServiceRows } from "@/components/sections/ServiceRows";
 
 export function ServicesView() {
-  const { locale } = useLanguage();
+  const { content, locale } = useLanguage();
   const isAr = locale === "ar";
-
-  const services: ServiceRowItem[] = isAr
-    ? [
-        {
-          id: "ecommerce",
-          title: "متاجر إلكترونية",
-          line: "سلة سريعة، دفع عند الاستلام و InstaPay، ولوحة طلبات.",
-          chips: ["Next.js", "COD", "InstaPay"],
-          timeline: "5–7 أيام",
-        },
-        {
-          id: "corporate",
-          title: "مواقع شركات",
-          line: "حضور رقمي موثوق، تهيئة SEO وسرعة فائقة.",
-          chips: ["Next.js", "SEO", "React"],
-          timeline: "5–8 أيام",
-        },
-        {
-          id: "landing-pages",
-          title: "صفحات هبوط",
-          line: "تحويل أعلى لإعلاناتك مع ربط مباشر بواتساب.",
-          chips: ["Next.js", "Pixel", "WhatsApp"],
-          timeline: "3–4 أيام",
-        },
-        {
-          id: "shopify",
-          title: "تطوير Shopify",
-          line: "تخصيص ثيمات Liquid وتطوير سلة منزلقة سريعة.",
-          chips: ["Shopify", "Liquid", "Cart Drawer"],
-          timeline: "3–5 أيام",
-        },
-      ]
-    : [
-        {
-          id: "ecommerce",
-          title: "Online Stores",
-          line: "Fast cart, COD & InstaPay verification, order panel.",
-          chips: ["Next.js", "COD", "InstaPay"],
-          timeline: "5–7 days",
-        },
-        {
-          id: "corporate",
-          title: "Company Sites",
-          line: "Trusted digital presence, Core SEO, and blazing speed.",
-          chips: ["Next.js", "SEO", "React"],
-          timeline: "5–8 days",
-        },
-        {
-          id: "landing-pages",
-          title: "Landing Pages",
-          line: "High-converting ad pages with direct WhatsApp routing.",
-          chips: ["Next.js", "Pixel", "WhatsApp"],
-          timeline: "3–4 days",
-        },
-        {
-          id: "shopify",
-          title: "Shopify Dev",
-          line: "Custom Liquid sections, slide-out drawer, fast UX.",
-          chips: ["Shopify", "Liquid", "Cart Drawer"],
-          timeline: "3–5 days",
-        },
-      ];
+  const { servicesPage } = content;
 
   const comparisonRows = isAr
     ? [
@@ -120,116 +48,77 @@ export function ServicesView() {
       ];
 
   return (
-    <div className="py-6 bg-bg text-main">
-      {/* Services Rows List */}
-      <div className="space-y-5 mb-16 sm:mb-20">
-        {services.map((item, idx) => {
-          const whatsAppUrl = buildWhatsAppUrl(
-            isAr
-              ? `السلام عليكم، حابب أطلب خدمة ${item.title} مع Daly Dev.`
-              : `Hello, I'd like to order ${item.title} with Daly Dev.`
-          );
-
-          return (
-            <FadeIn key={item.id} delay={0.05 * idx}>
-              <div className="card-classic p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5 bg-surface">
-                {/* Title & Line */}
-                <div className="space-y-1.5 min-w-0 md:max-w-md lg:max-w-lg">
-                  <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-main">
-                      {item.title}
-                    </h2>
-                  </div>
-                  <p className="text-sm sm:text-base text-secondary leading-relaxed">
-                    {renderBidiText(item.line)}
-                  </p>
-                </div>
-
-                {/* Stack & Timeline */}
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="text-xs font-medium text-secondary font-latin">
-                    {item.chips.join(" · ")}
-                  </span>
-
-                  <span className="text-muted text-xs">·</span>
-
-                  <div className="flex items-center gap-1 text-xs text-muted font-medium">
-                    <Clock className="w-3.5 h-3.5 text-muted" />
-                    <span>{item.timeline}</span>
-                  </div>
-
-                  <WhatsAppLink
-                    href={whatsAppUrl}
-                    source="services"
-                    className="btn-whatsapp !h-9 !px-4 !text-xs !rounded-lg"
-                  >
-                    <WhatsAppIcon className="w-3.5 h-3.5 fill-current shrink-0 text-white" />
-                    <span>{isAr ? "طلب الخدمة" : "Order Service"}</span>
-                  </WhatsAppLink>
-                </div>
-              </div>
-            </FadeIn>
-          );
-        })}
-      </div>
-
-      {/* Comparison Table: Daly Dev vs Traditional */}
-      <FadeIn className="mb-16 sm:mb-20">
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <p className="text-xs font-medium text-secondary mb-2">
-            {isAr ? "الفارق الهندسي" : "Engineering Difference"}
+    <div>
+      {/* Dark Band: 6 Expandable Runbook Service Rows */}
+      <section className="section-dark py-12 sm:py-16 border-b border-border">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <p className="font-mono text-xs uppercase tracking-widest text-muted mb-6" dir="ltr">
+            {isAr ? "01 — الخدمات الهندسية" : "01 — SERVICES"}
           </p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-main">
-            {isAr ? "لماذا البرمجة بالكود وليست القوالب الجاهزة؟" : "Why Custom Code Beats Generic Templates"}
-          </h2>
+          <ServiceRows items={servicesPage.catalog} isAr={isAr} source="services" />
         </div>
+      </section>
 
-        <div className="card-classic overflow-hidden bg-surface">
-          <div className="overflow-x-auto">
-            <table className="w-full text-start text-xs sm:text-sm">
-              <thead>
-                <tr className="border-b border-border bg-surface-2">
-                  <th className="py-4 px-4 sm:px-6 font-bold text-main text-start w-1/3">
-                    {isAr ? "معيار المقارنة" : "Comparison Aspect"}
-                  </th>
-                  <th className="py-4 px-4 sm:px-6 font-bold text-brand text-start w-1/3 bg-brand-soft/40">
-                    Daly Dev
-                  </th>
-                  <th className="py-4 px-4 sm:px-6 font-bold text-muted text-start w-1/3">
-                    {isAr ? "القوالب والشركات التقليدية" : "Traditional Agencies"}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {comparisonRows.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-surface-2/40 transition-colors">
-                    <td className="py-4 px-4 sm:px-6 font-semibold text-main">
-                      {row.aspect}
-                    </td>
-                    <td className="py-4 px-4 sm:px-6 text-main font-medium bg-brand-soft/10">
-                      <div className="flex items-center gap-2">
-                        <Check className="w-4 h-4 text-whatsapp shrink-0" />
-                        <span>{row.dalyDev}</span>
-                      </div>
-                    </td>
-                    <td className="py-4 px-4 sm:px-6 text-secondary">
-                      <div className="flex items-center gap-2">
-                        <X className="w-4 h-4 text-muted shrink-0" />
-                        <span>{row.traditional}</span>
-                      </div>
-                    </td>
+      {/* Light Band: Custom Code vs Templates Comparison + Speed Audit CTA */}
+      <section className="section-light py-16 sm:py-24">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-16 sm:space-y-20">
+          <FadeIn>
+            <div className="max-w-2xl mb-10">
+              <p className="font-mono text-xs uppercase tracking-widest text-muted mb-2" dir="ltr">
+                {isAr ? "02 — الفارق الهندسي" : "02 — ENGINEERING DIFFERENCE"}
+              </p>
+              <h2 className="text-2xl sm:text-4xl font-bold text-main tracking-tight">
+                {isAr
+                  ? "لماذا البرمجة بالكود وليست القوالب الجاهزة؟"
+                  : "Why Custom Code Beats Generic Templates"}
+              </h2>
+            </div>
+
+            <div className="border-y border-border overflow-x-auto">
+              <table className="w-full text-start text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-border bg-surface-2">
+                    <th className="py-4 px-4 sm:px-6 font-mono text-xs uppercase tracking-wider text-muted text-start w-1/3">
+                      {isAr ? "معيار المقارنة" : "Comparison Aspect"}
+                    </th>
+                    <th className="py-4 px-4 sm:px-6 font-bold text-main text-start w-1/3">
+                      Daly Dev
+                    </th>
+                    <th className="py-4 px-4 sm:px-6 font-medium text-muted text-start w-1/3">
+                      {isAr ? "القوالب والشركات التقليدية" : "Traditional Agencies"}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </FadeIn>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {comparisonRows.map((row, idx) => (
+                    <tr key={idx} className="hover:bg-surface-2/60 transition-colors">
+                      <td className="py-4 px-4 sm:px-6 font-semibold text-main">
+                        {row.aspect}
+                      </td>
+                      <td className="py-4 px-4 sm:px-6 text-main font-medium">
+                        <div className="flex items-center gap-2">
+                          <Check className="w-4 h-4 text-whatsapp shrink-0" />
+                          <span>{row.dalyDev}</span>
+                        </div>
+                      </td>
+                      <td className="py-4 px-4 sm:px-6 text-secondary">
+                        <div className="flex items-center gap-2">
+                          <X className="w-4 h-4 text-muted shrink-0" />
+                          <span>{row.traditional}</span>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </FadeIn>
 
-      {/* Speed Audit Card */}
-      <FadeIn>
-        <SpeedAuditCta />
-      </FadeIn>
+          <FadeIn>
+            <SpeedAuditCta />
+          </FadeIn>
+        </div>
+      </section>
     </div>
   );
 }

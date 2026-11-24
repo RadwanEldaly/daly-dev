@@ -17,6 +17,8 @@ interface PageLayoutInnerProps {
   subtitle: string;
   children: React.ReactNode;
   showFinalCta?: boolean;
+  contentTheme?: "light" | "dark";
+  fullBleed?: boolean;
 }
 
 function PageLayoutInner({
@@ -25,6 +27,8 @@ function PageLayoutInner({
   subtitle,
   children,
   showFinalCta = true,
+  contentTheme = "light",
+  fullBleed = false,
 }: PageLayoutInnerProps) {
   const { locale } = useLanguage();
   const isAr = locale === "ar";
@@ -39,8 +43,8 @@ function PageLayoutInner({
       {/* Header Navbar */}
       <Navbar />
 
-      {/* Page Header (H1 + one-line intro on surface-2, no breadcrumb, no glow/grid) */}
-      <div className="bg-surface-2 border-b border-border py-14 sm:py-16 md:py-20 transition-colors">
+      {/* Page Header (Dark) */}
+      <div className="section-dark border-b border-border py-14 sm:py-16 md:py-20 transition-colors">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           {badge && (
             <FadeIn delay={0} immediate>
@@ -70,15 +74,33 @@ function PageLayoutInner({
       </div>
 
       {/* Main Page Content */}
-      <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        {children}
+      <main
+        className={cn(
+          "flex-1 w-full border-b border-border",
+          contentTheme === "dark" ? "section-dark" : "section-light",
+          !fullBleed && "py-12 sm:py-16"
+        )}
+      >
+        {fullBleed ? (
+          children
+        ) : (
+          <div className="max-w-[1200px] w-full mx-auto px-4 sm:px-6">
+            {children}
+          </div>
+        )}
       </main>
 
-      {/* Final CTA Section */}
-      {showFinalCta && <FinalCta />}
+      {/* Final CTA Section (Dark) */}
+      {showFinalCta && (
+        <div className="section-dark border-b border-border">
+          <FinalCta />
+        </div>
+      )}
 
-      {/* Global Footer */}
-      <Footer />
+      {/* Global Footer (Dark) */}
+      <div className="section-dark">
+        <Footer />
+      </div>
 
       {/* Floating WhatsApp Quick Action */}
       <FloatingWhatsApp />

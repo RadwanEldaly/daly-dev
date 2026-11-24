@@ -69,12 +69,12 @@ export function WorkShowcase() {
   return (
     <section
       id="showcase"
-      className="w-full py-16 sm:py-24 bg-white dark:bg-black border-b border-black/[0.08] dark:border-white/[0.08] transition-colors"
+      className="w-full py-16 sm:py-24 bg-bg text-main transition-colors"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         {/* Understated Section Header */}
         <FadeIn className="text-center max-w-[680px] mx-auto mb-10 sm:mb-12">
-          <span className="text-xs sm:text-[13px] font-medium text-neutral-500 dark:text-neutral-400 block mb-2">
+          <span className="text-xs sm:text-[13px] font-medium text-muted block mb-2">
             {isAr ? "مشاريع مختارة" : "Selected Work"}
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-main [text-wrap:balance]">
@@ -84,7 +84,7 @@ export function WorkShowcase() {
 
         {/* Minimalist Architectural Underline Tab Bar */}
         <FadeIn delay={0.06} className="mb-8">
-          <div className="flex items-center justify-start sm:justify-center border-b border-black/[0.08] dark:border-white/[0.08] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex items-center justify-start sm:justify-center border-b border-border overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <div className="flex items-center gap-6 sm:gap-10 px-2">
               {SHOWCASE_TABS.map((tab) => {
                 const isActive = tab.id === activeTabId;
@@ -96,8 +96,8 @@ export function WorkShowcase() {
                     className={cn(
                       "relative pb-3.5 text-xs sm:text-sm font-medium transition-colors select-none cursor-pointer whitespace-nowrap shrink-0",
                       isActive
-                        ? "text-black dark:text-white font-semibold"
-                        : "text-neutral-500 hover:text-black dark:hover:text-white"
+                        ? "text-main font-semibold"
+                        : "text-muted hover:text-main"
                     )}
                   >
                     <span>{isAr ? tab.titleAr : tab.titleEn}</span>
@@ -106,7 +106,7 @@ export function WorkShowcase() {
                     {isActive && (
                       <motion.div
                         layoutId="work-showcase-tab"
-                        className="absolute bottom-0 inset-x-0 h-[1.5px] bg-black dark:bg-white"
+                        className="absolute bottom-0 inset-x-0 h-[1.5px] bg-text-main"
                         transition={{ type: "spring", stiffness: 450, damping: 35 }}
                       />
                     )}

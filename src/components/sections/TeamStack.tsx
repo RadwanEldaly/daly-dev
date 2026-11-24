@@ -149,10 +149,10 @@ export function TeamStack() {
             2. MAIN 12-COLUMN SPLIT SPOTLIGHT STAGE
            ========================================================= */}
         <CardReveal delay={0.08}>
-          <div className="border border-black/[0.08] dark:border-white/[0.1] bg-neutral-50/50 dark:bg-[#0A0A0A] rounded-[18px] overflow-hidden shadow-xs grid grid-cols-1 lg:grid-cols-12 transition-colors">
+          <div className="border border-border bg-surface rounded-[18px] overflow-hidden shadow-xs grid grid-cols-1 lg:grid-cols-12 transition-colors">
             {/* PORTRAIT COLUMN (5 cols on desktop) */}
             <div
-              className="lg:col-span-5 relative border-b lg:border-b-0 lg:border-e border-black/[0.08] dark:border-white/[0.1] overflow-hidden group select-none min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] bg-neutral-900"
+              className="lg:col-span-5 relative border-b lg:border-b-0 lg:border-e border-border overflow-hidden group select-none min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] bg-neutral-900"
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
@@ -218,7 +218,7 @@ export function TeamStack() {
                   {/* Top: Role + Display Name + Authentic Focus Description */}
                   <div>
                     <span
-                      className="text-xs font-medium text-neutral-500 dark:text-neutral-400 block mb-2"
+                      className="text-xs font-medium text-muted block mb-2"
                       dir="ltr"
                     >
                       {currentMember.role}
@@ -235,8 +235,8 @@ export function TeamStack() {
                     )}
 
                     {/* Middle: Structured Skill Chips/Tags (Monochrome 1px Monospace Pills) */}
-                    <div className="mt-6 pt-6 border-t border-black/[0.06] dark:border-white/[0.08]">
-                      <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400 block mb-3">
+                    <div className="mt-6 pt-6 border-t border-border">
+                      <span className="text-xs font-medium text-muted block mb-3">
                         {isAr ? "المهارات والأنظمة" : "Specialties & Architecture"}
                       </span>
 
@@ -244,7 +244,7 @@ export function TeamStack() {
                         {currentMember.specialties.map((skill) => (
                           <span
                             key={skill}
-                            className="px-3 py-1.5 rounded-md border border-black/10 dark:border-white/10 bg-white/60 dark:bg-neutral-900/60 text-xs font-mono font-medium text-main hover:border-black/30 dark:hover:border-white/30 transition-colors select-none"
+                            className="px-3 py-1.5 rounded-md border border-border bg-surface-2 text-xs font-mono font-medium text-main hover:border-border-strong transition-colors select-none"
                             dir="ltr"
                           >
                             {skill}
@@ -255,8 +255,8 @@ export function TeamStack() {
                   </div>
 
                   {/* Bottom: Interactive Member Switcher Rail */}
-                  <div className="pt-6 mt-8 border-t border-black/[0.08] dark:border-white/[0.1]">
-                    <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400 block mb-3">
+                  <div className="pt-6 mt-8 border-t border-border">
+                    <span className="text-xs font-medium text-muted block mb-3">
                       {isAr ? "أعضاء الفريق" : "Team Members"}
                     </span>
 
@@ -271,20 +271,20 @@ export function TeamStack() {
                             className={cn(
                               "relative p-2.5 rounded-lg border text-start transition-all duration-200 flex items-center gap-3 cursor-pointer select-none",
                               isActive
-                                ? "border-black/25 dark:border-white/30 bg-white dark:bg-[#141414] shadow-xs text-main"
-                                : "border-black/[0.06] dark:border-white/[0.08] bg-transparent hover:bg-black/[0.02] dark:hover:bg-white/[0.04] text-secondary"
+                                ? "border-border-strong bg-surface-2 shadow-xs text-main"
+                                : "border-border bg-transparent hover:bg-surface-2/60 text-secondary"
                             )}
                           >
                             {isActive && (
                               <motion.div
                                 layoutId="team-switcher-bar"
-                                className="absolute inset-0 rounded-lg ring-1 ring-inset ring-black/20 dark:ring-white/20 pointer-events-none"
+                                className="absolute inset-0 rounded-lg ring-1 ring-inset ring-border-strong pointer-events-none"
                                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
                               />
                             )}
 
                             {/* Tiny Monochrome Thumbnail */}
-                            <div className="relative w-9 h-9 rounded-md overflow-hidden bg-neutral-200 dark:bg-neutral-800 shrink-0 border border-black/10 dark:border-white/10">
+                            <div className="relative w-9 h-9 rounded-md overflow-hidden bg-surface-2 shrink-0 border border-border">
                               <Image
                                 src={m.image || "/founder.webp"}
                                 alt={m.name}

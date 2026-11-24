@@ -1,16 +1,13 @@
 @import "tailwindcss";
 
-/* Ensure Tailwind v4 custom dark variant matches html.dark */
-@custom-variant dark (&:where(.dark, .dark *));
-
 /*
   Daly Dev — American-grade Software Company System
-  Visual Direction: Pure black, one soft white spotlight, plain classic typography,
-  pure CSS sticky card stacks, generous spacing.
+  Visual Direction: Pure black & crisp white alternating panels,
+  plain classic typography, generous spacing.
 */
 
 :root {
-  /* Dark Theme (Default) */
+  /* Default Black Scheme */
   --bg: #000000;
   --surface: #0A0A0A;
   --surface-2: #111111;
@@ -35,29 +32,48 @@
   --spotlight: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255, 255, 255, 0.16), transparent 70%);
 }
 
-html.light {
-  color-scheme: light;
-  --bg: #FFFFFF;
-  --surface: #FAFAFA;
-  --surface-2: #F4F4F5;
-  --border: rgba(0, 0, 0, 0.08);
-  --border-strong: rgba(0, 0, 0, 0.16);
-  --text: #0A0A0A;
-  --text-2: #52525B;
-  --text-3: #71717A;
-
-  --btn-bg: #0A0A0A;
-  --btn-fg: #FFFFFF;
-  --btn-hover: #27272A;
-
+/* Section-level alternating polarity scoping */
+.section-dark {
+  --bg: #000000;
+  --surface: #0A0A0A;
+  --surface-2: #111111;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #FAFAFA;
+  --text-2: #A1A1AA;
+  --text-3: #8A8A93;
+  --btn-bg: #FFFFFF;
+  --btn-fg: #000000;
+  --btn-hover: #E4E4E7;
   --brand: var(--text);
   --brand-border: var(--border-strong);
   --subtle: var(--border);
-
-  --spotlight: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0, 0, 0, 0.05), transparent 70%);
+  --spotlight: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255, 255, 255, 0.16), transparent 70%);
+  background: var(--bg);
+  color: var(--text);
 }
 
-@theme {
+.section-light {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F4F4F5;
+  --border: rgba(0, 0, 0, 0.10);
+  --border-strong: rgba(0, 0, 0, 0.20);
+  --text: #0A0A0A;
+  --text-2: #52525B;
+  --text-3: #71717A;
+  --btn-bg: #0A0A0A;
+  --btn-fg: #FFFFFF;
+  --btn-hover: #27272A;
+  --brand: var(--text);
+  --brand-border: var(--border-strong);
+  --subtle: var(--border);
+  --spotlight: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0, 0, 0, 0.05), transparent 70%);
+  background: var(--bg);
+  color: var(--text);
+}
+
+@theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
@@ -80,6 +96,7 @@ html.light {
 
 /* Base Body & Layout */
 html {
+  color-scheme: dark;
   background-color: var(--bg);
   color: var(--text);
   max-width: 100%;
@@ -241,7 +258,7 @@ summary:focus-visible {
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
   }
 
-  html.light .btn-whatsapp-outline {
+  .section-light .btn-whatsapp-outline {
     color: #15803D;
     border-color: #15803D;
   }
@@ -250,7 +267,7 @@ summary:focus-visible {
     background-color: rgba(34, 197, 94, 0.08);
   }
 
-  html.light .btn-whatsapp-outline:hover {
+  .section-light .btn-whatsapp-outline:hover {
     background-color: rgba(21, 128, 61, 0.08);
   }
 

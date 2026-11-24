@@ -25,22 +25,12 @@ export function BrandLogo({
       className={cn("inline-flex items-center gap-2.5 select-none", className)}
     >
       <span className="relative flex items-center justify-center shrink-0">
-        {/* Dark Mode Mark (Crisp Pure White) */}
         <Image
           src="/brand/mark.png"
           alt="Daly Dev"
           width={markSize}
           height={markSize}
-          className="hidden dark:block object-contain shrink-0"
-          priority
-        />
-        {/* Light Mode Mark (Crisp Charcoal / Black) */}
-        <Image
-          src="/brand/mark-dark.png"
-          alt="Daly Dev"
-          width={markSize}
-          height={markSize}
-          className="block dark:hidden object-contain shrink-0"
+          className="object-contain shrink-0"
           priority
         />
       </span>
@@ -49,14 +39,14 @@ export function BrandLogo({
         <span className="flex flex-col text-start">
           <span
             className={cn(
-              "font-bold font-latin tracking-tight text-main leading-tight",
+              "font-bold font-latin tracking-tight text-white leading-tight",
               isFooter ? "text-lg" : "text-[15px]"
             )}
           >
             Daly Dev
           </span>
           {isFooter && (
-            <span className="text-xs text-muted font-normal mt-0.5">
+            <span className="text-xs text-neutral-400 font-normal mt-0.5">
               Software & Web Engineering Studio
             </span>
           )}

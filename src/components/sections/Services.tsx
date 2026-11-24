@@ -67,7 +67,7 @@ function EcommerceStage({ isAr }: { isAr: boolean }) {
               className={cn(
                 "px-3 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer",
                 method === "instapay"
-                  ? "bg-main text-bg shadow-xs"
+                  ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 shadow-xs"
                   : "text-muted hover:text-main"
               )}
             >
@@ -79,7 +79,7 @@ function EcommerceStage({ isAr }: { isAr: boolean }) {
               className={cn(
                 "px-3 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer",
                 method === "cod"
-                  ? "bg-main text-bg shadow-xs"
+                  ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 shadow-xs"
                   : "text-muted hover:text-main"
               )}
             >
@@ -212,7 +212,7 @@ function CorporateStage({ isAr }: { isAr: boolean }) {
               strokeWidth="2"
               className="text-main"
             />
-            <circle cx="240" cy="6" r="3.5" className="fill-main" />
+            <circle cx="240" cy="6" r="3.5" className="fill-neutral-950 dark:fill-white" />
           </svg>
         </div>
       </div>
@@ -247,14 +247,14 @@ function LandingStage({ isAr }: { isAr: boolean }) {
               {isAr ? "أداء فائق بدون أي بطء" : "Zero-Bloat Architecture"}
             </span>
           </div>
-          <span className="px-2.5 py-1 rounded-lg bg-main text-bg text-[11px] font-bold" dir="ltr">
+          <span className="px-2.5 py-1 rounded-lg bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 text-[11px] font-bold" dir="ltr">
             100 / 100
           </span>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center gap-5">
           {/* Circular Score Ring */}
-          <div className="w-20 h-20 rounded-full border-[3px] border-main flex flex-col items-center justify-center shrink-0 bg-surface-2 shadow-inner">
+          <div className="w-20 h-20 rounded-full border-[3px] border-neutral-950 dark:border-white flex flex-col items-center justify-center shrink-0 bg-surface-2 shadow-inner">
             <span className="text-2xl font-bold text-main leading-none">100</span>
             <span className="text-[9px] text-muted uppercase mt-1 tracking-wider">Perf</span>
           </div>
@@ -270,7 +270,7 @@ function LandingStage({ isAr }: { isAr: boolean }) {
                   </span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-surface-2 overflow-hidden border border-border">
-                  <div className="h-full bg-main rounded-full" style={{ width: v.pct }} />
+                  <div className="h-full bg-neutral-950 dark:bg-white rounded-full" style={{ width: v.pct }} />
                 </div>
               </div>
             ))}
@@ -328,7 +328,7 @@ function ShopifyStage({ isAr }: { isAr: boolean }) {
               className={cn(
                 "p-3 rounded-xl border text-center flex flex-col items-center justify-between gap-1.5",
                 idx === 3
-                  ? "bg-main text-bg border-main"
+                  ? "bg-neutral-950 text-white border-neutral-950 dark:bg-white dark:text-neutral-950 dark:border-white"
                   : "bg-surface-2 text-main border-border"
               )}
             >
@@ -382,7 +382,7 @@ export function Services() {
         {/* Centered Premium Section Header (matching reference structure) */}
         <div className="text-center max-w-2xl mx-auto mb-14 lg:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-border bg-surface text-xs font-medium text-secondary mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-main" />
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-950 dark:bg-white" />
             <span>{isAr ? "القدرات الهندسية" : "Capabilities"}</span>
           </div>
 
@@ -436,7 +436,7 @@ export function Services() {
                       className={cn(
                         "w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors",
                         isActive
-                          ? "bg-main text-bg"
+                          ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950"
                           : "bg-surface-2 border border-border text-muted"
                       )}
                     >
@@ -489,11 +489,11 @@ export function Services() {
               {/* Soft Monochrome Atmospheric Glow */}
               <div
                 aria-hidden="true"
-                className="absolute -top-24 -end-24 w-72 h-72 rounded-full bg-main/[0.05] blur-3xl pointer-events-none"
+                className="absolute -top-24 -end-24 w-72 h-72 rounded-full bg-neutral-950/[0.04] dark:bg-white/[0.05] blur-3xl pointer-events-none"
               />
               <div
                 aria-hidden="true"
-                className="absolute -bottom-24 -start-24 w-72 h-72 rounded-full bg-main/[0.04] blur-3xl pointer-events-none"
+                className="absolute -bottom-24 -start-24 w-72 h-72 rounded-full bg-neutral-950/[0.03] dark:bg-white/[0.04] blur-3xl pointer-events-none"
               />
 
               {/* Animated Preview Stage */}

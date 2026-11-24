@@ -17,12 +17,19 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `About Daly Dev Studio & Radwan Eldaly`,
+    title: "About the Studio & Radwan Eldaly",
     description: content.aboutPage.subtitle,
     url: `${content.brand.siteUrl}/en/about`,
     siteName: content.brand.name,
     locale: "en_US",
     type: "website",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About the Studio & Founder",
+    description: content.aboutPage.subtitle,
+    images: ["/opengraph-image"],
   },
 };
 

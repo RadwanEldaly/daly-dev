@@ -17,12 +17,19 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `عن استوديو Daly Dev والمطور رضوان الدالي`,
+    title: "عن الاستوديو والمؤسس رضوان الدالي",
     description: content.aboutPage.subtitle,
     url: `${content.brand.siteUrl}/about`,
     siteName: content.brand.name,
     locale: "ar_EG",
     type: "website",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "عن الاستوديو والمؤسس",
+    description: content.aboutPage.subtitle,
+    images: ["/opengraph-image"],
   },
 };
 

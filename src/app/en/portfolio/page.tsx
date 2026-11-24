@@ -17,12 +17,19 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `Daly Dev Production Portfolio | Real Web & Storefront Case Studies`,
+    title: "Production Portfolio | Real Web & Storefront Case Studies",
     description: content.portfolioPage.subtitle,
     url: `${content.brand.siteUrl}/en/portfolio`,
     siteName: content.brand.name,
     locale: "en_US",
     type: "website",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Case Studies & Portfolio",
+    description: content.portfolioPage.subtitle,
+    images: ["/opengraph-image"],
   },
 };
 

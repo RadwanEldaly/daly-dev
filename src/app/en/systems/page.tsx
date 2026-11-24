@@ -17,12 +17,19 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `Custom Internal Systems & Operations Dashboards | ${content.brand.name}`,
+    title: "Custom Internal Systems & Operations Dashboards",
     description: content.systemsPage.subtitle,
     url: `${content.brand.siteUrl}/en/systems`,
     siteName: content.brand.name,
     locale: "en_US",
     type: "website",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Enterprise Systems & Dashboards",
+    description: content.systemsPage.subtitle,
+    images: ["/opengraph-image"],
   },
 };
 

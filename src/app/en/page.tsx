@@ -5,7 +5,9 @@ import { LandingPage } from "@/components/LandingPage";
 const content = siteContent.en;
 
 export const metadata: Metadata = {
-  title: content.seo.title,
+  title: {
+    absolute: content.seo.title,
+  },
   description: content.seo.description,
   keywords: content.seo.keywords,
   alternates: {
@@ -23,11 +25,13 @@ export const metadata: Metadata = {
     siteName: content.brand.name,
     locale: "en_US",
     type: "website",
+    images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",
     title: content.seo.title,
     description: content.seo.description,
+    images: ["/opengraph-image"],
   },
 };
 

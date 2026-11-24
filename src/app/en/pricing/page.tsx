@@ -17,12 +17,19 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `Transparent Web & E-Commerce Packages | ${content.brand.name}`,
+    title: "Transparent Web & E-Commerce Packages",
     description: content.pricingPage.subtitle,
     url: `${content.brand.siteUrl}/en/pricing`,
     siteName: content.brand.name,
     locale: "en_US",
     type: "website",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Packages & Transparent Pricing",
+    description: content.pricingPage.subtitle,
+    images: ["/opengraph-image"],
   },
 };
 

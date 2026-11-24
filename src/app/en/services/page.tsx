@@ -17,12 +17,19 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `Web & E-Commerce Engineering Services | ${content.brand.name}`,
+    title: "Web & E-Commerce Engineering Services",
     description: content.servicesPage.subtitle,
     url: `${content.brand.siteUrl}/en/services`,
     siteName: content.brand.name,
     locale: "en_US",
     type: "website",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Core Services",
+    description: content.servicesPage.subtitle,
+    images: ["/opengraph-image"],
   },
 };
 

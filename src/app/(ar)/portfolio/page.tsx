@@ -17,12 +17,19 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `سابقة أعمال Daly Dev | متاجر ومواقع ويب حقيقية`,
+    title: "سابقة الأعمال | متاجر ومواقع ويب حقيقية",
     description: content.portfolioPage.subtitle,
     url: `${content.brand.siteUrl}/portfolio`,
     siteName: content.brand.name,
     locale: "ar_EG",
     type: "website",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "سابقة الأعمال ودراسات الحالة",
+    description: content.portfolioPage.subtitle,
+    images: ["/opengraph-image"],
   },
 };
 

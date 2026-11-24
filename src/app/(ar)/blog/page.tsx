@@ -17,12 +17,19 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `المدونة التقنية | ${content.brand.name}`,
+    title: "المدونة التقنية الهندسية",
     description: "مقالات متخصصة وموجزة عن تطوير وبرمجة المواقع والمتاجر الإلكترونية في مصر.",
     url: `${content.brand.siteUrl}/blog`,
     siteName: content.brand.name,
     locale: "ar_EG",
     type: "website",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "المدونة التقنية",
+    description: "مقالات متخصصة وموجزة عن تطوير وبرمجة المواقع والمتاجر الإلكترونية في مصر.",
+    images: ["/opengraph-image"],
   },
 };
 

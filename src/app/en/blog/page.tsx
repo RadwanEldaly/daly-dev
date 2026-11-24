@@ -17,12 +17,19 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `Tech Blog | ${content.brand.name}`,
+    title: "Engineering Tech Blog",
     description: "Concise, engineering-focused articles on fast web development and e-commerce.",
     url: `${content.brand.siteUrl}/en/blog`,
     siteName: content.brand.name,
     locale: "en_US",
     type: "website",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tech Blog",
+    description: "Concise, engineering-focused articles on fast web development and e-commerce.",
+    images: ["/opengraph-image"],
   },
 };
 

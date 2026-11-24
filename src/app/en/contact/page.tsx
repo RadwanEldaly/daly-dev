@@ -17,12 +17,19 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `Contact Daly Dev | Rapid Consultation & Interactive Project Brief`,
+    title: "Contact Us | Rapid Consultation & Interactive Brief",
     description: content.contactPage.subtitle,
     url: `${content.brand.siteUrl}/en/contact`,
     siteName: content.brand.name,
     locale: "en_US",
     type: "website",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Us & Start Your Project",
+    description: content.contactPage.subtitle,
+    images: ["/opengraph-image"],
   },
 };
 

@@ -17,12 +17,19 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `خدمات تطوير المواقع والمتاجر | ${content.brand.name}`,
+    title: "خدمات تطوير المواقع والمتاجر المتخصصة",
     description: content.servicesPage.subtitle,
     url: `${content.brand.siteUrl}/services`,
     siteName: content.brand.name,
     locale: "ar_EG",
     type: "website",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "خدماتنا المتخصصة",
+    description: content.servicesPage.subtitle,
+    images: ["/opengraph-image"],
   },
 };
 

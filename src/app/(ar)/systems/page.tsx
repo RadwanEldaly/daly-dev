@@ -17,12 +17,19 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `هندسة أنظمة التشغيل والداشبورد | ${content.brand.name}`,
+    title: "هندسة أنظمة التشغيل والداشبورد السحابية",
     description: content.systemsPage.subtitle,
     url: `${content.brand.siteUrl}/systems`,
     siteName: content.brand.name,
     locale: "ar_EG",
     type: "website",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "الأنظمة السحابية ولوحات التحكم",
+    description: content.systemsPage.subtitle,
+    images: ["/opengraph-image"],
   },
 };
 

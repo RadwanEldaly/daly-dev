@@ -395,6 +395,7 @@ summary:focus-visible {
 }
 
 .tech-marquee-viewport {
+  direction: ltr;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);

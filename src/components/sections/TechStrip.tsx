@@ -58,9 +58,9 @@ export function TechStrip() {
         </ul>
       </div>
 
-      {/* Full-width Seamless CSS Marquee (dir="ltr" so -50% seam is identical in AR & EN) */}
-      <div className="tech-marquee-viewport py-2 w-full" aria-hidden="true">
-        <div className="tech-marquee-track" dir="ltr">
+      {/* Full-width Seamless CSS Marquee (dir="ltr" on viewport so RTL never anchors right edge) */}
+      <div className="tech-marquee-viewport py-2 w-full" dir="ltr" aria-hidden="true">
+        <div className="tech-marquee-track">
           <div className="flex items-center shrink-0">
             {REPEATED_GROUP.map((id, i) => (
               <MarqueeItem key={`g1-${i}`} id={id} isExtra={i >= MARQUEE_TECH_IDS.length} />

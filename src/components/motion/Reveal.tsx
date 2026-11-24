@@ -20,8 +20,8 @@ export const DURATION_REDUCED = 0.2;
 
 export const VIEWPORT_CONFIG = {
   once: true,
-  amount: 0.12,
-  margin: "0px 0px -90px 0px",
+  amount: "some" as const,
+  margin: "0px 0px 0px 0px",
 };
 
 // =========================================================================

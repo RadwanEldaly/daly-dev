@@ -128,7 +128,7 @@ export function SystemsView() {
             </div>
 
             {/* Secure SSL Pill */}
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-surface border border-border text-[11px] text-whatsapp font-mono">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-surface border border-border text-[11px] text-whatsapp font-mono" dir="ltr">
               <Lock className="w-3 h-3 shrink-0" />
               <span>256-Bit TLS · Low Latency (24ms)</span>
             </div>

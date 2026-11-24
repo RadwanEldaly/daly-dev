@@ -2,171 +2,278 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpLeft, ArrowUpRight, Check, Zap, Gauge, Layers } from "lucide-react";
+import {
+  ArrowUpLeft,
+  ArrowUpRight,
+  Check,
+  Zap,
+  ShoppingBag,
+  Building2,
+  Rocket,
+  Layers,
+  ShieldCheck,
+  TrendingUp,
+} from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useLanguage } from "@/context/LanguageContext";
 import { landingCopy } from "@/content/landing";
-import { FadeIn } from "@/components/ui/FadeIn";
 import { RevealText } from "@/components/motion/RevealText";
-import { StaggerGrid, StaggerItem } from "@/components/motion/Reveal";
+import { EASE_OUT_EXPO } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
 
+type ServiceId = "ecommerce" | "corporate" | "landing-pages" | "shopify";
+
+const SERVICE_ICONS: Record<ServiceId, React.ElementType> = {
+  ecommerce: ShoppingBag,
+  corporate: Building2,
+  "landing-pages": Rocket,
+  shopify: Layers,
+};
+
 /**
- * Live Monochrome Micro-UI Widget 1: Interactive B&W Checkout Switcher (InstaPay <-> COD)
+ * Stage Preview 1: Interactive Checkout & Instant Verification (InstaPay / COD)
  */
-function EcommerceMicroWidget({ isAr }: { isAr: boolean }) {
+function EcommerceStage({ isAr }: { isAr: boolean }) {
   const [method, setMethod] = useState<"instapay" | "cod">("instapay");
 
   return (
-    <div className="w-full p-4 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-neutral-50 dark:bg-neutral-900/60 font-mono text-xs select-none">
-      {/* Switcher Toggle Bar */}
-      <div className="flex items-center justify-between mb-3.5 pb-2.5 border-b border-black/[0.06] dark:border-white/[0.08]">
-        <span className="text-[10px] uppercase tracking-wider text-muted font-semibold">
-          {isAr ? "نظام الدفع المباشر" : "Checkout Engine"}
-        </span>
-        <div className="flex items-center gap-1 bg-black/[0.06] dark:bg-white/[0.08] p-0.5 rounded-lg" dir="ltr">
-          <button
-            type="button"
-            onClick={() => setMethod("instapay")}
-            className={cn(
-              "px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer",
-              method === "instapay"
-                ? "bg-black text-white dark:bg-white dark:text-black shadow-xs"
-                : "text-muted hover:text-main"
-            )}
-          >
-            InstaPay
-          </button>
-          <button
-            type="button"
-            onClick={() => setMethod("cod")}
-            className={cn(
-              "px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer",
-              method === "cod"
-                ? "bg-black text-white dark:bg-white dark:text-black shadow-xs"
-                : "text-muted hover:text-main"
-            )}
-          >
-            COD
-          </button>
-        </div>
+    <div className="relative w-full max-w-[460px] mx-auto select-none">
+      {/* Floating Top Micro-Badge */}
+      <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl border border-border-strong bg-surface shadow-md text-[11px] font-mono text-main absolute -top-4 -end-3 z-20">
+        <span className="w-2 h-2 rounded-full bg-whatsapp animate-pulse" />
+        <span>{isAr ? "تأكيد تلقائي 18ms" : "Auto-Verified 18ms"}</span>
       </div>
 
-      {/* Dynamic State Feedback */}
-      {method === "instapay" ? (
-        <div className="space-y-1.5 text-[11px] text-secondary">
-          <div className="flex items-center justify-between">
-            <span className="text-muted">{isAr ? "المسار:" : "Route:"}</span>
-            <span className="font-semibold text-main font-latin" dir="ltr">@dalydev.ipn</span>
-          </div>
-          <div className="flex items-center justify-between">
-            <span className="text-muted">{isAr ? "زمن التحقق:" : "Latency:"}</span>
-            <span className="text-main flex items-center gap-1">
-              <Zap className="w-3 h-3 text-neutral-400 dark:text-neutral-500" />
-              <span>18ms</span>
+      {/* Main Elevated Preview Card */}
+      <div className="rounded-2xl border border-border-strong bg-surface p-5 sm:p-6 shadow-xl relative z-10">
+        {/* Header + Live Switcher */}
+        <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-border">
+          <div>
+            <span className="text-[10px] font-mono uppercase tracking-wider text-muted block">
+              {isAr ? "بوابة الدفع المباشر" : "Checkout Engine"}
+            </span>
+            <span className="text-sm font-bold text-main">
+              {isAr ? "إتمام الطلب السريع" : "Express Order Flow"}
             </span>
           </div>
-          <div className="pt-1 flex items-center gap-1.5 text-[10px] text-neutral-500 dark:text-neutral-400">
-            <Check className="w-3 h-3 stroke-[3]" />
-            <span>{isAr ? "تأكيد لحظي عبر الإشعار البنكي" : "Instant Bank Webhook Verified"}</span>
+
+          <div
+            className="flex items-center gap-1 bg-surface-2 border border-border p-1 rounded-xl font-mono"
+            dir="ltr"
+          >
+            <button
+              type="button"
+              onClick={() => setMethod("instapay")}
+              className={cn(
+                "px-3 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer",
+                method === "instapay"
+                  ? "bg-main text-bg shadow-xs"
+                  : "text-muted hover:text-main"
+              )}
+            >
+              InstaPay
+            </button>
+            <button
+              type="button"
+              onClick={() => setMethod("cod")}
+              className={cn(
+                "px-3 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer",
+                method === "cod"
+                  ? "bg-main text-bg shadow-xs"
+                  : "text-muted hover:text-main"
+              )}
+            >
+              COD
+            </button>
           </div>
         </div>
-      ) : (
-        <div className="space-y-1.5 text-[11px] text-secondary">
-          <div className="flex items-center justify-between">
-            <span className="text-muted">{isAr ? "طريقة التحصيل:" : "Settlement:"}</span>
-            <span className="font-semibold text-main">{isAr ? "عند الاستلام" : "Cash On Delivery"}</span>
+
+        {/* Simulated Order Rows */}
+        <div className="space-y-3 font-mono text-xs">
+          <div className="flex items-center justify-between p-3 rounded-xl bg-surface-2 border border-border">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-main/10 border border-border flex items-center justify-center text-main">
+                <ShoppingBag className="w-4 h-4" />
+              </div>
+              <div>
+                <span className="text-main font-semibold block text-xs">
+                  {method === "instapay"
+                    ? isAr
+                      ? "تحويل InstaPay مباشر"
+                      : "Instant IPN Transfer"
+                    : isAr
+                      ? "الدفع عند الاستلام"
+                      : "Cash On Delivery"}
+                </span>
+                <span className="text-[11px] text-muted" dir="ltr">
+                  {method === "instapay" ? "@dalydev.ipn" : "SMS + WhatsApp OTP"}
+                </span>
+              </div>
+            </div>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-whatsapp/10 text-whatsapp text-[10px] font-semibold">
+              <Check className="w-3 h-3 stroke-[2.5]" />
+              {isAr ? "جاهز" : "Ready"}
+            </span>
           </div>
-          <div className="flex items-center justify-between">
-            <span className="text-muted">{isAr ? "تأكيد الطلب:" : "Verification:"}</span>
-            <span className="text-main">SMS + WhatsApp</span>
-          </div>
-          <div className="pt-1 flex items-center gap-1.5 text-[10px] text-neutral-500 dark:text-neutral-400">
-            <Check className="w-3 h-3 stroke-[3]" />
-            <span>{isAr ? "تحديث تلقائي لحالة الشحنة" : "Auto Courier Sync Active"}</span>
+
+          <div className="grid grid-cols-2 gap-2.5 text-[11px]">
+            <div className="p-3 rounded-xl bg-surface-2 border border-border flex items-center justify-between">
+              <span className="text-muted">{isAr ? "الاستجابة" : "Latency"}</span>
+              <span className="font-bold text-main flex items-center gap-1" dir="ltr">
+                <Zap className="w-3 h-3 text-muted" />
+                18ms
+              </span>
+            </div>
+            <div className="p-3 rounded-xl bg-surface-2 border border-border flex items-center justify-between">
+              <span className="text-muted">{isAr ? "المخزون" : "Stock"}</span>
+              <span className="font-bold text-main">
+                {isAr ? "مزامنة فورية" : "Real-time"}
+              </span>
+            </div>
           </div>
         </div>
-      )}
+      </div>
+
+      {/* Floating Bottom-Start Trust Chip */}
+      <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl border border-border-strong bg-surface shadow-md text-[11px] font-mono text-secondary absolute -bottom-4 -start-3 z-20">
+        <ShieldCheck className="w-3.5 h-3.5 text-main" />
+        <span>{isAr ? "ربط كامل مع لوحة الطلبات" : "Synced with Order Panel"}</span>
+      </div>
     </div>
   );
 }
 
 /**
- * Live Monochrome Micro-UI Widget 2: Dashboard Analytics Readout & Sparkline
+ * Stage Preview 2: Executive Telemetry & SEO Visibility
  */
-function DashboardMicroWidget({ isAr }: { isAr: boolean }) {
+function CorporateStage({ isAr }: { isAr: boolean }) {
   return (
-    <div className="w-full p-4 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-neutral-50 dark:bg-neutral-900/60 font-mono text-xs select-none">
-      <div className="flex items-center justify-between mb-2 pb-2 border-b border-black/[0.06] dark:border-white/[0.08]">
-        <span className="text-[10px] uppercase tracking-wider text-muted font-semibold">
-          {isAr ? "لوحة الإدارة والتحليلات" : "Executive Telemetry"}
-        </span>
-        <span className="flex items-center gap-1.5 text-[10px] text-neutral-500 dark:text-neutral-400">
-          <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-white animate-pulse" />
-          <span>Live 12ms</span>
-        </span>
+    <div className="relative w-full max-w-[460px] mx-auto select-none">
+      {/* Floating SEO Pill */}
+      <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl border border-border-strong bg-surface shadow-md text-[11px] font-mono text-main absolute -top-4 -end-3 z-20">
+        <TrendingUp className="w-3.5 h-3.5 text-whatsapp" />
+        <span>{isAr ? "ظهور أول في Google SEO" : "Google SEO Ranked #1"}</span>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 mb-2.5">
-        <div>
-          <span className="text-[10px] text-muted block mb-0.5">{isAr ? "الطلبات النشطة" : "Active Orders"}</span>
-          <span className="text-sm font-bold text-main font-latin" dir="ltr">1,428 <span className="text-[10px] font-normal text-muted">+38%</span></span>
+      <div className="rounded-2xl border border-border-strong bg-surface p-5 sm:p-6 shadow-xl relative z-10 font-mono">
+        <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-border">
+          <div>
+            <span className="text-[10px] uppercase tracking-wider text-muted block">
+              {isAr ? "لوحة الإدارة والتحليلات" : "Executive Telemetry"}
+            </span>
+            <span className="text-sm font-bold text-main font-sans">
+              {isAr ? "نمو الزيارات والطلبات" : "Traffic & Lead Velocity"}
+            </span>
+          </div>
+          <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-2 border border-border text-[10px] text-main">
+            <span className="w-1.5 h-1.5 rounded-full bg-whatsapp animate-pulse" />
+            <span>Live 12ms</span>
+          </span>
         </div>
-        <div>
-          <span className="text-[10px] text-muted block mb-0.5">{isAr ? "صافي المبيعات" : "Net Volume"}</span>
-          <span className="text-sm font-bold text-main font-latin" dir="ltr">EGP 482k</span>
-        </div>
-      </div>
 
-      {/* Pure SVG Sparkline Chart */}
-      <div className="h-8 w-full relative pt-1" dir="ltr">
-        <svg viewBox="0 0 200 32" className="w-full h-full overflow-visible">
-          <path
-            d="M 0,26 Q 30,22 60,24 T 120,14 T 160,8 L 200,4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            className="text-neutral-800 dark:text-neutral-200"
-          />
-          <circle cx="200" cy="4" r="2.5" className="fill-black dark:fill-white" />
-        </svg>
+        <div className="grid grid-cols-2 gap-3 mb-5">
+          <div className="p-3.5 rounded-xl bg-surface-2 border border-border">
+            <span className="text-[10px] text-muted block mb-1">
+              {isAr ? "الطلبات النشطة" : "Active Leads"}
+            </span>
+            <div className="flex items-baseline gap-2" dir="ltr">
+              <span className="text-lg sm:text-xl font-bold text-main">1,428</span>
+              <span className="text-[10px] font-semibold text-whatsapp">+38%</span>
+            </div>
+          </div>
+          <div className="p-3.5 rounded-xl bg-surface-2 border border-border">
+            <span className="text-[10px] text-muted block mb-1">
+              {isAr ? "صافي المبيعات" : "Net Volume"}
+            </span>
+            <span className="text-lg sm:text-xl font-bold text-main block" dir="ltr">
+              EGP 482k
+            </span>
+          </div>
+        </div>
+
+        {/* SVG Sparkline with subtle gradient */}
+        <div className="h-20 w-full relative pt-2 px-1 rounded-xl bg-surface-2 border border-border overflow-hidden" dir="ltr">
+          <svg viewBox="0 0 240 56" className="w-full h-full overflow-visible">
+            <defs>
+              <linearGradient id="serviceChartGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="currentColor" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M 0,46 Q 40,38 75,40 T 145,22 T 195,12 L 240,6 L 240,56 L 0,56 Z"
+              fill="url(#serviceChartGrad)"
+              className="text-main"
+            />
+            <path
+              d="M 0,46 Q 40,38 75,40 T 145,22 T 195,12 L 240,6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="text-main"
+            />
+            <circle cx="240" cy="6" r="3.5" className="fill-main" />
+          </svg>
+        </div>
       </div>
     </div>
   );
 }
 
 /**
- * Live Monochrome Micro-UI Widget 3: Lighthouse Performance 100 & Zero-Bloat Gauge
+ * Stage Preview 3: Core Web Vitals 100/100 Performance Gauge
  */
-function LighthouseMicroWidget({ isAr }: { isAr: boolean }) {
+function LandingStage({ isAr }: { isAr: boolean }) {
+  const vitals = [
+    { key: "LCP", val: "< 0.4s", pct: "96%" },
+    { key: "CLS", val: "0.000", pct: "100%" },
+    { key: "FID", val: "2ms", pct: "98%" },
+  ];
+
   return (
-    <div className="w-full p-4 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-neutral-50 dark:bg-neutral-900/60 font-mono text-xs select-none">
-      <div className="flex items-center justify-between mb-3 pb-2 border-b border-black/[0.06] dark:border-white/[0.08]">
-        <span className="text-[10px] uppercase tracking-wider text-muted font-semibold">
-          {isAr ? "مؤشرات السرعة الفائقة" : "Core Web Vitals"}
-        </span>
-        <span className="text-[10px] font-bold text-main">Score 100/100</span>
+    <div className="relative w-full max-w-[460px] mx-auto select-none font-mono">
+      <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl border border-border-strong bg-surface shadow-md text-[11px] text-main absolute -top-4 -end-3 z-20">
+        <Zap className="w-3.5 h-3.5 text-whatsapp" />
+        <span>{isAr ? "تحويل أعلى لإعلاناتك" : "Ad-Ready Conversion"}</span>
       </div>
 
-      <div className="flex items-center justify-between gap-3">
-        {/* Score Ring */}
-        <div className="w-12 h-12 rounded-full border-2 border-black dark:border-white flex flex-col items-center justify-center shrink-0">
-          <span className="text-sm font-bold text-main font-latin leading-none">100</span>
-          <span className="text-[8px] text-muted uppercase font-latin">Perf</span>
+      <div className="rounded-2xl border border-border-strong bg-surface p-5 sm:p-6 shadow-xl relative z-10">
+        <div className="flex items-center justify-between pb-3.5 mb-5 border-b border-border">
+          <div>
+            <span className="text-[10px] uppercase tracking-wider text-muted block">
+              Core Web Vitals
+            </span>
+            <span className="text-sm font-bold text-main font-sans">
+              {isAr ? "أداء فائق بدون أي بطء" : "Zero-Bloat Architecture"}
+            </span>
+          </div>
+          <span className="px-2.5 py-1 rounded-lg bg-main text-bg text-[11px] font-bold" dir="ltr">
+            100 / 100
+          </span>
         </div>
 
-        {/* Metric Badges */}
-        <div className="flex-1 space-y-1 text-[11px]">
-          <div className="flex items-center justify-between text-secondary">
-            <span className="text-muted">LCP</span>
-            <span className="font-semibold text-main font-latin" dir="ltr">&lt; 0.4s</span>
+        <div className="flex flex-col sm:flex-row items-center gap-5">
+          {/* Circular Score Ring */}
+          <div className="w-20 h-20 rounded-full border-[3px] border-main flex flex-col items-center justify-center shrink-0 bg-surface-2 shadow-inner">
+            <span className="text-2xl font-bold text-main leading-none">100</span>
+            <span className="text-[9px] text-muted uppercase mt-1 tracking-wider">Perf</span>
           </div>
-          <div className="flex items-center justify-between text-secondary">
-            <span className="text-muted">CLS</span>
-            <span className="font-semibold text-main font-latin" dir="ltr">0.000</span>
-          </div>
-          <div className="flex items-center justify-between text-secondary">
-            <span className="text-muted">FID</span>
-            <span className="font-semibold text-main font-latin" dir="ltr">2ms</span>
+
+          {/* Metric Bars */}
+          <div className="flex-1 w-full space-y-3 text-xs">
+            {vitals.map((v) => (
+              <div key={v.key} className="space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-muted font-semibold">{v.key}</span>
+                  <span className="font-bold text-main" dir="ltr">
+                    {v.val}
+                  </span>
+                </div>
+                <div className="h-1.5 w-full rounded-full bg-surface-2 overflow-hidden border border-border">
+                  <div className="h-full bg-main rounded-full" style={{ width: v.pct }} />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -175,42 +282,77 @@ function LighthouseMicroWidget({ isAr }: { isAr: boolean }) {
 }
 
 /**
- * Live Monochrome Micro-UI Widget 4: Rapid 4-Node Delivery Timeline Rail
+ * Stage Preview 4: Shopify Liquid & 7-Day Launch Pipeline
  */
-function TimelineMicroWidget({ isAr }: { isAr: boolean }) {
+function ShopifyStage({ isAr }: { isAr: boolean }) {
   const steps = isAr
     ? [
-        { day: "يوم 1", label: "التخطيط" },
-        { day: "يوم 3", label: "البرمجة" },
-        { day: "يوم 5", label: "الاختبار" },
-        { day: "يوم 7", label: "الإطلاق" },
+        { day: "يوم 1", label: "التخطيط", status: "مكتمل" },
+        { day: "يوم 3", label: "تخصيص Liquid", status: "نشط" },
+        { day: "يوم 5", label: "Cart Drawer", status: "جاهز" },
+        { day: "يوم 7", label: "الإطلاق", status: "مباشر" },
       ]
     : [
-        { day: "Day 1", label: "Scope" },
-        { day: "Day 3", label: "Code" },
-        { day: "Day 5", label: "QA" },
-        { day: "Day 7", label: "Launch" },
+        { day: "Day 1", label: "Architecture", status: "Done" },
+        { day: "Day 3", label: "Custom Liquid", status: "Active" },
+        { day: "Day 5", label: "Cart Drawer", status: "Ready" },
+        { day: "Day 7", label: "Live Launch", status: "Shipped" },
       ];
 
   return (
-    <div className="w-full p-4 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-neutral-50 dark:bg-neutral-900/60 font-mono text-xs select-none">
-      <div className="flex items-center justify-between mb-3 pb-2 border-b border-black/[0.06] dark:border-white/[0.08]">
-        <span className="text-[10px] uppercase tracking-wider text-muted font-semibold">
-          {isAr ? "دورة التسليم السريع" : "Sprint Velocity"}
-        </span>
-        <span className="text-[10px] font-bold text-main">3–7 Days</span>
+    <div className="relative w-full max-w-[460px] mx-auto select-none font-mono">
+      <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl border border-border-strong bg-surface shadow-md text-[11px] text-main absolute -top-4 -end-3 z-20">
+        <Layers className="w-3.5 h-3.5 text-main" />
+        <span>Shopify OS 2.0</span>
       </div>
 
-      <div className="relative pt-2 pb-1">
-        {/* Rail Line */}
-        <div className="absolute top-4 inset-x-2 h-px bg-black/15 dark:bg-white/20" />
+      <div className="rounded-2xl border border-border-strong bg-surface p-5 sm:p-6 shadow-xl relative z-10">
+        <div className="flex items-center justify-between pb-3.5 mb-5 border-b border-border">
+          <div>
+            <span className="text-[10px] uppercase tracking-wider text-muted block">
+              {isAr ? "دورة التسليم السريع" : "Sprint Pipeline"}
+            </span>
+            <span className="text-sm font-bold text-main font-sans">
+              {isAr ? "تطوير وتخصيص ثيمات Shopify" : "Custom Theme Engineering"}
+            </span>
+          </div>
+          <span className="text-[11px] font-bold text-main px-2.5 py-1 rounded-lg bg-surface-2 border border-border" dir="ltr">
+            3–7 Days
+          </span>
+        </div>
 
-        <div className="grid grid-cols-4 gap-1 relative z-10 text-center">
-          {steps.map((st, i) => (
-            <div key={i} className="flex flex-col items-center">
-              <span className="w-2.5 h-2.5 rounded-full bg-black dark:bg-white ring-4 ring-neutral-50 dark:ring-neutral-900/90 mb-1.5" />
-              <span className="text-[10px] font-bold text-main">{st.day}</span>
-              <span className="text-[9px] text-muted truncate max-w-full">{st.label}</span>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          {steps.map((st, idx) => (
+            <div
+              key={idx}
+              className={cn(
+                "p-3 rounded-xl border text-center flex flex-col items-center justify-between gap-1.5",
+                idx === 3
+                  ? "bg-main text-bg border-main"
+                  : "bg-surface-2 text-main border-border"
+              )}
+            >
+              <span
+                className={cn(
+                  "text-[10px] font-bold",
+                  idx === 3 ? "text-bg/80" : "text-muted"
+                )}
+              >
+                {st.day}
+              </span>
+              <span className="text-[11px] font-semibold font-sans leading-tight">
+                {st.label}
+              </span>
+              <span
+                className={cn(
+                  "text-[9px] px-1.5 py-0.5 rounded font-semibold",
+                  idx === 3
+                    ? "bg-bg/15 text-bg"
+                    : "bg-surface border border-border text-secondary"
+                )}
+              >
+                {st.status}
+              </span>
             </div>
           ))}
         </div>
@@ -225,93 +367,159 @@ export function Services() {
   const isAr = locale === "ar";
   const Arrow = isAr ? ArrowUpLeft : ArrowUpRight;
   const servicesHref = isAr ? "/services" : "/en/services";
+  const shouldReduce = useReducedMotion();
+
+  const [activeId, setActiveId] = useState<ServiceId>(
+    (copy.items[0]?.id as ServiceId) || "ecommerce"
+  );
 
   return (
-    <section id="services" className="py-20 lg:py-28 bg-white dark:bg-black transition-colors">
+    <section
+      id="services"
+      className="py-20 lg:py-28 bg-bg transition-colors"
+    >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        {/* Section Header: Swiss Architectural typography */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12 lg:mb-16">
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs sm:text-[13px] font-medium text-neutral-500 dark:text-neutral-400">
-                {isAr ? "القدرات الهندسية" : "Capabilities"}
-              </span>
-            </div>
-            <RevealText
-              as="h2"
-              text={copy.title}
-              className="text-[clamp(1.75rem,3vw,2.75rem)] font-semibold text-main leading-tight mb-2"
-            />
-            <p className="text-base text-secondary max-w-2xl">
-              {isAr
-                ? "برمجيات مخصصة ومصممة بأعلى معايير الدقة والسرعة لمساعدة الشركات على التوسع ومضاعفة المبيعات."
-                : "Engineered software architectures designed for uncompromising speed, conversion, and business scale."}
-            </p>
+        {/* Centered Premium Section Header (matching reference structure) */}
+        <div className="text-center max-w-2xl mx-auto mb-14 lg:mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-border bg-surface text-xs font-medium text-secondary mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-main" />
+            <span>{isAr ? "القدرات الهندسية" : "Capabilities"}</span>
           </div>
 
-          <Link href={servicesHref} className="btn-secondary shrink-0 hidden sm:inline-flex">
-            <span>{copy.more}</span>
-            <Arrow className="w-4 h-4 shrink-0" />
-          </Link>
+          <RevealText
+            as="h2"
+            text={copy.title}
+            className="text-[clamp(1.85rem,3.4vw,2.85rem)] font-semibold text-main leading-tight mb-3"
+          />
+
+          <p className="text-sm sm:text-base text-secondary leading-relaxed">
+            {isAr
+              ? "برمجيات مخصصة ومصممة بأعلى معايير الدقة والسرعة لمساعدة الشركات على التوسع ومضاعفة المبيعات."
+              : "Engineered software architectures designed for uncompromising speed, conversion, and business scale."}
+          </p>
         </div>
 
-        {/* Swiss Architectural Hairline Grid with Crosshairs */}
-        <StaggerGrid className="relative border-t border-s border-neutral-200 dark:border-neutral-800 grid grid-cols-1 md:grid-cols-2">
-          {/* Subtle + Crosshairs at outer intersections */}
-          <span className="absolute -top-1.5 -start-1.5 font-mono text-[11px] text-neutral-400 dark:text-neutral-600 select-none pointer-events-none">+</span>
-          <span className="absolute -top-1.5 -end-1.5 font-mono text-[11px] text-neutral-400 dark:text-neutral-600 select-none pointer-events-none">+</span>
-          <span className="absolute -bottom-1.5 -start-1.5 font-mono text-[11px] text-neutral-400 dark:text-neutral-600 select-none pointer-events-none">+</span>
-          <span className="absolute -bottom-1.5 -end-1.5 font-mono text-[11px] text-neutral-400 dark:text-neutral-600 select-none pointer-events-none">+</span>
+        {/* 2-Column Interactive Feature Showcase */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Interactive Service Selector List */}
+          <div
+            className="lg:col-span-5 flex flex-col gap-2.5"
+            role="tablist"
+            aria-label={copy.title}
+          >
+            {copy.items.map((s) => {
+              const id = s.id as ServiceId;
+              const isActive = activeId === id;
+              const Icon = SERVICE_ICONS[id] || Layers;
 
-          {copy.items.map((s) => {
-            return (
-              <StaggerItem
-                key={s.id}
-                className="border-b border-e border-neutral-200 dark:border-neutral-800 p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative group hover:bg-neutral-50/50 dark:hover:bg-neutral-900/30 transition-colors"
-              >
-                <div>
-                  {/* Card Header: Action Link */}
-                  <div className="flex items-center justify-end mb-4">
-                    <Link
-                      href={servicesHref}
-                      className="p-1 rounded-md text-muted hover:text-main transition-colors"
-                      aria-label={s.title}
-                    >
-                      <Arrow className="w-4 h-4 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
-                    </Link>
-                  </div>
-
-                  <h3 className="text-xl sm:text-2xl font-bold text-main mb-2">
-                    {s.title}
-                  </h3>
-                  <p className="text-sm text-secondary leading-relaxed mb-6">
-                    {s.line}
-                  </p>
-                </div>
-
-                {/* Embedded Live Monochrome Micro-UI Widget */}
-                <div className="mt-2 mb-6">
-                  {s.id === "ecommerce" && <EcommerceMicroWidget isAr={isAr} />}
-                  {s.id === "corporate" && <DashboardMicroWidget isAr={isAr} />}
-                  {s.id === "landing-pages" && <LighthouseMicroWidget isAr={isAr} />}
-                  {s.id === "shopify" && <TimelineMicroWidget isAr={isAr} />}
-                </div>
-
-                <Link
-                  href={servicesHref}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-main hover:text-secondary transition-colors self-start font-mono uppercase tracking-wider"
+              return (
+                <div
+                  key={s.id}
+                  className={cn(
+                    "w-full text-start rounded-2xl transition-all duration-200",
+                    isActive
+                      ? "p-5 sm:p-6 bg-surface border border-border-strong shadow-sm"
+                      : "bg-transparent border border-transparent hover:bg-surface/60 hover:border-border"
+                  )}
                 >
-                  <span>{isAr ? "عرض المواصفات" : "View Specs"}</span>
-                  <Arrow className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
-                </Link>
-              </StaggerItem>
-            );
-          })}
-        </StaggerGrid>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveId(id)}
+                    className={cn(
+                      "w-full text-start flex items-center gap-3.5 cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
+                      !isActive && "px-5 py-4"
+                    )}
+                  >
+                    <div
+                      className={cn(
+                        "w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors",
+                        isActive
+                          ? "bg-main text-bg"
+                          : "bg-surface-2 border border-border text-muted"
+                      )}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </div>
 
-        {/* Mobile View All Link */}
-        <div className="mt-8 text-center sm:hidden">
-          <Link href={servicesHref} className="btn-secondary w-full">
+                    <span
+                      className={cn(
+                        "text-base sm:text-lg transition-colors",
+                        isActive ? "font-bold text-main" : "font-medium text-secondary"
+                      )}
+                    >
+                      {s.title}
+                    </span>
+                  </button>
+
+                  {isActive && (
+                    <div className="mt-3 ps-[50px] space-y-3">
+                      <p className="text-sm text-secondary leading-relaxed">
+                        {s.line}
+                      </p>
+                      <Link
+                        href={servicesHref}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-main hover:text-secondary transition-colors font-mono uppercase tracking-wider"
+                      >
+                        <span>{isAr ? "عرض المواصفات" : "View Specs"}</span>
+                        <Arrow className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Right/End Atmospheric Showcase Stage */}
+          <div className="lg:col-span-7">
+            <div className="relative rounded-[24px] border border-border bg-surface-2 overflow-hidden p-6 sm:p-10 lg:p-12 min-h-[360px] sm:min-h-[420px] flex items-center justify-center">
+              {/* Architectural Dot Matrix Backdrop */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 opacity-[0.35] dark:opacity-[0.18] pointer-events-none"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(var(--border-strong) 1px, transparent 1px)",
+                  backgroundSize: "20px 20px",
+                }}
+              />
+
+              {/* Soft Monochrome Atmospheric Glow */}
+              <div
+                aria-hidden="true"
+                className="absolute -top-24 -end-24 w-72 h-72 rounded-full bg-main/[0.05] blur-3xl pointer-events-none"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-24 -start-24 w-72 h-72 rounded-full bg-main/[0.04] blur-3xl pointer-events-none"
+              />
+
+              {/* Animated Preview Stage */}
+              <div className="relative z-10 w-full">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeId}
+                    initial={shouldReduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={shouldReduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
+                    transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
+                  >
+                    {activeId === "ecommerce" && <EcommerceStage isAr={isAr} />}
+                    {activeId === "corporate" && <CorporateStage isAr={isAr} />}
+                    {activeId === "landing-pages" && <LandingStage isAr={isAr} />}
+                    {activeId === "shopify" && <ShopifyStage isAr={isAr} />}
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom CTA */}
+        <div className="mt-12 text-center">
+          <Link href={servicesHref} className="btn-secondary inline-flex">
             <span>{copy.more}</span>
             <Arrow className="w-4 h-4 shrink-0" />
           </Link>

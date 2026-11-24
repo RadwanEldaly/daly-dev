@@ -17,6 +17,10 @@ export function SpeedAuditCta() {
     e.preventDefault();
     const cleanUrl = url.trim() || "mywebsite.com";
     trackCustomEvent("speed_audit_request", { url: cleanUrl });
+    trackCustomEvent("whatsapp_click", {
+      whatsapp_source: "speed_audit",
+      url: cleanUrl,
+    });
     const msg = isAr
       ? `السلام عليكم يا بشمهندس رضوان، حابب أعمل فحص سرعة وأداء مجاني لموقعي: ${cleanUrl}`
       : `Hello Radwan, I would like to request a free speed & performance audit for my website: ${cleanUrl}`;
@@ -47,6 +51,7 @@ export function SpeedAuditCta() {
             required
             value={url}
             onChange={(e) => setUrl(e.target.value)}
+            aria-label={isAr ? "رابط موقعك لفحص السرعة" : "Your website domain for speed audit"}
             placeholder={isAr ? "رابط موقعك (domain.com)" : "yourdomain.com"}
             className="h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-xs sm:text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand w-full sm:w-64 font-mono"
             dir="ltr"

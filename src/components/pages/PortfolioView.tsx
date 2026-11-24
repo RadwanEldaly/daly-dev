@@ -6,6 +6,7 @@ import { ExternalLink, Lock } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { WhatsAppIcon } from "@/components/ui/Icons";
+import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { CaseStudyItem } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -171,15 +172,14 @@ export function PortfolioView() {
 
                     {/* WhatsApp CTA Action */}
                     <div className="pt-6 mt-6 border-t border-border">
-                      <a
+                      <WhatsAppLink
                         href={projectWhatsAppUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        source="portfolio_card"
                         className="btn-whatsapp w-full !h-10 !text-xs"
                       >
                         <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
                         <span>{isAr ? "طلب مشروع مماثل" : "Request a Similar Project"}</span>
-                      </a>
+                      </WhatsAppLink>
                     </div>
                   </div>
                 </div>

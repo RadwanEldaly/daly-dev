@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { WhatsAppIcon } from "@/components/ui/Icons";
+import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { PackageTier } from "@/content/site";
 import { Faq } from "@/components/sections/Faq";
@@ -90,15 +91,15 @@ export function PricingView() {
 
                 {/* WhatsApp CTA Action */}
                 <div className="pt-5 border-t border-border">
-                  <a
+                  <WhatsAppLink
                     href={cardWhatsAppUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    source="pricing_page"
+                    plan={tier.id}
                     className="w-full btn-whatsapp"
                   >
                     <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
                     <span>{tier.ctaText}</span>
-                  </a>
+                  </WhatsAppLink>
                 </div>
               </div>
             </FadeIn>

@@ -18,6 +18,7 @@ import {
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { WhatsAppIcon } from "@/components/ui/Icons";
+import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
@@ -55,15 +56,14 @@ export function SystemsView() {
             </div>
 
             <div className="shrink-0 flex items-center gap-3">
-              <a
+              <WhatsAppLink
                 href={consultationWhatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                source="systems"
                 className="btn-whatsapp"
               >
                 <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
                 <span>{isAr ? "استشارة تقنية لمنظومتك" : "Consult Software Architect"}</span>
-              </a>
+              </WhatsAppLink>
             </div>
           </div>
         </div>
@@ -264,15 +264,14 @@ export function SystemsView() {
 
               {/* Action Button */}
               <div className="pt-4 border-t border-border">
-                <a
+                <WhatsAppLink
                   href={consultationWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  source="systems"
                   className="btn-whatsapp w-full"
                 >
                   <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
                   <span>{isAr ? "طلب منظومة مماثلة لشركتك" : "Build a Similar System"}</span>
-                </a>
+                </WhatsAppLink>
               </div>
             </div>
           </div>

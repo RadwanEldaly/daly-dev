@@ -5,6 +5,7 @@ import { Phone, MapPin } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon, LinkedInIcon } from "@/components/ui/Icons";
+import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function Footer() {
@@ -73,15 +74,14 @@ export function Footer() {
                   <LinkedInIcon className="w-4 h-4" />
                 </a>
               )}
-              <a
+              <WhatsAppLink
                 href={whatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                source="footer"
                 className="w-8 h-8 rounded-lg bg-surface border border-border flex items-center justify-center text-secondary hover:text-whatsapp hover:border-whatsapp transition-colors"
                 aria-label="WhatsApp"
               >
                 <WhatsAppIcon className="w-4 h-4 fill-current" />
-              </a>
+              </WhatsAppLink>
             </div>
           </div>
 
@@ -159,15 +159,14 @@ export function Footer() {
                 <span>{brand.phoneFormatted}</span>
               </a>
 
-              <a
+              <WhatsAppLink
                 href={whatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                source="footer"
                 className="flex items-center gap-2 text-secondary hover:text-whatsapp transition-colors text-xs sm:text-sm"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5 fill-current text-whatsapp shrink-0" />
                 <span>{footer.chatText}</span>
-              </a>
+              </WhatsAppLink>
 
               <div className="flex items-center gap-2 text-xs text-muted pt-1">
                 <MapPin className="w-3.5 h-3.5 shrink-0" />

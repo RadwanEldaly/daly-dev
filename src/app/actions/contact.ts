@@ -45,19 +45,19 @@ export async function submitContactForm(formData: FormData): Promise<ContactActi
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
+  const toEmail = process.env.CONTACT_TO_EMAIL;
+  const fromEmail = process.env.CONTACT_FROM_EMAIL;
+
+  if (!apiKey || !toEmail || !fromEmail) {
     if (process.env.NODE_ENV === "production") {
       return { ok: false, error: "config" };
     }
     // In development: log message containing NO personal data and return ok: true
-    console.log("[contact] RESEND_API_KEY is unset in development (mock send ok)");
+    console.log("[contact] RESEND_API_KEY or email config is unset in development (mock send ok)");
     return { ok: true };
   }
 
   try {
-    const toEmail = process.env.CONTACT_TO_EMAIL || "radwan@dalydev.online";
-    const fromEmail = process.env.CONTACT_FROM_EMAIL || "Daly Dev <onboarding@resend.dev>";
-
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {

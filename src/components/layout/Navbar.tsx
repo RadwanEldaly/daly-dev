@@ -4,7 +4,7 @@ import { useEffect, useState, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "motion/react";
 import { ArrowUpLeft, ArrowUpRight, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -45,7 +45,25 @@ export function Navbar() {
 
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
+  const lastActiveTriggerRef = useRef<HTMLButtonElement | null>(null);
   const { scrollY } = useScroll();
+
+  const toggleDrawer = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
+    lastActiveTriggerRef.current = e.currentTarget;
+    setIsMobileDrawerOpen((prev) => !prev);
+  }, []);
+
+  // Accessibility: Focus management on drawer open/close
+  useEffect(() => {
+    if (isMobileDrawerOpen) {
+      const firstFocusable = drawerRef.current?.querySelector<HTMLElement>(
+        "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])"
+      );
+      firstFocusable?.focus();
+    } else if (lastActiveTriggerRef.current) {
+      lastActiveTriggerRef.current.focus();
+    }
+  }, [isMobileDrawerOpen]);
 
   // Scroll threshold monitoring (> 80px)
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -237,7 +255,7 @@ export function Navbar() {
             <LanguageSwitcher className="h-8 px-2 text-xs rounded-lg border border-black/[0.08] dark:border-white/[0.08] text-secondary hover:text-main" />
             <button
               type="button"
-              onClick={() => setIsMobileDrawerOpen((prev) => !prev)}
+              onClick={toggleDrawer}
               aria-label={isAr ? "القائمة" : "Menu"}
               aria-expanded={isMobileDrawerOpen}
               aria-controls="mobile-nav-drawer"
@@ -375,9 +393,10 @@ export function Navbar() {
                 {/* Mobile Trigger Button (< md) */}
                 <button
                   type="button"
-                  onClick={() => setIsMobileDrawerOpen((prev) => !prev)}
+                  onClick={toggleDrawer}
                   className="flex md:hidden items-center gap-2 px-3 py-1 text-xs font-medium text-white/90 select-none cursor-pointer"
                   aria-expanded={isMobileDrawerOpen}
+                  aria-controls="mobile-nav-drawer"
                   aria-label={isAr ? "فتح القائمة" : "Open Menu"}
                 >
                   <span>{isAr ? "القائمة" : "Menu"}</span>
@@ -435,6 +454,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={() => setIsMobileDrawerOpen(false)}
+                  aria-label={isAr ? "إغلاق القائمة" : "Close Menu"}
                   className="p-1 rounded-full text-white/70 hover:text-white hover:bg-white/10"
                 >
                   <X className="w-4 h-4" />

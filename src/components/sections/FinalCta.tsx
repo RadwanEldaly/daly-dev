@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/Icons";
+import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { RevealText } from "@/components/motion/RevealText";
 import { useLanguage } from "@/context/LanguageContext";
@@ -34,15 +35,14 @@ export function FinalCta() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
-            <a
+            <WhatsAppLink
               href={whatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              source="final_cta"
               className="btn-whatsapp w-full sm:w-auto"
             >
               <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
               <span>{copy.button}</span>
-            </a>
+            </WhatsAppLink>
 
             <Link
               href={contactHref}

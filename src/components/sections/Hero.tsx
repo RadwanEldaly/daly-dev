@@ -1,18 +1,21 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useTheme } from "@/context/ThemeContext";
 import { landingCopy } from "@/content/landing";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/Icons";
+import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { RevealText } from "@/components/motion/RevealText";
 import { renderBidiText } from "@/lib/format-bidi";
 
 export function Hero() {
   const { locale, content } = useLanguage();
+  const { resolvedTheme } = useTheme();
   const copy = landingCopy[locale].hero;
   const isAr = locale === "ar";
   const DirectionArrow = isAr ? ArrowLeft : ArrowRight;
@@ -21,9 +24,45 @@ export function Hero() {
 
   const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [canPlayVideo, setCanPlayVideo] = useState(false);
+
+  // DALY-013: Video mounted ONLY when dark mode, desktop (>=768px), not reduced motion, and not data saver
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const checkVideoSuitability = () => {
+      const isDark = resolvedTheme === "dark";
+      const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isSaveData = Boolean(
+        "connection" in navigator &&
+        (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+      );
+
+      return isDark && isDesktop && !prefersReducedMotion && !isSaveData;
+    };
+
+    setCanPlayVideo(checkVideoSuitability());
+
+    const mqWidth = window.matchMedia("(min-width: 768px)");
+    const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const handleChange = () => {
+      setCanPlayVideo(checkVideoSuitability());
+    };
+
+    mqWidth.addEventListener?.("change", handleChange);
+    mqMotion.addEventListener?.("change", handleChange);
+
+    return () => {
+      mqWidth.removeEventListener?.("change", handleChange);
+      mqMotion.removeEventListener?.("change", handleChange);
+    };
+  }, [resolvedTheme]);
 
   // Performance: Autoplay and pause video when scrolled out of viewport
   useEffect(() => {
+    if (!canPlayVideo) return;
     const videoEl = videoRef.current;
     if (videoEl) {
       videoEl.defaultMuted = true;
@@ -47,7 +86,7 @@ export function Hero() {
 
     observer.observe(heroEl);
     return () => observer.disconnect();
-  }, []);
+  }, [canPlayVideo]);
 
   return (
     <section
@@ -71,25 +110,32 @@ export function Hero() {
         {/* Ambient Dark Mode Glow Backdrop */}
         <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(ellipse_75%_55%_at_50%_-10%,rgba(255,255,255,0.10),transparent_70%)]" />
 
-        {/* Video: Enabled across all devices (Mobile & Desktop) in Dark Mode */}
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          poster="/hero/beam-poster.webp"
-          className="hidden dark:block w-full h-full object-cover object-center pointer-events-none opacity-70"
-          style={{
-            contain: "strict",
-            transform: "translate3d(0, 0, 0)",
-            backfaceVisibility: "hidden",
-            willChange: "transform",
-          }}
-        >
-          <source src="/hero/beam.mp4" type="video/mp4" />
-        </video>
+        {/* Video: Conditional desktop dark mode only */}
+        {canPlayVideo ? (
+          <video
+            ref={videoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            poster="/hero/beam-poster.webp"
+            className="w-full h-full object-cover object-center pointer-events-none opacity-70"
+            style={{
+              contain: "strict",
+              transform: "translate3d(0, 0, 0)",
+              backfaceVisibility: "hidden",
+              willChange: "transform",
+            }}
+          >
+            <source src="/hero/beam.mp4" type="video/mp4" />
+          </video>
+        ) : (
+          <div
+            className="w-full h-full bg-cover bg-center opacity-40 dark:opacity-60 hidden dark:block"
+            style={{ backgroundImage: "url('/hero/beam-poster.webp')" }}
+          />
+        )}
 
         {/* Seamless Edge Fade Masks */}
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white via-white/50 to-transparent dark:from-black dark:via-black/50 dark:to-transparent" />
@@ -139,15 +185,14 @@ export function Hero() {
               </Link>
 
               {/* Secondary Action: Lightweight Ghost Action Link */}
-              <a
+              <WhatsAppLink
                 href={whatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                source="hero"
                 className="h-10 sm:h-11 px-4 rounded-full text-[13.5px] font-medium text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
               >
                 <WhatsAppIcon className="w-4 h-4 text-current shrink-0" />
                 <span>{isAr ? "تواصل عبر واتساب" : "Chat on WhatsApp"}</span>
-              </a>
+              </WhatsAppLink>
             </div>
           </FadeIn>
 

@@ -4,6 +4,7 @@ import { Check, X, Clock } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { WhatsAppIcon } from "@/components/ui/Icons";
+import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { SpeedAuditCta } from "@/components/ui/SpeedAuditCta";
 import { renderBidiText } from "@/lib/format-bidi";
@@ -157,15 +158,14 @@ export function ServicesView() {
                     <span>{item.timeline}</span>
                   </div>
 
-                  <a
+                  <WhatsAppLink
                     href={whatsAppUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    source="services"
                     className="btn-whatsapp !h-9 !px-4 !text-xs !rounded-lg"
                   >
                     <WhatsAppIcon className="w-3.5 h-3.5 fill-current shrink-0 text-white" />
                     <span>{isAr ? "طلب الخدمة" : "Order Service"}</span>
-                  </a>
+                  </WhatsAppLink>
                 </div>
               </div>
             </FadeIn>

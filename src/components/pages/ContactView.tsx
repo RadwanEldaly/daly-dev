@@ -5,6 +5,7 @@ import { Phone, Clock, MapPin, Send, CheckCircle2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { WhatsAppIcon } from "@/components/ui/Icons";
+import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { submitContactForm } from "@/app/actions/contact";
 import { trackCustomEvent } from "@/components/analytics/Analytics";
@@ -110,15 +111,14 @@ export function ContactView() {
                       : "Thank you. We will review your project requirements and message you on WhatsApp shortly."}
                   </p>
                   <div className="pt-2">
-                    <a
+                    <WhatsAppLink
                       href={fallbackWhatsAppUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      source="contact_form_success"
                       className="btn-whatsapp w-full sm:w-auto"
                     >
                       <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
                       <span>{isAr ? "أو تحدث معنا فوراً على واتساب" : "Or Chat Directly on WhatsApp"}</span>
-                    </a>
+                    </WhatsAppLink>
                   </div>
                 </div>
               ) : (
@@ -321,15 +321,14 @@ export function ContactView() {
                     ? "الرد المباشر من المهندس المسؤول خلال دقائق في أوقات العمل."
                     : "Direct response from lead software engineer during business hours."}
                 </p>
-                <a
+                <WhatsAppLink
                   href={buildWhatsAppUrl(isAr ? "السلام عليكم، حابب أستفسر عن تطوير موقع مع Daly Dev." : "Hello, I'd like to consult about web development.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  source="contact_sidebar"
                   className="btn-whatsapp w-full !h-9 !text-xs mt-2"
                 >
                   <WhatsAppIcon className="w-3.5 h-3.5 fill-current shrink-0 text-white" />
                   <span>{isAr ? "محادثة فورية على واتساب" : "Chat on WhatsApp"}</span>
-                </a>
+                </WhatsAppLink>
               </div>
 
               {/* Phone & Office Location */}

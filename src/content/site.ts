@@ -1,3 +1,5 @@
+import { WHATSAPP_PHONE_RAW, WHATSAPP_PHONE_FORMATTED } from "@/lib/whatsapp";
+
 export type Locale = "ar" | "en";
 
 export interface Project {
@@ -441,8 +443,8 @@ export const siteContent: Record<Locale, SiteContentData> = {
       name: "Daly Dev",
       englishTitle: "Web & E-Commerce Solutions",
       tagline: "حلول برمجية وتجارة إلكترونية للسوق المصري",
-      phoneFormatted: "+20 112 317 0163",
-      phoneRaw: "201123170163",
+      phoneFormatted: WHATSAPP_PHONE_FORMATTED,
+      phoneRaw: WHATSAPP_PHONE_RAW,
       facebookUrl: "https://facebook.com/dalydev.web",
       instagramUrl: "https://instagram.com/dalydev.web",
       portfolioUrl: "https://portofolio-web-alpha-three.vercel.app/",
@@ -1645,8 +1647,8 @@ export const siteContent: Record<Locale, SiteContentData> = {
       name: "Daly Dev",
       englishTitle: "Web & E-Commerce Solutions",
       tagline: "Web & E-Commerce Solutions for Egypt",
-      phoneFormatted: "+20 112 317 0163",
-      phoneRaw: "201123170163",
+      phoneFormatted: WHATSAPP_PHONE_FORMATTED,
+      phoneRaw: WHATSAPP_PHONE_RAW,
       facebookUrl: "https://facebook.com/dalydev.web",
       instagramUrl: "https://instagram.com/dalydev.web",
       portfolioUrl: "https://portofolio-web-alpha-three.vercel.app/",

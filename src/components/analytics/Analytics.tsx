@@ -88,9 +88,13 @@ function MetaPixelRouteTracker() {
 }
 
 export function Analytics() {
-  const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "GTM-KLW5BN49";
+  if (process.env.NODE_ENV !== "production") {
+    return null;
+  }
+
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
-  const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || "1790569415498833";
+  const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
   const gadsId = process.env.NEXT_PUBLIC_GADS_ID;
 
   if (!gtmId && !gaId && !metaPixelId && !gadsId) {

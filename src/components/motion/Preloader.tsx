@@ -12,14 +12,13 @@ export function Preloader() {
   const root = useRef<HTMLDivElement>(null);
   const num = useRef<HTMLSpanElement>(null);
   const [done, setDone] = useState(false);
-  const [count, setCount] = useState(0);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
 
     // Skip for returning visitors within the same session
     try {
-      if (sessionStorage.getItem("daly-preloaded")) {
+      if (sessionStorage.getItem("daly-preloader") || sessionStorage.getItem("daly-preloaded")) {
         setDone(true);
         return;
       }
@@ -32,7 +31,7 @@ export function Preloader() {
       return;
     }
 
-    const duration = 850; // 0.85s count (fast, deliberate, and smooth)
+    const duration = 650; // DALY-012: <= 700ms count (fast, deliberate, smooth)
     let startTime: number | null = null;
     let animId: number;
     let exitTimeoutId: ReturnType<typeof setTimeout>;
@@ -49,10 +48,10 @@ export function Preloader() {
       const eased = easeOutCubic(progress);
       const currentVal = Math.min(100, Math.round(eased * 100));
 
+      // DALY-012: Direct DOM textContent update avoids 60+ React re-renders
       if (num.current) {
         num.current.textContent = String(currentVal);
       }
-      setCount(currentVal);
 
       if (progress < 1) {
         animId = requestAnimationFrame(step);
@@ -60,23 +59,22 @@ export function Preloader() {
         if (num.current) {
           num.current.textContent = "100";
         }
-        setCount(100);
 
-        // Brief 120ms pause on 100 before sleek slide-up
+        // Brief 100ms pause on 100 before sleek slide-up
         exitTimeoutId = setTimeout(() => {
           if (root.current) {
             root.current.style.transition =
-              "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+              "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1)";
             root.current.style.transform = "translateY(-100%)";
             root.current.style.opacity = "0";
           }
           setTimeout(() => {
             try {
-              sessionStorage.setItem("daly-preloaded", "1");
+              sessionStorage.setItem("daly-preloader", "1");
             } catch {}
             setDone(true);
-          }, 460);
-        }, 120);
+          }, 410);
+        }, 100);
       }
     }
 
@@ -112,7 +110,7 @@ export function Preloader() {
           ref={num}
           className="font-latin font-bold leading-none tracking-tighter tabular-nums text-[clamp(4.5rem,18vw,12rem)] text-main"
         >
-          {count}
+          0
         </span>
       </div>
     </div>

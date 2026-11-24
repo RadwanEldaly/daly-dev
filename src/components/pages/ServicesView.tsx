@@ -49,22 +49,22 @@ export function ServicesView() {
 
   return (
     <div>
-      {/* Dark Band: 6 Expandable Runbook Service Rows */}
-      <section className="section-dark py-12 sm:py-16 border-b border-border">
+      {/* Light Band: 6 Expandable Runbook Service Rows */}
+      <section className="section-light py-12 sm:py-16 border-b border-border">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted mb-6" dir="ltr">
-            {isAr ? "01 — الخدمات الهندسية" : "01 — SERVICES"}
+          <p className="font-mono text-xs uppercase tracking-widest text-muted mb-6">
+            {isAr ? "01 — اختار خدمتك" : "01 — Pick a service"}
           </p>
           <ServiceRows items={servicesPage.catalog} isAr={isAr} source="services" />
         </div>
       </section>
 
-      {/* Light Band: Custom Code vs Templates Comparison + Speed Audit CTA */}
-      <section className="section-light py-16 sm:py-24">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-16 sm:space-y-20">
+      {/* Dark Band: Custom Code vs Templates Comparison */}
+      <section className="section-dark py-16 sm:py-24 border-b border-border">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <FadeIn>
             <div className="max-w-2xl mb-10">
-              <p className="font-mono text-xs uppercase tracking-widest text-muted mb-2" dir="ltr">
+              <p className="font-mono text-xs uppercase tracking-widest text-muted mb-2">
                 {isAr ? "02 — الفارق الهندسي" : "02 — ENGINEERING DIFFERENCE"}
               </p>
               <h2 className="text-2xl sm:text-4xl font-bold text-main tracking-tight">
@@ -113,7 +113,12 @@ export function ServicesView() {
               </table>
             </div>
           </FadeIn>
+        </div>
+      </section>
 
+      {/* Light Band: Speed Audit CTA */}
+      <section className="section-light py-12 sm:py-16">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <FadeIn>
             <SpeedAuditCta />
           </FadeIn>

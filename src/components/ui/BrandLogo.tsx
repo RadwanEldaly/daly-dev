@@ -30,8 +30,9 @@ export function BrandLogo({
           alt="Daly Dev"
           width={markSize}
           height={markSize}
+          style={{ width: "auto", height: "auto" }}
           className="object-contain shrink-0"
-          priority
+          priority={!isFooter}
         />
       </span>
 

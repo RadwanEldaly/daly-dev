@@ -29,6 +29,12 @@
   --whatsapp-hover: #166534;
   --status-green: #22C55E;
 
+  /* Motion Tokens (Finlytix-inspired) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-base: 300ms;
+  --dur-reveal: 700ms;
+
   --spotlight: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255, 255, 255, 0.16), transparent 70%);
 }
 
@@ -89,8 +95,9 @@
   --color-whatsapp-hover: var(--whatsapp-hover);
   --color-status-green: var(--status-green);
 
-  --font-arabic: var(--font-ibm-plex-arabic), system-ui, -apple-system, sans-serif;
-  --font-latin: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-arabic: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-latin: var(--font-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -103,12 +110,32 @@ html {
   overflow-x: clip;
 }
 
-html[lang="ar"],
-.locale-ar {
-  font-family: var(--font-ibm-plex-arabic), system-ui, -apple-system, sans-serif;
+h1, h2, h3, h4 {
+  text-wrap: balance;
 }
 
-/* Arabic script: strictly avoid negative letter spacing */
+p {
+  text-wrap: pretty;
+}
+
+html[lang="ar"],
+.locale-ar {
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.8;
+}
+
+/* Arabic script: strictly avoid negative letter spacing, clean heading leading */
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+.locale-ar h1,
+.locale-ar h2,
+.locale-ar h3,
+.locale-ar h4 {
+  line-height: 1.25;
+}
+
 html[lang="ar"] h1:not(.font-latin),
 html[lang="ar"] h2:not(.font-latin),
 html[lang="ar"] h3:not(.font-latin),
@@ -124,12 +151,14 @@ html[lang="ar"] span:not(.font-latin):not(.font-mono),
 
 html[lang="en"],
 .locale-en {
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
 }
 
-/* English H1 tracking */
+/* English headings tracking */
 html[lang="en"] h1,
-.locale-en h1 {
+html[lang="en"] h2,
+.locale-en h1,
+.locale-en h2 {
   letter-spacing: -0.02em;
 }
 
@@ -290,47 +319,59 @@ summary:focus-visible {
     font-size: 15px !important;
   }
 
-  /* Active Press Feedback (1px translateY) */
+  /* Button lift on pointer hover, zero translate on active press */
+  @media (hover: hover) {
+    .btn-primary:hover,
+    .btn-secondary:hover,
+    .btn-whatsapp:hover,
+    .btn-whatsapp-outline:hover {
+      transform: translateY(-1px);
+    }
+  }
+
   .btn-primary:active,
   .btn-secondary:active,
   .btn-whatsapp:active,
   .btn-whatsapp-outline:active {
-    transform: translateY(1px);
+    transform: translateY(0);
   }
 
-  /* Arrow shift 2px on button hover */
+  /* Arrow shift 3px in reading direction on button hover */
   .btn-primary svg:last-child,
   .btn-secondary svg:last-child,
   .btn-whatsapp svg:last-child,
   .btn-whatsapp-outline svg:last-child {
-    transition: transform 0.2s ease;
+    transition: transform 200ms var(--ease-out);
   }
 
   .btn-primary:hover svg:last-child,
   .btn-secondary:hover svg:last-child,
   .btn-whatsapp:hover svg:last-child,
   .btn-whatsapp-outline:hover svg:last-child {
-    transform: translateX(2px);
+    transform: translateX(3px);
   }
 
   html[dir="rtl"] .btn-primary:hover svg:last-child,
   html[dir="rtl"] .btn-secondary:hover svg:last-child,
   html[dir="rtl"] .btn-whatsapp:hover svg:last-child,
   html[dir="rtl"] .btn-whatsapp-outline:hover svg:last-child {
-    transform: translateX(-2px);
+    transform: translateX(-3px);
   }
 
-  /* Card: radius 24px, 1px border, hover translateY(-2px) and border-strong */
+  /* Card: radius 22px, 1px hairline border, hover translateY(-4px) on pointer devices */
   .card-classic {
     background-color: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 24px;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    border-radius: 22px;
+    transition: transform 250ms var(--ease-out), border-color 250ms var(--ease-out), box-shadow 250ms var(--ease-out);
   }
 
-  .card-classic:hover {
-    transform: translateY(-2px);
-    border-color: var(--border-strong);
+  @media (hover: hover) {
+    .card-classic:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.25);
+    }
   }
 }
 
@@ -344,7 +385,6 @@ summary:focus-visible {
   position: sticky;
   top: calc(5.5rem + var(--stack-idx, 0) * 1.5rem);
   max-height: 75svh;
-  will-change: transform;
 }
 
 @supports (animation-timeline: view()) {
@@ -353,7 +393,96 @@ summary:focus-visible {
   }
 }
 
+/* Hero float & SVG draw animations */
+@keyframes hero-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes hero-draw {
+  from {
+    stroke-dashoffset: 220;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-float-1 {
+    animation: hero-float 6.5s ease-in-out infinite;
+  }
+  .hero-float-2 {
+    animation: hero-float 7.5s ease-in-out 0.8s infinite;
+  }
+  .hero-float-3 {
+    animation: hero-float 8s ease-in-out 1.4s infinite;
+  }
+}
+
+.hero-chart-line {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: hero-draw 1.4s var(--ease-out) 0.2s forwards;
+}
+
+/* Infinite Technology Marquee */
+@keyframes tech-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tech-marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: tech-marquee 40s linear infinite;
+}
+
+@media (hover: hover) {
+  .tech-marquee-viewport:hover .tech-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .tech-marquee-viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .tech-marquee-track {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: none !important;
+    will-change: auto;
+  }
+  .tech-marquee-dup {
+    display: none !important;
+  }
+  .hero-float-1,
+  .hero-float-2,
+  .hero-float-3 {
+    animation: none !important;
+  }
+  .hero-chart-line {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
   .stack-card {
     position: static !important;
     top: auto !important;

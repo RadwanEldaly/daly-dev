@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, TrendingUp } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { landingCopy } from "@/content/landing";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -11,6 +11,148 @@ import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { RevealText } from "@/components/motion/RevealText";
 import { renderBidiText } from "@/lib/format-bidi";
+import { cn } from "@/lib/utils";
+
+function HeroVisualStack({ isAr }: { isAr: boolean }) {
+  const [wonStep, setWonStep] = useState(0);
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const id = window.setInterval(() => {
+      setWonStep((s) => (s + 1) % 3);
+    }, 3000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (typeof window === "undefined") return;
+    if (window.innerWidth < 1024) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 16;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 16;
+    setParallax({
+      x: Math.max(-8, Math.min(8, nx)),
+      y: Math.max(-8, Math.min(8, ny)),
+    });
+  };
+
+  const handleMouseLeave = () => setParallax({ x: 0, y: 0 });
+
+  const pipelineRows = [
+    { label: isAr ? "عميل جديد" : "Lead", active: wonStep === 0 },
+    { label: isAr ? "تفاوض" : "Deal", active: wonStep === 1 },
+    { label: isAr ? "صفقة مكتملة" : "Won", active: wonStep === 2 },
+  ];
+
+  return (
+    <div
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      aria-hidden="true"
+      className="relative w-full max-w-[460px] mx-auto lg:ms-auto select-none"
+      style={{
+        transform: `translate3d(${parallax.x}px, ${parallax.y}px, 0)`,
+        transition: "transform 250ms cubic-bezier(0.22, 1, 0.36, 1)",
+      }}
+    >
+      {/* Top Sample Data Counter Chip (Desktop) */}
+      <div className="hidden lg:flex items-center justify-between mb-3 px-1">
+        <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-500" dir="ltr">
+          SAMPLE DATA
+        </span>
+        <span className="font-mono text-[10px] text-neutral-400 flex items-center gap-1.5" dir="ltr">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E] animate-pulse" />
+          LIVE PIPELINE
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 gap-3.5">
+        {/* Card 1: Google Ads Mini Chart (visible on desktop & mobile) */}
+        <div className="hero-float-1 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md p-4 sm:p-5">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <TrendingUp className="w-4 h-4 text-white/80" />
+              <span className="text-xs font-semibold text-white">
+                {isAr ? "حملات إعلانات جوجل" : "Google Ads"}
+              </span>
+            </div>
+            <span className="font-mono text-[10px] text-neutral-400" dir="ltr">
+              Search · PMax
+            </span>
+          </div>
+          <svg viewBox="0 0 220 44" className="w-full h-11 overflow-visible">
+            <path
+              d="M 4,38 Q 42,32 76,28 T 142,16 T 216,4"
+              fill="none"
+              stroke="rgba(255,255,255,0.9)"
+              strokeWidth="2"
+              strokeLinecap="round"
+              className="hero-chart-line"
+            />
+            <circle cx="216" cy="4" r="3" fill="#22C55E" />
+          </svg>
+        </div>
+
+        {/* Card 2: Lead -> Deal -> Won Pipeline (Desktop) */}
+        <div className="hidden lg:block hero-float-2 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md p-4 sm:p-5">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-xs font-semibold text-white">
+              {isAr ? "نظام المبيعات (CRM)" : "Sales Pipeline"}
+            </span>
+            <span className="font-mono text-[10px] text-neutral-400" dir="ltr">
+              Lead → Deal → Won
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-2 font-mono text-[11px]">
+            {pipelineRows.map((stage, i) => (
+              <div
+                key={i}
+                className={cn(
+                  "px-2.5 py-2 rounded-xl border text-center transition-all duration-300",
+                  stage.active && i === 2
+                    ? "bg-[#15803D] border-[#22C55E]/40 text-white font-semibold"
+                    : stage.active
+                      ? "bg-white/15 border-white/30 text-white font-semibold"
+                      : "bg-white/[0.02] border-white/10 text-neutral-400"
+                )}
+              >
+                {stage.label}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Card 3: InstaPay + COD Checkout Card (visible on desktop & mobile) */}
+        <div className="hero-float-3 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md p-4 sm:p-5">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400 block" dir="ltr">
+                InstaPay · COD
+              </span>
+              <span className="text-xs font-semibold text-white">
+                {isAr ? "تأكيد الدفع والطلبات" : "Instant Checkout"}
+              </span>
+            </div>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white text-black text-[11px] font-mono font-semibold" dir="ltr">
+              <Check className="w-3 h-3 stroke-[3] text-[#15803D]" />
+              <span>@dalydev.ipn</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function Hero() {
   const { locale, content } = useLanguage();
@@ -24,7 +166,6 @@ export function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [canPlayVideo, setCanPlayVideo] = useState(false);
 
-  // DALY-013: Video mounted ONLY when desktop (>=768px), not reduced motion, and not data saver
   useEffect(() => {
     if (typeof window === "undefined") return;
 
@@ -35,7 +176,6 @@ export function Hero() {
         "connection" in navigator &&
         (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
       );
-
       return isDesktop && !prefersReducedMotion && !isSaveData;
     };
 
@@ -43,10 +183,7 @@ export function Hero() {
 
     const mqWidth = window.matchMedia("(min-width: 768px)");
     const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const handleChange = () => {
-      setCanPlayVideo(checkVideoSuitability());
-    };
+    const handleChange = () => setCanPlayVideo(checkVideoSuitability());
 
     mqWidth.addEventListener?.("change", handleChange);
     mqMotion.addEventListener?.("change", handleChange);
@@ -57,7 +194,6 @@ export function Hero() {
     };
   }, []);
 
-  // Performance: Autoplay and pause video when scrolled out of viewport
   useEffect(() => {
     if (!canPlayVideo) return;
     const videoEl = videoRef.current;
@@ -71,34 +207,47 @@ export function Hero() {
     if (!heroEl || !videoEl) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          videoEl.play().catch(() => {});
-        } else {
-          videoEl.pause();
-        }
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            videoEl.play().catch(() => {});
+          } else {
+            videoEl.pause();
+          }
+        });
       },
-      { threshold: 0.02 }
+      { threshold: 0.05 }
     );
 
     observer.observe(heroEl);
     return () => observer.disconnect();
   }, [canPlayVideo]);
 
+  const stats = isAr
+    ? [
+        { val: "3–7 أيام", label: "التسليم" },
+        { val: "99+", label: "أداء Lighthouse" },
+        { val: "100%", label: "كود مخصص" },
+      ]
+    : [
+        { val: "3–7 Days", label: "Delivery" },
+        { val: "99+", label: "Performance score" },
+        { val: "100%", label: "Hand-coded" },
+      ];
+
   return (
     <section
       id="hero"
       ref={heroRef}
-      className="section-dark relative w-full min-h-[68svh] sm:min-h-[80svh] flex flex-col justify-center py-16 sm:py-24 overflow-hidden border-b border-border transition-colors"
+      className="section-dark relative w-full min-h-[calc(100svh-64px)] flex flex-col justify-center py-10 sm:py-16 lg:py-20 overflow-hidden border-b border-border"
     >
+      {/* Background Video / Poster */}
       <div
         className="pointer-events-none absolute inset-0 w-full h-full overflow-hidden [contain:strict] -z-0"
         aria-hidden="true"
       >
-        {/* Ambient Dark Spotlight Glow */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_-10%,rgba(255,255,255,0.10),transparent_70%)]" />
 
-        {/* Video: Conditional desktop only */}
         {canPlayVideo ? (
           <video
             ref={videoRef}
@@ -108,26 +257,24 @@ export function Hero() {
             playsInline
             preload="metadata"
             poster="/hero/beam-poster.webp"
-            className="w-full h-full object-cover object-center pointer-events-none opacity-70"
+            className="w-full h-full object-cover object-center pointer-events-none opacity-65"
             style={{
               contain: "strict",
               transform: "translate3d(0, 0, 0)",
               backfaceVisibility: "hidden",
-              willChange: "transform",
             }}
           >
             <source src="/hero/beam.mp4" type="video/mp4" />
           </video>
         ) : (
           <div
-            className="w-full h-full bg-cover bg-center opacity-55"
+            className="w-full h-full bg-cover bg-center opacity-50"
             style={{ backgroundImage: "url('/hero/beam-poster.webp')" }}
           />
         )}
 
-        {/* Seamless Edge Fade Masks */}
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black via-black/50 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black via-black/50 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black via-black/50 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black via-black/50 to-transparent" />
       </div>
 
       {/* Architectural Hairline Rails with Corner Crosshairs */}
@@ -141,62 +288,92 @@ export function Hero() {
         <span className="absolute -bottom-1.5 -end-1 font-mono text-[10px] text-white/30 select-none">+</span>
       </div>
 
-      {/* Hero Content Stage */}
-      <div className="max-w-[1200px] w-full mx-auto px-4 sm:px-6 relative z-20 flex flex-col items-center text-center">
-        <div className="max-w-[780px] mx-auto flex flex-col items-center">
-          {/* Refined Headline Scale (Balanced, Architectural, Not Bloated) */}
-          <RevealText
-            as="h1"
-            immediate
-            text={copy.heading}
-            highlight={copy.highlight}
-            className="text-[36px] sm:text-[48px] lg:text-[56px] font-semibold leading-[1.08] tracking-[-0.03em] max-w-[20ch] mb-4 [text-wrap:balance]"
-          />
+      {/* 2-Column Hero Grid (>=1024px) */}
+      <div className="max-w-[1200px] w-full mx-auto px-4 sm:px-6 relative z-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Start Column: Copy & CTAs */}
+          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-start">
+            {/* Active Accepting Projects Badge */}
+            <FadeIn delay={0} immediate>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/15 bg-white/[0.04] text-xs font-medium text-neutral-200 mb-5">
+                <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
+                <span>{copy.badge}</span>
+              </div>
+            </FadeIn>
 
-          {/* Calm, Crisp Subtitle */}
-          <FadeIn delay={0.06} immediate>
-            <p className="text-[15px] sm:text-[17px] text-secondary max-w-[52ch] leading-relaxed font-normal mx-auto mb-8">
-              {renderBidiText(copy.sub)}
-            </p>
-          </FadeIn>
+            {/* H1 (LCP) */}
+            <RevealText
+              as="h1"
+              immediate
+              text={copy.heading}
+              highlight={copy.highlight}
+              className="text-[clamp(34px,5vw,64px)] font-semibold leading-[1.12] max-w-[18ch] mb-4 [text-wrap:balance]"
+            />
 
-          {/* Elevated, De-Cluttered CTA Actions */}
-          <FadeIn delay={0.12} immediate>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto mb-8 sm:mb-12">
-              {/* Primary CTA: Standard 12px radius, md/lg scale */}
-              <Link
-                href={contactHref}
-                className="h-11 sm:h-12 px-6 rounded-xl bg-white text-neutral-950 hover:bg-neutral-200 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all duration-200 group cursor-pointer shadow-xs w-full sm:w-auto active:translate-y-[1px]"
-              >
-                <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
-                <DirectionArrow className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
-              </Link>
+            {/* Balanced Subtitle */}
+            <FadeIn delay={0.05} immediate>
+              <p className="text-[15px] sm:text-[17px] text-secondary max-w-[52ch] leading-relaxed font-normal mb-7 [text-wrap:pretty]">
+                {renderBidiText(copy.sub)}
+              </p>
+            </FadeIn>
 
-              {/* Secondary Action: Standard 12px radius */}
-              <WhatsAppLink
-                href={whatsAppUrl}
-                source="hero"
-                className="h-11 sm:h-12 px-5 rounded-xl text-sm font-semibold text-neutral-300 hover:text-white hover:bg-white/[0.06] border border-border transition-colors inline-flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto active:translate-y-[1px]"
-              >
-                <WhatsAppIcon className="w-4 h-4 text-current shrink-0" />
-                <span>{isAr ? "تواصل عبر واتساب" : "Chat on WhatsApp"}</span>
-              </WhatsAppLink>
-            </div>
-          </FadeIn>
+            {/* Primary & Secondary CTAs (48px mobile full-width) */}
+            <FadeIn delay={0.1} immediate className="w-full sm:w-auto">
+              <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full sm:w-auto mb-7">
+                <Link
+                  href={contactHref}
+                  className="btn-primary !h-12 !px-6 w-full sm:w-auto text-sm font-semibold group"
+                >
+                  <span>{copy.cta}</span>
+                  <DirectionArrow className="w-4 h-4 shrink-0" />
+                </Link>
 
-          {/* Minimalist Quiet Proof Line */}
-          <FadeIn delay={0.16} immediate>
-            <div className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs sm:text-[13px] text-secondary font-medium">
-              {copy.proof.map((item, idx) => (
-                <div key={idx} className="flex items-center gap-2">
-                  <span>{renderBidiText(item)}</span>
-                  {idx < copy.proof.length - 1 && (
-                    <span className="text-muted select-none">·</span>
-                  )}
-                </div>
-              ))}
-            </div>
-          </FadeIn>
+                <WhatsAppLink
+                  href={whatsAppUrl}
+                  source="hero"
+                  className="btn-secondary !h-12 !px-5 w-full sm:w-auto text-sm font-semibold"
+                >
+                  <WhatsAppIcon className="w-4 h-4 text-current shrink-0" />
+                  <span>{copy.secondary}</span>
+                </WhatsAppLink>
+              </div>
+            </FadeIn>
+
+            {/* Mono Stats separated by hairlines */}
+            <FadeIn delay={0.14} immediate className="w-full max-w-md mb-4">
+              <div className="grid grid-cols-3 divide-x rtl:divide-x-reverse divide-white/10 border-y border-white/10 py-3 font-mono">
+                {stats.map((st, idx) => (
+                  <div key={idx} className="px-2 sm:px-3 text-center lg:text-start">
+                    <span className="block text-sm sm:text-base font-bold text-white tabular-nums" dir="ltr">
+                      {st.val}
+                    </span>
+                    <span className="block text-[11px] text-neutral-400 mt-0.5">
+                      {st.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </FadeIn>
+
+            {/* Quiet Proof Chips */}
+            <FadeIn delay={0.18} immediate>
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 px-4 sm:px-0 text-xs text-neutral-300 font-medium">
+                {copy.proof.map((item, idx) => (
+                  <span
+                    key={idx}
+                    className="px-3 py-1 rounded-full border border-white/10 bg-white/[0.03]"
+                  >
+                    {renderBidiText(item)}
+                  </span>
+                ))}
+              </div>
+            </FadeIn>
+          </div>
+
+          {/* End Column: Live Glassmorphic Visual Stack */}
+          <div className="lg:col-span-5 w-full">
+            <HeroVisualStack isAr={isAr} />
+          </div>
         </div>
       </div>
     </section>

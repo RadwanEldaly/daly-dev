@@ -5,49 +5,55 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import { RevealText } from "@/components/motion/RevealText";
 
 export function Process() {
-  const { content, locale } = useLanguage();
+  const { content } = useLanguage();
   const process = content.howWeWork;
-  const isAr = locale === "ar";
 
   return (
-    <section id="process" className="py-20 lg:py-28 bg-surface-2 transition-colors">
+    <section id="process" className="py-20 lg:py-28 bg-bg text-main transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         {/* Head */}
         <div className="max-w-2xl mb-14 lg:mb-16">
-          <p className="text-xs text-muted font-medium uppercase tracking-wider mb-2">
+          <p className="font-mono text-xs uppercase tracking-widest text-muted mb-3">
             {process.badge}
           </p>
           <RevealText
             as="h2"
             text={process.title}
-            className="text-[clamp(1.75rem,3vw,2.75rem)] font-semibold text-main leading-tight mb-3"
+            className="text-[clamp(1.75rem,3.4vw,2.85rem)] font-bold text-main leading-tight mb-3"
           />
-          <p className="text-base text-secondary">
+          <p className="text-base text-secondary leading-relaxed">
             {process.subtitle}
           </p>
         </div>
 
-        {/* Pure CSS Sticky Stacked Cards */}
-        <div className="relative space-y-6 sm:space-y-8">
-          {process.steps.map((step, idx) => (
-            <div
-              key={step.step}
-              style={{ "--stack-idx": idx } as React.CSSProperties}
-              className="stack-card card-classic p-8 sm:p-12 bg-surface rounded-[24px] shadow-sm flex flex-col justify-between"
-            >
-              <div>
-                <span className="font-mono text-2xl sm:text-3xl font-medium text-neutral-400 dark:text-neutral-600 block mb-4" dir="ltr">
-                  {idx + 1}
-                </span>
-                <h3 className="text-xl sm:text-3xl font-semibold text-main mb-3">
-                  {step.title}
-                </h3>
-                <p className="text-sm sm:text-base text-secondary leading-relaxed max-w-2xl">
-                  {step.description}
-                </p>
-              </div>
-            </div>
-          ))}
+        {/* Hairline Rows with Oversized Mono Numerals */}
+        <div className="border-b border-border">
+          {process.steps.map((step, idx) => {
+            const num = String(idx + 1).padStart(2, "0");
+            return (
+              <FadeIn key={step.step} delay={0.07 * Math.min(idx, 5)}>
+                <div className="border-t border-border py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline">
+                  <div className="md:col-span-3">
+                    <span
+                      className="font-mono text-[clamp(48px,7vw,96px)] font-bold leading-none text-muted tabular-nums select-none block"
+                      dir="ltr"
+                    >
+                      {num}
+                    </span>
+                  </div>
+
+                  <div className="md:col-span-9 space-y-2">
+                    <h3 className="text-xl sm:text-2xl lg:text-3xl font-semibold text-main">
+                      {step.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-secondary leading-relaxed max-w-2xl">
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
+              </FadeIn>
+            );
+          })}
         </div>
       </div>
     </section>

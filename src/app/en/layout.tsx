@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { ibmPlexArabic, inter, jetbrainsMono } from "@/app/fonts";
+import { readexPro, jetbrainsMono } from "@/app/fonts";
 import "@/app/globals.css";
 import { siteContent } from "@/content/site";
 import { Analytics } from "@/components/analytics/Analytics";
@@ -68,7 +68,7 @@ export default function EnglishRootLayout({
     <html
       lang="en"
       dir="ltr"
-      className={`locale-en ${ibmPlexArabic.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`locale-en ${readexPro.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Minus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { RevealText } from "@/components/motion/RevealText";
 import { useLanguage } from "@/context/LanguageContext";
 import { landingCopy } from "@/content/landing";
@@ -27,7 +27,7 @@ export function Faq() {
   };
 
   return (
-    <section id="faq" className="py-16 md:py-24 bg-surface-2 border-b border-border transition-colors">
+    <section id="faq" className="py-16 md:py-24 bg-bg text-main transition-colors">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -61,11 +61,12 @@ export function Faq() {
                 >
                   <span className={cn(isOpen && "text-brand")}>{item.q}</span>
                   <span className="w-6 h-6 rounded-md bg-surface-2 border border-border flex items-center justify-center shrink-0 text-muted">
-                    {isOpen ? (
-                      <Minus className="w-3.5 h-3.5 text-brand" />
-                    ) : (
-                      <Plus className="w-3.5 h-3.5" />
-                    )}
+                    <Plus
+                      className={cn(
+                        "w-3.5 h-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                        isOpen && "rotate-45 text-brand"
+                      )}
+                    />
                   </span>
                 </button>
 
@@ -75,8 +76,8 @@ export function Faq() {
                   aria-labelledby={`faq-q-${i}`}
                   inert={!isOpen ? true : undefined}
                   className={cn(
-                    "grid transition-[grid-template-rows] duration-200",
-                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    "grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                   )}
                 >
                   <div className="overflow-hidden">

@@ -61,7 +61,6 @@ export function RevealText({
       animate={immediate ? "visible" : undefined}
       whileInView={immediate ? undefined : "visible"}
       viewport={immediate ? undefined : VIEWPORT_CONFIG}
-      style={{ willChange: "transform, opacity" }}
       className={className}
     >
       {words.map((w, i) => {

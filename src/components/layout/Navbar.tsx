@@ -250,14 +250,14 @@ export function Navbar() {
 
           {/* Mobile hamburger (< md) */}
           <div className="flex md:hidden items-center gap-2">
-            <LanguageSwitcher className="h-8 px-2 text-xs rounded-lg border border-white/[0.10] text-neutral-300 hover:text-white" />
+            <LanguageSwitcher className="h-11 px-3 text-xs rounded-lg border border-white/[0.10] text-neutral-300 hover:text-white" />
             <button
               type="button"
               onClick={toggleDrawer}
               aria-label={isAr ? "القائمة" : "Menu"}
               aria-expanded={isMobileDrawerOpen}
               aria-controls="mobile-nav-drawer"
-              className="w-9 h-9 rounded-lg border border-white/[0.10] flex items-center justify-center text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-lg border border-white/[0.10] flex items-center justify-center text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
             >
               {isMobileDrawerOpen ? (
                 <X className="w-4 h-4" />
@@ -295,7 +295,7 @@ export function Navbar() {
                 transition={springConfig}
                 className={cn(
                   "relative flex items-center h-11 rounded-full",
-                  "bg-neutral-950/95 dark:bg-neutral-900/90 text-white",
+                  "bg-neutral-900/95 text-white",
                   "border border-white/15 shadow-[0_8px_30px_rgba(0,0,0,0.22)] backdrop-blur-xl",
                   "transition-colors duration-200"
                 )}
@@ -438,7 +438,7 @@ export function Navbar() {
               className={cn(
                 "fixed top-16 inset-x-3 z-50 md:hidden",
                 "max-w-md mx-auto rounded-[24px] p-5",
-                "bg-neutral-950/95 dark:bg-neutral-900/95 text-white",
+                "bg-neutral-900/95 text-white",
                 "border border-white/15 shadow-xl backdrop-blur-md"
               )}
               dir={isAr ? "rtl" : "ltr"}

@@ -38,6 +38,7 @@ export function PricingView() {
                 tier={tier}
                 index={index}
                 source="pricing_page"
+                sectionTheme="light"
                 ctaLabel={tier.ctaText}
                 popularBadgeLabel={tier.popularBadge || pricingPage.popularBadge}
                 includesLabel={packages.packageIncludesLabel || (isAr ? "الباقة تشمل:" : "Includes:")}

@@ -2,6 +2,7 @@
 
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { CountUp } from "@/components/motion/CountUp";
 import {
   NextjsIcon,
   ShopifyIcon,
@@ -18,70 +19,92 @@ const TECH_STACK = [
   { name: "Tailwind CSS", icon: TailwindIcon },
 ];
 
+const REPEATED_GROUP = [...TECH_STACK, ...TECH_STACK, ...TECH_STACK, ...TECH_STACK];
+
 export function TechStrip() {
   const { locale } = useLanguage();
   const isAr = locale === "ar";
 
-  const metrics = isAr
-    ? [
-        { label: "أداء فائق معتمد", code: "99+ SCORE" },
-        { label: "كود مخصص 100%", code: "100% HAND-CODED" },
-      ]
-    : [
-        { label: "Lighthouse Performance", code: "99+ SCORE" },
-        { label: "100% Custom Engineering", code: "100% HAND-CODED" },
-      ];
-
   return (
-    <section className="w-full bg-bg text-main transition-colors">
+    <section className="w-full py-10 sm:py-12 bg-bg text-main transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <FadeIn className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x lg:rtl:divide-x-reverse divide-border">
-          {/* Left Column (span 8): Tech Stack Rail */}
-          <div className="lg:col-span-8 py-5 sm:py-6 lg:pe-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <span className="text-xs sm:text-[13px] font-medium text-muted shrink-0">
-              {isAr ? "نُطوّر باستخدام" : "Engineered with"}
-            </span>
+        {/* Eyebrow Label */}
+        <p
+          className="text-center font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em] text-muted mb-6"
+          dir={isAr ? "rtl" : "ltr"}
+        >
+          {isAr ? "نُطوّر بتقنيات حديثة" : "BUILT WITH MODERN TECHNOLOGY"}
+        </p>
 
-            <div
-              className="flex flex-wrap items-center justify-center sm:justify-end gap-x-5 sm:gap-x-6 gap-y-2.5 text-xs font-mono text-muted"
-              dir="ltr"
-            >
-              {TECH_STACK.map((tech) => {
+        {/* Screen-Reader Accessible Single List */}
+        <ul className="sr-only">
+          {TECH_STACK.map((t) => (
+            <li key={t.name}>{t.name}</li>
+          ))}
+        </ul>
+
+        {/* Pure CSS Infinite Marquee (LTR track so -50% seam never flips) */}
+        <div className="tech-marquee-viewport py-2" aria-hidden="true">
+          <div className="tech-marquee-track" dir="ltr">
+            {/* Group 1 (4x repeated > 1440px) */}
+            <div className="flex items-center shrink-0">
+              {REPEATED_GROUP.map((tech, i) => {
                 const Icon = tech.icon;
                 return (
                   <div
-                    key={tech.name}
-                    className="inline-flex items-center gap-1.5 opacity-75 hover:opacity-100 text-secondary hover:text-main transition-all duration-200 select-none group cursor-default"
+                    key={`g1-${i}`}
+                    className="inline-flex items-center gap-2.5 px-6 sm:px-8 text-xl sm:text-2xl font-medium text-muted hover:text-main transition-colors duration-200 select-none shrink-0"
                   >
-                    <Icon className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
-                    <span className="text-[12px] font-medium tracking-tight">{tech.name}</span>
+                    <Icon className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+                    <span className="tracking-tight">{tech.name}</span>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Group 2 (Identical duplicate for seamless -50% loop) */}
+            <div className="tech-marquee-dup flex items-center shrink-0">
+              {REPEATED_GROUP.map((tech, i) => {
+                const Icon = tech.icon;
+                return (
+                  <div
+                    key={`g2-${i}`}
+                    className="inline-flex items-center gap-2.5 px-6 sm:px-8 text-xl sm:text-2xl font-medium text-muted hover:text-main transition-colors duration-200 select-none shrink-0"
+                  >
+                    <Icon className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+                    <span className="tracking-tight">{tech.name}</span>
                   </div>
                 );
               })}
             </div>
           </div>
+        </div>
 
-          {/* Right Column (span 4): Unique Engineering Metrics (Breathable 2-col on mobile, spacious on desktop) */}
-          <div className="lg:col-span-4 py-4 sm:py-6 lg:ps-8 flex items-center justify-center lg:justify-end">
-            <div className="w-full grid grid-cols-2 divide-x rtl:divide-x-reverse divide-border">
-              {metrics.map((m, idx) => (
-                <div
-                  key={idx}
-                  className={`flex flex-col text-center ${
-                    idx === 0 ? "pe-4 sm:pe-6" : "ps-4 sm:ps-6"
-                  }`}
-                >
-                  <span
-                    className="font-mono text-xs sm:text-[11px] font-bold text-main tracking-tight uppercase"
-                    dir="ltr"
-                  >
-                    {m.code}
-                  </span>
-                  <span className="text-[11px] text-muted truncate mt-0.5">
-                    {m.label}
-                  </span>
-                </div>
-              ))}
+        {/* Bottom 2-Column Stats */}
+        <FadeIn className="mt-8 pt-6 border-t border-border">
+          <div className="grid grid-cols-2 divide-x rtl:divide-x-reverse divide-border max-w-xl mx-auto text-center">
+            <div className="px-4">
+              <span
+                className="font-mono text-sm sm:text-base font-bold text-main tracking-tight uppercase block"
+                dir="ltr"
+              >
+                <CountUp target={99} suffix="+ SCORE" />
+              </span>
+              <span className="text-xs text-muted block mt-0.5">
+                {isAr ? "أداء فائق معتمد" : "Verified Performance"}
+              </span>
+            </div>
+
+            <div className="px-4">
+              <span
+                className="font-mono text-sm sm:text-base font-bold text-main tracking-tight uppercase block"
+                dir="ltr"
+              >
+                <CountUp target={100} suffix="% HAND-CODED" />
+              </span>
+              <span className="text-xs text-muted block mt-0.5">
+                {isAr ? "كود مخصص 100%" : "Custom Engineering"}
+              </span>
             </div>
           </div>
         </FadeIn>

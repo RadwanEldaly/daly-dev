@@ -11,17 +11,23 @@ import { cn } from "@/lib/utils";
  * - Calibrated viewport trigger with -90px margin and amount: 0.12 so animations
  *   ONLY fire when the user genuinely scrolls the element into view (no premature firing).
  */
-export const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
+export const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
 
-export const DURATION_TEXT = 0.45;
-export const DURATION_CARD = 0.50;
-export const DURATION_HAIRLINE = 0.55;
-export const DURATION_REDUCED = 0.2;
+export const DURATION_TEXT = 0.7;
+export const DURATION_CARD = 0.7;
+export const DURATION_HAIRLINE = 0.7;
+export const DURATION_REDUCED = 0.01;
 
 export const VIEWPORT_CONFIG = {
   once: true,
+  amount: 0.15,
+  margin: "0px 0px -10% 0px",
+};
+
+export const GRID_VIEWPORT_CONFIG = {
+  once: true,
   amount: "some" as const,
-  margin: "0px 0px 0px 0px",
+  margin: "0px 0px -5% 0px",
 };
 
 // =========================================================================
@@ -40,9 +46,9 @@ export interface RevealProps {
 
 export function Reveal({
   children,
-  delay = 0.1,
+  delay = 0.07,
   duration = DURATION_TEXT,
-  yOffset = 18,
+  yOffset = 20,
   className,
   immediate = false,
   as = "div",
@@ -50,11 +56,11 @@ export function Reveal({
   const shouldReduce = useReducedMotion();
   const MotionTag = motion[as] || motion.div;
 
-  const effectiveDelay = immediate ? (delay !== 0.1 ? delay : 0) : delay;
+  const effectiveDelay = immediate ? (delay !== 0.07 ? delay : 0) : delay;
 
   const variants: Variants = {
     hidden: {
-      opacity: 0,
+      opacity: shouldReduce ? 1 : 0,
       y: shouldReduce ? 0 : yOffset,
     },
     visible: {
@@ -62,7 +68,7 @@ export function Reveal({
       y: 0,
       transition: {
         duration: shouldReduce ? DURATION_REDUCED : duration,
-        delay: effectiveDelay,
+        delay: shouldReduce ? 0 : effectiveDelay,
         ease: EASE_OUT_EXPO,
       },
     },
@@ -75,7 +81,6 @@ export function Reveal({
       animate={immediate ? "visible" : undefined}
       whileInView={immediate ? undefined : "visible"}
       viewport={immediate ? undefined : VIEWPORT_CONFIG}
-      style={{ willChange: "transform, opacity" }}
       className={className}
     >
       {children}
@@ -99,20 +104,20 @@ export interface CardRevealProps {
 
 export function CardReveal({
   children,
-  delay = 0.12,
+  delay = 0.07,
   duration = DURATION_CARD,
   yOffset = 20,
-  scaleOffset = 0.985,
+  scaleOffset = 1,
   className,
   immediate = false,
 }: CardRevealProps) {
   const shouldReduce = useReducedMotion();
 
-  const effectiveDelay = immediate ? (delay !== 0.12 ? delay : 0) : delay;
+  const effectiveDelay = immediate ? (delay !== 0.07 ? delay : 0) : delay;
 
   const variants: Variants = {
     hidden: {
-      opacity: 0,
+      opacity: shouldReduce ? 1 : 0,
       y: shouldReduce ? 0 : yOffset,
       scale: shouldReduce ? 1 : scaleOffset,
     },
@@ -122,7 +127,7 @@ export function CardReveal({
       scale: 1,
       transition: {
         duration: shouldReduce ? DURATION_REDUCED : duration,
-        delay: effectiveDelay,
+        delay: shouldReduce ? 0 : effectiveDelay,
         ease: EASE_OUT_EXPO,
       },
     },
@@ -135,7 +140,6 @@ export function CardReveal({
       animate={immediate ? "visible" : undefined}
       whileInView={immediate ? undefined : "visible"}
       viewport={immediate ? undefined : VIEWPORT_CONFIG}
-      style={{ willChange: "transform, opacity" }}
       className={className}
     >
       {children}
@@ -158,8 +162,8 @@ export interface StaggerGridProps {
 
 export function StaggerGrid({
   children,
-  delay = 0.1,
-  stagger = 0.08,
+  delay = 0.05,
+  stagger = 0.07,
   className,
   immediate = false,
   as = "div",
@@ -182,7 +186,7 @@ export function StaggerGrid({
       initial="hidden"
       animate={immediate ? "visible" : undefined}
       whileInView={immediate ? undefined : "visible"}
-      viewport={immediate ? undefined : VIEWPORT_CONFIG}
+      viewport={immediate ? undefined : GRID_VIEWPORT_CONFIG}
       className={className}
     >
       {children}

@@ -20,8 +20,8 @@ export function Services() {
         {/* Runbook-style Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 lg:mb-16">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-muted mb-3" dir="ltr">
-              {isAr ? "01 — خدماتنا" : "01 — SERVICES"}
+            <p className="font-mono text-xs uppercase tracking-widest text-muted mb-3">
+              {isAr ? "01 — اختار خدمتك" : "01 — Pick a service"}
             </p>
             <RevealText
               as="h2"

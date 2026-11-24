@@ -1,16 +1,9 @@
-import { IBM_Plex_Sans_Arabic, Inter, JetBrains_Mono } from "next/font/google";
+import { Readex_Pro, JetBrains_Mono } from "next/font/google";
 
-export const ibmPlexArabic = IBM_Plex_Sans_Arabic({
+export const readexPro = Readex_Pro({
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-ibm-plex-arabic",
-  display: "swap",
-});
-
-export const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
   display: "swap",
 });
 

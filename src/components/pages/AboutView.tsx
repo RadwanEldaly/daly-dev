@@ -14,34 +14,34 @@ function getLinkBranding(iconName: FounderLink["iconName"]) {
     case "portfolio":
       return {
         Icon: Globe,
-        iconColor: "text-blue-500",
-        borderClass: "border-blue-500/25 dark:border-blue-400/25",
-        textClass: "text-blue-600 dark:text-blue-400",
-        hoverClasses: "hover:bg-blue-500/10 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400",
+        iconColor: "text-blue-600",
+        borderClass: "border-blue-500/25",
+        textClass: "text-blue-600",
+        hoverClasses: "hover:bg-blue-500/10 hover:border-blue-500 hover:text-blue-700",
       };
     case "shopify":
       return {
         Icon: ShopifyIcon,
-        iconColor: "text-[#008060] dark:text-[#95BF47]",
-        borderClass: "border-[#008060]/25 dark:border-[#95BF47]/30",
-        textClass: "text-[#008060] dark:text-[#95BF47]",
-        hoverClasses: "hover:bg-[#008060]/10 dark:hover:bg-[#95BF47]/10 hover:border-[#008060] dark:hover:border-[#95BF47]",
+        iconColor: "text-[#008060]",
+        borderClass: "border-[#008060]/25",
+        textClass: "text-[#008060]",
+        hoverClasses: "hover:bg-[#008060]/10 hover:border-[#008060]",
       };
     case "linkedin":
       return {
         Icon: LinkedInIcon,
-        iconColor: "text-[#0A66C2] dark:text-[#388CE6]",
+        iconColor: "text-[#0A66C2]",
         borderClass: "border-[#0A66C2]/30",
-        textClass: "text-[#0A66C2] dark:text-[#388CE6]",
+        textClass: "text-[#0A66C2]",
         hoverClasses: "hover:bg-[#0A66C2]/10 hover:border-[#0A66C2]",
       };
     case "github":
       return {
         Icon: GitHubIcon,
-        iconColor: "text-neutral-900 dark:text-neutral-100",
-        borderClass: "border-neutral-300 dark:border-neutral-700",
-        textClass: "text-neutral-800 dark:text-neutral-200",
-        hoverClasses: "hover:bg-neutral-500/10 hover:border-neutral-400 dark:hover:border-neutral-500",
+        iconColor: "text-neutral-900",
+        borderClass: "border-neutral-300",
+        textClass: "text-neutral-800",
+        hoverClasses: "hover:bg-neutral-500/10 hover:border-neutral-400",
       };
     default:
       return {

@@ -173,7 +173,7 @@ export function ContactView() {
                       aria-live="assertive"
                       className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-start space-y-2.5"
                     >
-                      <p className="text-xs sm:text-sm font-semibold text-red-600 dark:text-red-400">
+                      <p className="text-xs sm:text-sm font-semibold text-red-600">
                         {errorMessage}
                       </p>
                       <div>

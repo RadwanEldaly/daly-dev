@@ -12,6 +12,7 @@ interface PricingCardProps {
   tier: PackageTier;
   index: number;
   source: "pricing_card" | "pricing_page";
+  sectionTheme?: "dark" | "light";
   ctaLabel?: string;
   popularBadgeLabel?: string;
   includesLabel?: string;
@@ -22,16 +23,22 @@ export function PricingCard({
   tier,
   index,
   source,
+  sectionTheme = "dark",
   ctaLabel,
   popularBadgeLabel,
   includesLabel = "Includes",
   isAr = true,
 }: PricingCardProps) {
   const isFeatured = Boolean(tier.isPopular);
+  // Featured card sits in the OPPOSITE color of its section:
+  // On dark section -> white card with black text
+  // On light section -> black card with white text
+  const featuredIsWhite = isFeatured && sectionTheme === "dark";
+  const featuredIsBlack = isFeatured && sectionTheme === "light";
+
   const cardIndex = String(index + 1).padStart(2, "0");
   const whatsappUrl = buildWhatsAppUrl(tier.whatsappMessage);
 
-  // Split name and parenthesised Latin tag if present
   let displayName = tier.name;
   let latinTag: string | null = null;
   const match = tier.name.match(/^(.*?)\s*\((.*?)\)$/);
@@ -46,41 +53,56 @@ export function PricingCard({
     <article
       aria-labelledby={headingId}
       className={cn(
-        "rounded-[24px] p-6 sm:p-8 flex flex-col justify-between transition-all duration-200 relative overflow-hidden border",
-        isFeatured
-          ? [
-              // Featured card: SOLID BLACK, taller, subtle white top radial glow only (no dot texture)
-              "lg:-my-4 lg:py-10 bg-black text-white border-white/20 shadow-2xl",
-              "focus-within:ring-2 focus-within:ring-whatsapp",
-            ]
-          : [
-              // Side cards: pure white, 1px border-strong, hover turns black + translateY(-2px)
-              "h-full bg-white text-neutral-950 border-border-strong hover:border-black hover:-translate-y-0.5",
-            ]
+        "rounded-[24px] p-6 sm:p-8 flex flex-col justify-between transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] relative overflow-hidden border",
+        featuredIsWhite && [
+          "lg:-my-4 lg:py-10 bg-white text-neutral-950 border-black/15 shadow-2xl",
+          "focus-within:ring-2 focus-within:ring-whatsapp",
+        ],
+        featuredIsBlack && [
+          "lg:-my-4 lg:py-10 bg-black text-white border-white/20 shadow-2xl",
+          "focus-within:ring-2 focus-within:ring-whatsapp",
+        ],
+        !isFeatured && [
+          "h-full bg-surface text-main border-border hover:border-border-strong hover:-translate-y-1",
+        ]
       )}
     >
-      {/* Subtle white radial glow at the top ONLY on Featured card */}
+      {/* Subtle top glow only on featured card (no dot texture) */}
       {isFeatured && (
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 -top-24 h-56 bg-[radial-gradient(ellipse_70%_55%_at_50%_20%,rgba(255,255,255,0.14),transparent_70%)] pointer-events-none"
+          className={cn(
+            "absolute inset-x-0 -top-24 h-56 pointer-events-none",
+            featuredIsWhite
+              ? "bg-[radial-gradient(ellipse_70%_55%_at_50%_20%,rgba(0,0,0,0.06),transparent_70%)]"
+              : "bg-[radial-gradient(ellipse_70%_55%_at_50%_20%,rgba(255,255,255,0.14),transparent_70%)]"
+          )}
         />
       )}
 
       <div className="relative z-10">
-        {/* Eyebrow: card index + Most Requested badge */}
+        {/* Eyebrow: index + Most Requested badge */}
         <div className="flex items-center justify-between gap-2 mb-4">
           <span
             className={cn(
               "font-mono text-xs font-semibold uppercase tracking-wider",
-              isFeatured ? "text-neutral-400" : "text-neutral-500"
+              featuredIsWhite
+                ? "text-neutral-500"
+                : featuredIsBlack
+                  ? "text-neutral-400"
+                  : "text-muted"
             )}
           >
             {cardIndex}
           </span>
 
           {isFeatured && (
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-white text-black">
+            <span
+              className={cn(
+                "inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full",
+                featuredIsWhite ? "bg-black text-white" : "bg-white text-black"
+              )}
+            >
               <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E] animate-pulse" />
               <span>
                 {tier.popularBadge ||
@@ -91,13 +113,17 @@ export function PricingCard({
           )}
         </div>
 
-        {/* Name & Mono Latin tag */}
+        {/* Name & Mono Latin Tag */}
         <div className="mb-2">
           <h3
             id={headingId}
             className={cn(
               "text-2xl sm:text-[26px] leading-8 font-bold",
-              isFeatured ? "text-white" : "text-neutral-950"
+              featuredIsWhite
+                ? "text-neutral-950"
+                : featuredIsBlack
+                  ? "text-white"
+                  : "text-main"
             )}
           >
             {displayName}
@@ -106,7 +132,11 @@ export function PricingCard({
             <span
               className={cn(
                 "block font-mono text-xs mt-1",
-                isFeatured ? "text-neutral-400" : "text-neutral-500"
+                featuredIsWhite
+                  ? "text-neutral-500"
+                  : featuredIsBlack
+                    ? "text-neutral-400"
+                    : "text-muted"
               )}
             >
               {latinTag}
@@ -118,17 +148,25 @@ export function PricingCard({
         <p
           className={cn(
             "text-sm sm:text-[15px] leading-relaxed mb-5 min-h-[44px]",
-            isFeatured ? "text-neutral-300" : "text-neutral-600"
+            featuredIsWhite
+              ? "text-neutral-600"
+              : featuredIsBlack
+                ? "text-neutral-300"
+                : "text-secondary"
           )}
         >
           {tier.tagline}
         </p>
 
-        {/* Price / Timeline + Hairline */}
+        {/* Hairline + Price/Timeline + Checklist */}
         <div
           className={cn(
             "pt-5 border-t mb-5",
-            isFeatured ? "border-white/15" : "border-black/10"
+            featuredIsWhite
+              ? "border-black/10"
+              : featuredIsBlack
+                ? "border-white/15"
+                : "border-border"
           )}
         >
           {(tier.priceLabel || tier.price || tier.timeline) && (
@@ -138,7 +176,11 @@ export function PricingCard({
                   <span
                     className={cn(
                       "text-[32px] leading-10 font-bold tabular-nums",
-                      isFeatured ? "text-white" : "text-neutral-950"
+                      featuredIsWhite
+                        ? "text-neutral-950"
+                        : featuredIsBlack
+                          ? "text-white"
+                          : "text-main"
                     )}
                   >
                     {tier.priceLabel || tier.price}
@@ -149,7 +191,11 @@ export function PricingCard({
                 <div
                   className={cn(
                     "flex items-center gap-1.5 text-xs font-mono font-medium",
-                    isFeatured ? "text-neutral-400" : "text-neutral-500"
+                    featuredIsWhite
+                      ? "text-neutral-500"
+                      : featuredIsBlack
+                        ? "text-neutral-400"
+                        : "text-muted"
                   )}
                 >
                   <Clock className="w-3.5 h-3.5 shrink-0" />
@@ -159,30 +205,40 @@ export function PricingCard({
             </div>
           )}
 
-          {/* Includes Label */}
           <span
             className={cn(
               "text-[11px] font-mono uppercase tracking-wider block mb-3.5",
-              isFeatured ? "text-neutral-400" : "text-neutral-500"
+              featuredIsWhite
+                ? "text-neutral-500"
+                : featuredIsBlack
+                  ? "text-neutral-400"
+                  : "text-muted"
             )}
           >
             {includesLabel}
           </span>
 
-          {/* Features Checklist */}
           <ul className="space-y-3">
             {tier.features.map((feature, idx) => (
               <li
                 key={idx}
                 className={cn(
                   "flex items-start gap-2.5 text-sm leading-normal",
-                  isFeatured ? "text-neutral-200" : "text-neutral-700"
+                  featuredIsWhite
+                    ? "text-neutral-700"
+                    : featuredIsBlack
+                      ? "text-neutral-200"
+                      : "text-secondary"
                 )}
               >
                 <Check
                   className={cn(
                     "w-4 h-4 shrink-0 mt-0.5 stroke-[1.75]",
-                    isFeatured ? "text-white" : "text-neutral-950"
+                    featuredIsWhite
+                      ? "text-neutral-950"
+                      : featuredIsBlack
+                        ? "text-white"
+                        : "text-main"
                   )}
                 />
                 <span>{renderBidiText(feature)}</span>
@@ -192,8 +248,8 @@ export function PricingCard({
         </div>
       </div>
 
-      {/* CTA: Green WhatsApp button ONLY on Featured card; crisp Black Outline on side cards */}
-      <div className="relative z-10 pt-5 mt-auto border-t border-transparent">
+      {/* CTA: Only green WhatsApp button on featured; outline button on side cards */}
+      <div className="relative z-10 pt-5 mt-auto">
         <WhatsAppLink
           href={whatsappUrl}
           source={source}
@@ -204,10 +260,10 @@ export function PricingCard({
               : `Order ${displayName} plan on WhatsApp (opens in a new tab)`
           }
           className={cn(
-            "w-full h-12 px-5 rounded-xl font-semibold text-sm inline-flex items-center justify-center gap-2.5 transition-all duration-200 active:translate-y-[1px]",
+            "w-full h-12 px-5 rounded-xl font-semibold text-sm inline-flex items-center justify-center gap-2.5 transition-all duration-150 active:translate-y-0",
             isFeatured
               ? "bg-[#15803D] hover:bg-[#166534] text-white shadow-md"
-              : "bg-transparent border border-neutral-950 text-neutral-950 hover:bg-neutral-950 hover:text-white"
+              : "bg-transparent border border-border-strong text-main hover:bg-text-main hover:text-bg"
           )}
         >
           <WhatsAppIcon className="w-4 h-4 fill-current shrink-0" />

@@ -119,7 +119,7 @@ export function WorkShowcase() {
 
         {/* Sleek Slim Obsidian Black Studio Bezel */}
         <CardReveal delay={0.08} className="relative max-w-[1040px] mx-auto">
-          <div className="w-full bg-[#09090B] p-1.5 sm:p-2 rounded-[16px] border border-black/15 dark:border-white/15 shadow-md ring-1 ring-inset ring-white/10 text-white">
+          <div className="w-full bg-[#09090B] p-1.5 sm:p-2 rounded-[16px] border border-white/15 shadow-md ring-1 ring-inset ring-white/10 text-white">
             {/* Ultra-Thin Bezel Top Bar (h-9) */}
             <div className="h-9 px-3.5 bg-[#09090B] flex items-center justify-between text-xs border-b border-white/[0.06] mb-1.5">
               {/* Live Indicator */}

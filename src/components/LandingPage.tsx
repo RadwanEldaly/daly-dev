@@ -13,7 +13,6 @@ import { Portfolio } from "@/components/sections/Portfolio";
 import { Packages } from "@/components/sections/Packages";
 import { AboutTeam } from "@/components/sections/AboutTeam";
 import { Faq } from "@/components/sections/Faq";
-import { SpeedAuditSection } from "@/components/sections/SpeedAuditSection";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
@@ -36,76 +35,65 @@ export function LandingPage({ locale }: LandingPageProps) {
           }`}
           dir={isArabic ? "rtl" : "ltr"}
         >
-          {/* Initial Visit Fast & Smooth Preloader Counter (0 -> 100) */}
           <Preloader />
-
-          {/* Smooth Scroll (desktop only, Lenis) */}
           <SmoothScroll />
-
-          {/* 1. Classic Sticky Navbar */}
           <Navbar />
 
           <main className="flex-1">
-            {/* 2. Hero (Dark) */}
+            {/* 1. Hero = dark */}
             <Hero />
 
-            {/* 3. Tech Strip (Light) */}
-            <div className="section-light border-b border-border">
+            {/* 2. TechStrip = light */}
+            <div className="section-light border-y border-border">
               <TechStrip />
             </div>
 
-            {/* 3.5 Dedicated Selected Work Showcase (Light) */}
-            <div className="section-light border-b border-border">
+            {/* 3. WorkShowcase = dark */}
+            <div className="section-dark border-b border-border">
               <WorkShowcase />
             </div>
 
-            {/* 4. Services (Dark) */}
-            <div className="section-dark border-b border-border">
+            {/* 4. Services = light */}
+            <div className="section-light border-b border-border">
               <Services />
             </div>
 
-            {/* 5. Process (Dark) */}
+            {/* 5. Process = dark */}
             <div className="section-dark border-b border-border">
               <Process />
             </div>
 
-            {/* 6. Portfolio (Featured 3 projects - Light) */}
+            {/* 6. Portfolio = light */}
             <div className="section-light border-b border-border">
               <Portfolio featuredOnly />
             </div>
 
-            {/* 8. Packages (Light) */}
-            <div className="section-light border-b border-border">
+            {/* 7. Packages = dark */}
+            <div className="section-dark border-b border-border">
               <Packages />
             </div>
 
-            {/* 9. About & Team (Dark) */}
-            <div className="section-dark border-b border-border">
+            {/* 8. AboutTeam = light */}
+            <div className="section-light border-b border-border">
               <AboutTeam />
             </div>
 
-            {/* 10. FAQ (Light) */}
-            <div className="section-light border-b border-border">
+            {/* 9. Faq = dark */}
+            <div className="section-dark border-b border-border">
               <Faq />
             </div>
 
-            {/* 11. Speed Audit Lead Magnet (Light) */}
+            {/* 10. FinalCta (+ SpeedAuditCta merged inside) = light */}
             <div className="section-light border-b border-border">
-              <SpeedAuditSection />
-            </div>
-
-            {/* 12. Final CTA (Dark) */}
-            <div className="section-dark border-b border-border">
-              <FinalCta />
+              <FinalCta includeSpeedAudit />
             </div>
           </main>
 
-          {/* 13. Footer (Dark) */}
+          {/* 11. Footer = dark */}
           <div className="section-dark">
             <Footer />
           </div>
 
-          {/* Floating WhatsApp Quick Action */}
           <FloatingWhatsApp />
         </div>
       </NavProvider>

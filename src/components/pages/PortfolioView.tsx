@@ -43,7 +43,7 @@ export function PortfolioView() {
               className={cn(
                 "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all select-none cursor-pointer",
                 isSelected
-                  ? "bg-neutral-950 text-white dark:bg-white dark:text-black shadow-xs font-bold"
+                  ? "bg-neutral-950 text-white shadow-xs font-bold"
                   : "bg-surface border border-border text-secondary hover:text-main hover:border-border-strong"
               )}
             >

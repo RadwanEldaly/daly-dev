@@ -71,6 +71,7 @@ export function Packages() {
                   tier={tierData}
                   index={idx}
                   source="pricing_card"
+                  sectionTheme="dark"
                   ctaLabel={copy.cta}
                   popularBadgeLabel={copy.popular}
                   includesLabel={

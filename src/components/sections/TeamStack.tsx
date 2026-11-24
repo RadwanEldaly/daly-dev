@@ -105,7 +105,7 @@ export function TeamStack() {
         <FadeIn className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-8 sm:mb-10">
           <div>
             <div className="mb-2">
-              <span className="text-xs sm:text-[13px] font-medium text-neutral-500 dark:text-neutral-400">
+              <span className="text-xs sm:text-[13px] font-medium text-muted">
                 {isAr ? "فريق العمل" : "Leadership & Team"}
               </span>
             </div>
@@ -128,7 +128,7 @@ export function TeamStack() {
                 type="button"
                 onClick={() => paginate(-1)}
                 aria-label={isAr ? "العضو السابق" : "Previous member"}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-md border border-black/15 dark:border-white/15 bg-white dark:bg-[#141414] text-main hover:bg-[#0A0A0A] hover:text-white dark:hover:bg-white dark:hover:text-black flex items-center justify-center transition-all duration-200 cursor-pointer shadow-xs"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-md border border-border bg-surface text-main hover:bg-text-main hover:text-bg flex items-center justify-center transition-all duration-200 cursor-pointer shadow-xs"
               >
                 <PrevArrow className="w-4 h-4 shrink-0" />
               </button>
@@ -137,7 +137,7 @@ export function TeamStack() {
                 type="button"
                 onClick={() => paginate(1)}
                 aria-label={isAr ? "العضو التالي" : "Next member"}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-md border border-black/15 dark:border-white/15 bg-white dark:bg-[#141414] text-main hover:bg-[#0A0A0A] hover:text-white dark:hover:bg-white dark:hover:text-black flex items-center justify-center transition-all duration-200 cursor-pointer shadow-xs"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-md border border-border bg-surface text-main hover:bg-text-main hover:text-bg flex items-center justify-center transition-all duration-200 cursor-pointer shadow-xs"
               >
                 <NextArrow className="w-4 h-4 shrink-0" />
               </button>

@@ -20,12 +20,10 @@ export function FinalCta({ includeSpeedAudit = false }: { includeSpeedAudit?: bo
   const commitments = isAr
     ? [
         "تسليم خلال 3 إلى 7 أيام عمل",
-        "30 يوم تعديلات مجانية بعد التسليم",
         "الكود وملكية الموقع لك بالكامل",
       ]
     : [
         "Delivery in 3 to 7 business days",
-        "30 days of free revisions after launch",
         "Full code and domain ownership",
       ];
 

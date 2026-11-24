@@ -795,7 +795,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       steps: [
         {
           step: "01",
-          title: "نتكلم ونفهم مشروعك",
+          title: "نناقش فكرة مشروعك وأهدافه",
           description:
             "جلسة استماع وتنسيق لفهم هوية براندك، نوعية عملائك، والهدف المحدد من الموقع أو المتجر.",
         },
@@ -813,7 +813,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
         },
         {
           step: "04",
-          title: "نطلق الموقع ونسلمك كل حاجة",
+          title: "نطلق الموقع ونسلمك كافة الصلاحيات",
           description:
             "اختبار أداء فائق وسرعة على الهواتف، إطلاق الموقع رسمياً، وتسليمك كافة الصلاحيات.",
         },
@@ -955,7 +955,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           line: "سلة ومخزون ولوحة طلبات مع دفع عند الاستلام و InstaPay.",
           techIds: ["nextjs", "instapay"],
           expandedSummary:
-            "إطار عمل React بنبني بيه المواقع والمتاجر. الصفحات بتتجهز من السيرفر، فبتفتح بسرعة وبتظهر كويس في محركات البحث، مع ربط الدفع عند الاستلام وتأكيد تحويلات InstaPay.",
+            "نطوّر المتجر باستخدام إطار العمل Next.js بتجهيز الصفحات من السيرفر لسرعة الفتح وظهور أفضل في محركات البحث، مع سلة مشتريات ومخزون ولوحة طلبات، وربط الدفع عند الاستلام وتأكيد تحويلات InstaPay.",
           chips: ["Next.js", "COD", "InstaPay"],
           timeline: "من 5 إلى 7 أيام",
         },
@@ -965,7 +965,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           line: "موقع واضح لشركتك يظهر في نتائج بحث جوجل ويفتح بسرعة.",
           techIds: ["nextjs", "tailwindcss"],
           expandedSummary:
-            "إطار عمل React بنبني بيه المواقع والمتاجر. الصفحات بتتجهز من السيرفر، فبتفتح بسرعة وبتظهر كويس في محركات البحث، وبنصمم الواجهات بـ Tailwind CSS بشكل متسق على الموبايل والتابلت والكمبيوتر.",
+            "موقع تعريفي متكامل لشركتك بواجهات متجاوبة مصممة بـ Tailwind CSS على الموبايل والتابلت والكمبيوتر، مع صفحات منظمة لخدماتك وظهور واضح في محركات البحث.",
           chips: ["Next.js", "SEO", "React"],
           timeline: "من 5 إلى 8 أيام",
         },
@@ -975,7 +975,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           line: "صفحات مصممة لتحويل زوار الإعلانات لطلبات مع ربط مباشر بواتساب.",
           techIds: ["nextjs", "meta", "whatsapp"],
           expandedSummary:
-            "نبني الصفحة بـ Next.js عشان تفتح بسرعة على باقات الموبايل، ونربطها بـ Meta Pixel لقياس زيارات وطلبات الإعلانات، مع أزرار WhatsApp جاهزة لاستقبال الطلبات فوراً.",
+            "صفحة هبوط سريعة لحملاتك الإعلانية على باقات الموبايل، مربوطة بـ Meta Pixel لقياس الزيارات والطلبات، مع أزرار WhatsApp مباشرة لاستقبال طلبات العملاء فوراً.",
           chips: ["Next.js", "Pixel", "WhatsApp"],
           timeline: "من 3 إلى 4 أيام",
         },
@@ -985,7 +985,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           line: "تخصيص ثيمات Liquid وتطوير سلة منزلقة سريعة.",
           techIds: ["shopify"],
           expandedSummary:
-            "منصة متاجر جاهزة. بنخصص الثيم بلغة Liquid وبنبني سلة منزلقة بدل ما تستخدم قالب جاهز زي ما هو، مع تحسين عرض المنتجات على الموبايل.",
+            "نخصص ثيم متجرك على منصة Shopify بلغة Liquid ونبني سلة منزلقة مخصصة بدلاً من القالب الافتراضي، مع تحسين عرض المنتجات وتجربة الشراء على الموبايل.",
           chips: ["Shopify", "Liquid", "Cart Drawer"],
           timeline: "من 3 إلى 5 أيام",
         },
@@ -995,7 +995,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           line: "حملات إعلانية مستهدفة تجلب عملاء مؤهلين وعائداً قابلاً للقياس.",
           techIds: ["google-ads", "google-tag-manager"],
           expandedSummary:
-            "بنجهز حملات البحث وPerformance Max ونربط التتبع بـ Google Tag Manager، عشان تعرف كل حملة جابت كام عميل.",
+            "نجهز حملات البحث وPerformance Max على Google Ads ونربط التتبع عبر Google Tag Manager لقياس عدد العملاء المحتملين والطلبات من كل حملة بدقة.",
           chips: ["Search", "Performance Max", "Tracking"],
           timeline: "من 2 إلى 3 أيام",
         },
@@ -1005,7 +1005,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           line: "تتبع العملاء المحتملين والمبيعات والتقارير في لوحة تحكم واحدة.",
           techIds: ["nextjs", "supabase", "typescript"],
           expandedSummary:
-            "نبني الواجهة بـ Next.js، ونستخدم Supabase لقاعدة البيانات وتسجيل الدخول في الأنظمة واللوحات اللي محتاجة بيانات مخزنة، وبنكتب الكود كله بـ TypeScript عشان الأخطاء تظهر وإحنا بنشتغل، مش بعد ما الموقع يوصل لك.",
+            "نظام مبيعات ولوحة تحكم مخصصة لإدارة العملاء والطلبات، مع قاعدة بيانات وتسجيل دخول عبر Supabase وبنية برمجية مكتوبة بـ TypeScript لاكتشاف الأخطاء أثناء التطوير.",
           chips: ["CRM", "Pipeline", "Reports"],
           timeline: "من 7 إلى 14 يوماً",
         },
@@ -1424,7 +1424,6 @@ export const siteContent: Record<Locale, SiteContentData> = {
         "باقات متكاملة ومصممة لتناسب مختلف مراحل نمو مشروعك، تشمل التصميم والبرمجة وحجز الدومين والاستضافة بدون أي مصاريف مستترة.",
       popularBadge: "الأكثر طلباً واختياراً",
       guarantees: [
-        "30 يوم تعديلات مجانية",
         "الكود ملكك بالكامل",
         "تسليم المصدر كاملاً",
       ],
@@ -2684,7 +2683,6 @@ export const siteContent: Record<Locale, SiteContentData> = {
         "Comprehensive turnkey packages tailored for every business stage, including design, development, domain provisioning, and hosting with zero hidden surprises.",
       popularBadge: "Most Popular Choice",
       guarantees: [
-        "30 Days Free Revisions",
         "100% Code Ownership",
         "Full Source Handover",
       ],

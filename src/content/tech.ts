@@ -28,7 +28,7 @@ export const TECH_REGISTRY: Record<TechId, TechItem> = {
     logo: "/logos/nextjs.svg",
     needsTileOnDark: true,
     descriptionAr:
-      "إطار عمل React بنبني بيه المواقع والمتاجر. الصفحات بتتجهز من السيرفر، فبتفتح بسرعة وبتظهر كويس في محركات البحث.",
+      "إطار عمل React نطوّر به المواقع والمتاجر، حيث تُجهَّز الصفحات من السيرفر لتفتح بسرعة وتظهر بوضوح في محركات البحث.",
     descriptionEn:
       "A React framework we use to build websites and online stores. Pages are prepared on the server so they load quickly and index cleanly in search engines.",
   },
@@ -38,7 +38,7 @@ export const TECH_REGISTRY: Record<TechId, TechItem> = {
     logo: "/logos/shopify.svg",
     needsTileOnDark: false,
     descriptionAr:
-      "منصة متاجر جاهزة. بنخصص الثيم بلغة Liquid وبنبني سلة منزلقة بدل ما تستخدم قالب جاهز زي ما هو.",
+      "منصة متاجر جاهزة نخصص فيها الثيم بلغة Liquid ونبني سلة منزلقة بدلاً من الاعتماد على القالب الافتراضي.",
     descriptionEn:
       "A hosted e-commerce platform. We customize the theme in Liquid and build a slide-out cart drawer instead of leaving you with an out-of-the-box template.",
   },
@@ -48,7 +48,7 @@ export const TECH_REGISTRY: Record<TechId, TechItem> = {
     logo: "/logos/supabase.svg",
     needsTileOnDark: false,
     descriptionAr:
-      "بنستخدمه لقاعدة البيانات وتسجيل الدخول في الأنظمة واللوحات اللي محتاجة بيانات مخزنة.",
+      "نستخدمه لقاعدة البيانات وتسجيل الدخول في الأنظمة ولوحات التحكم التي تحتاج إلى تخزين البيانات وإدارتها.",
     descriptionEn:
       "We use it for the database and user authentication in management systems and dashboards that store operational records.",
   },
@@ -58,7 +58,7 @@ export const TECH_REGISTRY: Record<TechId, TechItem> = {
     logo: "/logos/typescript.svg",
     needsTileOnDark: false,
     descriptionAr:
-      "بنكتب بيه الكود كله عشان الأخطاء تظهر وإحنا بنشتغل، مش بعد ما الموقع يوصل لك.",
+      "نكتب به الكود بالكامل لاكتشاف الأخطاء أثناء التطوير قبل وصول الموقع إلى العميل.",
     descriptionEn:
       "We write the codebase in TypeScript so type errors are caught during development rather than after launch.",
   },
@@ -68,7 +68,7 @@ export const TECH_REGISTRY: Record<TechId, TechItem> = {
     logo: "/logos/tailwindcss.svg",
     needsTileOnDark: false,
     descriptionAr:
-      "بنصمم بيه الواجهات بشكل متسق على الموبايل والتابلت والكمبيوتر.",
+      "نصمم به الواجهات بشكل متسق على الموبايل والتابلت والكمبيوتر.",
     descriptionEn:
       "We use it to build consistent layouts across mobile, tablet, and desktop screens.",
   },
@@ -78,7 +78,7 @@ export const TECH_REGISTRY: Record<TechId, TechItem> = {
     logo: "/logos/google-ads.svg",
     needsTileOnDark: false,
     descriptionAr:
-      "بنجهز حملات البحث وPerformance Max ونربط التتبع بـ Google Tag Manager، عشان تعرف كل حملة جابت كام عميل.",
+      "نجهز حملات البحث وPerformance Max ونربط التتبع عبر Google Tag Manager لمعرفة عدد العملاء من كل حملة.",
     descriptionEn:
       "We set up Search and Performance Max campaigns and connect conversion tracking through Google Tag Manager so you can see how many leads each campaign brings.",
   },
@@ -88,7 +88,7 @@ export const TECH_REGISTRY: Record<TechId, TechItem> = {
     logo: "/logos/google-tag-manager.svg",
     needsTileOnDark: false,
     descriptionAr:
-      "بنربط بيه أحداث التحويل والبيكسل بدون تعديل متكرر في كود الموقع، لقياس نتائج الإعلانات بدقة.",
+      "نربط به أحداث التحويل والبيكسل دون تعديل متكرر في كود الموقع، لقياس نتائج الإعلانات بدقة.",
     descriptionEn:
       "We manage conversion events and tracking pixels through Tag Manager so ad results are measured accurately without repeated code changes.",
   },
@@ -108,7 +108,7 @@ export const TECH_REGISTRY: Record<TechId, TechItem> = {
     logo: "/logos/whatsapp.svg",
     needsTileOnDark: false,
     descriptionAr:
-      "بنربط أزرار الطلب المباشر برسائل جاهزة فيها اسم المنتج أو الخدمة، عشان العميل يبعتلك طلبه في ثانية.",
+      "نربط أزرار الطلب المباشر برسائل جاهزة تتضمن اسم المنتج أو الخدمة، ليرسل العميل طلبه فوراً.",
     descriptionEn:
       "We wire direct order buttons with pre-filled messages containing the product or service name so customers can message you immediately.",
   },

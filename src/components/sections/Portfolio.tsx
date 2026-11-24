@@ -11,7 +11,7 @@ import { landingCopy } from "@/content/landing";
 const META: Record<string, { domain: string; categoryAr: string; categoryEn: string }> = {
   dentista: { domain: "dentista-clinic.store", categoryAr: "متجر طبي", categoryEn: "Medical Store" },
   "mg-home": { domain: "mg-home.online", categoryAr: "متجر أثاث", categoryEn: "Furniture Store" },
-  "disney-kidz": { domain: "disneykidz.online", categoryAr: "متجر ألعاب", categoryEn: "Kids Store" },
+  "disney-kidz": { domain: "disneykidz.online", categoryAr: "متجر ملابس أطفال", categoryEn: "Kids' clothing store" },
   aqua: { domain: "aqua-filters.store", categoryAr: "متجر فلاتر", categoryEn: "Water Filters" },
   "lamaat-jeddah": { domain: "lamaat-jeddah.com", categoryAr: "موقع شركة", categoryEn: "Corporate Site" },
   "future-steel": { domain: "futuresteel-sa.com", categoryAr: "موقع صناعي", categoryEn: "Industrial Platform" },

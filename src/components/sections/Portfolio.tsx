@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { RevealText } from "@/components/motion/RevealText";
+import { ScrollImageReveal } from "@/components/motion/ScrollImageReveal";
 import { useLanguage } from "@/context/LanguageContext";
 import { landingCopy } from "@/content/landing";
 
@@ -77,7 +78,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
                     </span>
                   </div>
 
-                  <div className="relative aspect-[16/9] w-full bg-surface">
+                  <ScrollImageReveal className="relative aspect-[16/9] w-full bg-surface overflow-hidden">
                     <Image
                       src={p.image || `/projects/${p.slug}.webp`}
                       alt={p.title}
@@ -85,7 +86,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
                       sizes="(min-width: 1024px) 1100px, 100vw"
                       className="object-cover object-top"
                     />
-                  </div>
+                  </ScrollImageReveal>
                 </div>
 
                 {/* Footer Meta: Name, Category, Domain, Arrow link */}

@@ -5,7 +5,6 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { NavProvider } from "@/components/layout/NavContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
-import { TechStrip } from "@/components/sections/TechStrip";
 import { WorkShowcase } from "@/components/sections/WorkShowcase";
 import { Services } from "@/components/sections/Services";
 import { Process } from "@/components/sections/Process";
@@ -40,57 +39,52 @@ export function LandingPage({ locale }: LandingPageProps) {
           <Navbar />
 
           <main className="flex-1">
-            {/* 1. Hero = dark */}
+            {/* 1. Hero (dark, with frosted TechStrip marquee at bottom) */}
             <Hero />
 
-            {/* 2. TechStrip = light */}
+            {/* 2. WorkShowcase = light */}
             <div className="section-light">
-              <TechStrip />
-            </div>
-
-            {/* 3. WorkShowcase = dark */}
-            <div className="section-dark">
               <WorkShowcase />
             </div>
 
-            {/* 4. Services = light */}
-            <div className="section-light">
-              <Services />
+            {/* 3. Services = dark */}
+            <div className="section-dark">
+              <Services surface="dark" />
             </div>
 
-            {/* 5. Process = dark */}
-            <div className="section-dark">
+            {/* 4. Process = light */}
+            <div className="section-light">
               <Process />
             </div>
 
-            {/* 6. Portfolio = light */}
-            <div className="section-light">
+            {/* 5. Portfolio = dark */}
+            <div className="section-dark">
               <Portfolio featuredOnly />
             </div>
 
-            {/* 7. Packages = dark */}
-            <div className="section-dark">
+            {/* 6. Packages = light (featured card uses Hero video) */}
+            <div className="section-light">
               <Packages />
             </div>
 
-            {/* 8. AboutTeam = light */}
-            <div className="section-light">
+            {/* 7. AboutTeam = dark */}
+            <div className="section-dark">
               <AboutTeam />
             </div>
 
-            {/* 9. Faq = dark */}
-            <div className="section-dark">
+            {/* 8. Faq = light */}
+            <div className="section-light">
               <Faq />
             </div>
 
-            {/* 10. FinalCta (+ SpeedAuditCta merged inside) = light */}
-            <div className="section-light">
+            {/* 9. FinalCta (+ SpeedAuditCta merged inside) = dark */}
+            <div className="section-dark">
               <FinalCta includeSpeedAudit />
             </div>
           </main>
 
-          {/* 11. Footer = dark */}
-          <div className="section-dark">
+          {/* 10. Footer = dark */}
+          <div className="section-dark border-t border-border">
             <Footer />
           </div>
 

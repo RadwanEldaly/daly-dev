@@ -1,8 +1,11 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { PackageTier } from "@/content/site";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { EASE_OUT_EXPO, VIEWPORT_CONFIG } from "@/components/motion/Reveal";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { renderBidiText } from "@/lib/format-bidi";
 import { cn } from "@/lib/utils";
@@ -21,18 +24,24 @@ interface PricingCardProps {
 export function PricingCard({
   tier,
   source,
-  sectionTheme = "dark",
   ctaLabel,
   popularBadgeLabel,
   includesLabel = "Includes",
   isAr = true,
 }: PricingCardProps) {
   const isFeatured = Boolean(tier.isPopular);
-  // Featured card sits in the OPPOSITE color of its section:
-  // On dark section -> white card with black text
-  // On light section -> black card with white text
-  const featuredIsWhite = isFeatured && sectionTheme === "dark";
-  const featuredIsBlack = isFeatured && sectionTheme === "light";
+  const shouldReduce = useReducedMotion();
+  const [canPlayVideo, setCanPlayVideo] = useState(false);
+
+  useEffect(() => {
+    if (!isFeatured || typeof window === "undefined") return;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isSaveData = Boolean(
+      "connection" in navigator &&
+        (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+    );
+    setCanPlayVideo(!prefersReducedMotion && !isSaveData);
+  }, [isFeatured]);
 
   const whatsappUrl = buildWhatsAppUrl(tier.whatsappMessage);
 
@@ -45,31 +54,53 @@ export function PricingCard({
   const headingId = `pricing-card-${tier.id}`;
 
   return (
-    <article
+    <motion.article
       aria-labelledby={headingId}
+      initial={shouldReduce ? false : { opacity: 0, y: isFeatured ? 36 : 24, scale: isFeatured ? 0.96 : 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={VIEWPORT_CONFIG}
+      transition={{
+        duration: shouldReduce ? 0.01 : 0.7,
+        ease: EASE_OUT_EXPO,
+      }}
       className={cn(
-        "rounded-[14px] p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200 border",
-        featuredIsWhite && [
-          "lg:-my-4 lg:py-10 bg-white text-neutral-950 border-black/15",
-          "focus-within:ring-2 focus-within:ring-whatsapp",
-        ],
-        featuredIsBlack && [
-          "lg:-my-4 lg:py-10 bg-black text-white border-white/20",
-          "focus-within:ring-2 focus-within:ring-whatsapp",
-        ],
-        !isFeatured && [
-          "h-full bg-surface text-main border-border hover:border-border-strong",
-        ]
+        "relative overflow-hidden rounded-[14px] p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200 border",
+        isFeatured
+          ? [
+              "lg:-my-4 lg:py-10 bg-black text-white border-white/20",
+              "focus-within:ring-2 focus-within:ring-whatsapp",
+            ]
+          : ["h-full bg-surface text-main border-border hover:border-border-strong"]
       )}
     >
-      <div>
+      {/* Hero Background Video on Featured Card */}
+      {isFeatured && (
+        <div className="pointer-events-none absolute inset-0 w-full h-full overflow-hidden" aria-hidden="true">
+          {canPlayVideo ? (
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              poster="/hero/beam-poster.webp"
+              className="w-full h-full object-cover object-center opacity-80"
+            >
+              <source src="/hero/beam.mp4" type="video/mp4" />
+            </video>
+          ) : (
+            <div
+              className="w-full h-full bg-cover bg-center opacity-70"
+              style={{ backgroundImage: "url('/hero/beam-poster.webp')" }}
+            />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-black/80" />
+        </div>
+      )}
+
+      <div className="relative z-10">
         {isFeatured && (
-          <p
-            className={cn(
-              "text-xs font-medium mb-2",
-              featuredIsWhite ? "text-neutral-600" : "text-neutral-300"
-            )}
-          >
+          <p className="text-xs font-medium mb-2 text-neutral-200">
             {tier.popularBadge ||
               popularBadgeLabel ||
               (isAr ? "الأكثر طلباً" : "Most Requested")}
@@ -80,11 +111,7 @@ export function PricingCard({
           id={headingId}
           className={cn(
             "text-2xl sm:text-[26px] leading-8 font-bold mb-2",
-            featuredIsWhite
-              ? "text-neutral-950"
-              : featuredIsBlack
-                ? "text-white"
-                : "text-main"
+            isFeatured ? "text-white" : "text-main"
           )}
         >
           {displayName}
@@ -93,11 +120,7 @@ export function PricingCard({
         <p
           className={cn(
             "text-sm sm:text-[15px] leading-relaxed mb-6 min-h-[44px]",
-            featuredIsWhite
-              ? "text-neutral-600"
-              : featuredIsBlack
-                ? "text-neutral-300"
-                : "text-secondary"
+            isFeatured ? "text-neutral-200" : "text-secondary"
           )}
         >
           {tier.tagline}
@@ -111,11 +134,7 @@ export function PricingCard({
                   <span
                     className={cn(
                       "text-[32px] leading-10 font-bold tabular-nums",
-                      featuredIsWhite
-                        ? "text-neutral-950"
-                        : featuredIsBlack
-                          ? "text-white"
-                          : "text-main"
+                      isFeatured ? "text-white" : "text-main"
                     )}
                   >
                     {tier.priceLabel || tier.price}
@@ -126,11 +145,7 @@ export function PricingCard({
                 <p
                   className={cn(
                     "text-xs font-medium",
-                    featuredIsWhite
-                      ? "text-neutral-500"
-                      : featuredIsBlack
-                        ? "text-neutral-400"
-                        : "text-muted"
+                    isFeatured ? "text-neutral-300" : "text-muted"
                   )}
                 >
                   {tier.timeline}
@@ -142,11 +157,7 @@ export function PricingCard({
           <p
             className={cn(
               "text-xs font-medium mb-3",
-              featuredIsWhite
-                ? "text-neutral-500"
-                : featuredIsBlack
-                  ? "text-neutral-400"
-                  : "text-muted"
+              isFeatured ? "text-neutral-300" : "text-muted"
             )}
           >
             {includesLabel}
@@ -158,11 +169,7 @@ export function PricingCard({
                 key={idx}
                 className={cn(
                   "text-sm leading-normal",
-                  featuredIsWhite
-                    ? "text-neutral-700"
-                    : featuredIsBlack
-                      ? "text-neutral-200"
-                      : "text-secondary"
+                  isFeatured ? "text-neutral-100" : "text-secondary"
                 )}
               >
                 {renderBidiText(feature)}
@@ -172,7 +179,7 @@ export function PricingCard({
         </div>
       </div>
 
-      <div className="pt-4 mt-auto">
+      <div className="relative z-10 pt-4 mt-auto">
         <WhatsAppLink
           href={whatsappUrl}
           source={source}
@@ -193,6 +200,6 @@ export function PricingCard({
           <span>{ctaLabel || tier.ctaText}</span>
         </WhatsAppLink>
       </div>
-    </article>
+    </motion.article>
   );
 }

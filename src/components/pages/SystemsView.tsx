@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { ScrollImageReveal } from "@/components/motion/ScrollImageReveal";
 import { TechName } from "@/components/ui/TechLogo";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
@@ -104,7 +105,7 @@ export function SystemsView() {
           </div>
 
           {/* Viewport Screenshot Screen */}
-          <div className="relative aspect-[16/9] w-full bg-surface-2 overflow-hidden">
+          <ScrollImageReveal className="relative aspect-[16/9] w-full bg-surface-2 overflow-hidden">
             <Image
               src={currentSystem.image}
               alt={currentSystem.title}
@@ -113,7 +114,7 @@ export function SystemsView() {
               className="object-cover object-top"
               priority
             />
-          </div>
+          </ScrollImageReveal>
 
           {/* Telemetry Status Bar below Dashboard */}
           <div className="px-4 sm:px-6 py-4 bg-surface-2 border-t border-border grid grid-cols-2 sm:grid-cols-4 gap-4">

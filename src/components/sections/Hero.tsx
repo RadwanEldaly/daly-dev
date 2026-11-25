@@ -11,6 +11,7 @@ import { WhatsAppIcon } from "@/components/ui/Icons";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { RevealText } from "@/components/motion/RevealText";
+import { TechStrip } from "@/components/sections/TechStrip";
 import { renderBidiText } from "@/lib/format-bidi";
 import { cn } from "@/lib/utils";
 
@@ -163,7 +164,7 @@ export function Hero() {
     <section
       id="hero"
       ref={heroRef}
-      className="section-dark relative w-full min-h-[calc(100svh-64px)] flex flex-col justify-center py-14 sm:py-20 lg:py-24 overflow-hidden"
+      className="section-dark relative w-full min-h-[calc(100svh-64px)] flex flex-col justify-between overflow-hidden"
     >
       {/* Background Video (desktop) / Poster Fallback (mobile, save-data, reduced-motion) */}
       <div
@@ -197,7 +198,7 @@ export function Hero() {
       </div>
 
       {/* 2-Column Hero Grid (>=1024px) */}
-      <div className="max-w-[1200px] w-full mx-auto px-4 sm:px-6 relative z-20">
+      <div className="max-w-[1200px] w-full mx-auto px-4 sm:px-6 relative z-20 flex-1 flex items-center py-12 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Start Column: H1, Sub, 2 Buttons, 1 Plain Sentence */}
           <div className="lg:col-span-6 flex flex-col items-start text-start">
@@ -249,6 +250,9 @@ export function Hero() {
           </div>
         </div>
       </div>
+
+      {/* Frosted Blur Technology Marquee Bar at Bottom of Hero */}
+      <TechStrip variant="hero" />
     </section>
   );
 }

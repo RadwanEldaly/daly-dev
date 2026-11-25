@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { ScrollImageReveal } from "@/components/motion/ScrollImageReveal";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -81,7 +82,7 @@ export function PortfolioView() {
                     </div>
 
                     {/* Viewport Screenshot */}
-                    <div className="relative aspect-[16/10] w-full rounded-lg overflow-hidden bg-surface border border-border">
+                    <ScrollImageReveal className="relative aspect-[16/10] w-full rounded-lg overflow-hidden bg-surface border border-border">
                       <Image
                         src={project.image}
                         alt={project.title}
@@ -90,7 +91,7 @@ export function PortfolioView() {
                         className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.01]"
                         priority={index < 2}
                       />
-                    </div>
+                    </ScrollImageReveal>
                   </div>
 
                   {/* Content Column */}

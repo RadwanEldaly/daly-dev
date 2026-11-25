@@ -7,7 +7,7 @@ import { landingCopy } from "@/content/landing";
 import { RevealText } from "@/components/motion/RevealText";
 import { ServiceRows } from "@/components/sections/ServiceRows";
 
-export function Services() {
+export function Services({ surface = "dark" }: { surface?: "light" | "dark" }) {
   const { content, locale } = useLanguage();
   const copy = landingCopy[locale].services;
   const isAr = locale === "ar";
@@ -30,7 +30,7 @@ export function Services() {
           </Link>
         </div>
 
-        <ServiceRows items={content.servicesPage.catalog} isAr={isAr} source="services" surface="light" />
+        <ServiceRows items={content.servicesPage.catalog} isAr={isAr} source="services" surface={surface} />
       </div>
     </section>
   );

@@ -8,6 +8,7 @@ import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { CardReveal, EASE_OUT_EXPO } from "@/components/motion/Reveal";
+import { ScrollImageReveal } from "@/components/motion/ScrollImageReveal";
 import { cn } from "@/lib/utils";
 
 interface ShowcaseTab {
@@ -131,8 +132,8 @@ export function WorkShowcase() {
               </Link>
             </div>
 
-            {/* Viewport: GPU-Accelerated Framer Motion Crossfade */}
-            <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-[12px] overflow-hidden bg-neutral-950">
+            {/* Viewport: GPU-Accelerated Framer Motion Crossfade + Scroll Reveal */}
+            <ScrollImageReveal className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-[12px] overflow-hidden bg-neutral-950">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentTab.id}
@@ -153,7 +154,7 @@ export function WorkShowcase() {
                   />
                 </motion.div>
               </AnimatePresence>
-            </div>
+            </ScrollImageReveal>
           </div>
         </CardReveal>
       </div>

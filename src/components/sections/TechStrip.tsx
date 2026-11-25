@@ -21,32 +21,57 @@ const REPEATED_GROUP: TechId[] = [
   ...MARQUEE_TECH_IDS,
 ];
 
-function MarqueeItem({ id, isExtra }: { id: TechId; isExtra: boolean }) {
+function MarqueeItem({
+  id,
+  isExtra,
+  surface,
+}: {
+  id: TechId;
+  isExtra: boolean;
+  surface: "light" | "dark";
+}) {
   const tech = getTech(id);
 
   return (
     <div
       className={cn(
-        "inline-flex items-center px-6 sm:px-8 text-[20px] sm:text-[22px] font-medium text-main select-none shrink-0",
+        "inline-flex items-center px-6 sm:px-8 font-medium select-none shrink-0",
+        surface === "dark"
+          ? "text-[17px] sm:text-[19px] text-white"
+          : "text-[20px] sm:text-[22px] text-main",
         isExtra && "tech-marquee-extra"
       )}
     >
       <span className="inline-flex items-center gap-2.5">
-        <TechLogo id={id} size={30} surface="light" withLabel />
+        <TechLogo id={id} size={surface === "dark" ? 26 : 30} surface={surface} withLabel />
         <span>{tech.name}</span>
       </span>
     </div>
   );
 }
 
-export function TechStrip() {
+export function TechStrip({ variant = "section" }: { variant?: "section" | "hero" }) {
   const { locale } = useLanguage();
   const isAr = locale === "ar";
+  const isHero = variant === "hero";
+  const surface = isHero ? "dark" : "light";
 
   return (
-    <section className="w-full py-14 sm:py-18 bg-bg text-main transition-colors">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 mb-8">
-        <p className="text-center text-sm sm:text-base text-secondary font-normal">
+    <div
+      className={cn(
+        "w-full transition-colors",
+        isHero
+          ? "relative z-20 backdrop-blur-md bg-black/45 border-t border-white/10 py-5 sm:py-6 text-white"
+          : "py-14 sm:py-18 bg-bg text-main"
+      )}
+    >
+      <div className={cn("max-w-[1200px] mx-auto px-4 sm:px-6", isHero ? "mb-4" : "mb-8")}>
+        <p
+          className={cn(
+            "text-center font-normal",
+            isHero ? "text-xs sm:text-sm text-white/80" : "text-sm sm:text-base text-secondary"
+          )}
+        >
           {isAr ? "نُطوّر بتقنيات حديثة" : "Built with modern technology"}
         </p>
 
@@ -59,21 +84,26 @@ export function TechStrip() {
       </div>
 
       {/* Full-width Seamless CSS Marquee (dir="ltr" on viewport so RTL never anchors right edge) */}
-      <div className="tech-marquee-viewport py-2 w-full" dir="ltr" aria-hidden="true">
+      <div className="tech-marquee-viewport py-1 w-full" dir="ltr" aria-hidden="true">
         <div className="tech-marquee-track">
           <div className="flex items-center shrink-0">
             {REPEATED_GROUP.map((id, i) => (
-              <MarqueeItem key={`g1-${i}`} id={id} isExtra={i >= MARQUEE_TECH_IDS.length} />
+              <MarqueeItem
+                key={`g1-${i}`}
+                id={id}
+                surface={surface}
+                isExtra={i >= MARQUEE_TECH_IDS.length}
+              />
             ))}
           </div>
 
           <div className="tech-marquee-dup flex items-center shrink-0">
             {REPEATED_GROUP.map((id, i) => (
-              <MarqueeItem key={`g2-${i}`} id={id} isExtra={true} />
+              <MarqueeItem key={`g2-${i}`} id={id} surface={surface} isExtra={true} />
             ))}
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

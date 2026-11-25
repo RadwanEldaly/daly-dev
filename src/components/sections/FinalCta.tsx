@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { formatDeliveryWindow, getPackageDeliveryBounds } from "@/content/pricing";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { AmbientGlow } from "@/components/ui/AmbientGlow";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { RevealText } from "@/components/motion/RevealText";
 import { SpeedAuditCta } from "@/components/ui/SpeedAuditCta";
@@ -16,20 +18,23 @@ export function FinalCta({ includeSpeedAudit = false }: { includeSpeedAudit?: bo
   const isAr = locale === "ar";
   const contactHref = isAr ? "/contact" : "/en/contact";
   const whatsAppUrl = buildWhatsAppUrl(content.finalCta.ctaMessage);
+  const deliveryWindow = formatDeliveryWindow(locale, getPackageDeliveryBounds());
 
   const commitments = isAr
     ? [
-        "تسليم خلال 3 إلى 7 أيام عمل",
+        `تسليم خلال ${deliveryWindow}`,
         "الكود وملكية الموقع لك بالكامل",
       ]
     : [
-        "Delivery in 3 to 7 business days",
+        `Delivery in ${deliveryWindow}`,
         "Full code and domain ownership",
       ];
 
   return (
-    <section className="section-pad bg-bg text-main transition-colors">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+    <section className="section-dark relative overflow-hidden isolate section-pad text-main">
+      <AmbientGlow />
+
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-6">
             <RevealText
@@ -40,8 +45,8 @@ export function FinalCta({ includeSpeedAudit = false }: { includeSpeedAudit?: bo
             <FadeIn delay={0.07}>
               <p className="text-base sm:text-lg text-secondary max-w-lg leading-relaxed">
                 {isAr
-                  ? "تواصل معنا مباشرة عبر واتساب لمناقشة فكرتك والبدء في تنفيذ مشروعك خلال أيام."
-                  : "Chat directly with us on WhatsApp to discuss your project and get started in days."}
+                  ? "تواصل معنا مباشرة عبر واتساب لمناقشة فكرتك والبدء في تنفيذ مشروعك."
+                  : "Chat directly with us on WhatsApp to discuss your project and get started."}
               </p>
             </FadeIn>
           </div>
@@ -80,7 +85,7 @@ export function FinalCta({ includeSpeedAudit = false }: { includeSpeedAudit?: bo
         </div>
 
         {includeSpeedAudit && (
-          <FadeIn delay={0.18} className="w-full mt-14 sm:mt-16">
+          <FadeIn delay={0.18} className="w-full mt-12 sm:mt-14">
             <SpeedAuditCta />
           </FadeIn>
         )}

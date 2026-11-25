@@ -57,12 +57,6 @@ export function PortfolioView() {
       {/* Case Studies Gallery Grid */}
       <div className="space-y-12 sm:space-y-16">
         {filteredItems.map((project: CaseStudyItem, index: number) => {
-          const projectWhatsAppUrl = buildWhatsAppUrl(
-            isAr
-              ? `السلام عليكم، شفت مشروع ${project.title} في معرض أعمال Daly Dev وحابب أنفذ مشروع مشابه.`
-              : `Hello, I saw the ${project.title} project in your portfolio and would like to build something similar.`
-          );
-
           const problemText = project.caseStudy?.problem || project.challenge;
           const solutionText = project.caseStudy?.solution || project.solution;
 
@@ -158,24 +152,28 @@ export function PortfolioView() {
                         {project.tags.join(" / ")}
                       </p>
                     </div>
-
-                    {/* WhatsApp CTA Action */}
-                    <div className="pt-6 mt-6">
-                      <WhatsAppLink
-                        href={projectWhatsAppUrl}
-                        source="portfolio_card"
-                        className="btn-whatsapp w-full !h-10 !text-xs"
-                      >
-                        <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
-                        <span>{isAr ? "طلب مشروع مماثل" : "Request a Similar Project"}</span>
-                      </WhatsAppLink>
-                    </div>
                   </div>
                 </div>
               </div>
             </FadeIn>
           );
         })}
+      </div>
+
+      {/* Single contextual WhatsApp CTA for Portfolio section */}
+      <div className="mt-12 flex justify-center">
+        <WhatsAppLink
+          href={buildWhatsAppUrl(
+            isAr
+              ? "السلام عليكم، تصفحت معرض أعمال Daly Dev وأود مناقشة مشروع مشابه لنشاطي."
+              : "Hello, I viewed the Daly Dev portfolio and would like to discuss a similar project."
+          )}
+          source="portfolio_card"
+          className="btn-whatsapp"
+        >
+          <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
+          <span>{isAr ? "ناقش مشروعاً مشابهاً لنشاطك" : "Discuss a Similar Project"}</span>
+        </WhatsAppLink>
       </div>
     </div>
   );

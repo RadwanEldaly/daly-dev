@@ -212,18 +212,6 @@ export function SystemsView() {
                   <span className="font-semibold text-main font-latin">{currentSystem.architecture.realtime}</span>
                 </div>
               </div>
-
-              {/* Action Button */}
-              <div className="pt-2">
-                <WhatsAppLink
-                  href={consultationWhatsAppUrl}
-                  source="systems"
-                  className="btn-whatsapp w-full"
-                >
-                  <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
-                  <span>{isAr ? "طلب نظام مماثل لشركتك" : "Build a Similar System"}</span>
-                </WhatsAppLink>
-              </div>
             </div>
           </div>
         </div>

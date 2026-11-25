@@ -83,8 +83,8 @@ export function LandingPage({ locale }: LandingPageProps) {
             </div>
           </main>
 
-          {/* 10. Footer = dark */}
-          <div className="section-dark border-t border-border">
+          {/* 10. Footer = dark (seamless transition from FinalCta) */}
+          <div className="section-dark">
             <Footer />
           </div>
 

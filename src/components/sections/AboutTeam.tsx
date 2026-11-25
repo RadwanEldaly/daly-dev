@@ -7,7 +7,6 @@ import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { RevealText } from "@/components/motion/RevealText";
 import { FounderAvatar } from "@/components/ui/FounderAvatar";
-import { LinkedInIcon, GitHubIcon, ShopifyIcon } from "@/components/ui/Icons";
 import { cn } from "@/lib/utils";
 import type { FounderLink, TeamMember } from "@/content/site";
 
@@ -15,43 +14,38 @@ function getLinkBranding(iconName: FounderLink["iconName"]) {
   switch (iconName) {
     case "portfolio":
       return {
-        Icon: Globe,
-        iconColor: "text-blue-600",
-        borderClass: "border-blue-600/25",
-        textClass: "text-blue-600",
-        hoverClasses: "hover:bg-blue-600/10 hover:border-blue-600 hover:text-blue-700",
+        logoSrc: null as string | null,
+        FallbackIcon: Globe,
+        buttonClasses:
+          "bg-[#2563EB] hover:bg-[#1D4ED8] text-white border-transparent",
       };
     case "shopify":
       return {
-        Icon: ShopifyIcon,
-        iconColor: "text-[#008060]",
-        borderClass: "border-[#008060]/25",
-        textClass: "text-[#008060]",
-        hoverClasses: "hover:bg-[#008060]/10 hover:border-[#008060]",
+        logoSrc: "/logos/shopify.svg",
+        FallbackIcon: ExternalLink,
+        buttonClasses:
+          "bg-[#F2FBF7] hover:bg-[#E3F6EE] text-[#004C3F] border-[#008060]/30",
       };
     case "linkedin":
       return {
-        Icon: LinkedInIcon,
-        iconColor: "text-[#0A66C2]",
-        borderClass: "border-[#0A66C2]/30",
-        textClass: "text-[#0A66C2]",
-        hoverClasses: "hover:bg-[#0A66C2]/10 hover:border-[#0A66C2]",
+        logoSrc: "/logos/linkedin.svg",
+        FallbackIcon: ExternalLink,
+        buttonClasses:
+          "bg-[#EEF5FC] hover:bg-[#E0EEFA] text-[#0A66C2] border-[#0A66C2]/30",
       };
     case "github":
       return {
-        Icon: GitHubIcon,
-        iconColor: "text-neutral-900",
-        borderClass: "border-neutral-300",
-        textClass: "text-neutral-800",
-        hoverClasses: "hover:bg-neutral-500/10 hover:border-neutral-500",
+        logoSrc: "/logos/github.svg",
+        FallbackIcon: ExternalLink,
+        buttonClasses:
+          "bg-[#24292F] hover:bg-[#1B1F23] text-white border-white/15",
       };
     default:
       return {
-        Icon: ExternalLink,
-        iconColor: "text-secondary",
-        borderClass: "border-border",
-        textClass: "text-secondary",
-        hoverClasses: "hover:text-main hover:border-border-strong",
+        logoSrc: null as string | null,
+        FallbackIcon: ExternalLink,
+        buttonClasses:
+          "bg-surface-2 border-border text-secondary hover:text-main hover:border-border-strong",
       };
   }
 }
@@ -116,7 +110,7 @@ export function AboutTeam() {
                 <div className="pt-4 flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3">
                   {founder.links.map((link) => {
                     const branding = getLinkBranding(link.iconName);
-                    const Icon = branding.Icon;
+                    const FallbackIcon = branding.FallbackIcon;
                     return (
                       <a
                         key={link.label}
@@ -124,13 +118,22 @@ export function AboutTeam() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={cn(
-                          "inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-2 border text-xs font-medium transition-all duration-150",
-                          branding.borderClass,
-                          branding.textClass,
-                          branding.hoverClasses
+                          "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[10px] border text-xs font-semibold transition-colors duration-150",
+                          branding.buttonClasses
                         )}
                       >
-                        <Icon className={cn("w-3.5 h-3.5 shrink-0 transition-colors", branding.iconColor)} />
+                        {branding.logoSrc ? (
+                          <Image
+                            src={branding.logoSrc}
+                            alt=""
+                            width={15}
+                            height={15}
+                            loading="eager"
+                            className="w-3.5 h-3.5 shrink-0 object-contain"
+                          />
+                        ) : (
+                          <FallbackIcon className="w-3.5 h-3.5 shrink-0" />
+                        )}
                         <span>{link.label}</span>
                       </a>
                     );

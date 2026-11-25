@@ -8,6 +8,10 @@ const content = siteContent.ar;
 export const metadata: Metadata = {
   title: "المدونة التقنية",
   description: "مقالات متخصصة وموجزة عن تطوير وبرمجة المواقع والمتاجر الإلكترونية في مصر.",
+  robots: {
+    index: false,
+    follow: false,
+  },
   alternates: {
     canonical: "/blog",
     languages: {

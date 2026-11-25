@@ -17,7 +17,7 @@ export function Packages() {
   const pricingHref = isAr ? "/pricing" : "/en/pricing";
 
   return (
-    <section id="packages" className="py-20 lg:py-28 bg-bg text-main transition-colors">
+    <section id="packages" className="section-pad bg-bg text-main transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14 lg:mb-16">
@@ -40,8 +40,8 @@ export function Packages() {
           </Link>
         </div>
 
-        {/* 1 Column < 1024px (max 560px centered), 3 Columns >= 1024px (items-center so featured card pops taller) */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-7 max-w-[560px] lg:max-w-none mx-auto items-center">
+        {/* 1 Column < 1024px (max 560px centered), 3 Columns >= 1024px (equal height items-stretch) */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-7 max-w-[560px] lg:max-w-none mx-auto items-stretch">
           {copy.items.map((item, idx) => {
             const source = content.packages.items.find((t) => t.id === item.id);
             const tierData: PackageTier = {

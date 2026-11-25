@@ -18,7 +18,7 @@ export function Footer() {
   const portfolioHref = isAr ? "/portfolio" : "/en/portfolio";
   const pricingHref = isAr ? "/pricing" : "/en/pricing";
   const aboutHref = isAr ? "/about" : "/en/about";
-  const blogHref = isAr ? "/blog" : "/en/blog";
+  const privacyHref = isAr ? "/privacy" : "/en/privacy";
 
   const whatsAppUrl = buildWhatsAppUrl(
     isAr
@@ -33,7 +33,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-surface-2 pt-16 pb-6 overflow-hidden transition-colors">
+    <footer className="bg-surface-2 pt-12 md:pt-16 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:pb-8 overflow-hidden transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         {/* 4-Column Layout */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12">
@@ -105,7 +105,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href={`${servicesHref}#corporate`} className="text-secondary hover:text-main transition-colors">
-                  {isAr ? "مواقع شركات" : "Corporate Sites"}
+                  {isAr ? "مواقع شركات" : "Company Sites"}
                 </Link>
               </li>
               <li>
@@ -125,12 +125,12 @@ export function Footer() {
               </li>
               <li>
                 <Link href={`${servicesHref}#sales-systems`} className="text-secondary hover:text-main transition-colors">
-                  {isAr ? "أنظمة المبيعات والداشبورد" : "Sales Systems & Dashboards"}
+                  {isAr ? "أنظمة المبيعات ولوحة التحكم" : "Sales Systems & Dashboards"}
                 </Link>
               </li>
               <li>
                 <Link href={isAr ? "/systems" : "/en/systems"} className="text-secondary hover:text-main transition-colors">
-                  {isAr ? "منظومات أعمال وسوفتوير" : "Web ERP & Systems"}
+                  {isAr ? "أنظمة أعمال وبرمجيات" : "Web ERP & Systems"}
                 </Link>
               </li>
             </ul>
@@ -158,8 +158,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href={blogHref} className="text-secondary hover:text-main transition-colors">
-                  {isAr ? "المدونة" : "Blog"}
+                <Link href={privacyHref} className="text-secondary hover:text-main transition-colors">
+                  {isAr ? "سياسة الخصوصية" : "Privacy Policy"}
                 </Link>
               </li>
             </ul>

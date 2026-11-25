@@ -1,16 +1,19 @@
 import React from "react";
 
+const BIDI_TOKEN_REGEX =
+  /(\.online|Google Tag Manager|Performance Max|Tailwind CSS|Google Ads|Meta Pixel|TypeScript|InstaPay|WhatsApp|Supabase|Shopify|Next\.js|React|Liquid|COD|SEO|\d+\s*[–-]\s*\d+)/g;
+
 /**
  * Ensures micro-typography for mixed Latin/Arabic text:
- * - Prevents reversed dot in ".online"
- * - Isolates bidirectional acronyms like "COD" and "InstaPay"
- * - Isolates numeric ranges like "3–7" or "3-7" so digits do not reorder in RTL
+ * - Cleans stray spaces before trailing punctuation after Latin tokens (e.g. "InstaPay .")
+ * - Isolates ".online", brand names, acronyms, and numeric ranges inside <bdi dir="ltr">
  */
 export function renderBidiText(text: string): React.ReactNode {
   if (!text) return text;
 
-  const parts = text.split(/(\.online|InstaPay|COD|\d+\s*[–-]\s*\d+)/g);
-  if (parts.length === 1) return text;
+  const normalized = text.replace(/\s+\./g, ".");
+  const parts = normalized.split(BIDI_TOKEN_REGEX);
+  if (parts.length === 1) return normalized;
 
   return (
     <>
@@ -18,21 +21,21 @@ export function renderBidiText(text: string): React.ReactNode {
         if (!part) return null;
         if (part === ".online") {
           return (
-            <span key={index} dir="ltr" className="inline-block font-latin">
+            <bdi key={index} dir="ltr" className="inline-block">
               .online
-            </span>
-          );
-        }
-        if (part === "InstaPay" || part === "COD") {
-          return (
-            <bdi key={index} dir="ltr" className="font-latin font-medium">
-              {part}
             </bdi>
           );
         }
         if (/^\d+\s*[–-]\s*\d+$/.test(part)) {
           return (
-            <bdi key={index} dir="ltr" className="font-latin tabular-nums">
+            <bdi key={index} dir="ltr" className="tabular-nums">
+              {part}
+            </bdi>
+          );
+        }
+        if (/^[A-Za-z.]/.test(part)) {
+          return (
+            <bdi key={index} dir="ltr">
               {part}
             </bdi>
           );

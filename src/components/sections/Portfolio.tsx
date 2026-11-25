@@ -32,7 +32,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
   const items = featuredOnly ? rawItems.slice(0, 3) : rawItems;
 
   return (
-    <section id="projects" className="py-20 lg:py-28 bg-bg transition-colors">
+    <section id="projects" className="section-pad bg-bg transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         {/* Head */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14 lg:mb-16">

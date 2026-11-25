@@ -2,6 +2,7 @@
 
 import { Check, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { formatDeliveryWindow, getPackageDeliveryBounds } from "@/content/pricing";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SpeedAuditCta } from "@/components/ui/SpeedAuditCta";
 import { ServiceRows } from "@/components/sections/ServiceRows";
@@ -11,12 +12,14 @@ export function ServicesView() {
   const isAr = locale === "ar";
   const { servicesPage } = content;
 
+  const deliveryText = formatDeliveryWindow(locale, getPackageDeliveryBounds());
+
   const comparisonRows = isAr
     ? [
         {
           aspect: "السرعة والأداء",
-          dalyDev: "أقل من 0.8 ثانية (Score 99+)",
-          traditional: "3–6 ثوانٍ مع ثقل القوالب",
+          dalyDev: "سريع جداً على الموبايل",
+          traditional: "أبطأ بسبب كثرة الإضافات",
         },
         {
           aspect: "تجربة الشراء والدفع",
@@ -25,15 +28,15 @@ export function ServicesView() {
         },
         {
           aspect: "مدة التسليم والتشغيل",
-          dalyDev: "3 إلى 7 أيام عمل فقط",
-          traditional: "3 إلى 6 أسابيع",
+          dalyDev: deliveryText,
+          traditional: "مدة تنفيذ أطول",
         },
       ]
     : [
         {
           aspect: "Speed & Performance",
-          dalyDev: "Sub-second (<0.8s, 99+ score)",
-          traditional: "3–6s with slow plugin bloat",
+          dalyDev: "Fast mobile loading",
+          traditional: "Slower due to heavy plugins",
         },
         {
           aspect: "Checkout & Payments",
@@ -42,8 +45,8 @@ export function ServicesView() {
         },
         {
           aspect: "Delivery Timeline",
-          dalyDev: "3 to 7 business days",
-          traditional: "3 to 6 weeks",
+          dalyDev: deliveryText,
+          traditional: "Longer delivery timeline",
         },
       ];
 
@@ -52,7 +55,7 @@ export function ServicesView() {
       {/* Light Band: 6 Expandable Runbook Service Rows */}
       <section className="section-light py-12 sm:py-16">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <ServiceRows items={servicesPage.catalog} isAr={isAr} source="services" surface="light" />
+          <ServiceRows items={servicesPage.catalog} isAr={isAr} surface="light" />
         </div>
       </section>
 

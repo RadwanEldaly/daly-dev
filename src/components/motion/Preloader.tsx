@@ -24,9 +24,10 @@ export function Preloader() {
       }
     } catch {}
 
+    const isMobile = !window.matchMedia("(min-width: 768px)").matches;
     const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (isReduced) {
+    if (isMobile || isReduced) {
       setDone(true);
       return;
     }
@@ -93,7 +94,7 @@ export function Preloader() {
       id="site-preloader"
       ref={root}
       aria-hidden="true"
-      className="fixed inset-0 z-[200] bg-bg flex flex-col justify-between p-6 sm:p-10 text-main select-none pointer-events-none will-change-transform"
+      className="fixed inset-0 z-[200] bg-bg hidden md:flex flex-col justify-between p-6 sm:p-10 text-main select-none pointer-events-none will-change-transform"
     >
       <div className="flex items-center justify-between w-full">
         <span className="font-latin font-bold text-sm sm:text-base tracking-tight text-main">

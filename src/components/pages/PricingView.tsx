@@ -29,8 +29,8 @@ export function PricingView() {
         </FadeIn>
       )}
 
-      {/* Packages 3-Tier Grid: 1 col < 1024px (max 560px), 3 cols >= 1024px */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 max-w-[560px] lg:max-w-none mx-auto items-center mb-14 sm:mb-20">
+      {/* Packages 3-Tier Grid: 1 col < 1024px (max 560px), 3 cols >= 1024px (equal height) */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 max-w-[560px] lg:max-w-none mx-auto items-stretch mb-14 sm:mb-20">
         {pricingPage.tiers.map((tier: PackageTier, index: number) => {
           return (
             <FadeIn key={tier.id} delay={0.06 * index} className="w-full h-full">

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { landingCopy } from "@/content/landing";
+import { formatDeliveryWindow, getPackageDeliveryBounds } from "@/content/pricing";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
@@ -31,7 +32,7 @@ const HERO_PROJECTS = [
   {
     src: "/projects/eldaly-wood.webp",
     domain: "eldaly-erp.online",
-    altAr: "منظومة الدالي لإدارة المخزون والمبيعات",
+    altAr: "نظام الدالي لإدارة المخزون والمبيعات",
     altEn: "Eldaly Wood ERP sales and inventory dashboard",
   },
   {
@@ -156,9 +157,19 @@ export function Hero() {
     return () => observer.disconnect();
   }, [canPlayVideo]);
 
-  const plainNote = isAr
-    ? "تسليم خلال 3 إلى 7 أيام، ودومين .online مجاني للسنة الأولى مع الدفع عند الاستلام و InstaPay."
-    : "Delivery in 3 to 7 days, free .online domain for the first year, with COD and InstaPay.";
+  const deliveryBounds = getPackageDeliveryBounds();
+  const deliveryText = formatDeliveryWindow(locale, deliveryBounds);
+  const proofItems = isAr
+    ? [
+        `تسليم حسب الخدمة (${deliveryText})`,
+        "دومين .online مجاني",
+        "COD و InstaPay",
+      ]
+    : [
+        `Delivery by scope (${deliveryText})`,
+        "Free .online domain",
+        "COD & InstaPay",
+      ];
 
   return (
     <section
@@ -198,7 +209,7 @@ export function Hero() {
       </div>
 
       {/* 2-Column Hero Grid (>=1024px) */}
-      <div className="max-w-[1200px] w-full mx-auto px-4 sm:px-6 relative z-20 flex-1 flex items-center py-12 sm:py-16 lg:py-20">
+      <div className="max-w-[1200px] w-full mx-auto px-4 sm:px-6 relative z-20 flex-1 flex items-center py-8 sm:py-14 lg:py-18">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Start Column: H1, Sub, 2 Buttons, 1 Plain Sentence */}
           <div className="lg:col-span-6 flex flex-col items-start text-start">
@@ -238,9 +249,13 @@ export function Hero() {
             </FadeIn>
 
             <FadeIn delay={0.14} immediate>
-              <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                {renderBidiText(plainNote)}
-              </p>
+              <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-secondary leading-relaxed">
+                {proofItems.map((item) => (
+                  <li key={item} className="inline-flex items-center">
+                    {renderBidiText(item)}
+                  </li>
+                ))}
+              </ul>
             </FadeIn>
           </div>
 

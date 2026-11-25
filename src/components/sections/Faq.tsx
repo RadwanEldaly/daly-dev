@@ -27,7 +27,7 @@ export function Faq() {
   };
 
   return (
-    <section id="faq" className="py-16 md:py-24 bg-bg text-main transition-colors">
+    <section id="faq" className="section-pad bg-bg text-main transition-colors">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}

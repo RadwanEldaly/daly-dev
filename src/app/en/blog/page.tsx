@@ -8,6 +8,10 @@ const content = siteContent.en;
 export const metadata: Metadata = {
   title: "Tech Blog",
   description: "Concise, engineering-focused articles on fast web development and e-commerce.",
+  robots: {
+    index: false,
+    follow: false,
+  },
   alternates: {
     canonical: "/en/blog",
     languages: {

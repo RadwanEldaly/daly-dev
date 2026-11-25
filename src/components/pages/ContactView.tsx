@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Link from "next/link";
 import { Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { getFormBudgetOptions } from "@/content/pricing";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
@@ -20,26 +22,13 @@ const PROJECT_TYPE_OPTIONS: Record<"ar" | "en", SelectOption[]> = {
     { value: "متجر إلكتروني", label: "متجر إلكتروني مخصص (Next.js / Shopify)" },
     { value: "موقع شركة أو خدمات", label: "موقع تعريفي للشركة أو العيادة" },
     { value: "صفحة هبوط إعلانية", label: "صفحة هبوط إعلانية سريعة (Landing Page)" },
-    { value: "منظومة إدارية أو سوفتوير خاص", label: "تطوير منظومة أو نظام مالي/إداري مخصص" },
+    { value: "نظام إداري أو برمجيات خاصة", label: "تطوير نظام مالي أو إداري مخصص" },
   ],
   en: [
     { value: "Online Store", label: "Custom E-Commerce (Next.js / Shopify)" },
     { value: "Corporate Website", label: "Corporate or Clinic Website" },
     { value: "Landing Page", label: "High-Converting Landing Page" },
     { value: "Custom Software", label: "Custom Management System" },
-  ],
-};
-
-const BUDGET_OPTIONS: Record<"ar" | "en", SelectOption[]> = {
-  ar: [
-    { value: "باقة انطلاق (من 7,000 إلى 15,000 ج.م)", label: "باقة انطلاق (من 7,000 إلى 15,000 ج.م)" },
-    { value: "باقة أعمال متقدمة (من 15,000 إلى 30,000 ج.م)", label: "باقة أعمال متقدمة (من 15,000 إلى 30,000 ج.م)" },
-    { value: "مشروع مخصص أو متجر كبير (+30,000 ج.م)", label: "مشروع مخصص أو متجر كبير (+30,000 ج.م)" },
-  ],
-  en: [
-    { value: "Starter ($300 - $600)", label: "Starter ($300 - $600)" },
-    { value: "Growth ($600 - $1,200)", label: "Growth ($600 - $1,200)" },
-    { value: "Custom Enterprise (+$1,200)", label: "Custom Enterprise (+$1,200)" },
   ],
 };
 
@@ -50,14 +39,15 @@ export function ContactView() {
   const [isPending, startTransition] = useTransition();
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [fieldErrors, setFieldErrors] = useState<{ name?: string; whatsapp?: string }>({});
+  const [fieldErrors, setFieldErrors] = useState<{ name?: string; whatsapp?: string; email?: string }>({});
 
   const projectTypes = PROJECT_TYPE_OPTIONS[locale as "ar" | "en"] || PROJECT_TYPE_OPTIONS.ar;
-  const budgetOptions = BUDGET_OPTIONS[locale as "ar" | "en"] || BUDGET_OPTIONS.ar;
+  const budgetOptions = getFormBudgetOptions(locale);
 
   // Form State: DALY-022 defaults to first option's value
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
+  const [email, setEmail] = useState("");
   const [projectType, setProjectType] = useState(projectTypes[0].value);
   const [budget, setBudget] = useState(budgetOptions[0].value);
   const [message, setMessage] = useState("");
@@ -93,6 +83,12 @@ export function ContactView() {
                 ? "يرجى كتابة اسمك الكريم (من 2 إلى 80 حرفاً)."
                 : "Please enter your name (2–80 characters).",
             });
+          } else if (res.field === "email") {
+            setFieldErrors({
+              email: isAr
+                ? "يرجى إدخال بريد إلكتروني صحيح أو تركه فارغاً."
+                : "Please enter a valid email address or leave it blank.",
+            });
           } else {
             setErrorMessage(
               isAr ? "يرجى التحقق من صحة البيانات المدخلة." : "Please check your inputs."
@@ -123,10 +119,10 @@ export function ContactView() {
                 <h2 className="text-2xl sm:text-3xl font-bold text-main">
                   {isAr ? "ابدأ مشروعك معنا" : "Start Your Project"}
                 </h2>
-                <p className="text-xs sm:text-sm text-secondary mt-1">
+                <p className="text-sm text-secondary mt-1">
                   {isAr
-                    ? "املأ النموذج وسيتم التواصل معك مباشرة خلال ساعتين عمل."
-                    : "Fill in the details and we will reach out within 2 business hours."}
+                    ? "املأ النموذج وسنتواصل معك في أقرب وقت."
+                    : "Fill in the details and we will reach out as soon as possible."}
                 </p>
               </div>
 
@@ -173,7 +169,7 @@ export function ContactView() {
                       aria-live="assertive"
                       className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-start space-y-2.5"
                     >
-                      <p className="text-xs sm:text-sm font-semibold text-red-600">
+                      <p className="text-xs sm:text-sm font-semibold text-[#B91C1C]">
                         {errorMessage}
                       </p>
                       <div>
@@ -213,7 +209,7 @@ export function ContactView() {
                         className="w-full h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
                       />
                       {fieldErrors.name && (
-                        <p id="name-error" role="alert" className="text-xs text-red-500 mt-1 font-medium">
+                        <p id="name-error" role="alert" className="text-xs text-[#B91C1C] mt-1 font-medium">
                           {fieldErrors.name}
                         </p>
                       )}
@@ -242,11 +238,39 @@ export function ContactView() {
                         className="w-full h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand tabular-nums"
                       />
                       {fieldErrors.whatsapp && (
-                        <p id="whatsapp-error" role="alert" className="text-xs text-red-500 mt-1 font-medium">
+                        <p id="whatsapp-error" role="alert" className="text-xs text-[#B91C1C] mt-1 font-medium">
                           {fieldErrors.whatsapp}
                         </p>
                       )}
                     </div>
+                  </div>
+
+                  {/* Optional Email */}
+                  <div>
+                    <label htmlFor="contact-email" className="text-sm font-bold text-main block mb-1.5">
+                      {isAr ? "البريد الإلكتروني (اختياري)" : "Email Address (Optional)"}
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      name="email"
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: undefined }));
+                      }}
+                      aria-invalid={Boolean(fieldErrors.email)}
+                      aria-describedby={fieldErrors.email ? "email-error" : undefined}
+                      placeholder="name@example.com"
+                      dir="ltr"
+                      className="w-full h-11 px-3.5 rounded-[var(--radius-input)] bg-surface-2 border border-border text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
+                    />
+                    {fieldErrors.email && (
+                      <p id="email-error" role="alert" className="text-xs text-[#B91C1C] mt-1 font-medium">
+                        {fieldErrors.email}
+                      </p>
+                    )}
                   </div>
 
                   {/* Project Type */}
@@ -305,19 +329,32 @@ export function ContactView() {
                     />
                   </div>
 
-                  {/* Submit Button */}
-                  <button
-                    type="submit"
-                    disabled={isPending}
-                    className="btn-primary w-full h-11 text-sm font-semibold"
-                  >
-                    <Send className="w-4 h-4 shrink-0" />
-                    <span>
-                      {isPending
-                        ? (isAr ? "جاري الإرسال..." : "Sending...")
-                        : (isAr ? "إرسال طلب المشروع" : "Submit Inquiry")}
-                    </span>
-                  </button>
+                  {/* Submit Button + Privacy Note */}
+                  <div className="space-y-3">
+                    <button
+                      type="submit"
+                      disabled={isPending}
+                      className="btn-primary w-full h-11 text-sm font-semibold"
+                    >
+                      <Send className="w-4 h-4 shrink-0" />
+                      <span>
+                        {isPending
+                          ? (isAr ? "جاري الإرسال..." : "Sending...")
+                          : (isAr ? "إرسال طلب المشروع" : "Submit Inquiry")}
+                      </span>
+                    </button>
+
+                    <p className="text-xs text-muted text-center">
+                      {isAr ? "بإرسال النموذج، فإنك توافق على " : "By submitting, you agree to our "}
+                      <Link
+                        href={isAr ? "/privacy" : "/en/privacy"}
+                        className="underline hover:text-main transition-colors"
+                      >
+                        {isAr ? "سياسة الخصوصية" : "Privacy Policy"}
+                      </Link>
+                      .
+                    </p>
+                  </div>
                 </form>
               )}
             </div>
@@ -338,9 +375,9 @@ export function ContactView() {
                   <WhatsAppIcon className="w-4 h-4 fill-current shrink-0" />
                   <span>{isAr ? "تواصل فوري عبر واتساب" : "Instant WhatsApp"}</span>
                 </div>
-                <p className="text-xs text-secondary leading-relaxed">
+                <p className="text-sm text-secondary leading-relaxed">
                   {isAr
-                    ? "الرد المباشر من المهندس المسؤول خلال دقائق في أوقات العمل."
+                    ? "رد مباشر من المهندس المسؤول في أقرب وقت خلال ساعات العمل."
                     : "Direct response from lead software engineer during business hours."}
                 </p>
                 <WhatsAppLink

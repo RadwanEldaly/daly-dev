@@ -57,13 +57,20 @@ export function AboutTeam() {
   const ArrowIcon = isAr ? ArrowUpLeft : ArrowUpRight;
   const aboutHref = isAr ? "/about" : "/en/about";
 
-  // Filter to verified team members only
+  // Filter to verified non-founder team members (founder already has dedicated card above)
   const activeMembers = (team.members as TeamMember[]).filter(
-    (m) => !m.isPlaceholder && m.image && m.name && !m.name.includes("شاغر") && !m.name.includes("Open")
+    (m) =>
+      !m.isPlaceholder &&
+      m.image &&
+      m.name &&
+      !m.name.includes("شاغر") &&
+      !m.name.includes("Open") &&
+      m.number !== "01" &&
+      !/founder/i.test(m.role)
   );
 
   return (
-    <section id="about" className="py-16 md:py-24 bg-bg transition-colors">
+    <section id="about" className="section-pad bg-bg transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         {/* Head */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">

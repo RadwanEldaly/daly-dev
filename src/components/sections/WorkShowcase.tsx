@@ -40,7 +40,7 @@ const SHOWCASE_TABS: ShowcaseTab[] = [
     number: "02",
     titleAr: "لوحة تحكم إدارية",
     titleEn: "Admin Dashboard",
-    categoryAr: "منظومة مبيعات ومخزون مخصصة",
+    categoryAr: "نظام مبيعات ومخزون مخصص",
     categoryEn: "Sales & Inventory CMS",
     domain: "app.dalydev.internal",
     image: "/projects/mg-dashboard.webp",
@@ -70,7 +70,7 @@ export function WorkShowcase() {
   return (
     <section
       id="showcase"
-      className="w-full py-16 sm:py-24 bg-bg text-main transition-colors"
+      className="w-full section-pad bg-bg text-main transition-colors"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <FadeIn className="text-center max-w-[680px] mx-auto mb-10 sm:mb-12">
@@ -127,7 +127,7 @@ export function WorkShowcase() {
                 href={isAr ? currentTab.link : `/en${currentTab.link}`}
                 className="text-xs text-neutral-300 hover:text-white transition-colors flex items-center gap-1 shrink-0"
               >
-                <span className="hidden sm:inline">{isAr ? "تفاصيل المشروع" : "View Case Study"}</span>
+                <span className="hidden sm:inline">{isAr ? "شاهد الأعمال" : "View Projects"}</span>
                 <Arrow className="w-3.5 h-3.5" />
               </Link>
             </div>

@@ -46,7 +46,7 @@ export function SystemsView() {
                 className="btn-whatsapp"
               >
                 <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
-                <span>{isAr ? "استشارة تقنية لمنظومتك" : "Consult Software Architect"}</span>
+                <span>{isAr ? "استشارة تقنية لنظامك" : "Consult Software Architect"}</span>
               </WhatsAppLink>
             </div>
           </div>
@@ -165,7 +165,7 @@ export function SystemsView() {
             {/* Real-world Operational Workflow */}
             <div className="card-classic bg-surface-2 p-6 sm:p-8">
               <h4 className="text-sm font-bold text-main mb-4">
-                {isAr ? "دورة العمل الحقيقية داخل المنظومة" : "Operational Lifecycle"}
+                {isAr ? "دورة العمل الفعلية داخل النظام" : "Operational Lifecycle"}
               </h4>
 
               <div className="space-y-3">
@@ -221,7 +221,7 @@ export function SystemsView() {
                   className="btn-whatsapp w-full"
                 >
                   <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
-                  <span>{isAr ? "طلب منظومة مماثلة لشركتك" : "Build a Similar System"}</span>
+                  <span>{isAr ? "طلب نظام مماثل لشركتك" : "Build a Similar System"}</span>
                 </WhatsAppLink>
               </div>
             </div>

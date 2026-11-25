@@ -16,14 +16,16 @@ export function TeamStack() {
   const isAr = locale === "ar";
   const copy = landingCopy[locale].team;
 
-  // Filter to verified team members only
+  // Filter to verified non-founder team members (founder already has dedicated card above)
   const members = (content.team.members as TeamMember[]).filter(
     (m) =>
       !m.isPlaceholder &&
       m.image &&
       m.name &&
       !m.name.includes("شاغر") &&
-      !m.name.includes("Open")
+      !m.name.includes("Open") &&
+      m.number !== "01" &&
+      !/founder/i.test(m.role)
   );
 
   const [[page, direction], setPage] = useState<[number, number]>([0, 0]);

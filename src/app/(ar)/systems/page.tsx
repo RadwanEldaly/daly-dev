@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "هندسة أنظمة التشغيل والداشبورد السحابية",
+    title: "أنظمة التشغيل ولوحات التحكم",
     description: content.systemsPage.subtitle,
     url: `${content.brand.siteUrl}/systems`,
     siteName: content.brand.name,
@@ -37,7 +37,7 @@ export default function SystemsPage() {
   return (
     <PageLayout
       locale="ar"
-      breadcrumb="الأنظمة والداشبورد"
+      breadcrumb="الأنظمة ولوحات التحكم"
       badge={content.systemsPage.badge}
       title={content.systemsPage.title}
       subtitle={content.systemsPage.subtitle}

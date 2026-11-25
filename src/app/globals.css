@@ -29,6 +29,11 @@
   --whatsapp-hover: #166534;
   --status-green: #22C55E;
 
+  /* Shared Design Tokens */
+  --radius-card: 14px;
+  --radius-button: 10px;
+  --radius-input: 10px;
+
   /* Motion Tokens */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 200ms;
@@ -38,6 +43,7 @@
 
 /* Section-level alternating polarity scoping */
 .section-dark {
+  color-scheme: dark;
   --bg: #000000;
   --surface: #0A0A0A;
   --surface-2: #111111;
@@ -57,14 +63,15 @@
 }
 
 .section-light {
+  color-scheme: light;
   --bg: #FFFFFF;
   --surface: #FFFFFF;
   --surface-2: #F4F4F5;
   --border: rgba(0, 0, 0, 0.10);
   --border-strong: rgba(0, 0, 0, 0.20);
   --text: #0A0A0A;
-  --text-2: #52525B;
-  --text-3: #71717A;
+  --text-2: #3F3F46;
+  --text-3: #52525B;
   --btn-bg: #0A0A0A;
   --btn-fg: #FFFFFF;
   --btn-hover: #27272A;
@@ -115,8 +122,8 @@ p {
 
 html[lang="ar"],
 .locale-ar {
-  font-family: var(--font-geist-sans), var(--font-readex), system-ui, sans-serif;
-  line-height: 1.8;
+  font-family: var(--font-readex), var(--font-geist-sans), system-ui, sans-serif;
+  line-height: 1.7;
 }
 
 /* Arabic script: strictly avoid negative letter spacing, clean heading leading */
@@ -203,7 +210,7 @@ summary:focus-visible {
     gap: 8px;
     height: 44px;
     padding: 0 20px;
-    border-radius: 12px;
+    border-radius: var(--radius-button);
     font-weight: 500;
     font-size: 14px;
     line-height: 1.25;
@@ -226,7 +233,7 @@ summary:focus-visible {
     gap: 8px;
     height: 44px;
     padding: 0 20px;
-    border-radius: 12px;
+    border-radius: var(--radius-button);
     font-weight: 500;
     font-size: 14px;
     line-height: 1.25;
@@ -249,7 +256,7 @@ summary:focus-visible {
     gap: 8px;
     height: 44px;
     padding: 0 20px;
-    border-radius: 12px;
+    border-radius: var(--radius-button);
     font-weight: 500;
     font-size: 14px;
     line-height: 1.25;
@@ -273,7 +280,7 @@ summary:focus-visible {
     gap: 8px;
     height: 44px;
     padding: 0 20px;
-    border-radius: 12px;
+    border-radius: var(--radius-button);
     font-weight: 600;
     font-size: 14px;
     line-height: 1.25;
@@ -355,27 +362,39 @@ summary:focus-visible {
     transform: translateX(-3px);
   }
 
-  /* Card: radius 14px, 1px hairline border, hover translateY(-4px) on pointer devices */
+  /* Card: unified card radius, 1px hairline border, hover border change only (no shift) */
   .card-classic {
     background-color: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    transition: transform 250ms var(--ease-out), border-color 250ms var(--ease-out);
+    border-radius: var(--radius-card);
+    transition: border-color 200ms var(--ease-out);
   }
 
   @media (hover: hover) {
     .card-classic:hover {
-      transform: translateY(-4px);
       border-color: var(--border-strong);
     }
   }
 }
 
-/* Pure CSS Sticky Card Stacking */
-.stack-card {
-  position: sticky;
-  top: calc(5.5rem + var(--stack-idx, 0) * 1.5rem);
-  max-height: 75svh;
+/* Shared section vertical rhythm: 48px on mobile, 80px on md+ */
+.section-pad {
+  padding-block: 3rem;
+}
+
+@media (min-width: 768px) {
+  .section-pad {
+    padding-block: 5rem;
+  }
+}
+
+/* Sticky card stacking on desktop only; simple vertical list on mobile */
+@media (min-width: 768px) {
+  .stack-card {
+    position: sticky;
+    top: calc(5.5rem + var(--stack-idx, 0) * 1.5rem);
+    max-height: 75svh;
+  }
 }
 
 @supports (animation-timeline: view()) {

@@ -30,12 +30,12 @@ export function SpeedAuditCta() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2 max-w-xl">
           <h3 className="text-lg sm:text-xl font-bold text-main">
-            {isAr ? "شاكك إن موقعك بطيء وبيضيّع منك عملاء؟" : "Wondering if your slow site is losing you sales?"}
+            {isAr ? "هل موقعك بطيء على الموبايل؟" : "Wondering if your slow site is losing you sales?"}
           </h3>
-          <p className="text-xs sm:text-sm text-secondary leading-relaxed">
+          <p className="text-sm text-secondary leading-relaxed">
             {isAr
-              ? "اكتب رابط موقعك وهنبعتلك تقرير سرعة تفصيلي مع أهم المشاكل والحلول على واتساب مجاناً."
-              : "Enter your domain and we'll send a full Lighthouse & CWV diagnostic report to your WhatsApp."}
+              ? "اكتب رابط موقعك وسنرسل لك مراجعة أداء مبدئية لأهم الملاحظات على واتساب."
+              : "Enter your domain and we'll send an initial performance review to your WhatsApp."}
           </p>
         </div>
 

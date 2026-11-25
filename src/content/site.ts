@@ -88,6 +88,12 @@ export interface ComparisonRow {
 }
 
 import type { TechId } from "./tech";
+import {
+  PRICE_RANGES,
+  PACKAGE_DELIVERY,
+  SERVICE_DELIVERY,
+  formatDeliveryWindow,
+} from "./pricing";
 
 export interface ServiceCatalogItem {
   id:
@@ -478,7 +484,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       links: [
         { label: "الرئيسية", href: "/" },
         { label: "خدماتنا", href: "/services" },
-        { label: "الأنظمة والداشبورد", href: "/systems" },
+        { label: "الأنظمة واللوحة تحكم", href: "/systems" },
         { label: "سابقة الأعمال", href: "/portfolio" },
         { label: "الباقات والأسعار", href: "/pricing" },
         { label: "عن الاستوديو", href: "/about" },
@@ -553,7 +559,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
     },
     services: {
       badge: "خدماتنا المتخصصة",
-      title: "حلول برمجية مصممة خصيصاً لاحتياج بيزنسك",
+      title: "حلول برمجية مصممة خصيصاً لاحتياج نشاطك",
       subtitle:
         "نقدم لك بنية تقنية قوية وتصاميم عصرية تميزك عن المنافسين وتضاعف تحويل الزوار لعملاء",
       items: [
@@ -561,7 +567,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           id: "ecommerce",
           title: "المتاجر الإلكترونية (E-Commerce)",
           description:
-            "سلة مشتريات ذكية، إدارة مخزون، ولوحة تحكم سهلة لمتابعة الأوردرات بكل سهولة وسرعة.",
+            "سلة مشتريات ذكية، إدارة مخزون، ولوحة تحكم سهلة لمتابعة الطلبات بكل سهولة وسرعة.",
           deliverables: [
             "سلة مشتريات ذكية Cart Drawer",
             "إدارة المخزون والتصنيفات",
@@ -680,7 +686,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
         },
         {
           slug: "eldaly-wood",
-          title: "منظومة الدالي (Eldaly Wood ERP)",
+          title: "نظام الدالي (Eldaly Wood ERP)",
           category: "تطبيق ويب",
           description:
             "نظام ويب إداري متكامل لمتابعة مخزون الألواح الخشبية (MDF، كونتر، قشرة) ومراقبة المبيعات والفواتير ومدفوعات العملاء والموردين.",
@@ -713,12 +719,12 @@ export const siteContent: Record<Locale, SiteContentData> = {
     team: {
       badge: "فريق العمل المتخصص",
       title: "الكفاءات التقنية والتسويقية خلف نجاح مشاريعك",
-      subtitle: "فريق عمل متكامل يجمع بين الهندسة البرمجية وتطوير المتاجر وإدارة الحملات الإعلانية لتحقيق أعلى نمو وعائد على الاستثمار لبيزنسك.",
+      subtitle: "فريق عمل متكامل يجمع بين الهندسة البرمجية وتطوير المتاجر وإدارة الحملات الإعلانية لتحقيق أعلى نمو وعائد على الاستثمار لنشاطك.",
       members: [
         {
           number: "01",
           name: "رضوان الدالي",
-          role: "Founder & Web Developer",
+          role: "Founder & Lead Developer",
           image: "/founder.webp",
           initials: "RE",
           badge: "مؤسس الاستوديو",
@@ -759,10 +765,10 @@ export const siteContent: Record<Locale, SiteContentData> = {
     },
     founder: {
       badge: "عن المطوّر",
-      title: "مين وراء Daly Dev؟",
+      title: "من وراء Daly Dev؟",
       name: "رضوان الدالي",
       role: "مؤسس ومطوّر ويب في Daly Dev",
-      bio: "أنا رضوان الدالي، مطوّر ويب من القاهرة بخبرة +2 سنة في بناء مواقع ومتاجر سريعة ومتوافقة مع الموبايل باستخدام Next.js و React و Shopify. بنفّذ مشروعك بنفسي من أول الفكرة لحد الإطلاق بدون وسطاء.",
+      bio: "أنا رضوان الدالي، مطوّر ويب من القاهرة، أعمل في بناء مواقع ومتاجر سريعة ومتوافقة مع الموبايل باستخدام Next.js و React و Shopify. أنفّذ مشروعك بنفسي من الفكرة حتى الإطلاق دون وسطاء.",
       imagePath: "/founder.jpg",
       storyLink: "اقرأ قصة الاستوديو وفلسفتنا",
       links: [
@@ -797,7 +803,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           step: "01",
           title: "نناقش فكرة مشروعك وأهدافه",
           description:
-            "جلسة استماع وتنسيق لفهم هوية براندك، نوعية عملائك، والهدف المحدد من الموقع أو المتجر.",
+            "جلسة نفهم فيها هوية براندك وعملاءك وهدف الموقع.",
         },
         {
           step: "02",
@@ -813,15 +819,15 @@ export const siteContent: Record<Locale, SiteContentData> = {
         },
         {
           step: "04",
-          title: "نطلق الموقع ونسلمك كافة الصلاحيات",
+          title: "نطلق الموقع ونسلمك كل الصلاحيات",
           description:
-            "اختبار أداء فائق وسرعة على الهواتف، إطلاق الموقع رسمياً، وتسليمك كافة الصلاحيات.",
+            "اختبار الأداء على الموبايل وإطلاق الموقع رسمياً.",
         },
       ],
     },
     packages: {
       badge: "الباقات والعروض",
-      title: "اختر الباقة المناسبة لمرحلة نمو بيزنسك",
+      title: "اختر الباقة المناسبة لمرحلة نمو نشاطك",
       subtitle: "باقات متكاملة تشمل كل ما تحتاجه للظهور أونلاين والانطلاق بدون مصاريف مفاجئة",
       popularBadgeDefault: "الأكثر طلباً",
       packageIncludesLabel: "محتويات الباقة:",
@@ -869,7 +875,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
             "سلة مشتريات ذكية وسريعة (Cart Drawer)",
             "ربط الدفع عند الاستلام (COD) وتأكيد تحويلات InstaPay",
             "دومين .online مجاني لأول سنة",
-            "لوحة تحكم كاملة لإدارة الأوردرات والعملاء والمخزون",
+            "لوحة تحكم كاملة لإدارة الطلبات والعملاء والمخزون",
           ],
           ctaText: "استفسر عن الباقة عبر واتساب",
           whatsappMessage:
@@ -896,12 +902,12 @@ export const siteContent: Record<Locale, SiteContentData> = {
         {
           question: "كيف أستلم المدفوعات من العملاء في مصر؟",
           answer:
-            "نربط المتجر بالدفع عند الاستلام (COD) وتأكيد تحويلات InstaPay بسهولة ووضوح للمشتري مع إرسال إشعارات الأوردرات لبريدك أو واتساب.",
+            "نربط المتجر بالدفع عند الاستلام (COD) وتأكيد تحويلات InstaPay بسهولة ووضوح للمشتري مع إرسال إشعارات الطلبات لبريدك أو واتساب.",
         },
       ],
     },
     finalCta: {
-      headline: "جاهز تنقل بيزنسك لموقع حقيقي؟",
+      headline: "جاهز تنقل نشاطك لموقع حقيقي؟",
       description:
         "تواصل معنا الآن مباشرة عبر واتساب لمناقشة فكرة مشروعك والحصول على استشارة سريعة مجانية.",
       ctaText: "تواصل معنا عبر واتساب",
@@ -943,7 +949,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
     },
     servicesPage: {
       badge: "الخدمات الهندسية",
-      title: "حلول برمجية متطورة مصممة لتنمية بيزنسك",
+      title: "حلول برمجية متطورة مصممة لتنمية نشاطك",
       subtitle:
         "نحن لا نستخدم قوالب ووردبريس بطيئة؛ نبني لك كوداً مخصصاً فائق السرعة والأمان يرفع معدلات التحويل ويمنح عميلك تجربة سلسة.",
       intro:
@@ -1001,7 +1007,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
         },
         {
           id: "sales-systems",
-          title: "أنظمة المبيعات والداشبورد",
+          title: "أنظمة المبيعات واللوحة تحكم",
           line: "تتبع العملاء المحتملين والمبيعات والتقارير في لوحة تحكم واحدة.",
           techIds: ["nextjs", "supabase", "typescript"],
           expandedSummary:
@@ -1107,7 +1113,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       comparisonRows: [
         {
           aspect: "سرعة التحميل على الموبايل",
-          dalyDev: "أقل من 0.8 ثانية (كود Next.js نقي ومضغوط)",
+          dalyDev: "سريع جداً على الموبايل (كود Next.js نظيف)",
           traditional: "من 4 إلى 8 ثوانٍ بسبب كثرة الإضافات والملفات غير الضرورية",
         },
         {
@@ -1135,7 +1141,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       processSubtitle: "منهجية واضحة ومحددة تبدأ من الفكرة وتستمر حتى ما بعد الإطلاق",
       ctaHeadline: "حابب تناقش تفاصيل مشروعك معنا؟",
       ctaDescription:
-        "تواصل معنا الآن عبر واتساب للحصول على استشارة فنية مجانية وتحديد أفضل حل يناسب طبيعة بيزنسك.",
+        "تواصل معنا الآن عبر واتساب للحصول على استشارة فنية مجانية وتحديد أفضل حل يناسب طبيعة نشاطك.",
     },
     portfolioPage: {
       badge: "معرض الأعمال ودراسات الحالة",
@@ -1163,7 +1169,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
             "قمنا ببناء متجر كامل بـ Next.js مع شجرة تصنيفات واضحة وبحث فوري وسلة منزلقة Cart Drawer ودعم تأكيد تحويلات InstaPay المباشرة.",
           tags: ["Next.js 16", "TypeScript", "Tailwind CSS", "InstaPay Ready"],
           image: "/projects/dentista.webp",
-          metrics: ["سرعة تحميل 0.8 ثانية", "توافق كامل مع الموبايل", "تصفح عربي / إنجليزي"],
+          metrics: ["تحميل سريع على الموبايل", "توافق كامل مع الموبايل", "تصفح عربي / إنجليزي"],
           isFeatured: true,
         },
         {
@@ -1241,7 +1247,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
         },
         {
           slug: "eldaly-wood",
-          title: "منظومة الدالي (Eldaly Wood ERP)",
+          title: "نظام الدالي (Eldaly Wood ERP)",
           category: "apps",
           clientType: "لوحة تحكم وإدارة مخزون وماليات",
           accent: "#EAB308",
@@ -1254,7 +1260,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
             "لوحة تحكم إدارية بـ Next.js و React ذات سرعة استجابة فائقة، مع دعم استيراد إكسيل وفواتير البيع الفورية والنسخ الاحتياطي.",
           tags: ["Next.js", "React", "TypeScript", "ERP Dashboard"],
           image: "/projects/eldaly-wood.webp",
-          metrics: ["متابعة فورية للمخزون", "إدارة فواتير دقيقة", "داشبورد محاسبي كامل"],
+          metrics: ["متابعة فورية للمخزون", "إدارة فواتير دقيقة", "لوحة تحكم محاسبي كامل"],
           isFeatured: false,
         },
         {
@@ -1308,7 +1314,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
             "واجهة Next.js تفاعلية عالية الأداء تستجيب فورياً للمدخلات وتقدم تقارير بصرية واضحة.",
           tags: ["Next.js", "TypeScript", "Tailwind CSS", "Data Dashboard"],
           image: "/projects/vantage.webp",
-          metrics: ["واجهة تفاعلية فورية", "داشبورد تحليلي متقدم", "تصميم Dark Mode احترافي"],
+          metrics: ["واجهة تفاعلية فورية", "لوحة تحكم تحليلي متقدم", "تصميم Dark Mode احترافي"],
           isFeatured: false,
         },
         {
@@ -1342,8 +1348,8 @@ export const siteContent: Record<Locale, SiteContentData> = {
       storyHeading: "القصة والرؤية",
       storyParagraphs: [
         "بدأت Daly Dev من ملاحظة فجوة واضحة في السوق المصري: أصحاب الأعمال إما أن يدفعوا مبالغ طائلة لوكالات تسويق تقليدية تسلمهم مواقع بطيئة مبنية على قوالب ووردبريس ممتلئة بالإضافات، أو يلجأوا لخيارات غير موثوقة تنتهي بمشاريع غير مكتملة ودعم فني منقطع.",
-        "قررت أن أقدّم بديلاً حقيقياً: استوديو يركز على الكود النظيف، السرعة الفائقة، والتواصل المباشر بين صاحب البيزنس والمطوّر الذي يبني الموقع بنفسه.",
-        "اليوم، نستخدم أحدث التقنيات مثل Next.js و React و Tailwind و Shopify لنضمن أن كل موقع نطلقه يفتح في لمح البصر على هواتف المستخدمين في مصر، مع تكامل سلس للدفع عند الاستلام وإنستاباي والدومين المجاني.",
+        "قررت أن أقدّم بديلاً حقيقياً: استوديو يركز على الكود النظيف، السرعة الفائقة، والتواصل المباشر بين صاحب النشاط والمطوّر الذي يبني الموقع بنفسه.",
+        "اليوم، نستخدم أحدث التقنيات مثل Next.js و React و Tailwind و Shopify لنضمن أن كل موقع نطلقه يفتح في لمح البصر على هواتف المستخدمين في مصر، مع تكامل سلس للدفع عند الاستلام وInstaPay والدومين المجاني.",
       ],
       principlesBadge: "مبادئنا الأساسية",
       principlesTitle: "4 ركائز نلتزم بها في كل سطر كود",
@@ -1376,7 +1382,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       stats: [
         { value: "+2", label: "سنوات خبرة متخصصة" },
         { value: "100%", label: "تسليم في الموعد المحدد" },
-        { value: "0.8s", label: "متوسط سرعة تحميل المواقع" },
+        { value: "Fast", label: "سرعة تحميل عالية على الموبايل" },
         { value: "24/7", label: "دعم فني وتواصل مستمر" },
       ],
       stackBadge: "تقنياتنا المعتمدة",
@@ -1496,7 +1502,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
             "متجر متكامل بـ Next.js أو Shopify مع فلاتر للمنتجات والتصنيفات",
             "سلة مشتريات منزلقة Cart Drawer لرفع متوسط قيمة الشراء",
             "ربط الدفع عند الاستلام (COD) وتأكيد تحويلات InstaPay المباشرة",
-            "لوحة تحكم كاملة لمتابعة الأوردرات، العملاء، ومراقبة المخزون",
+            "لوحة تحكم كاملة لمتابعة الطلبات، العملاء، ومراقبة المخزون",
             "دومين .online مجاني للسنة الأولى",
             "تسليم خلال 5 إلى 7 أيام عمل مع تدريب كامل على الاستخدام",
           ],
@@ -1508,7 +1514,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       ],
       addonsBadge: "خدمات إضافية وتطويرات",
       addonsTitle: "خيارات إضافية لتوسيع إمكانيات موقعك",
-      addonsSubtitle: "يمكنك إضافة أي من هذه المزايا لباقاتك حسب متطلبات بيزنسك المحددة",
+      addonsSubtitle: "يمكنك إضافة أي من هذه المزايا لباقاتك حسب متطلبات نشاطك المحددة",
       addons: [
         {
           name: "ربط بوابات الدفع الإلكتروني (Paymob / Fawry / Kashier)",
@@ -1596,15 +1602,15 @@ export const siteContent: Record<Locale, SiteContentData> = {
     },
     systemsPage: {
       badge: "الأنظمة البرمجية ولوحات التحكم",
-      title: "هندسة أنظمة تشغيل وداشبورد مخصصة لإدارة العمليات",
-      subtitle: "نبني منظومات ويب متكاملة، ولوحات تحكم فورية، وأنظمة ERP مخصصة لإدارة المخزون والتوريدات وتحليلات الإعلانات بدقة متناهية وسرعة استجابة فورية.",
-      intro: "البيزنس المتنامي لا يمكن إدارته بملفات إكسل متناثرة أو برامج معقدة غير ملائمة. في Daly Dev، نصمم المنظومة بالكامل حول دورة عملك الحقيقية، مع ربط مباشر بواتساب، وصلاحيات للموظفين، ومزامنة لحظية بين الفروع والمخازن.",
-      tabLabel: "اختر المنظومة لاستعراض لوحة التحكم والمواصفات:",
+      title: "هندسة أنظمة تشغيل ولوحة تحكم مخصصة لإدارة العمليات",
+      subtitle: "نبني أنظمة ويب متكاملة، ولوحات تحكم فورية، وأنظمة ERP مخصصة لإدارة المخزون والتوريدات وتحليلات الإعلانات بدقة متناهية وسرعة استجابة فورية.",
+      intro: "النشاط المتنامي لا يمكن إدارته بملفات إكسل متناثرة أو برامج معقدة غير ملائمة. في Daly Dev، نصمم النظام بالكامل حول دورة عملك الحقيقية، مع ربط مباشر بواتساب، وصلاحيات للموظفين، ومزامنة لحظية بين الفروع والمخازن.",
+      tabLabel: "اختر النظام لاستعراض لوحة التحكم والمواصفات:",
       items: [
         {
           id: "eldaly-wood",
           slug: "eldaly-wood",
-          title: "منظومة الدالي لتجارة وتصنيع الأخشاب",
+          title: "نظام الدالي لتجارة وتصنيع الأخشاب",
           client: "مصانع ومخازن الدالي للأخشاب (دمياط - القاهرة)",
           tagline: "نظام ERP مخصص لإدارة حركات أخشاب الزان والموسكي، تتبع المقاسات بالأمتار المكعبة، وحسابات الموردين والعملاء.",
           description: "لوحة إدارة عمليات متكاملة صُممت خصيصاً لتجار ومصنعي الأخشاب لحل معضلة قياسات الخشب المعقدة (أطوال وسماكات وتكعيب بالمتر المكعب)، ومتابعة الدفعات النقدية والشيكات الآجلة مع تنبيهات واتساب للموردين والعملاء.",
@@ -1643,7 +1649,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           title: "لوحة تحليلات وإعلانات MG Home",
           client: "MG Home لخدمات الصيانة والتكييفات",
           tagline: "لوحة تتبع مركزية لحملات Google Ads والتحويل المباشر لمكالمات وواتساب وخط سير الفنيين.",
-          description: "منظومة قياس أداء الحملات التسويقية التي تحول بيانات الزوار في الموقع إلى أرقام واضحة: من أي إعلان أتى العميل؟ ما الخدمة المطلوبة؟ وكم استغرق الرد عليه وتعيين الفني؟ مع ربط تلقائي بـ Meta Conversions API و Google Ads Offline Conversions.",
+          description: "نظام قياس أداء الحملات التسويقية التي تحول بيانات الزوار في الموقع إلى أرقام واضحة: من أي إعلان أتى العميل؟ ما الخدمة المطلوبة؟ وكم استغرق الرد عليه وتعيين الفني؟ مع ربط تلقائي بـ Meta Conversions API و Google Ads Offline Conversions.",
           image: "/projects/mg-dashboard.webp",
           accent: "#06B6D4",
           badge: "لوحة تحليلات تسويقية",
@@ -1676,13 +1682,13 @@ export const siteContent: Record<Locale, SiteContentData> = {
         {
           id: "vantage-telemetry",
           slug: "vantage-telemetry",
-          title: "منظومة Vantage لإدارة الملاعب وتحليل أداء الرياضيين",
+          title: "نظام Vantage لإدارة الملاعب وتحليل أداء الرياضيين",
           client: "أكاديمية Vantage للتنس والرياضات التنافسية",
-          tagline: "منظومة رقمية متقدمة لجدولة الملاعب، اشتراكات اللاعبين، وتتبع قياسات السرعة والضربات الذكية.",
+          tagline: "نظام رقمية متقدمة لجدولة الملاعب، اشتراكات اللاعبين، وتتبع قياسات السرعة والضربات الذكية.",
           description: "حل متكامل للأندية والأكاديميات الرياضية يشمل نظام حجز ملاعب فوري يمنع التعارض، مع لوحة مدربين لتقييم أداء اللاعبين ومتابعة تجديد الاشتراكات عبر InstaPay والمحافظ الإلكترونية.",
           image: "/projects/vantage.webp",
           accent: "#0D9488",
-          badge: "منظومة رياضية متقدمة",
+          badge: "نظام رياضية متقدمة",
           architecture: {
             frontend: "Next.js App Router & Canvas Telemetry Charts",
             backend: "Node.js Edge Middleware & Redis Queues",
@@ -1712,7 +1718,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       ],
       architectureTitle: "معاييرنا الهندسية في بناء الأنظمة السحابية",
       architectureSubtitle: "نستخدم أحدث بنية تقنية عالمية تجمع بين أقصى سرعة استجابة، أمان قواعد البيانات، واستقرار التشغيل 24/7 دون أي توقف.",
-      ctaHeadline: "هل تحتاج منظومة مخصصة لإدارة مخزونك، مبيعاتك، أو عملياتك؟",
+      ctaHeadline: "هل تحتاج نظام مخصصة لإدارة مخزونك، مبيعاتك، أو عملياتك؟",
       ctaDescription: "تحدث مباشرة مع مهندس البرمجيات في Daly Dev لنناقش تفاصيل دورة عملك ونبني لك نموذجاً أولياً يحل تحدياتك بأعلى كفاءة.",
     },
   },
@@ -1979,7 +1985,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
         {
           number: "01",
           name: "Radwan Eldaly",
-          role: "Founder & Web Developer",
+          role: "Founder & Lead Developer",
           image: "/founder.webp",
           initials: "RE",
           badge: "Studio Founder",
@@ -2023,7 +2029,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       title: "Who is behind Daly Dev?",
       name: "Radwan Eldaly",
       role: "Founder & Lead Developer at Daly Dev",
-      bio: "I'm Radwan Eldaly, a Cairo-based web developer with 2+ years of experience engineering fast, mobile-friendly websites and stores using Next.js, React, and Shopify. I personally craft and launch your project from concept to live deployment without middlemen.",
+      bio: "I'm Radwan Eldaly, a Cairo-based web developer engineering fast, mobile-friendly websites and stores using Next.js, React, and Shopify. I personally build and launch your project from concept to live deployment without middlemen.",
       imagePath: "/founder.jpg",
       storyLink: "Read Studio Story & Ethos",
       links: [
@@ -2366,7 +2372,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       comparisonRows: [
         {
           aspect: "Mobile Cellular Loading Speed",
-          dalyDev: "Under 0.8 seconds (pure Next.js lightweight bundle)",
+          dalyDev: "Fast mobile loading (clean Next.js bundle)",
           traditional: "4 to 8+ seconds due to dozens of bloated plugins and legacy CSS",
         },
         {
@@ -2422,7 +2428,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
             "We built a high-speed Next.js storefront with intuitive categories, instant search, a slide-out Cart Drawer, and direct InstaPay transfer instructions.",
           tags: ["Next.js 16", "TypeScript", "Tailwind CSS", "InstaPay Ready"],
           image: "/projects/dentista.webp",
-          metrics: ["0.8s Load Speed", "100% Mobile Optimized", "Bilingual AR / EN"],
+          metrics: ["Fast Mobile Load", "Mobile Optimized", "Bilingual AR / EN"],
           isFeatured: true,
         },
         {
@@ -2633,10 +2639,10 @@ export const siteContent: Record<Locale, SiteContentData> = {
         },
       ],
       stats: [
-        { value: "2+", label: "Years Specialized Experience" },
+        { value: "Direct", label: "Direct Engineer-Led Build" },
         { value: "100%", label: "Punctual Delivery Rate" },
-        { value: "0.8s", label: "Average Mobile Load Time" },
-        { value: "24/7", label: "Direct Founder Support" },
+        { value: "Fast", label: "Optimized Mobile Load Time" },
+        { value: "Direct", label: "Direct Founder Support" },
       ],
       stackBadge: "Our Technology Stack",
       stackTitle: "Modern Tools for Durable Digital Platforms",

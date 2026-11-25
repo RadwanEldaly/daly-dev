@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "systems", priority: 0.85, freq: "monthly" as const },
     { path: "about", priority: 0.8, freq: "monthly" as const },
     { path: "contact", priority: 0.85, freq: "monthly" as const },
-    { path: "blog", priority: 0.75, freq: "weekly" as const },
+    { path: "privacy", priority: 0.4, freq: "yearly" as const },
   ];
 
   const sitemapEntries: MetadataRoute.Sitemap = [];

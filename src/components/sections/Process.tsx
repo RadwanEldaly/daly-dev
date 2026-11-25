@@ -9,7 +9,7 @@ export function Process() {
   const process = content.howWeWork;
 
   return (
-    <section id="process" className="py-16 sm:py-24 lg:py-32 bg-bg text-main transition-colors">
+    <section id="process" className="section-pad bg-bg text-main transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mb-14 lg:mb-16">
           <RevealText

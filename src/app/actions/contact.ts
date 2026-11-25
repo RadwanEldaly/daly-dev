@@ -17,6 +17,9 @@ export async function submitContactForm(formData: FormData): Promise<ContactActi
   const rawWhatsapp = ((formData.get("whatsapp") || formData.get("phone")) as string) || "";
   const rawCleanPhone = rawWhatsapp.trim().replace(/[\r\n]+/g, " ");
 
+  const rawEmail = (formData.get("email") as string) || "";
+  const email = rawEmail.trim().replace(/[\r\n]+/g, "");
+
   const rawProjectType = (formData.get("projectType") as string) || "General";
   const projectType = rawProjectType.trim().replace(/[\r\n]+/g, " ").slice(0, 80);
 
@@ -39,6 +42,14 @@ export async function submitContactForm(formData: FormData): Promise<ContactActi
     return { ok: false, error: "validation", field: "whatsapp" };
   }
 
+  // Optional email validation (only when provided)
+  if (email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (email.length > 160 || !emailRegex.test(email)) {
+      return { ok: false, error: "validation", field: "email" };
+    }
+  }
+
   // Message validation: <= 2000 chars
   if (message.length > 2000) {
     return { ok: false, error: "validation", field: "message" };
@@ -49,11 +60,19 @@ export async function submitContactForm(formData: FormData): Promise<ContactActi
   const fromEmail = process.env.CONTACT_FROM_EMAIL;
 
   if (!apiKey || !toEmail || !fromEmail) {
+    const missing = [
+      !apiKey && "RESEND_API_KEY",
+      !toEmail && "CONTACT_TO_EMAIL",
+      !fromEmail && "CONTACT_FROM_EMAIL",
+    ]
+      .filter(Boolean)
+      .join(", ");
+
     if (process.env.NODE_ENV === "production") {
+      console.error(`[contact] Missing required env vars in production: ${missing}`);
       return { ok: false, error: "config" };
     }
-    // In development: log message containing NO personal data and return ok: true
-    console.log("[contact] RESEND_API_KEY or email config is unset in development (mock send ok)");
+    console.log(`[contact] Missing env vars in development (${missing}) — mock send ok`);
     return { ok: true };
   }
 
@@ -67,8 +86,16 @@ export async function submitContactForm(formData: FormData): Promise<ContactActi
       body: JSON.stringify({
         from: fromEmail,
         to: [toEmail],
+        ...(email ? { reply_to: email } : {}),
         subject: `New Project Inquiry: ${name} - ${projectType}`,
-        text: `Name: ${name}\nWhatsApp: ${cleanPhone}\nProject Type: ${projectType}\nBudget Range: ${budget}\nMessage: ${message}`,
+        text: [
+          `Name: ${name}`,
+          `WhatsApp: ${cleanPhone}`,
+          `Email: ${email || "Not provided"}`,
+          `Project Type: ${projectType}`,
+          `Budget Range: ${budget}`,
+          `Message: ${message}`,
+        ].join("\n"),
       }),
     });
 
@@ -78,7 +105,7 @@ export async function submitContactForm(formData: FormData): Promise<ContactActi
     }
 
     return { ok: true };
-  } catch (err) {
+  } catch {
     console.error("[contact] Submission error (fetch failed)");
     return { ok: false, error: "send" };
   }

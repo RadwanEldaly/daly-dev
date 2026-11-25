@@ -533,7 +533,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
     },
     whyUs: {
       badge: "لماذا نحن",
-      title: "ليه تختار Daly Dev لمشروعك؟",
+      title: "لماذا تختار Daly Dev لمشروعك؟",
       subtitle:
         "نركز على التفاصيل التقنية وتجربة العميل التي ترفع مبيعاتك وتوفر عليك المجهود",
       items: [
@@ -916,16 +916,16 @@ export const siteContent: Record<Locale, SiteContentData> = {
     },
     footer: {
       description:
-        "استوديو تطوير مواقع ومتاجر إلكترونية عالية السرعة، مصممة خصيصاً للمستخدم والسوق المصري بربط InstaPay و COD ودومين .online مجاني.",
+        "استوديو تطوير مواقع ومتاجر إلكترونية مبنية بـ Next.js وتطبيقات الويب المخصصة للسوق المصري.",
       quickLinksTitle: "صفحات الموقع",
       contactTitle: "تواصل مباشر",
-      chatText: "محادثة واتساب سريعة",
+      chatText: "محادثة واتساب مباشرة",
       location: "القاهرة، مصر",
       bottomTagline: "Daly Dev | تصميم وبرمجة المواقع والمتاجر الإلكترونية",
       copyright: "© 2026 Daly Dev. جميع الحقوق محفوظة.",
     },
     floatingWhatsApp: {
-      ariaLabel: "محادثة واتساب سريعة",
+      ariaLabel: "محادثة واتساب مباشرة",
       buttonText: "تواصل عبر واتساب",
       message: "السلام عليكم، حابب أستفسر عن خدمات وتصميم المواقع من Daly Dev.",
     },
@@ -2177,7 +2177,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
     },
     footer: {
       description:
-        "Engineering studio crafting high-speed websites and e-commerce stores tailored for the Egyptian market, featuring InstaPay, COD, and a free .online domain.",
+        "Engineering studio building Next.js websites, online stores, and custom web applications for the Egyptian market.",
       quickLinksTitle: "Navigation",
       contactTitle: "Direct Contact",
       chatText: "Quick WhatsApp Chat",

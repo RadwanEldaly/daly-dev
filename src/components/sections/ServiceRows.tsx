@@ -74,14 +74,8 @@ export function ServiceRows({
               </span>
             </button>
 
-            <div
-              id={panelId}
-              className={cn(
-                "grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-              )}
-            >
-              <div className="overflow-hidden">
+            {isExpanded && (
+              <div id={panelId} className="overflow-hidden">
                 <div className="pb-6 pt-1 space-y-4 max-w-3xl">
                   {/* 1. Related technology logos with names */}
                   <div className="flex flex-wrap items-center gap-5">
@@ -109,7 +103,7 @@ export function ServiceRows({
                   </p>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         );
       })}

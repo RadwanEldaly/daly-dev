@@ -20,7 +20,7 @@ export function PricingView() {
             {pricingPage.guarantees.map((item, idx) => (
               <div
                 key={idx}
-                className="flex items-center justify-center sm:justify-start gap-2.5 text-xs sm:text-sm font-semibold text-main"
+                className="flex items-center justify-center sm:justify-start gap-2.5 text-sm font-semibold text-main"
               >
                 <span>{item}</span>
               </div>

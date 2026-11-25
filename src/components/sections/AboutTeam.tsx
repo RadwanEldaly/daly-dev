@@ -125,7 +125,7 @@ export function AboutTeam() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={cn(
-                          "inline-flex items-center gap-2 min-h-11 px-3.5 py-2 rounded-[var(--radius-button)] border text-xs sm:text-sm font-semibold transition-colors duration-150",
+                          "inline-flex items-center gap-2 min-h-11 px-3.5 py-2 rounded-[var(--radius-button)] border text-sm font-semibold transition-colors duration-150",
                           branding.buttonClasses
                         )}
                       >
@@ -185,10 +185,10 @@ export function AboutTeam() {
                     <h4 className="text-base font-bold text-main truncate font-latin">
                       {m.name}
                     </h4>
-                    <p className="text-xs text-secondary truncate font-latin mt-0.5">
+                    <p className="text-sm text-secondary truncate font-latin mt-0.5">
                       {m.role}
                     </p>
-                    <p className="text-xs text-muted font-latin mt-2 truncate">
+                    <p className="text-sm text-muted font-latin mt-2 truncate">
                       {m.specialties.slice(0, 3).join(" / ")}
                     </p>
                   </div>

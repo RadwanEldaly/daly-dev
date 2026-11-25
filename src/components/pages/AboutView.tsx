@@ -74,7 +74,7 @@ export function AboutView() {
               <h2 className="text-xl sm:text-2xl font-bold text-main mb-1">
                 {founder.name}
               </h2>
-              <p className="text-xs sm:text-sm text-secondary font-medium mb-4">
+              <p className="text-sm text-secondary font-medium mb-4">
                 {founder.role}
               </p>
 
@@ -90,7 +90,7 @@ export function AboutView() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={cn(
-                        "inline-flex items-center gap-2 min-h-11 px-3.5 py-2 rounded-[var(--radius-button)] border text-xs sm:text-sm font-semibold transition-colors duration-150",
+                        "inline-flex items-center gap-2 min-h-11 px-3.5 py-2 rounded-[var(--radius-button)] border text-sm font-semibold transition-colors duration-150",
                         branding.buttonClasses
                       )}
                     >

@@ -113,7 +113,7 @@ export function ContactView() {
           <FadeIn>
             <div className="card-classic bg-surface p-6 sm:p-8 lg:p-10">
               <div className="mb-8 pb-5 border-b border-border">
-                <p className="text-xs font-medium text-secondary mb-2">
+                <p className="text-sm font-medium text-secondary mb-2">
                   {isAr ? "طلب مشروع أو استشارة" : "Project Inquiry"}
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-bold text-main">
@@ -189,7 +189,7 @@ export function ContactView() {
                   {/* Name & WhatsApp Number */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="contact-name" className="text-xs font-bold text-main block mb-1.5">
+                      <label htmlFor="contact-name" className="text-sm font-bold text-main block mb-1.5">
                         {isAr ? "الاسم الكريم *" : "Your Name *"}
                       </label>
                       <input
@@ -216,7 +216,7 @@ export function ContactView() {
                     </div>
 
                     <div>
-                      <label htmlFor="contact-whatsapp" className="text-xs font-bold text-main block mb-1.5">
+                      <label htmlFor="contact-whatsapp" className="text-sm font-bold text-main block mb-1.5">
                         {isAr ? "رقم الهاتف / واتساب *" : "Phone / WhatsApp *"}
                       </label>
                       <input
@@ -275,7 +275,7 @@ export function ContactView() {
 
                   {/* Project Type */}
                   <div>
-                    <label htmlFor="contact-project-type" className="text-xs font-bold text-main block mb-1.5">
+                    <label htmlFor="contact-project-type" className="text-sm font-bold text-main block mb-1.5">
                       {isAr ? "نوع المشروع المطلوب" : "Project Type"}
                     </label>
                     <select
@@ -295,7 +295,7 @@ export function ContactView() {
 
                   {/* Budget Scope */}
                   <div>
-                    <label htmlFor="contact-budget" className="text-xs font-bold text-main block mb-1.5">
+                    <label htmlFor="contact-budget" className="text-sm font-bold text-main block mb-1.5">
                       {isAr ? "الميزانية التقديرية" : "Estimated Budget"}
                     </label>
                     <select
@@ -315,7 +315,7 @@ export function ContactView() {
 
                   {/* Notes / Message */}
                   <div>
-                    <label htmlFor="contact-message" className="text-xs font-bold text-main block mb-1.5">
+                    <label htmlFor="contact-message" className="text-sm font-bold text-main block mb-1.5">
                       {isAr ? "ملاحظات أو روابط مراجع" : "Project Notes or References"}
                     </label>
                     <textarea
@@ -344,7 +344,7 @@ export function ContactView() {
                       </span>
                     </button>
 
-                    <p className="text-xs text-muted text-center">
+                    <p className="text-sm text-muted text-center">
                       {isAr ? "بإرسال النموذج، فإنك توافق على " : "By submitting, you agree to our "}
                       <Link
                         href={isAr ? "/privacy" : "/en/privacy"}
@@ -395,7 +395,7 @@ export function ContactView() {
                 <div className="flex items-start gap-3">
                   <Phone className="w-4 h-4 text-brand shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-xs text-muted block">{isAr ? "الهاتف المباشر" : "Direct Phone"}</span>
+                    <span className="text-sm text-muted block">{isAr ? "الهاتف المباشر" : "Direct Phone"}</span>
                     <a href={`tel:${brand.phoneRaw}`} className="tabular-nums text-sm font-semibold text-main hover:text-brand" dir="ltr">
                       {brand.phoneFormatted}
                     </a>
@@ -403,7 +403,7 @@ export function ContactView() {
                 </div>
 
                 <div>
-                  <span className="text-xs text-muted block">{isAr ? "ساعات العمل" : "Working Hours"}</span>
+                  <span className="text-sm text-muted block">{isAr ? "ساعات العمل" : "Working Hours"}</span>
                   <span className="text-sm text-secondary">
                     {isAr ? "السبت - الخميس: 9:00 ص - 7:00 م" : "Sat - Thu: 9:00 AM - 7:00 PM"}
                   </span>
@@ -412,7 +412,7 @@ export function ContactView() {
                 <div className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-brand shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-xs text-muted block">{isAr ? "الموقع" : "Location"}</span>
+                    <span className="text-sm text-muted block">{isAr ? "الموقع" : "Location"}</span>
                     <span className="text-sm text-secondary">
                       {isAr ? "القاهرة، جمهورية مصر العربية" : "Cairo, Egypt"}
                     </span>

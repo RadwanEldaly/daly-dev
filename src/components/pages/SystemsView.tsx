@@ -55,7 +55,7 @@ export function SystemsView() {
 
       {/* System Selector Tab Strip */}
       <div className="mb-8 sm:mb-12">
-        <label className="block text-xs font-semibold text-muted mb-4">
+        <label className="block text-sm font-semibold text-muted mb-4">
           {systemsPage.tabLabel}
         </label>
 
@@ -75,7 +75,7 @@ export function SystemsView() {
                 )}
               >
                 <div className="mb-2">
-                  <span className="text-[11px] font-medium text-secondary">
+                  <span className="text-sm font-medium text-secondary">
                     {item.badge}
                   </span>
                 </div>
@@ -84,7 +84,7 @@ export function SystemsView() {
                   {item.title}
                 </h3>
 
-                <p className="text-xs text-secondary line-clamp-2 leading-relaxed">
+                <p className="text-sm text-secondary line-clamp-2 leading-relaxed">
                   {item.client}
                 </p>
               </button>

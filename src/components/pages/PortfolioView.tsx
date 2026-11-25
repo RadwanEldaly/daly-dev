@@ -93,7 +93,7 @@ export function PortfolioView() {
                     <div className="space-y-4">
                       {/* Eyebrow */}
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-medium text-secondary">
+                        <span className="text-sm font-medium text-secondary">
                           {project.clientType}
                         </span>
 

@@ -173,7 +173,7 @@ export function Footer() {
             <div className="space-y-2.5 text-[15px]">
               <a
                 href={`tel:${brand.phoneRaw}`}
-                className="flex items-center gap-2 text-secondary hover:text-main transition-colors tabular-nums text-xs sm:text-sm"
+                className="flex items-center gap-2 text-secondary hover:text-main transition-colors tabular-nums text-sm"
                 dir="ltr"
               >
                 <Phone className="w-3.5 h-3.5 text-muted shrink-0" />
@@ -189,7 +189,7 @@ export function Footer() {
                 <span>{footer.chatText}</span>
               </WhatsAppLink>
 
-              <div className="flex items-center gap-2 text-xs text-muted pt-1">
+              <div className="flex items-center gap-2 text-sm text-muted pt-1">
                 <MapPin className="w-3.5 h-3.5 shrink-0" />
                 <span>{footer.location}</span>
               </div>
@@ -198,7 +198,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Credits Bar + Back to top */}
-        <div className="pt-8 pb-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+        <div className="pt-8 pb-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-muted">
           <p>{renderBidiText(footer.copyright)}</p>
 
           <div className="flex items-center gap-6">
@@ -208,7 +208,7 @@ export function Footer() {
             <button
               type="button"
               onClick={scrollToTop}
-              className="text-xs text-secondary hover:text-main transition-colors cursor-pointer shrink-0"
+              className="text-sm text-secondary hover:text-main transition-colors cursor-pointer shrink-0 min-h-11 inline-flex items-center"
             >
               {isAr ? "العودة للأعلى ↑" : "Back to top ↑"}
             </button>

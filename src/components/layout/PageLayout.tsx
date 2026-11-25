@@ -48,7 +48,7 @@ function PageLayoutInner({
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           {badge && (
             <FadeIn delay={0} immediate>
-              <p className="text-xs font-medium text-secondary mb-3">
+              <p className="text-sm font-medium text-secondary mb-3">
                 {badge}
               </p>
             </FadeIn>

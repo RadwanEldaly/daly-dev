@@ -77,7 +77,7 @@ export function TechStrip({ variant = "section" }: { variant?: "section" | "hero
         <p
           className={cn(
             "text-center font-normal",
-            isHero ? "text-xs sm:text-sm text-white/85" : "text-sm sm:text-base text-secondary"
+            isHero ? "text-sm text-white/85" : "text-sm sm:text-base text-secondary"
           )}
         >
           {isAr ? "نُطوّر بتقنيات حديثة" : "Built with modern technology"}

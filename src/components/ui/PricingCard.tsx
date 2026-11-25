@@ -121,7 +121,7 @@ export function PricingCard({
         {isFeatured && (
           <p
             className={cn(
-              "text-xs font-medium mb-2",
+              "text-sm font-medium mb-2",
               featuredIsWhite ? "text-neutral-600" : "text-neutral-300"
             )}
           >
@@ -194,7 +194,7 @@ export function PricingCard({
 
           <p
             className={cn(
-              "text-xs font-medium mb-3",
+              "text-sm font-medium mb-3",
               featuredIsWhite
                 ? "text-neutral-600"
                 : featuredIsDark

@@ -65,7 +65,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       items: [
         { id: "landing-page", name: "صفحة هبوط", line: "لمنتج أو حملة", features: ["صفحة مخصصة لاستقبال طلبات الإعلانات", "ربط واتساب مباشر"] },
         { id: "business-pro", name: "موقع شركة", line: "للشركات والعيادات", features: ["عدة صفحات", "SEO أساسي", "لوحة تحكم سهلة"] },
-        { id: "ecommerce", name: "متجر", line: "بيع وإدارة طلبات", features: ["سلة شراء مرنة", "الدفع عند الاستلام و InstaPay", "إدارة المخزون"] },
+        { id: "ecommerce", name: "متجر", line: "بيع وإدارة طلبات", features: ["سلة شراء مرنة", "الدفع عند الاستلام والتحويل البنكي", "إدارة المخزون"] },
       ],
     },
     faq: {
@@ -111,7 +111,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       items: [
         { id: "landing-page", name: "Landing page", line: "One product or campaign", features: ["Dedicated page ready for ad traffic and orders", "Direct WhatsApp"] },
         { id: "business-pro", name: "Company site", line: "Companies and clinics", features: ["Multi-page site", "Basic SEO", "Easy dashboard"] },
-        { id: "ecommerce", name: "Store", line: "Sell and manage orders", features: ["Smooth shopping cart", "COD and InstaPay", "Stock management"] },
+        { id: "ecommerce", name: "Store", line: "Sell and manage orders", features: ["Smooth shopping cart", "Cash on Delivery & bank transfers", "Stock management"] },
       ],
     },
     faq: {

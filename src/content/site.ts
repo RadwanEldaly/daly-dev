@@ -958,7 +958,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
         {
           id: "ecommerce",
           title: "متاجر إلكترونية",
-          line: "سلة ومخزون ولوحة طلبات مع دفع عند الاستلام و InstaPay.",
+          line: "سلة ومخزون ولوحة طلبات مع خيارات دفع محلية.",
           techIds: ["nextjs", "instapay"],
           expandedSummary:
             "متجر متكامل بصفحات تفتح بسلاسة على الموبايل وتظهر بوضوح في محركات البحث، مع سلة مشتريات ومخزون ولوحة طلبات وربط الدفع عند الاستلام وتأكيد التحويلات.",
@@ -1139,7 +1139,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       ],
       processTitle: "كيف نضمن جودة التنفيذ في كل مرحلة؟",
       processSubtitle: "منهجية واضحة ومحددة تبدأ من الفكرة وتستمر حتى ما بعد الإطلاق",
-      ctaHeadline: "حابب تناقش تفاصيل مشروعك معنا؟",
+      ctaHeadline: "هل تود مناقشة تفاصيل مشروعك معنا؟",
       ctaDescription:
         "تواصل معنا الآن عبر واتساب للحصول على استشارة فنية مجانية وتحديد أفضل حل يناسب طبيعة نشاطك.",
     },
@@ -1336,7 +1336,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           isFeatured: false,
         },
       ],
-      ctaHeadline: "مشروعك القادم ممكن يكون قصة النجاح التالية",
+      ctaHeadline: "يمكن أن يكون مشروعك القادم قصة النجاح التالية",
       ctaDescription:
         "سواء كنت تبدأ براند جديد أو تريد تحسين وتطوير متجرك الحالي، نحن هنا لنبني لك واجهة تفتخر بها وتبيع.",
     },
@@ -1419,7 +1419,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           description: "استضافة سحابية عالمية تقدم أسرع زمن استجابة للزوار من مصر.",
         },
       ],
-      ctaHeadline: "تعال نتكلم عن مشروعك القادم",
+      ctaHeadline: "لنتحدث عن مشروعك القادم",
       ctaDescription:
         "تواصل معنا الآن مباشرة عبر واتساب لمناقشة أفكارك وتحديد الخطوات العملية لتحويلها لموقع يعمل.",
     },
@@ -1556,7 +1556,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
             "نعم بالتأكيد. يمكنك البدء بصفحة هبوط أو باقة البداية، ثم التوسع وإضافة صفحات إضافية أو تحويلها لمتجر إلكتروني متكامل مع نمو مبيعاتك.",
         },
       ],
-      ctaHeadline: "مش متأكد أي باقة الأنسب لمشروعك؟",
+      ctaHeadline: "هل تحتاج إلى مساعدة في اختيار الباقة الأنسب لمشروعك؟",
       ctaDescription:
         "تواصل معنا الآن عبر واتساب وسنساعدك في اختيار الخيار الأفضل لميزانيتك واحتياجاتك بدون أي ضغط بيعي.",
     },
@@ -1718,7 +1718,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       ],
       architectureTitle: "معاييرنا الهندسية في بناء الأنظمة السحابية",
       architectureSubtitle: "نستخدم أحدث بنية تقنية عالمية تجمع بين أقصى سرعة استجابة، أمان قواعد البيانات، واستقرار التشغيل 24/7 دون أي توقف.",
-      ctaHeadline: "هل تحتاج نظام مخصصة لإدارة مخزونك، مبيعاتك، أو عملياتك؟",
+      ctaHeadline: "هل تحتاج إلى نظام مخصص لإدارة مخزونك ومبيعاتك وعملياتك؟",
       ctaDescription: "تحدث مباشرة مع مهندس البرمجيات في Daly Dev لنناقش تفاصيل دورة عملك ونبني لك نموذجاً أولياً يحل تحدياتك بأعلى كفاءة.",
     },
   },
@@ -2217,7 +2217,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
         {
           id: "ecommerce",
           title: "Online Stores",
-          line: "Fast cart, stock control, COD & InstaPay checkout.",
+          line: "Fast cart, stock control, and local checkout.",
           techIds: ["nextjs", "instapay"],
           expandedSummary:
             "Server-rendered store pages that load smoothly on mobile and index cleanly in search engines, complete with cart, inventory, and COD / InstaPay order confirmation.",

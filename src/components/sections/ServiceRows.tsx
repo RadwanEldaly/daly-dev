@@ -62,7 +62,7 @@ export function ServiceRows({
               </div>
 
               <span className="inline-flex items-center gap-1.5 shrink-0 text-sm text-secondary md:text-main">
-                <span className="text-xs sm:hidden">{isAr ? "التفاصيل" : "Details"}</span>
+                <span className="text-sm sm:hidden">{isAr ? "التفاصيل" : "Details"}</span>
                 <Arrow
                   className={cn(
                     "w-5 h-5 shrink-0 text-main transition-transform duration-300",
@@ -74,36 +74,39 @@ export function ServiceRows({
               </span>
             </button>
 
-            {isExpanded && (
-              <div id={panelId} className="overflow-hidden">
-                <div className="pb-6 pt-1 space-y-4 max-w-3xl">
-                  {/* 1. Related technology logos with names */}
-                  <div className="flex flex-wrap items-center gap-5">
-                    {item.techIds.map((techId) => {
-                      const tech = getTech(techId);
-                      return (
-                        <div key={techId} className="inline-flex items-center gap-2.5">
-                          <TechLogo id={techId} size={32} surface={surface} withLabel />
-                          <span className="text-sm sm:text-base font-medium text-main">
-                            {tech.name}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {/* 2. Short factual paragraph */}
-                  <p className="text-sm sm:text-base text-secondary leading-relaxed">
-                    {renderBidiText(item.expandedSummary)}
-                  </p>
-
-                  {/* 3. Delivery time from central config */}
-                  <p className="text-sm font-medium text-main">
-                    {renderBidiText(delivery)}
-                  </p>
+            <div
+              id={panelId}
+              hidden={!isExpanded}
+              aria-hidden={!isExpanded}
+              className="overflow-hidden"
+            >
+              <div className="pb-6 pt-1 space-y-4 max-w-3xl">
+                {/* 1. Related technology logos with names */}
+                <div className="flex flex-wrap items-center gap-5">
+                  {item.techIds.map((techId) => {
+                    const tech = getTech(techId);
+                    return (
+                      <div key={techId} className="inline-flex items-center gap-2.5">
+                        <TechLogo id={techId} size={32} surface={surface} withLabel />
+                        <span className="text-sm sm:text-base font-medium text-main">
+                          {tech.name}
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
+
+                {/* 2. Short factual paragraph */}
+                <p className="text-sm sm:text-base text-secondary leading-relaxed">
+                  {renderBidiText(item.expandedSummary)}
+                </p>
+
+                {/* 3. Delivery time from central config */}
+                <p className="text-sm font-medium text-main">
+                  {renderBidiText(delivery)}
+                </p>
               </div>
-            )}
+            </div>
           </div>
         );
       })}

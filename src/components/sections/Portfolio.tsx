@@ -95,7 +95,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
                     <h3 className="font-semibold text-lg sm:text-2xl text-main font-latin">
                       {p.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-muted font-medium mt-1 flex items-center gap-3">
+                    <p className="text-sm text-muted font-medium mt-1 flex items-center gap-3">
                       <span>{isAr ? m.categoryAr : m.categoryEn}</span>
                       <span className="tabular-nums" dir="ltr">{m.domain}</span>
                     </p>

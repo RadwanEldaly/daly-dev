@@ -125,7 +125,7 @@ export function AboutTeam() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={cn(
-                          "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[10px] border text-xs font-semibold transition-colors duration-150",
+                          "inline-flex items-center gap-2 min-h-11 px-3.5 py-2 rounded-[var(--radius-button)] border text-xs sm:text-sm font-semibold transition-colors duration-150",
                           branding.buttonClasses
                         )}
                       >

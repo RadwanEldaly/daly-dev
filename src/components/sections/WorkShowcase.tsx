@@ -91,7 +91,7 @@ export function WorkShowcase() {
                     type="button"
                     onClick={() => setActiveTabId(tab.id)}
                     className={cn(
-                      "relative pb-3.5 text-xs sm:text-sm font-medium transition-colors select-none cursor-pointer whitespace-nowrap shrink-0",
+                      "relative min-h-11 inline-flex items-center pb-2 text-sm font-medium transition-colors select-none cursor-pointer whitespace-nowrap shrink-0",
                       isActive
                         ? "text-main font-semibold"
                         : "text-muted hover:text-main"
@@ -125,7 +125,7 @@ export function WorkShowcase() {
 
               <Link
                 href={isAr ? currentTab.link : `/en${currentTab.link}`}
-                className="text-xs text-neutral-300 hover:text-white transition-colors flex items-center gap-1 shrink-0"
+                className="text-xs text-neutral-300 hover:text-white transition-colors inline-flex items-center gap-1 min-h-11 px-1 shrink-0"
               >
                 <span className="hidden sm:inline">{isAr ? "شاهد الأعمال" : "View Projects"}</span>
                 <Arrow className="w-3.5 h-3.5" />

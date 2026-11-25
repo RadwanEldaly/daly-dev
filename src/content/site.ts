@@ -961,7 +961,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           line: "سلة ومخزون ولوحة طلبات مع دفع عند الاستلام و InstaPay.",
           techIds: ["nextjs", "instapay"],
           expandedSummary:
-            "نطوّر المتجر باستخدام إطار العمل Next.js بتجهيز الصفحات من السيرفر لسرعة الفتح وظهور أفضل في محركات البحث، مع سلة مشتريات ومخزون ولوحة طلبات، وربط الدفع عند الاستلام وتأكيد تحويلات InstaPay.",
+            "متجر متكامل بصفحات تفتح بسلاسة على الموبايل وتظهر بوضوح في محركات البحث، مع سلة مشتريات ومخزون ولوحة طلبات وربط الدفع عند الاستلام وتأكيد التحويلات.",
           chips: ["Next.js", "COD", "InstaPay"],
           timeline: "من 5 إلى 7 أيام",
         },
@@ -981,7 +981,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           line: "صفحات مصممة لتحويل زوار الإعلانات لطلبات مع ربط مباشر بواتساب.",
           techIds: ["nextjs", "meta", "whatsapp"],
           expandedSummary:
-            "صفحة هبوط سريعة لحملاتك الإعلانية على باقات الموبايل، مربوطة بـ Meta Pixel لقياس الزيارات والطلبات، مع أزرار WhatsApp مباشرة لاستقبال طلبات العملاء فوراً.",
+            "صفحة هبوط مخصصة لحملاتك الإعلانية على باقات الموبايل، مربوطة بـ Meta Pixel لقياس الزيارات والطلبات، مع أزرار WhatsApp مباشرة لاستقبال طلبات العملاء فوراً.",
           chips: ["Next.js", "Pixel", "WhatsApp"],
           timeline: "من 3 إلى 4 أيام",
         },
@@ -2220,7 +2220,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           line: "Fast cart, stock control, COD & InstaPay checkout.",
           techIds: ["nextjs", "instapay"],
           expandedSummary:
-            "A React framework we use to build websites and stores. Pages are prepared on the server so they load quickly and index cleanly in search engines, integrated with Cash on Delivery and InstaPay confirmation.",
+            "Server-rendered store pages that load smoothly on mobile and index cleanly in search engines, complete with cart, inventory, and COD / InstaPay order confirmation.",
           chips: ["Next.js", "COD", "InstaPay"],
           timeline: "5–7 days",
         },
@@ -2250,7 +2250,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           line: "Custom Liquid themes and fast slide-out Cart Drawer.",
           techIds: ["shopify"],
           expandedSummary:
-            "A hosted e-commerce platform. We customize the theme in Liquid and build a slide-out cart drawer instead of leaving you with an out-of-the-box template.",
+            "Custom Shopify Liquid sections and a slide-out cart drawer built around your store's mobile shopping flow instead of an out-of-the-box template.",
           chips: ["Shopify", "Liquid", "Cart Drawer"],
           timeline: "3–5 days",
         },

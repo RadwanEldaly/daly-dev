@@ -155,7 +155,7 @@ export function SystemsView() {
               </h4>
               <ul className="space-y-2.5">
                 {currentSystem.keyFeatures.map((feat, idx) => (
-                  <li key={idx} className="text-xs sm:text-sm text-secondary leading-relaxed">
+                  <li key={idx} className="text-sm text-secondary leading-relaxed">
                     {feat}
                   </li>
                 ))}
@@ -170,7 +170,7 @@ export function SystemsView() {
 
               <div className="space-y-3">
                 {currentSystem.workflow.map((step, sIdx) => (
-                  <p key={sIdx} className="text-xs sm:text-sm text-secondary leading-relaxed">
+                  <p key={sIdx} className="text-sm text-secondary leading-relaxed">
                     {step}
                   </p>
                 ))}

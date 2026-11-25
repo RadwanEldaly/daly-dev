@@ -63,13 +63,13 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       note: "الدومين مجاني للسنة الأولى.",
       popular: "الأكثر طلباً",
       items: [
-        { id: "landing-page", name: "صفحة هبوط", line: "لمنتج أو حملة", features: ["صفحة سريعة لاستقبال طلبات الإعلانات", "ربط واتساب مباشر"] },
+        { id: "landing-page", name: "صفحة هبوط", line: "لمنتج أو حملة", features: ["صفحة مخصصة لاستقبال طلبات الإعلانات", "ربط واتساب مباشر"] },
         { id: "business-pro", name: "موقع شركة", line: "للشركات والعيادات", features: ["عدة صفحات", "SEO أساسي", "لوحة تحكم سهلة"] },
-        { id: "ecommerce", name: "متجر", line: "بيع وإدارة طلبات", features: ["سلة شراء سريعة", "الدفع عند الاستلام و InstaPay", "إدارة المخزون"] },
+        { id: "ecommerce", name: "متجر", line: "بيع وإدارة طلبات", features: ["سلة شراء مرنة", "الدفع عند الاستلام و InstaPay", "إدارة المخزون"] },
       ],
     },
     faq: {
-      title: "أسئلة سريعة",
+      title: "أسئلة شائعة",
       items: [
         { q: "كم تستغرق مدة التنفيذ؟", a: "من 3 إلى 7 أيام عمل حسب حجم المشروع." },
         { q: "هل أحتاج إلى حجز دومين أو استضافة؟", a: "لا، الاستضافة مجهزة والدومين مجاني للسنة الأولى." },
@@ -109,9 +109,9 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       note: "Domain is free for year one.",
       popular: "Most popular",
       items: [
-        { id: "landing-page", name: "Landing page", line: "One product or campaign", features: ["Fast page ready for ad traffic and orders", "Direct WhatsApp"] },
+        { id: "landing-page", name: "Landing page", line: "One product or campaign", features: ["Dedicated page ready for ad traffic and orders", "Direct WhatsApp"] },
         { id: "business-pro", name: "Company site", line: "Companies and clinics", features: ["Multi-page site", "Basic SEO", "Easy dashboard"] },
-        { id: "ecommerce", name: "Store", line: "Sell and manage orders", features: ["Fast shopping cart", "COD and InstaPay", "Stock management"] },
+        { id: "ecommerce", name: "Store", line: "Sell and manage orders", features: ["Smooth shopping cart", "COD and InstaPay", "Stock management"] },
       ],
     },
     faq: {

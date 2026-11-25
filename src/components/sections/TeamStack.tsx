@@ -125,7 +125,7 @@ export function TeamStack() {
                 type="button"
                 onClick={() => paginate(-1)}
                 aria-label={isAr ? "العضو السابق" : "Previous member"}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-[10px] border border-border bg-surface text-main hover:bg-text-main hover:text-bg flex items-center justify-center transition-colors duration-200 cursor-pointer"
+                className="w-11 h-11 rounded-[var(--radius-button)] border border-border bg-surface text-main hover:bg-text-main hover:text-bg flex items-center justify-center transition-colors duration-200 cursor-pointer"
               >
                 <PrevArrow className="w-4 h-4 shrink-0" />
               </button>
@@ -134,7 +134,7 @@ export function TeamStack() {
                 type="button"
                 onClick={() => paginate(1)}
                 aria-label={isAr ? "العضو التالي" : "Next member"}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-[10px] border border-border bg-surface text-main hover:bg-text-main hover:text-bg flex items-center justify-center transition-colors duration-200 cursor-pointer"
+                className="w-11 h-11 rounded-[var(--radius-button)] border border-border bg-surface text-main hover:bg-text-main hover:text-bg flex items-center justify-center transition-colors duration-200 cursor-pointer"
               >
                 <NextArrow className="w-4 h-4 shrink-0" />
               </button>

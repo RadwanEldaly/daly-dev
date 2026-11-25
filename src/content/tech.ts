@@ -30,7 +30,7 @@ export const TECH_REGISTRY: Record<TechId, TechItem> = {
     descriptionAr:
       "إطار عمل React نطوّر به المواقع والمتاجر، حيث تُجهَّز الصفحات من السيرفر لتفتح بسرعة وتظهر بوضوح في محركات البحث.",
     descriptionEn:
-      "A React framework we use to build websites and online stores. Pages are prepared on the server so they load quickly and index cleanly in search engines.",
+      "Server-rendered pages that load smoothly on mobile and index cleanly in search engines.",
   },
   shopify: {
     id: "shopify",
@@ -40,7 +40,7 @@ export const TECH_REGISTRY: Record<TechId, TechItem> = {
     descriptionAr:
       "منصة متاجر جاهزة نخصص فيها الثيم بلغة Liquid ونبني سلة منزلقة بدلاً من الاعتماد على القالب الافتراضي.",
     descriptionEn:
-      "A hosted e-commerce platform. We customize the theme in Liquid and build a slide-out cart drawer instead of leaving you with an out-of-the-box template.",
+      "Custom Shopify Liquid sections and a slide-out cart drawer built around your store's mobile shopping flow.",
   },
   supabase: {
     id: "supabase",

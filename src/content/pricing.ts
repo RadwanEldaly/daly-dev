@@ -21,20 +21,20 @@ export const PRICE_RANGES: Record<PriceRangeConfig["id"], PriceRangeConfig> = {
   "landing-page": {
     id: "landing-page",
     minEgp: 7000, // TODO(owner): confirm
-    maxEgp: 15000, // TODO(owner): confirm
-    labelAr: "من 7,000 إلى 15,000 ج.م", // TODO(owner): confirm
-    labelEn: "7,000 – 15,000 EGP", // TODO(owner): confirm
-    formOptionAr: "باقة صفحة هبوط (من 7,000 إلى 15,000 ج.م)",
-    formOptionEn: "Landing Page (7,000 – 15,000 EGP)",
+    maxEgp: null, // TODO(owner): confirm
+    labelAr: "تبدأ من 7,000 ج.م", // TODO(owner): confirm
+    labelEn: "From 7,000 EGP", // TODO(owner): confirm
+    formOptionAr: "باقة صفحة هبوط (تبدأ من 7,000 ج.م)",
+    formOptionEn: "Landing Page (From 7,000 EGP)",
   },
   "business-pro": {
     id: "business-pro",
     minEgp: 15000, // TODO(owner): confirm
-    maxEgp: 30000, // TODO(owner): confirm
-    labelAr: "من 15,000 إلى 30,000 ج.م", // TODO(owner): confirm
-    labelEn: "15,000 – 30,000 EGP", // TODO(owner): confirm
-    formOptionAr: "باقة موقع شركة (من 15,000 إلى 30,000 ج.م)",
-    formOptionEn: "Company Site (15,000 – 30,000 EGP)",
+    maxEgp: null, // TODO(owner): confirm
+    labelAr: "تبدأ من 15,000 ج.م", // TODO(owner): confirm
+    labelEn: "From 15,000 EGP", // TODO(owner): confirm
+    formOptionAr: "باقة موقع شركة (تبدأ من 15,000 ج.م)",
+    formOptionEn: "Company Site (From 15,000 EGP)",
   },
   ecommerce: {
     id: "ecommerce",
@@ -42,8 +42,8 @@ export const PRICE_RANGES: Record<PriceRangeConfig["id"], PriceRangeConfig> = {
     maxEgp: null, // TODO(owner): confirm
     labelAr: "تبدأ من 30,000 ج.م", // TODO(owner): confirm
     labelEn: "From 30,000 EGP", // TODO(owner): confirm
-    formOptionAr: "متجر إلكتروني / مشروع مخصص (من 30,000+ ج.م)",
-    formOptionEn: "Online Store / Custom (30,000+ EGP)",
+    formOptionAr: "متجر إلكتروني / مشروع مخصص (تبدأ من 30,000 ج.م)",
+    formOptionEn: "Online Store / Custom (From 30,000 EGP)",
   },
 };
 

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/Icons";
-import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export default function NotFoundAr() {
@@ -29,14 +28,15 @@ export default function NotFoundAr() {
             <ArrowLeft className="w-4 h-4 shrink-0" />
           </Link>
 
-          <WhatsAppLink
+          <a
             href={whatsAppUrl}
-            source="not_found_ar"
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-whatsapp-outline w-full sm:w-auto"
           >
             <WhatsAppIcon className="w-4 h-4 fill-current shrink-0" />
             <span>تواصل عبر واتساب</span>
-          </WhatsAppLink>
+          </a>
         </div>
       </div>
     </div>

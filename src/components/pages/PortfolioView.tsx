@@ -42,7 +42,7 @@ export function PortfolioView() {
               type="button"
               onClick={() => setActiveCategory(tab.id)}
               className={cn(
-                "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all select-none cursor-pointer",
+                "min-h-11 px-4 py-2.5 rounded-[var(--radius-button)] text-sm font-semibold transition-all select-none cursor-pointer",
                 isSelected
                   ? "bg-neutral-950 text-white font-bold"
                   : "bg-surface border border-border text-secondary hover:text-main hover:border-border-strong"
@@ -124,7 +124,7 @@ export function PortfolioView() {
                       {(problemText || solutionText) && (
                         <div className="space-y-3 pt-2">
                           {problemText && (
-                            <div className="p-3 rounded-lg bg-surface-2 border border-border text-xs sm:text-sm">
+                            <div className="p-3.5 rounded-lg bg-surface-2 border border-border text-sm">
                               <span className="font-bold text-main block mb-1">
                                 {isAr ? "التحدي:" : "Challenge:"}
                               </span>
@@ -135,7 +135,7 @@ export function PortfolioView() {
                           )}
 
                           {solutionText && (
-                            <div className="p-3 rounded-lg bg-surface-2 border border-border text-xs sm:text-sm">
+                            <div className="p-3.5 rounded-lg bg-surface-2 border border-border text-sm">
                               <span className="font-bold text-main block mb-1">
                                 {isAr ? "الحل الهندسي:" : "Engineering Solution:"}
                               </span>

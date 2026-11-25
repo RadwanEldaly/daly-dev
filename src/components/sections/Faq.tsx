@@ -5,6 +5,7 @@ import { Plus } from "lucide-react";
 import { RevealText } from "@/components/motion/RevealText";
 import { useLanguage } from "@/context/LanguageContext";
 import { landingCopy } from "@/content/landing";
+import { formatDeliveryWindow, getPackageDeliveryBounds } from "@/content/pricing";
 import { cn } from "@/lib/utils";
 
 export function Faq() {
@@ -12,11 +13,22 @@ export function Faq() {
   const copy = landingCopy[locale].faq;
   const isAr = locale === "ar";
   const [open, setOpen] = useState<number | null>(0);
+  const deliveryWindow = formatDeliveryWindow(locale, getPackageDeliveryBounds());
+  const items = copy.items.map((item, idx) =>
+    idx === 0
+      ? {
+          ...item,
+          a: isAr
+            ? `حسب الباقة: ${deliveryWindow} بعد استلام المحتوى.`
+            : `Depending on scope: ${deliveryWindow} after receiving your content.`,
+        }
+      : item
+  );
 
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: copy.items.map((item) => ({
+    mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.q,
       acceptedAnswer: {
@@ -47,7 +59,7 @@ export function Faq() {
         </div>
 
         <div className="card-classic overflow-hidden bg-surface">
-          {copy.items.map((item, i) => {
+          {items.map((item, i) => {
             const isOpen = open === i;
             return (
               <div key={i} className={cn("px-5 sm:px-6", i > 0 && "border-t border-border")}>

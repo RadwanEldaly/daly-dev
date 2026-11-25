@@ -13,9 +13,9 @@ const MARQUEE_TECH_IDS: TechId[] = [
   "tailwindcss",
 ];
 
-// Repeat 4x per group (~3,400px+ wide) so 1920px and 2560px viewports never show empty edges.
+// Repeat 3x per group (~2,900px+ wide) so 1920px and 2560px viewports never show empty edges
+// while keeping DOM node count low for smooth 60/120fps GPU compositing.
 const REPEATED_GROUP: TechId[] = [
-  ...MARQUEE_TECH_IDS,
   ...MARQUEE_TECH_IDS,
   ...MARQUEE_TECH_IDS,
   ...MARQUEE_TECH_IDS,
@@ -43,7 +43,7 @@ function MarqueeItem({
       )}
     >
       <span className="inline-flex items-center gap-2.5">
-        <TechLogo id={id} size={surface === "dark" ? 26 : 30} surface={surface} withLabel />
+        <TechLogo id={id} size={surface === "dark" ? 24 : 30} surface={surface} withLabel />
         <span>{tech.name}</span>
       </span>
     </div>
@@ -59,17 +59,25 @@ export function TechStrip({ variant = "section" }: { variant?: "section" | "hero
   return (
     <div
       className={cn(
-        "w-full transition-colors",
+        "w-full relative",
         isHero
-          ? "relative z-20 backdrop-blur-md bg-black/45 border-t border-white/10 py-5 sm:py-6 text-white"
+          ? "z-20 py-5 sm:py-6 text-white"
           : "py-14 sm:py-18 bg-bg text-main"
       )}
     >
-      <div className={cn("max-w-[1200px] mx-auto px-4 sm:px-6", isHero ? "mb-4" : "mb-8")}>
+      {/* Pure backdrop blur layer (no background tint, no border seam) isolated from marquee track */}
+      {isHero && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 backdrop-blur-md"
+        />
+      )}
+
+      <div className={cn("relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6", isHero ? "mb-4" : "mb-8")}>
         <p
           className={cn(
             "text-center font-normal",
-            isHero ? "text-xs sm:text-sm text-white/80" : "text-sm sm:text-base text-secondary"
+            isHero ? "text-xs sm:text-sm text-white/85" : "text-sm sm:text-base text-secondary"
           )}
         >
           {isAr ? "نُطوّر بتقنيات حديثة" : "Built with modern technology"}
@@ -84,7 +92,7 @@ export function TechStrip({ variant = "section" }: { variant?: "section" | "hero
       </div>
 
       {/* Full-width Seamless CSS Marquee (dir="ltr" on viewport so RTL never anchors right edge) */}
-      <div className="tech-marquee-viewport py-1 w-full" dir="ltr" aria-hidden="true">
+      <div className="tech-marquee-viewport relative z-10 py-1 w-full" dir="ltr" aria-hidden="true">
         <div className="tech-marquee-track">
           <div className="flex items-center shrink-0">
             {REPEATED_GROUP.map((id, i) => (

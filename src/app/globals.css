@@ -405,7 +405,10 @@ summary:focus-visible {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: tech-marquee 45s linear infinite;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  contain: layout style;
+  animation: tech-marquee 34s linear infinite;
 }
 
 @media (hover: hover) {

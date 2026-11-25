@@ -37,7 +37,7 @@ export function TechLogo({
 
   if (tech.needsTileOnDark && surface === "dark") {
     return (
-      <span className="inline-flex items-center justify-center rounded-[10px] p-2 bg-white shrink-0">
+      <span className="inline-flex items-center justify-center rounded-[8px] p-1.5 bg-white shrink-0">
         {img}
       </span>
     );

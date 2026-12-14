@@ -7,13 +7,10 @@ import type { Locale } from "@/content/site";
 export interface LandingCopy {
   hero: {
     badge: string;
-    heading: string;
-    highlight: string;
+    rotatingWords: string[];
     sub: string;
     cta: string;
-    secondary: string;
-    proof: string[];
-    stack: string[];
+    stats: { value: string; label: string }[];
   };
   marquee: string[];
   projects: { title: string; more: string };
@@ -34,14 +31,15 @@ export interface LandingCopy {
 export const landingCopy: Record<Locale, LandingCopy> = {
   ar: {
     hero: {
-      badge: "نستقبل مشاريع جديدة",
-      heading: "موقعك وإعلاناتك ونظام مبيعاتك. في مكان واحد.",
-      highlight: "في مكان واحد.",
-      sub: "نبني مواقع ومتاجر مبنية بالكود، ندير حملات إعلانات جوجل، ونسلّمك لوحة تحكم لمتابعة العملاء والمبيعات.",
+      badge: "ويب، متاجر وأنظمة في فريق واحد",
+      rotatingWords: ["موقعًا", "متجرًا", "نظامًا", "تطبيقًا"],
+      sub: "مواقع ومتاجر مبنية بالكود، وإعلانات، ولوحة تحكم. كل ده في مكان واحد.",
       cta: "ابدأ مشروعك",
-      secondary: "تواصل عبر واتساب",
-      proof: ["دومين .online مجاني", "COD + InstaPay"],
-      stack: ["Next.js", "React", "TypeScript", "Shopify"],
+      stats: [
+        { value: "3–7 أيام", label: "مدة التنفيذ حسب نطاق المشروع" },
+        { value: "سنة كاملة", label: "دومين .online مجاني" },
+        { value: "COD + InstaPay", label: "طرق دفع تناسب عملاءك" },
+      ],
     },
     marquee: ["Next.js", "React", "Shopify", "TypeScript", "Tailwind", "InstaPay", "COD"],
     projects: { title: "أعمالنا", more: "كل الأعمال" },
@@ -80,14 +78,15 @@ export const landingCopy: Record<Locale, LandingCopy> = {
   },
   en: {
     hero: {
-      badge: "Now accepting new projects",
-      heading: "Your website, ads and sales system. Built in one place.",
-      highlight: "Built in one place.",
-      sub: "We build hand-coded websites and stores, run Google Ads campaigns, and hand you a dashboard to track leads and sales.",
+      badge: "Websites, stores and systems — one team",
+      rotatingWords: ["website", "store", "system", "app"],
+      sub: "Hand-coded websites and stores, advertising, and a dashboard. All working together in one place.",
       cta: "Start a project",
-      secondary: "Chat on WhatsApp",
-      proof: ["Free .online domain", "COD + InstaPay"],
-      stack: ["Next.js", "React", "TypeScript", "Shopify"],
+      stats: [
+        { value: "3–7 days", label: "Delivery, based on project scope" },
+        { value: "1 full year", label: "Free .online domain" },
+        { value: "COD + InstaPay", label: "Payment options your customers know" },
+      ],
     },
     marquee: ["Next.js", "React", "Shopify", "TypeScript", "Tailwind", "InstaPay", "COD"],
     projects: { title: "Our work", more: "All projects" },

@@ -1,148 +1,70 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { motion, useScroll, useTransform } from "motion/react";
 import { useLanguage } from "@/context/LanguageContext";
-import { landingCopy } from "@/content/landing";
-import { formatDeliveryWindow, getPackageDeliveryBounds } from "@/content/pricing";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { WhatsAppIcon } from "@/components/ui/Icons";
-import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
-import { FadeIn } from "@/components/ui/FadeIn";
-import { RevealText } from "@/components/motion/RevealText";
-import { TechStrip } from "@/components/sections/TechStrip";
-import { renderBidiText } from "@/lib/format-bidi";
+
+const words = { ar: ["موقعًا", "متجرًا", "نظامًا", "تطبيقًا"], en: ["website", "store", "system", "app"] };
 
 export function Hero() {
-  const { locale, content } = useLanguage();
-  const copy = landingCopy[locale].hero;
+  const { locale } = useLanguage();
   const isAr = locale === "ar";
-  const DirectionArrow = isAr ? ArrowLeft : ArrowRight;
-  const whatsAppUrl = buildWhatsAppUrl(content.hero.primaryCtaMessage);
-  const contactHref = isAr ? "/contact" : "/en/contact";
-
-  const heroRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [canPlayVideo, setCanPlayVideo] = useState(false);
-
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.82, 1], [1, 1, 0.18]);
-  const heroY = useTransform(scrollYProgress, [0, 1], [0, -42]);
-  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.975]);
-
+  const reduceMotion = useReducedMotion();
+  const [index, setIndex] = useState(0);
+  const list = words[isAr ? "ar" : "en"];
   useEffect(() => {
-    const checkVideoSuitability = () => {
-      const isDesktop = window.matchMedia("(min-width: 768px)").matches;
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const isSaveData = Boolean(
-        "connection" in navigator &&
-          (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
-      );
-      return isDesktop && !prefersReducedMotion && !isSaveData;
-    };
+    if (reduceMotion) return;
+    const id = window.setInterval(() => setIndex((v) => (v + 1) % list.length), 3000);
+    return () => window.clearInterval(id);
+  }, [list.length, reduceMotion]);
+  const Arrow = isAr ? ArrowLeft : ArrowRight;
 
-    setCanPlayVideo(checkVideoSuitability());
-    const mqWidth = window.matchMedia("(min-width: 768px)");
-    const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const handleChange = () => setCanPlayVideo(checkVideoSuitability());
-    mqWidth.addEventListener?.("change", handleChange);
-    mqMotion.addEventListener?.("change", handleChange);
-    return () => {
-      mqWidth.removeEventListener?.("change", handleChange);
-      mqMotion.removeEventListener?.("change", handleChange);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!canPlayVideo) return;
-    const videoEl = videoRef.current;
-    const heroEl = heroRef.current;
-    if (!videoEl || !heroEl) return;
-
-    videoEl.defaultMuted = true;
-    videoEl.muted = true;
-    videoEl.play().catch(() => {});
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => {
-        if (entry.isIntersecting) videoEl.play().catch(() => {});
-        else videoEl.pause();
-      }),
-      { threshold: 0.05 }
-    );
-    observer.observe(heroEl);
-    return () => observer.disconnect();
-  }, [canPlayVideo]);
-
-  const deliveryText = formatDeliveryWindow(locale, getPackageDeliveryBounds());
-  const proofItems = isAr
-    ? ["تسليم حسب نطاق المشروع (" + deliveryText + ")", "دومين .online مجاني للسنة الأولى", "COD و InstaPay"]
-    : ["Delivery by project scope (" + deliveryText + ")", "Free .online domain for year one", "COD & InstaPay"];
+  const rotatingWord = (
+    <span className="daly-hero-word-slot" aria-live="polite">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={list[index]}
+          initial={reduceMotion ? false : { y: "100%", opacity: 0 }}
+          animate={{ y: "0%", opacity: 1 }}
+          exit={reduceMotion ? { opacity: 0 } : { y: "-100%", opacity: 0 }}
+          transition={{ duration: 0.42, ease: [0.76, 0, 0.24, 1] }}
+          className="absolute inset-0 text-[var(--accent)]"
+        >{list[index]}</motion.span>
+      </AnimatePresence>
+    </span>
+  );
 
   return (
-    <section id="hero" ref={heroRef} className="section-dark relative isolate flex min-h-[calc(100svh-64px)] w-full flex-col justify-between overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        {canPlayVideo ? (
-          <video ref={videoRef} autoPlay loop muted playsInline preload="metadata" poster="/hero/beam-poster.webp" className="h-full w-full object-cover object-center opacity-35">
-            <source src="/hero/beam.mp4" type="video/mp4" />
-          </video>
-        ) : (
-          <div className="h-full w-full bg-cover bg-center opacity-30" style={{ backgroundImage: "url('/hero/beam-poster.webp')" }} />
-        )}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(91,158,184,0.16),transparent_58%),linear-gradient(180deg,rgba(5,10,14,0.30),#090D10_94%)]" />
-        <div className="absolute inset-y-0 left-0 w-px bg-white/[0.08]" />
-        <div className="absolute inset-y-0 right-0 w-px bg-white/[0.08]" />
+    <section id="hero" dir={isAr ? "rtl" : "ltr"} className="daly-hero relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden">
+      <div className="daly-hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+      <div className="daly-hero-orb pointer-events-none absolute -z-10" aria-hidden="true" />
+      <div className="relative z-10 mx-auto flex w-full max-w-[1100px] flex-1 flex-col items-center justify-center px-5 pb-24 pt-28 text-center sm:px-8">
+        <motion.p initial={reduceMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65 }} className="mb-6 inline-flex items-center gap-3 text-xs font-medium tracking-[.12em] text-white/65 sm:text-sm">
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)] shadow-[0_0_12px_var(--accent)]" />
+          {isAr ? "ويب، متاجر وأنظمة في فريق واحد" : "Web, stores and systems — one team"}
+        </motion.p>
+        <h1 className="mx-auto mb-6 max-w-[950px] text-[clamp(2.6rem,7vw,6rem)] font-medium leading-[1.18] tracking-normal text-[var(--hero-text)] [text-wrap:balance]">
+          {isAr ? <><span className="block">نبني لك</span><span className="block">{rotatingWord} يشتغل لصالحك.</span></> : <><span>We build you a</span><span className="block">{rotatingWord} that works for you.</span></>}
+        </h1>
+        <motion.p initial={reduceMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .12 }} className="mb-9 max-w-[520px] text-[15px] leading-[1.9] text-[var(--hero-muted)] sm:text-base">
+          {isAr ? "مواقع ومتاجر مبنية بالكود، وإعلانات، ولوحة تحكم. كل ده في مكان واحد." : "Custom-coded websites and stores, advertising, and a control panel — all in one place."}
+        </motion.p>
+        <motion.div initial={reduceMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .2 }} className="flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row">
+          <Link href={isAr ? "/contact" : "/en/contact"} className="daly-hero-primary group">
+            <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span><span className="daly-hero-arrow"><Arrow className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" /></span>
+          </Link>
+          <Link href={isAr ? "/portfolio" : "/en/portfolio"} className="daly-hero-secondary group">
+            <span>{isAr ? "شوف أعمالنا" : "See our work"}</span><span className="daly-hero-secondary-arrow"><Arrow className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" /></span>
+          </Link>
+        </motion.div>
       </div>
-
-      <motion.div style={{ opacity: heroOpacity, y: heroY, scale: heroScale }} className="relative z-10 flex flex-1 items-center">
-        <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center px-5 pb-14 pt-20 text-center sm:px-8 sm:pb-20 sm:pt-24 lg:pb-24 lg:pt-28">
-          <FadeIn immediate className="mb-7">
-            <span className="inline-flex min-h-8 items-center gap-2 rounded-full border border-[#7EBAD1]/25 bg-[#18232B]/65 px-4 py-1.5 text-xs font-medium text-[#C4D5DF] backdrop-blur-sm sm:text-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#7EBAD1] shadow-[0_0_12px_rgba(126,186,209,0.8)]" />
-              {copy.badge}
-            </span>
-          </FadeIn>
-
-          <RevealText as="h1" immediate text={copy.heading} highlight={copy.highlight} className="mx-auto mb-6 max-w-[18ch] text-[clamp(2.35rem,6.3vw,5.25rem)] font-semibold leading-[1.2] tracking-[-0.035em] [text-wrap:balance] sm:leading-[1.16] [&_span]:text-white" />
-
-          <FadeIn delay={0.06} immediate>
-            <p className="mx-auto mb-9 max-w-[650px] text-[15px] font-normal leading-[1.9] text-[#C4D5DF]/80 sm:text-lg sm:leading-[1.85]">
-              {renderBidiText(copy.sub)}
-            </p>
-          </FadeIn>
-
-          <FadeIn delay={0.1} immediate className="w-full sm:w-auto">
-            <div className="mb-9 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
-              <Link href={contactHref} className="btn-primary !h-12 !w-full !px-6 text-sm font-semibold group sm:!w-auto">
-                <span>{copy.cta}</span><DirectionArrow className="h-4 w-4 shrink-0" />
-              </Link>
-              <WhatsAppLink href={whatsAppUrl} source="hero" className="btn-secondary !h-12 !w-full !px-5 text-sm font-semibold sm:!w-auto">
-                <WhatsAppIcon className="h-4 w-4 shrink-0 text-current" /><span>{copy.secondary}</span>
-              </WhatsAppLink>
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.14} immediate>
-            <ul className="flex max-w-[850px] flex-wrap items-center justify-center gap-x-5 gap-y-3 text-xs leading-relaxed text-[#C4D5DF]/75 sm:gap-x-8 sm:text-sm">
-              {proofItems.map((item) => <li key={item} className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-[#7EBAD1]" aria-hidden="true" />{renderBidiText(item)}</li>)}
-            </ul>
-          </FadeIn>
-
-          <FadeIn delay={0.2} immediate>
-            <div className="mt-14 hidden items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-white/35 sm:flex">
-              <span className="h-px w-8 bg-[#5B9EB8]/60" />
-              <span>{isAr ? "حلول رقمية مصممة للنمو" : "Digital experiences built to grow"}</span>
-              <span className="h-px w-8 bg-[#5B9EB8]/60" />
-            </div>
-          </FadeIn>
-        </div>
-      </motion.div>
-
-      <div className="relative z-10 border-t border-white/[0.08]"><TechStrip variant="hero" /></div>
+      <div className="relative z-10 mx-auto grid w-full max-w-[1000px] grid-cols-1 gap-5 border-t border-white/[.09] px-6 py-6 text-center sm:grid-cols-3 sm:gap-8 sm:px-10 sm:py-7">
+        <div className="daly-hero-stat"><span className="daly-hero-stat-value">3–7<span /></span><span className="daly-hero-stat-label">{isAr ? "أيام تسليم حسب نطاق المشروع" : "Days, based on project scope"}</span></div>
+        <div className="daly-hero-stat"><span className="daly-hero-stat-value">1<span /></span><span className="daly-hero-stat-label">{isAr ? "سنة دومين مجاني" : "Year of free domain"}</span></div>
+        <div className="daly-hero-stat"><span className="daly-hero-stat-value text-[clamp(1.4rem,3vw,2rem)]">COD + InstaPay<span /></span><span className="daly-hero-stat-label">{isAr ? "طرق دفع متاحة" : "Available payment methods"}</span></div>
+      </div>
     </section>
   );
 }

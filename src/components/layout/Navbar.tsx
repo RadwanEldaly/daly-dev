@@ -1,507 +1,175 @@
 "use client";
 
-import { useEffect, useState, useRef, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "motion/react";
-import { ArrowUpLeft, ArrowUpRight, X } from "lucide-react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/context/LanguageContext";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { ArrowCircle } from "@/components/ui/ArrowCircle";
 import { useNav } from "./NavContext";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { cn } from "@/lib/utils";
 
+gsap.registerPlugin(ScrollTrigger);
+
 interface NavItem {
   id: string;
   href: string;
-  hash: string;
   ar: string;
   en: string;
 }
 
 export function Navbar() {
   const { locale } = useLanguage();
-  const { setIsMobileMenuOpen } = useNav();
+  const { setIsMobileMenuOpen: setNavMenuOpen } = useNav();
   const isAr = locale === "ar";
-  const Arrow = isAr ? ArrowUpLeft : ArrowUpRight;
   const pathname = usePathname() || (isAr ? "/" : "/en");
   const isHome = pathname === "/" || pathname === "/en";
   const base = isAr ? "" : "/en";
+  const contactHref = `${base}/contact`;
+  const navRef = useRef<HTMLElement>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const showGlass = isScrolled || !isHome;
 
   const navLinks: NavItem[] = [
-    { id: "services", href: `${base}/services`, hash: "#services", ar: "خدماتنا", en: "Services" },
-    { id: "process", href: `${base}/#process`, hash: "#process", ar: "كيف نعمل", en: "Process" },
-    { id: "portfolio", href: `${base}/portfolio`, hash: "#projects", ar: "أعمالنا", en: "Work" },
-    { id: "pricing", href: `${base}/pricing`, hash: "#packages", ar: "الأسعار", en: "Pricing" },
-    { id: "about", href: `${base}/about`, hash: "#about", ar: "عن الاستوديو", en: "About" },
-    { id: "contact", href: `${base}/contact`, hash: "#contact", ar: "تواصل معنا", en: "Contact" },
+    { id: "services", href: `${base}/services`, ar: "خدماتنا", en: "Services" },
+    { id: "portfolio", href: `${base}/portfolio`, ar: "أعمالنا", en: "Work" },
+    { id: "pricing", href: `${base}/pricing`, ar: "الأسعار", en: "Pricing" },
+    { id: "about", href: `${base}/about`, ar: "من نحن", en: "About" },
   ];
 
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("");
-
-  const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const drawerRef = useRef<HTMLDivElement>(null);
-  const lastActiveTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const { scrollY } = useScroll();
-
-  const toggleDrawer = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
-    lastActiveTriggerRef.current = e.currentTarget;
-    setIsMobileDrawerOpen((prev) => !prev);
+  useEffect(() => {
+    setIsScrolled(window.scrollY > 80);
+    const context = gsap.context(() => {
+      ScrollTrigger.create({
+        start: 80,
+        end: "max",
+        onUpdate: () => setIsScrolled(window.scrollY > 80),
+      });
+    }, navRef);
+    return () => context.revert();
   }, []);
 
-  // Accessibility: Focus management on drawer open/close
   useEffect(() => {
-    if (isMobileDrawerOpen) {
-      const firstFocusable = drawerRef.current?.querySelector<HTMLElement>(
-        "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])"
-      );
-      firstFocusable?.focus();
-    } else if (lastActiveTriggerRef.current) {
-      lastActiveTriggerRef.current.focus();
-    }
-  }, [isMobileDrawerOpen]);
-
-  // Scroll threshold monitoring (> 80px)
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    if (latest > 80 && !isScrolled) {
-      setIsScrolled(true);
-    } else if (latest <= 80 && isScrolled) {
-      setIsScrolled(false);
-      setIsHovered(false);
-    }
-  });
-
-  // Track active page section on home
-  useEffect(() => {
-    if (!isHome) {
-      setActiveSection("");
-      return;
-    }
-
-    const sectionIds = ["services", "process", "projects", "packages", "about"];
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            if (id === "projects") setActiveSection("portfolio");
-            else if (id === "packages") setActiveSection("pricing");
-            else setActiveSection(id);
-          }
-        });
-      },
-      { rootMargin: "-20% 0px -60% 0px", threshold: 0 }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [isHome]);
-
-  // Sync mobile drawer state to NavContext
-  useEffect(() => {
-    setIsMobileMenuOpen(isMobileDrawerOpen);
-  }, [isMobileDrawerOpen, setIsMobileMenuOpen]);
-
-  // Route changes close all drawers
-  useEffect(() => {
-    setIsMobileDrawerOpen(false);
-    setIsHovered(false);
+    setIsMobileMenuOpen(false);
   }, [pathname]);
 
-  // Escape key handler
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setIsMobileDrawerOpen(false);
-        setIsHovered(false);
-      }
+    setNavMenuOpen(isMobileMenuOpen);
+  }, [isMobileMenuOpen, setNavMenuOpen]);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMobileMenuOpen(false);
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isMobileMenuOpen]);
 
-  // Desktop Hover Handlers with 220ms grace delay
-  const handleMouseEnter = useCallback(() => {
-    if (hoverTimeoutRef.current) {
-      clearTimeout(hoverTimeoutRef.current);
-      hoverTimeoutRef.current = null;
-    }
-    setIsHovered(true);
-  }, []);
-
-  const handleMouseLeave = useCallback(() => {
-    hoverTimeoutRef.current = setTimeout(() => {
-      setIsHovered(false);
-    }, 220);
-  }, []);
-
-  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (isHome) {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-    setIsMobileDrawerOpen(false);
-  };
-
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, item: NavItem) => {
-    setIsMobileDrawerOpen(false);
-    setIsHovered(false);
-
-    // Only "process" is an in-page section on the homepage
-    if (item.id === "process" && isHome) {
-      const target = document.querySelector("#process");
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  };
-
-  const isLinkActive = (item: NavItem) => {
-    if (item.id === "process") {
-      return isHome && activeSection === "process";
-    }
-    const cleanCurrent = pathname.replace(/\/$/, "");
-    const cleanTarget = item.href.replace(/\/$/, "");
-    return cleanCurrent === cleanTarget || (cleanTarget !== "" && cleanCurrent.startsWith(`${cleanTarget}/`));
-  };
-
-  const contactHref = isAr ? "/contact" : "/en/contact";
-
-  const springConfig = {
-    type: "spring",
-    stiffness: 380,
-    damping: 32,
-    mass: 0.85,
-  } as const;
+  const isActive = (item: NavItem) =>
+    pathname.replace(/\/$/, "") === item.href.replace(/\/$/, "");
+  const closeMenu = () => setIsMobileMenuOpen(false);
 
   return (
-    <>
-      {/* =========================================================
-          STATE 1: Top of Page Full-Width Header (scrollY <= 80)
-         ========================================================= */}
-      <motion.header
-        initial={{ y: 0, opacity: 1 }}
-        animate={{
-          y: isScrolled ? -80 : 0,
-          opacity: isScrolled ? 0 : 1,
-        }}
-        transition={springConfig}
-        className={cn(
-          "sticky top-0 z-40 w-full h-16 bg-black/95 text-white border-b border-white/[0.08] transition-colors",
-          isScrolled && "pointer-events-none",
-          isMobileDrawerOpen && "z-[60]"
-        )}
+    <header
+      ref={navRef}
+      className={cn(
+        "hero-navbar fixed inset-x-0 top-0 z-50",
+        showGlass && "hero-nav-glass"
+      )}
+    >
+      <nav
+        aria-label={isAr ? "التنقل الرئيسي" : "Main navigation"}
+        dir={isAr ? "rtl" : "ltr"}
+        className="relative mx-auto flex h-[76px] w-full max-w-[1280px] items-center justify-between gap-3 px-5 sm:px-8"
       >
-        <nav
-          aria-label={isAr ? "التنقل الرئيسي" : "Main Navigation"}
-          className="max-w-[1200px] mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4"
+        <Link
+          href={isAr ? "/" : "/en"}
+          aria-label="Daly Dev Home"
+          className="shrink-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
         >
-          {/* Logo */}
-          <Link
-            href={isAr ? "/" : "/en"}
-            onClick={handleLogoClick}
-            className="flex items-center gap-2 shrink-0 focus-visible:ring-2 focus-visible:ring-text rounded-lg"
-          >
-            <BrandLogo size="nav" />
-          </Link>
+          <BrandLogo size="nav" />
+        </Link>
 
-          {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-8">
-            {navLinks.map((l) => {
-              const active = isLinkActive(l);
-              return (
-                <Link
-                  key={l.id}
-                  href={l.id === "process" && isHome ? l.hash : l.href}
-                  onClick={(e) => handleLinkClick(e, l)}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "text-sm font-medium transition-colors hover:text-white",
-                    active ? "text-white font-semibold" : "text-neutral-400"
-                  )}
-                >
-                  {isAr ? l.ar : l.en}
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* End Side: Language, Primary CTA */}
-          <div className="hidden md:flex items-center gap-3">
-            <LanguageSwitcher className="h-9 px-3 text-xs rounded-xl border border-white/[0.10] text-neutral-300 hover:text-white hover:bg-white/[0.06] transition-colors" />
+        <div
+          dir={isAr ? "rtl" : "ltr"}
+          className="hero-nav-links absolute hidden items-center gap-7 md:flex lg:gap-9"
+        >
+          {navLinks.map((item) => (
             <Link
-              href={contactHref}
-              className="btn-primary !h-9 !px-4 !text-xs !rounded-xl"
-            >
-              <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
-            </Link>
-          </div>
-
-          {/* Mobile hamburger (< md) */}
-          <div className="flex md:hidden items-center gap-2">
-            <LanguageSwitcher className="h-11 px-3 text-xs rounded-lg border border-white/[0.10] text-neutral-300 hover:text-white" />
-            <button
-              type="button"
-              onClick={toggleDrawer}
-              aria-label={isAr ? "القائمة" : "Menu"}
-              aria-expanded={isMobileDrawerOpen}
-              aria-controls="mobile-nav-drawer"
-              className="w-11 h-11 rounded-lg border border-white/[0.10] flex items-center justify-center text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
-            >
-              {isMobileDrawerOpen ? (
-                <X className="w-4 h-4" />
-              ) : (
-                <div className="flex flex-col justify-center items-center gap-[4.5px] w-4 h-4" aria-hidden="true">
-                  <span className="w-3.5 h-[1.5px] bg-white rounded-full transition-colors" />
-                  <span className="w-3.5 h-[1.5px] bg-white rounded-full transition-colors" />
-                </div>
-              )}
-            </button>
-          </div>
-        </nav>
-      </motion.header>
-
-      {/* =========================================================
-          STATE 2 & 3: Morphing Obsidian Notch Navbar (scrollY > 80)
-         ========================================================= */}
-      <AnimatePresence>
-        {isScrolled && (
-          <div
-            className="fixed top-3.5 inset-x-0 z-50 flex justify-center pointer-events-none px-3"
-            dir={isAr ? "rtl" : "ltr"}
-          >
-            {/* Invisible Hit Area Wrapper for effortless hover */}
-            <div
-              className="pointer-events-auto p-2 -m-2"
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-            >
-              <motion.div
-                layout
-                initial={{ y: -30, opacity: 0, scale: 0.95 }}
-                animate={{ y: 0, opacity: 1, scale: 1 }}
-                exit={{ y: -30, opacity: 0, scale: 0.95 }}
-                transition={springConfig}
-                className={cn(
-                  "relative flex items-center h-11 rounded-full",
-                  "bg-neutral-950 text-white",
-                  "border border-white/15",
-                  "transition-colors duration-200"
-                )}
-              >
-                {/* Brand Monogram Icon (Always LTR) */}
-                <Link
-                  href={isAr ? "/" : "/en"}
-                  onClick={handleLogoClick}
-                  className="flex items-center gap-2 ps-3.5 pe-2.5 py-1 text-white hover:text-neutral-300 transition-colors shrink-0"
-                  aria-label="Daly Dev Home"
-                >
-                  <span dir="ltr" className="flex items-center gap-2">
-                    <Image
-                      src="/brand/mark.png"
-                      alt="Daly Dev"
-                      width={18}
-                      height={18}
-                      style={{ width: "auto", height: "auto" }}
-                      className="shrink-0 object-contain"
-                    />
-                    <span className="hidden sm:inline font-bold font-latin text-xs tracking-tight text-white/90">
-                      Daly Dev
-                    </span>
-                  </span>
-                </Link>
-
-                <div className="h-3.5 w-px bg-white/20 shrink-0" />
-
-                {/* Desktop Content (Visible when hovered on desktop) */}
-                <div className="hidden md:flex items-center">
-                  <AnimatePresence mode="wait">
-                    {isHovered ? (
-                      <motion.div
-                        key="expanded-desktop"
-                        initial={{ opacity: 0, width: 0 }}
-                        animate={{ opacity: 1, width: "auto" }}
-                        exit={{ opacity: 0, width: 0 }}
-                        transition={springConfig}
-                        className="flex items-center gap-1.5 px-3 overflow-hidden whitespace-nowrap"
-                      >
-                        {navLinks.map((l) => {
-                          const active = isLinkActive(l);
-                          return (
-                            <Link
-                              key={l.id}
-                              href={l.id === "process" && isHome ? l.hash : l.href}
-                              onClick={(e) => handleLinkClick(e, l)}
-                              className={cn(
-                                "px-2.5 py-1 rounded-full text-xs font-medium transition-colors",
-                                active
-                                  ? "text-white bg-white/15 font-semibold"
-                                  : "text-white/70 hover:text-white hover:bg-white/10"
-                              )}
-                            >
-                              {isAr ? l.ar : l.en}
-                            </Link>
-                          );
-                        })}
-
-                        <div className="h-3.5 w-px bg-white/20 mx-1 shrink-0" />
-
-                        {/* Controls */}
-                        <div className="flex items-center gap-1.5">
-                          <LanguageSwitcher variant="notch" />
-                          <Link
-                            href={contactHref}
-                            className="h-7 px-3 rounded-full bg-white text-black font-semibold text-xs inline-flex items-center gap-1 hover:bg-neutral-200 transition-colors"
-                          >
-                            <span>{isAr ? "ابدأ" : "Start"}</span>
-                            <Arrow className="w-3 h-3 shrink-0" />
-                          </Link>
-                        </div>
-                      </motion.div>
-                    ) : (
-                      <motion.div
-                        key="collapsed-desktop"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="flex items-center gap-2 px-3 text-xs font-medium text-white/80 select-none cursor-pointer"
-                      >
-                        <span>{isAr ? "القائمة" : "Menu"}</span>
-                        <div className="flex flex-col gap-0.5 w-3.5">
-                          <span className="w-full h-[1.5px] bg-white/80 rounded-full" />
-                          <span className="w-full h-[1.5px] bg-white/80 rounded-full" />
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-
-                {/* Mobile Trigger Button (< md) */}
-                <button
-                  type="button"
-                  onClick={toggleDrawer}
-                  className="flex md:hidden items-center gap-2 px-3 py-1 text-xs font-medium text-white/90 select-none cursor-pointer"
-                  aria-expanded={isMobileDrawerOpen}
-                  aria-controls="mobile-nav-drawer"
-                  aria-label={isAr ? "فتح القائمة" : "Open Menu"}
-                >
-                  <span>{isAr ? "القائمة" : "Menu"}</span>
-                  <div className="flex flex-col gap-0.5 w-3.5">
-                    <span className="w-full h-[1.5px] bg-white/90 rounded-full" />
-                    <span className="w-full h-[1.5px] bg-white/90 rounded-full" />
-                  </div>
-                </button>
-              </motion.div>
-            </div>
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* =========================================================
-          Mobile Touch Drawer Card (Anchored from Top Bar or Notch)
-         ========================================================= */}
-      <AnimatePresence>
-        {isMobileDrawerOpen && (
-          <>
-            {/* Backdrop Overlay */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.15 }}
-              onClick={() => setIsMobileDrawerOpen(false)}
-              className="fixed inset-0 z-40 bg-black/60 md:hidden"
-            />
-
-            {/* Floating Drawer Card */}
-            <motion.div
-              id="mobile-nav-drawer"
-              role="dialog"
-              aria-modal="true"
-              aria-label={isAr ? "قائمة التنقل" : "Navigation Menu"}
-              ref={drawerRef}
-              initial={{ y: -20, opacity: 0, scale: 0.96 }}
-              animate={{ y: 0, opacity: 1, scale: 1 }}
-              exit={{ y: -20, opacity: 0, scale: 0.96 }}
-              transition={springConfig}
+              key={item.id}
+              href={item.href}
+              aria-current={isActive(item) ? "page" : undefined}
               className={cn(
-                "fixed top-16 inset-x-3 z-50 md:hidden",
-                "max-w-md mx-auto rounded-2xl p-5",
-                "bg-neutral-950 text-white",
-                "border border-white/15"
+                "whitespace-nowrap text-[13px] font-medium focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]",
+                isActive(item) ? "text-white" : "text-white/65 hover:text-white"
               )}
-              dir={isAr ? "rtl" : "ltr"}
             >
-              {/* Header inside drawer */}
-              <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10 text-xs text-white/60">
-                <span>
-                  {isAr ? "التنقل السريع" : "Navigation"}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setIsMobileDrawerOpen(false)}
-                  aria-label={isAr ? "إغلاق القائمة" : "Close Menu"}
-                  className="p-1 rounded-full text-white/70 hover:text-white hover:bg-white/10"
+              {isAr ? item.ar : item.en}
+            </Link>
+          ))}
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+          <LanguageSwitcher variant="plain" />
+          <Link
+            href={contactHref}
+            className="arrow-pill arrow-pill-primary arrow-pill-compact text-xs font-semibold sm:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+          >
+            <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
+            <ArrowCircle direction={isAr ? "rtl" : "ltr"} size="small" />
+          </Link>
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen((open) => !open)}
+            aria-label={isMobileMenuOpen ? (isAr ? "إغلاق القائمة" : "Close menu") : (isAr ? "فتح القائمة" : "Open menu")}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-nav-menu"
+            className="inline-flex min-h-11 items-center gap-2 rounded-sm px-1 text-xs font-medium text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] md:hidden"
+          >
+            <span aria-hidden="true" className="flex w-4 flex-col gap-1">
+              <span className="h-px w-full bg-current" />
+              <span className="h-px w-full bg-current" />
+            </span>
+            <span>{isAr ? "القائمة" : "Menu"}</span>
+          </button>
+        </div>
+      </nav>
+
+      {isMobileMenuOpen && (
+        <>
+          <button
+            type="button"
+            aria-label={isAr ? "إغلاق القائمة" : "Close menu"}
+            onClick={closeMenu}
+            className="fixed inset-0 z-40 bg-black/55 md:hidden"
+          />
+          <nav
+            id="mobile-nav-menu"
+            aria-label={isAr ? "قائمة التنقل" : "Mobile navigation"}
+            dir={isAr ? "rtl" : "ltr"}
+            className="absolute inset-x-3 top-[calc(100%+0.5rem)] z-50 rounded-2xl border border-white/10 bg-[#111315] p-4 md:hidden"
+          >
+            <div className="flex flex-col">
+              {navLinks.map((item) => (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  onClick={closeMenu}
+                  aria-current={isActive(item) ? "page" : undefined}
+                  className="min-h-12 py-3 text-sm text-white/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                 >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* Stacked Links */}
-              <div className="flex flex-col gap-1 mb-4">
-                {navLinks.map((l) => {
-                  const active = isLinkActive(l);
-                  return (
-                    <Link
-                      key={l.id}
-                      href={l.id === "process" && isHome ? l.hash : l.href}
-                      onClick={(e) => handleLinkClick(e, l)}
-                      className={cn(
-                        "flex items-center justify-between h-11 px-3.5 rounded-xl text-sm font-medium transition-colors",
-                        active
-                          ? "bg-white/15 text-white font-semibold"
-                          : "text-white/80 hover:bg-white/10 hover:text-white"
-                      )}
-                    >
-                      <span>{isAr ? l.ar : l.en}</span>
-                      <Arrow className="w-3.5 h-3.5 text-white/50" />
-                    </Link>
-                  );
-                })}
-              </div>
-
-              {/* Language Control */}
-              <div className="flex items-center justify-between pt-3 pb-4 border-t border-white/10">
-                <div className="flex items-center gap-2">
-                  <LanguageSwitcher variant="notch" className="h-9 px-3 text-xs rounded-lg" />
-                </div>
-                <span className="text-xs text-white/50">{isAr ? "استوديو هندسة ويب" : "Software Studio"}</span>
-              </div>
-
-              {/* CTA Button */}
-              <Link
-                href={contactHref}
-                onClick={() => setIsMobileDrawerOpen(false)}
-                className="w-full h-11 rounded-xl bg-white text-black font-semibold text-sm flex items-center justify-center gap-2 hover:bg-neutral-200 transition-colors"
-              >
-                <span>{isAr ? "ابدأ مشروعك معنا" : "Start Your Project"}</span>
-                <Arrow className="w-4 h-4 shrink-0" />
-              </Link>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-    </>
+                  {isAr ? item.ar : item.en}
+                </Link>
+              ))}
+            </div>
+          </nav>
+        </>
+      )}
+    </header>
   );
 }

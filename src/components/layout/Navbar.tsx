@@ -54,7 +54,6 @@ export function Navbar() {
 
   useEffect(() => {
     setIsMobileMenuOpen(isMobileMenuOpen);
-    return () => setIsMobileMenuOpen(false);
   }, [isMobileMenuOpen, setIsMobileMenuOpen]);
 
   useEffect(() => {
@@ -176,7 +175,7 @@ export function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 z-[-1] bg-black/55 md:hidden"
+              className="fixed inset-0 z-40 bg-black/55 md:hidden"
             />
             <motion.div
               id="mobile-nav-drawer"

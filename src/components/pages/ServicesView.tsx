@@ -72,10 +72,10 @@ export function ServicesView() {
             </div>
 
             <div className="border-y border-border overflow-x-auto">
-              <table className="w-full text-start text-xs sm:text-sm">
+              <table className="w-full min-w-[540px] text-start text-sm">
                 <thead>
                   <tr className="border-b border-border bg-surface-2">
-                    <th className="py-4 px-4 sm:px-6 text-xs font-medium text-muted text-start w-1/3">
+                    <th className="py-4 px-4 sm:px-6 text-sm font-medium text-muted text-start w-1/3">
                       {isAr ? "معيار المقارنة" : "Comparison Aspect"}
                     </th>
                     <th className="py-4 px-4 sm:px-6 font-bold text-main text-start w-1/3">

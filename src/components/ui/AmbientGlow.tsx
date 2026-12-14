@@ -1,30 +1,40 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
+interface AmbientGlowProps {
+  variant?: "cta" | "hero";
+}
+
+type NetworkInformationLike = {
+  saveData?: boolean;
+};
+
 /**
- * Reusable near-black gold & silver ambient light backdrop for FinalCta.
- * Pure CSS + inline SVG feTurbulence noise (zero external requests, zero raster assets).
- * All layers are aria-hidden and pointer-events-none below content.
+ * Reusable static near-black gold & silver ambient backdrop for FinalCta and Services header.
+ * Uses pre-rendered WebP/AVIF artwork (with baked grain) — zero runtime blur filters,
+ * zero SVG feTurbulence, zero mix-blend-mode, zero animations, and respects save-data.
  */
-export function AmbientGlow() {
+export function AmbientGlow({ variant = "cta" }: AmbientGlowProps) {
+  const mediaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const conn = (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
+    if (conn?.saveData && mediaRef.current) {
+      mediaRef.current.dataset.saveData = "true";
+    }
+  }, []);
+
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden select-none z-0 bg-[var(--cta-base)]"
+      className="pointer-events-none absolute inset-0 overflow-hidden select-none z-0 bg-[var(--glow-base)]"
     >
-      {/* Layer 1: Primary warm gold diagonal streak (shifts cleanly in RTL via logical CSS) */}
-      <div className="cta-glow-gold" />
+      {/* Static pre-rendered ambient light + grain artwork (mirrored cleanly in RTL, scaled by --glow-intensity) */}
+      <div ref={mediaRef} className="ambient-glow-media" />
 
-      {/* Layer 2: Cool silver / steel-blue counter-streak */}
-      <div className="cta-glow-silver" />
-
-      {/* Layer 3: Secondary amber highlight (desktop md+ only to keep mobile GPU fast) */}
-      <div className="cta-glow-amber hidden md:block" />
-
-      {/* Layer 4: Fine film-grain noise (inline SVG feTurbulence, ~5.5% opacity) */}
-      <div className="cta-grain-overlay" />
-
-      {/* Layer 5: Dark readability scrim (>= 4.5:1 contrast) + seamless bottom fade to Footer */}
-      <div className="cta-scrim-overlay" />
+      {/* Localized readability scrim behind text regions only (keeps open glow vivid) */}
+      <div className={variant === "hero" ? "ambient-scrim-hero" : "ambient-scrim-cta"} />
     </div>
   );
 }

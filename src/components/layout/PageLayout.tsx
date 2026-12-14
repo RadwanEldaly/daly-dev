@@ -7,6 +7,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { AmbientGlow } from "@/components/ui/AmbientGlow";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +20,7 @@ interface PageLayoutInnerProps {
   showFinalCta?: boolean;
   contentTheme?: "light" | "dark";
   fullBleed?: boolean;
+  headerAmbientGlow?: boolean;
 }
 
 function PageLayoutInner({
@@ -29,6 +31,7 @@ function PageLayoutInner({
   showFinalCta = true,
   contentTheme = "light",
   fullBleed = false,
+  headerAmbientGlow = false,
 }: PageLayoutInnerProps) {
   const { locale } = useLanguage();
   const isAr = locale === "ar";
@@ -44,8 +47,16 @@ function PageLayoutInner({
       <Navbar />
 
       {/* Page Header (Dark) */}
-      <div className="section-dark py-14 sm:py-16 md:py-20 transition-colors">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div
+        className={cn(
+          "section-dark transition-colors",
+          headerAmbientGlow
+            ? "relative overflow-hidden isolate [contain:layout_paint_style] section-pad"
+            : "py-14 sm:py-16 md:py-20"
+        )}
+      >
+        {headerAmbientGlow && <AmbientGlow variant="hero" />}
+        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6">
           {badge && (
             <FadeIn delay={0} immediate>
               <p className="text-sm font-medium text-secondary mb-3">

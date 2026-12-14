@@ -29,13 +29,11 @@
   --whatsapp-hover: #166534;
   --status-green: #22C55E;
 
-  /* Final CTA Ambient Gold & Silver Glow Tokens */
-  --cta-base: #0A0A0A;
-  --cta-footer-edge: #111111;
-  --cta-gold-1: rgba(201, 162, 39, 0.22);
-  --cta-gold-2: rgba(232, 199, 122, 0.14);
-  --cta-silver-1: rgba(154, 167, 181, 0.18);
-  --cta-silver-2: rgba(203, 213, 225, 0.10);
+  /* Ambient Gold & Silver Glow Tokens (static pre-rendered asset + single intensity knob) */
+  --glow-base: #0A0A0A;
+  --glow-intensity: 1;
+  --glow-scrim-strong: rgba(10, 10, 10, 0.74);
+  --glow-scrim-mid: rgba(10, 10, 10, 0.44);
 
   /* Shared Design Tokens */
   --radius-card: 14px;
@@ -477,121 +475,109 @@ summary:focus-visible {
   }
 }
 
-/* Final CTA Ambient Gold & Silver Light (pure CSS + inline SVG noise, RTL-mirrored, GPU-safe) */
-@keyframes cta-ambient-drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(-1.5%, 1.5%, 0) scale(1.04);
-  }
-}
-
-.cta-glow-gold {
+/* Static Pre-Rendered Gold & Silver Ambient Backdrop (zero runtime blur, SVG noise, blend-mode, or animation) */
+.ambient-glow-media {
   position: absolute;
-  inset-block-start: -22%;
-  inset-inline-end: -12%;
-  width: 68%;
-  height: 92%;
-  border-radius: 9999px;
-  background: radial-gradient(
-    ellipse 70% 65% at 50% 45%,
-    var(--cta-gold-1) 0%,
-    var(--cta-gold-2) 42%,
-    transparent 74%
+  inset: 0;
+  opacity: var(--glow-intensity);
+  background-color: var(--glow-base);
+  background-image: url("/images/ambient/ambient-mobile.webp");
+  background-image: image-set(
+    url("/images/ambient/ambient-mobile.avif") type("image/avif"),
+    url("/images/ambient/ambient-mobile.webp") type("image/webp")
   );
-  filter: blur(44px);
-  transform: rotate(-18deg);
-}
-
-.cta-glow-silver {
-  position: absolute;
-  inset-block-end: -16%;
-  inset-inline-start: -10%;
-  width: 60%;
-  height: 80%;
-  border-radius: 9999px;
-  background: radial-gradient(
-    ellipse 68% 62% at 50% 55%,
-    var(--cta-silver-1) 0%,
-    var(--cta-silver-2) 45%,
-    transparent 75%
-  );
-  filter: blur(44px);
-  transform: rotate(16deg);
-}
-
-.cta-glow-amber {
-  position: absolute;
-  inset-block-start: 10%;
-  inset-inline-end: 18%;
-  width: 42%;
-  height: 60%;
-  border-radius: 9999px;
-  background: conic-gradient(
-    from 135deg at 50% 50%,
-    transparent 0deg,
-    var(--cta-gold-2) 70deg,
-    transparent 160deg,
-    var(--cta-silver-2) 250deg,
-    transparent 360deg
-  );
-  filter: blur(76px);
-}
-
-html[dir="rtl"] .cta-glow-gold {
-  transform: rotate(18deg);
-}
-
-html[dir="rtl"] .cta-glow-silver {
-  transform: rotate(-16deg);
-}
-
-html[dir="rtl"] .cta-glow-amber {
-  transform: scaleX(-1);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: translateZ(0);
 }
 
 @media (min-width: 768px) {
-  .cta-glow-gold {
-    filter: blur(78px);
-    will-change: transform;
-    animation: cta-ambient-drift 24s ease-in-out infinite alternate;
-  }
-  .cta-glow-silver {
-    filter: blur(84px);
-    will-change: transform;
-    animation: cta-ambient-drift 28s ease-in-out infinite alternate-reverse;
+  .ambient-glow-media {
+    background-image: url("/images/ambient/ambient-desktop.webp");
+    background-image: image-set(
+      url("/images/ambient/ambient-desktop.avif") type("image/avif"),
+      url("/images/ambient/ambient-desktop.webp") type("image/webp")
+    );
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cta-glow-gold,
-  .cta-glow-silver,
-  .cta-glow-amber {
-    animation: none !important;
-    will-change: auto;
+/* Mirror composition horizontally in RTL on the background layer only */
+html[dir="rtl"] .ambient-glow-media {
+  transform: scaleX(-1) translateZ(0);
+}
+
+/* Save-data / prefers-reduced-data fallback: simple CSS gradients without image download */
+.ambient-glow-media[data-save-data="true"] {
+  background-image:
+    radial-gradient(ellipse 56% 42% at 68% 64%, rgba(206, 158, 74, 0.34) 0%, transparent 72%),
+    radial-gradient(ellipse 54% 44% at 28% 28%, rgba(152, 168, 192, 0.28) 0%, transparent 70%) !important;
+}
+
+@media (prefers-reduced-data: reduce) {
+  .ambient-glow-media {
+    background-image:
+      radial-gradient(ellipse 56% 42% at 68% 64%, rgba(206, 158, 74, 0.34) 0%, transparent 72%),
+      radial-gradient(ellipse 54% 44% at 28% 28%, rgba(152, 168, 192, 0.28) 0%, transparent 70%) !important;
   }
 }
 
-.cta-grain-overlay {
-  position: absolute;
-  inset: 0;
-  opacity: 0.055;
-  mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-}
-
-.cta-scrim-overlay {
+/* Localized scrim behind Services header text block (keeps right/center gold & silver vivid on desktop; protects mobile full-width text) */
+.ambient-scrim-hero {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 68% 70% at 28% 45%, rgba(10, 10, 10, 0.56) 0%, transparent 78%),
-    linear-gradient(to bottom, rgba(10, 10, 10, 0.25) 0%, rgba(10, 10, 10, 0.35) 68%, var(--cta-footer-edge) 100%);
+    radial-gradient(ellipse 84% 70% at 44% 52%, var(--glow-scrim-strong) 0%, var(--glow-scrim-mid) 56%, transparent 82%),
+    linear-gradient(to bottom, transparent 92%, var(--glow-base) 100%);
 }
 
-html[dir="rtl"] .cta-scrim-overlay {
+html[dir="rtl"] .ambient-scrim-hero {
   background:
-    radial-gradient(ellipse 68% 70% at 72% 45%, rgba(10, 10, 10, 0.56) 0%, transparent 78%),
-    linear-gradient(to bottom, rgba(10, 10, 10, 0.25) 0%, rgba(10, 10, 10, 0.35) 68%, var(--cta-footer-edge) 100%);
+    radial-gradient(ellipse 84% 70% at 56% 52%, var(--glow-scrim-strong) 0%, var(--glow-scrim-mid) 56%, transparent 82%),
+    linear-gradient(to bottom, transparent 92%, var(--glow-base) 100%);
+}
+
+@media (min-width: 768px) {
+  .ambient-scrim-hero {
+    background:
+      radial-gradient(ellipse 58% 82% at 28% 54%, rgba(10, 10, 10, 0.78) 0%, rgba(10, 10, 10, 0.74) 44%, rgba(10, 10, 10, 0.56) 64%, transparent 86%),
+      linear-gradient(to bottom, transparent 92%, var(--glow-base) 100%);
+  }
+
+  html[dir="rtl"] .ambient-scrim-hero {
+    background:
+      radial-gradient(ellipse 58% 82% at 72% 54%, rgba(10, 10, 10, 0.78) 0%, rgba(10, 10, 10, 0.74) 44%, rgba(10, 10, 10, 0.56) 64%, transparent 86%),
+      linear-gradient(to bottom, transparent 92%, var(--glow-base) 100%);
+  }
+}
+
+/* Localized scrim behind FinalCta text columns only (keeps upper silver and lower-right gold peaks vivid) */
+.ambient-scrim-cta {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 82% 76% at 46% 48%, var(--glow-scrim-strong) 0%, var(--glow-scrim-mid) 54%, transparent 82%),
+    linear-gradient(to bottom, transparent 92%, var(--glow-base) 100%);
+}
+
+html[dir="rtl"] .ambient-scrim-cta {
+  background:
+    radial-gradient(ellipse 82% 76% at 54% 48%, var(--glow-scrim-strong) 0%, var(--glow-scrim-mid) 54%, transparent 82%),
+    linear-gradient(to bottom, transparent 92%, var(--glow-base) 100%);
+}
+
+@media (min-width: 1024px) {
+  .ambient-scrim-cta {
+    background:
+      radial-gradient(ellipse 38% 66% at 24% 46%, var(--glow-scrim-strong) 0%, var(--glow-scrim-mid) 50%, transparent 74%),
+      radial-gradient(ellipse 30% 44% at 66% 40%, rgba(10, 10, 10, 0.68) 0%, rgba(10, 10, 10, 0.36) 54%, transparent 78%),
+      linear-gradient(to bottom, transparent 92%, var(--glow-base) 100%);
+  }
+
+  html[dir="rtl"] .ambient-scrim-cta {
+    background:
+      radial-gradient(ellipse 38% 66% at 76% 46%, var(--glow-scrim-strong) 0%, var(--glow-scrim-mid) 50%, transparent 74%),
+      radial-gradient(ellipse 30% 44% at 34% 40%, rgba(10, 10, 10, 0.68) 0%, rgba(10, 10, 10, 0.36) 54%, transparent 78%),
+      linear-gradient(to bottom, transparent 92%, var(--glow-base) 100%);
+  }
 }

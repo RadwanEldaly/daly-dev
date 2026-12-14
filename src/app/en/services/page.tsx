@@ -43,6 +43,7 @@ export default function EnglishServicesPage() {
       subtitle={content.servicesPage.subtitle}
       fullBleed
       contentTheme="dark"
+      headerAmbientGlow
     >
       <ServicesView />
     </PageLayout>

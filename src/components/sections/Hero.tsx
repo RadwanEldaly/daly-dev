@@ -43,6 +43,16 @@ const HERO_PROJECTS = [
   },
 ];
 
+const [showProjectBrowser, setShowProjectBrowser] = useState(false);
+
+useEffect(() => {
+  const mq = window.matchMedia("(min-width: 1024px)");
+  const update = () => setShowProjectBrowser(mq.matches);
+  update();
+  mq.addEventListener("change", update);
+  return () => mq.removeEventListener("change", update);
+}, []);
+
 function HeroProjectBrowser({ isAr }: { isAr: boolean }) {
   const [activeIdx, setActiveIdx] = useState(0);
 
@@ -260,8 +270,8 @@ export function Hero() {
           </div>
 
           {/* End Column: Real Project Screenshot in Plain Browser Mockup */}
-          <div className="lg:col-span-6 w-full">
-            <HeroProjectBrowser isAr={isAr} />
+          <div className="hidden lg:block lg:col-span-6 w-full">
+            {showProjectBrowser && <HeroProjectBrowser isAr={isAr} />}
           </div>
         </div>
       </div>

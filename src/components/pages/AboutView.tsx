@@ -184,7 +184,7 @@ export function AboutView() {
                 <h4 className="text-lg font-bold text-main mb-2">
                   {principle.title}
                 </h4>
-                <p className="text-xs sm:text-sm text-secondary leading-relaxed">
+                <p className="text-sm text-secondary leading-relaxed">
                   {principle.description}
                 </p>
               </div>

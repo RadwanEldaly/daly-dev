@@ -31,7 +31,7 @@ export function FinalCta({ includeSpeedAudit = false }: { includeSpeedAudit?: bo
       ];
 
   return (
-    <section className="section-dark relative overflow-hidden isolate section-pad text-main">
+    <section className="section-dark relative overflow-hidden isolate [contain:layout_paint_style] section-pad text-main">
       <AmbientGlow />
 
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 relative z-10">

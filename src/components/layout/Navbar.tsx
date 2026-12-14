@@ -34,8 +34,6 @@ export function Navbar() {
     { id: "process", href: `${base}/#process`, hash: "#process", ar: "كيف نعمل", en: "Process" },
     { id: "portfolio", href: `${base}/portfolio`, hash: "#projects", ar: "أعمالنا", en: "Work" },
     { id: "pricing", href: `${base}/pricing`, hash: "#packages", ar: "الأسعار", en: "Pricing" },
-    { id: "about", href: `${base}/about`, hash: "#about", ar: "عن الاستوديو", en: "About" },
-    { id: "contact", href: `${base}/contact`, hash: "#contact", ar: "تواصل معنا", en: "Contact" },
   ];
 
   const [isScrolled, setIsScrolled] = useState(false);
@@ -198,7 +196,7 @@ export function Navbar() {
         }}
         transition={springConfig}
         className={cn(
-          "sticky top-0 z-40 w-full h-16 bg-black/95 text-white border-b border-white/[0.08] transition-colors",
+          "fixed inset-x-0 top-0 z-40 h-16 w-full bg-transparent text-white transition-all duration-300",
           isScrolled && "pointer-events-none",
           isMobileDrawerOpen && "z-[60]"
         )}
@@ -295,8 +293,8 @@ export function Navbar() {
                 transition={springConfig}
                 className={cn(
                   "relative flex items-center h-11 rounded-full",
-                  "bg-neutral-950 text-white",
-                  "border border-white/15",
+                  "bg-neutral-900/65 text-white backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.24)]",
+                  "border border-white/10",
                   "transition-colors duration-200"
                 )}
               >

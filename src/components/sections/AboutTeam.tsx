@@ -1,63 +1,315 @@
 "use client";
 
+import { useId } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { Globe, ExternalLink, ArrowUpLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { RevealText } from "@/components/motion/RevealText";
-import { FounderAvatar } from "@/components/ui/FounderAvatar";
+import { ArrowButton } from "@/components/ui/ArrowButton";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import { cn } from "@/lib/utils";
-import type { FounderLink, TeamMember } from "@/content/site";
+import type { FounderLink, SiteContentData, TeamMember } from "@/content/site";
 
-function getLinkBranding(iconName: FounderLink["iconName"]) {
-  switch (iconName) {
-    case "portfolio":
-      return {
-        logoSrc: null as string | null,
-        FallbackIcon: Globe,
-        buttonClasses:
-          "bg-[#2563EB] hover:bg-[#1D4ED8] text-white border-transparent",
-      };
-    case "shopify":
-      return {
-        logoSrc: "/logos/shopify.svg",
-        FallbackIcon: ExternalLink,
-        buttonClasses:
-          "bg-[#F2FBF7] hover:bg-[#E3F6EE] text-[#004C3F] border-[#008060]/30",
-      };
-    case "linkedin":
-      return {
-        logoSrc: "/logos/linkedin.svg",
-        FallbackIcon: ExternalLink,
-        buttonClasses:
-          "bg-[#EEF5FC] hover:bg-[#E0EEFA] text-[#0A66C2] border-[#0A66C2]/30",
-      };
-    case "github":
-      return {
-        logoSrc: "/logos/github.svg",
-        FallbackIcon: ExternalLink,
-        buttonClasses:
-          "bg-[#24292F] hover:bg-[#1B1F23] text-white border-white/15",
-      };
-    default:
-      return {
-        logoSrc: null as string | null,
-        FallbackIcon: ExternalLink,
-        buttonClasses:
-          "bg-surface-2 border-border text-secondary hover:text-main hover:border-border-strong",
-      };
-  }
+function FounderCard({
+  founder,
+  aboutHref,
+  isAr,
+}: {
+  founder: SiteContentData["founder"];
+  aboutHref: string;
+  isAr: boolean;
+}) {
+  const grainId = useId();
+  const ExternalArrow = isAr ? ArrowUpLeft : ArrowUpRight;
+
+  const visibleLinks = founder.links.filter((link) => Boolean(link.href?.trim()));
+  const findLink = (name: FounderLink["iconName"]) =>
+    visibleLinks.find((link) => link.iconName === name);
+
+  const portfolioLink = findLink("portfolio");
+  const shopifyLink = findLink("shopify");
+  const socialLinks = visibleLinks.filter(
+    (link) => link.iconName === "linkedin" || link.iconName === "github"
+  );
+
+  return (
+    <article className="founder-card relative rounded-[var(--radius-card)] border border-white/12 lg:min-h-[420px] overflow-hidden">
+      {/* Subtle 5% inline grain overlay */}
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.05] z-20"
+      >
+        <filter id={grainId}>
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.82"
+            numOctaves="2"
+            stitchTiles="stitch"
+          />
+        </filter>
+        <rect width="100%" height="100%" filter={`url(#${grainId})`} />
+      </svg>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        {/* 5/12 Photo Column: Edge-attached, fades seamlessly into card surface; capped <= native 600px */}
+        <div className="lg:col-span-5 relative founder-photo-backdrop flex items-end justify-center overflow-hidden rounded-t-[var(--radius-card)] lg:rounded-t-none lg:rounded-s-[var(--radius-card)]">
+          <div className="founder-photo-media founder-photo-mask relative w-full max-w-[440px] lg:max-w-[540px] aspect-[4/5] lg:aspect-auto lg:h-full lg:min-h-[420px]">
+            <Image
+              src={founder.imagePath}
+              alt={`${founder.name} — ${founder.role}`}
+              width={600}
+              height={600}
+              sizes="(max-width: 1024px) 440px, 480px"
+              className="h-full w-full object-cover object-[50%_20%]"
+            />
+          </div>
+        </div>
+
+        {/* 7/12 Content Column on Single Glass Panel */}
+        <div className="lg:col-span-7 relative z-10 px-4 pb-4 sm:px-6 sm:pb-6 lg:p-8 flex items-center">
+          <div className="founder-glass-panel -mt-6 lg:mt-0 w-full rounded-[var(--radius-card)] p-6 sm:p-8 space-y-6 text-start">
+            {/* Accent 2px bar + Role + Very Large Gradient Name */}
+            <div>
+              <span
+                aria-hidden="true"
+                className="block h-[2px] w-8 rounded-full bg-[var(--brand-from,#FF5A1F)] mb-2"
+              />
+              <p
+                className={cn(
+                  "text-xs font-medium text-white/75 mb-2",
+                  isAr
+                    ? "tracking-normal leading-[1.7]"
+                    : "uppercase tracking-[0.14em]"
+                )}
+              >
+                {founder.role}
+              </p>
+              <h3
+                className={cn(
+                  "text-[clamp(40px,5vw,64px)] font-bold bg-gradient-to-b from-white to-white/70 bg-clip-text text-transparent",
+                  isAr ? "leading-[1.2] tracking-normal" : "leading-[1.04] tracking-tight"
+                )}
+              >
+                {founder.name}
+              </h3>
+            </div>
+
+            {/* Lead + Optional Second Muted Line */}
+            <div>
+              <p
+                className={cn(
+                  "text-sm sm:text-base text-white/85 max-w-[52ch]",
+                  isAr ? "leading-[1.7] tracking-normal" : "leading-relaxed"
+                )}
+              >
+                {founder.lead}
+              </p>
+              <p
+                className={cn(
+                  "text-xs sm:text-sm text-white/60 mt-1.5 max-w-[48ch]",
+                  isAr ? "leading-[1.7] tracking-normal" : "leading-relaxed"
+                )}
+              >
+                {founder.leadMuted}
+              </p>
+            </div>
+
+            {/* 3-Cell Real-Fact Stat Strip */}
+            <dl className="grid grid-cols-3 divide-x rtl:divide-x-reverse divide-white/12 border-y border-white/10 py-3.5">
+              {founder.facts.map((fact, idx) => (
+                <div
+                  key={fact.label}
+                  className={cn(
+                    "min-w-0",
+                    idx === 0 && "pe-3",
+                    idx === 1 && "px-3",
+                    idx === 2 && "ps-3"
+                  )}
+                >
+                  <dt
+                    className={cn(
+                      "text-[11px] text-white/55 truncate",
+                      isAr && "leading-[1.7] tracking-normal"
+                    )}
+                  >
+                    {fact.label}
+                  </dt>
+                  <dd
+                    className={cn(
+                      "text-[11.5px] sm:text-sm font-semibold text-white leading-snug mt-0.5 break-words",
+                      isAr && "leading-[1.6] tracking-normal"
+                    )}
+                  >
+                    {fact.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            {/* Single Action Row on Desktop; Clean Wrap on Mobile */}
+            <div className="flex flex-col sm:flex-row sm:flex-wrap xl:flex-nowrap items-stretch sm:items-center gap-3">
+              {portfolioLink && (
+                <ArrowButton
+                  variant="primary"
+                  size="md"
+                  href={portfolioLink.href}
+                  external
+                  fullWidth
+                  className="sm:w-auto shrink-0"
+                >
+                  {portfolioLink.label}
+                </ArrowButton>
+              )}
+
+              {shopifyLink && (
+                <a
+                  href={shopifyLink.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-12 px-5 rounded-full border border-white/18 bg-white/[0.06] text-white text-sm font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2 shrink-0 w-full sm:w-auto transition-all duration-200 ease-out hover:bg-white/[0.14] hover:border-white/30 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]"
+                >
+                  <span>{shopifyLink.label}</span>
+                  <ExternalArrow className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
+              )}
+
+              {socialLinks.length > 0 && (
+                <div className="flex items-center gap-3 shrink-0">
+                  {socialLinks.map((link) => {
+                    const SocialIcon =
+                      link.iconName === "linkedin" ? LinkedInIcon : GitHubIcon;
+                    return (
+                      <a
+                        key={link.label}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={link.label}
+                        className="group/icon relative h-11 w-11 shrink-0 rounded-full bg-white/10 border border-white/15 text-white inline-flex items-center justify-center transition-colors duration-200 ease-out hover:bg-white/20 hover:border-white/30 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]"
+                      >
+                        <SocialIcon className="h-4 w-4 shrink-0" />
+                        <span
+                          role="tooltip"
+                          className="pointer-events-none absolute -top-9 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 rounded-md bg-[#090D10] border border-white/15 px-2 py-1 text-[11px] font-medium text-white whitespace-nowrap opacity-0 translate-y-1 transition-all duration-150 [@media(hover:hover)]:group-hover/icon:opacity-100 [@media(hover:hover)]:group-hover/icon:translate-y-0 group-focus-visible/icon:opacity-100 group-focus-visible/icon:translate-y-0 motion-reduce:transition-none"
+                        >
+                          {link.label}
+                        </span>
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Quiet Text Link (Single instance — header duplicate removed) */}
+            <div>
+              <ArrowButton
+                variant="secondary"
+                size="sm"
+                href={aboutHref}
+                className="px-0 min-h-9 h-auto text-white/80 hover:text-white"
+              >
+                {founder.storyLink}
+              </ArrowButton>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function TeamMemberCard({
+  member,
+  horizontal,
+  isAr,
+}: {
+  member: TeamMember;
+  horizontal: boolean;
+  isAr: boolean;
+}) {
+  return (
+    <article
+      className={cn(
+        "team-member-card rounded-[var(--radius-card)] bg-[#0B0E14] border border-white/12 p-6",
+        horizontal
+          ? "flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6"
+          : "flex flex-col gap-4"
+      )}
+    >
+      <div className="flex items-center gap-4 min-w-0">
+        {/* 72px Round Avatar: cropped tightly on face to remove Google Ads wall logos */}
+        <div className="relative w-[72px] h-[72px] rounded-full overflow-hidden border border-white/15 bg-[#151923] shrink-0">
+          {member.image ? (
+            <Image
+              src={member.image}
+              alt={`${member.name} — ${member.role}`}
+              width={72}
+              height={72}
+              sizes="72px"
+              className="h-full w-full object-cover object-[50%_22%] origin-[50%_22%] scale-[2.35]"
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center font-bold text-white">
+              {member.initials}
+            </div>
+          )}
+        </div>
+
+        <div className="min-w-0 text-start">
+          <h4
+            className={cn(
+              "text-base sm:text-lg font-semibold text-white truncate font-latin",
+              isAr && "tracking-normal"
+            )}
+          >
+            {member.name}
+          </h4>
+          <p
+            className={cn(
+              "text-sm text-white/65 truncate font-latin mt-0.5",
+              isAr && "leading-[1.7] tracking-normal"
+            )}
+          >
+            {member.role}
+          </p>
+        </div>
+      </div>
+
+      {/* Skill Chips (max 3, 8px gap) + Optional LinkedIn Circle */}
+      <div className="flex flex-wrap items-center gap-2 shrink-0">
+        {member.specialties.slice(0, 3).map((skill) => (
+          <span
+            key={skill}
+            className="inline-flex items-center rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-medium text-white/80 font-latin"
+          >
+            {skill}
+          </span>
+        ))}
+
+        {member.linkedin && (
+          <a
+            href={member.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${member.name} LinkedIn`}
+            className="h-11 w-11 shrink-0 rounded-full bg-white/10 border border-white/15 text-white inline-flex items-center justify-center transition-colors duration-200 hover:bg-white/20 hover:border-white/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]"
+          >
+            <LinkedInIcon className="h-4 w-4 shrink-0" />
+          </a>
+        )}
+      </div>
+    </article>
+  );
 }
 
 export function AboutTeam() {
   const { content, locale } = useLanguage();
   const { founder, team } = content;
   const isAr = locale === "ar";
-  const ArrowIcon = isAr ? ArrowUpLeft : ArrowUpRight;
   const aboutHref = isAr ? "/about" : "/en/about";
 
-  // Filter to verified non-founder team members (founder already has dedicated card above)
   const activeMembers = (team.members as TeamMember[]).filter(
     (m) =>
       !m.isPlaceholder &&
@@ -72,128 +324,48 @@ export function AboutTeam() {
   return (
     <section id="about" className="section-pad bg-bg transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        {/* Head */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
-          <div>
-            <RevealText
-              as="h2"
-              text={isAr ? "عن الاستوديو وفريق العمل" : "About Daly Dev & Team"}
-              className="text-[clamp(1.75rem,3.2vw,2.5rem)] font-bold text-main leading-tight mb-2"
-            />
-            <p className="text-base text-secondary">
-              {founder.title}
-            </p>
-          </div>
-
-          <Link href={aboutHref} className="btn-secondary shrink-0 hidden sm:inline-flex">
-            <span>{founder.storyLink}</span>
-            <ArrowIcon className="w-4 h-4 shrink-0" />
-          </Link>
+        {/* Header Row (duplicate story link removed; stays only inside FounderCard) */}
+        <div className="mb-10 text-start">
+          <RevealText
+            as="h2"
+            text={isAr ? "عن Daly Dev وفريق العمل" : "About Daly Dev & Team"}
+            className={cn(
+              "text-[clamp(1.75rem,3.2vw,2.5rem)] font-bold text-main mb-2",
+              isAr ? "leading-[1.3] tracking-normal" : "leading-tight tracking-tight"
+            )}
+          />
+          <p
+            className={cn(
+              "text-base text-secondary",
+              isAr && "leading-[1.7] tracking-normal"
+            )}
+          >
+            {founder.title}
+          </p>
         </div>
 
-        {/* Founder Card */}
-        <FadeIn className="mb-8">
-          <div className="card-classic p-6 sm:p-8 lg:p-10 bg-surface">
-            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 lg:gap-10">
-              <FounderAvatar
-                imagePath={founder.imagePath}
-                name={founder.name}
-              />
-
-              <div className="flex-1 space-y-4 text-center sm:text-start">
-                <div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-main">
-                    {founder.name}
-                  </h3>
-                  <p className="text-sm text-secondary font-medium mt-0.5">
-                    {founder.role}
-                  </p>
-                </div>
-
-                <p className="text-sm sm:text-base text-secondary leading-relaxed max-w-3xl">
-                  {founder.bio}
-                </p>
-
-                <div className="pt-4 flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3">
-                  {founder.links.map((link) => {
-                    const branding = getLinkBranding(link.iconName);
-                    const FallbackIcon = branding.FallbackIcon;
-                    return (
-                      <a
-                        key={link.label}
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={cn(
-                          "inline-flex items-center gap-2 min-h-11 px-3.5 py-2 rounded-[var(--radius-button)] border text-sm font-semibold transition-colors duration-150",
-                          branding.buttonClasses
-                        )}
-                      >
-                        {branding.logoSrc ? (
-                          <Image
-                            src={branding.logoSrc}
-                            alt=""
-                            width={15}
-                            height={15}
-                            loading="eager"
-                            className="w-3.5 h-3.5 shrink-0 object-contain"
-                          />
-                        ) : (
-                          <FallbackIcon className="w-3.5 h-3.5 shrink-0" />
-                        )}
-                        <span>{link.label}</span>
-                      </a>
-                    );
-                  })}
-
-                  <Link
-                    href={aboutHref}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-border text-xs font-medium text-secondary hover:text-main hover:border-border-strong transition-colors"
-                  >
-                    <span>{founder.storyLink}</span>
-                    <ArrowIcon className="w-3.5 h-3.5 shrink-0" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
+        {/* Full-Width Founder Showcase Card */}
+        <FadeIn>
+          <FounderCard founder={founder} aboutHref={aboutHref} isAr={isAr} />
         </FadeIn>
 
-        {/* Team Grid */}
+        {/* Secondary Team Row (32px gap above; full-width horizontal if 1 member) */}
         {activeMembers.length > 0 && (
-          <div className="flex sm:grid gap-4 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none pb-4 sm:pb-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-            {activeMembers.map((m, idx) => (
-              <FadeIn key={m.number} delay={0.06 * idx} className="w-[82vw] sm:w-auto shrink-0 sm:shrink snap-center">
-                <div className="card-classic p-5 bg-surface flex items-center gap-4 h-full">
-                  <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-border bg-surface-2 shrink-0">
-                    {m.image ? (
-                      <Image
-                        src={m.image}
-                        alt={m.name}
-                        fill
-                        sizes="64px"
-                        className="object-cover object-top"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center font-bold text-main">
-                        {m.initials}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <h4 className="text-base font-bold text-main truncate font-latin">
-                      {m.name}
-                    </h4>
-                    <p className="text-sm text-secondary truncate font-latin mt-0.5">
-                      {m.role}
-                    </p>
-                    <p className="text-sm text-muted font-latin mt-2 truncate">
-                      {m.specialties.slice(0, 3).join(" / ")}
-                    </p>
-                  </div>
-                </div>
-              </FadeIn>
+          <div
+            className={cn(
+              "mt-8",
+              activeMembers.length > 1
+                ? "grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-6"
+                : "w-full"
+            )}
+          >
+            {activeMembers.map((member) => (
+              <TeamMemberCard
+                key={member.number}
+                member={member}
+                horizontal={activeMembers.length === 1}
+                isAr={isAr}
+              />
             ))}
           </div>
         )}

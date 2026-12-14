@@ -7,6 +7,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { WorkShowcase } from "@/components/sections/WorkShowcase";
 import { Services } from "@/components/sections/Services";
+import { WhyDalyDev } from "@/components/sections/WhyDalyDev";
 import { Process } from "@/components/sections/Process";
 import { Portfolio } from "@/components/sections/Portfolio";
 import { Packages } from "@/components/sections/Packages";
@@ -52,8 +53,12 @@ export function LandingPage({ locale }: LandingPageProps) {
               <Services surface="dark" />
             </div>
 
-            {/* 4. Process = light */}
+            {/* 4. WhyDalyDev + Process = light */}
             <div className="section-light">
+              <WhyDalyDev />
+              <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+                <div className="border-t border-border" />
+              </div>
               <Process />
             </div>
 

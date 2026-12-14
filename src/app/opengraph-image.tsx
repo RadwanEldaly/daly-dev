@@ -140,7 +140,7 @@ export default async function OGImage() {
               textAlign: "center",
             }}
           >
-            بناء المواقع والمتاجر الإلكترونية عالية السرعة
+            تطوير المواقع والمتاجر الإلكترونية والأنظمة المخصصة
           </div>
 
           {/* Badges */}
@@ -168,7 +168,7 @@ export default async function OGImage() {
             >
               <span>دومين</span>
               <span dir="ltr">.online</span>
-              <span>مجاناً</span>
+              <span>مجاني للسنة الأولى</span>
             </div>
             <div
               style={{

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
+import { Button } from "@/components/ui/Button";
 
 export default function RootError({
   error,
@@ -25,16 +25,23 @@ export default function RootError({
           نعتذر عن هذا الخطأ المؤقت / We apologize for this temporary issue.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-          <button
+          <Button
             type="button"
+            variant="primary"
+            size="md"
             onClick={() => reset()}
-            className="btn-primary w-full sm:w-auto"
+            className="w-full sm:w-auto"
           >
             إعادة المحاولة / Try Again
-          </button>
-          <Link href="/" className="btn-secondary w-full sm:w-auto">
+          </Button>
+          <Button
+            variant="secondary"
+            size="md"
+            href="/"
+            className="w-full sm:w-auto"
+          >
             الرئيسية / Home
-          </Link>
+          </Button>
         </div>
       </div>
     </div>

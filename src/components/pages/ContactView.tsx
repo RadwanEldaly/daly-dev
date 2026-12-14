@@ -2,12 +2,12 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
+import { Phone, MapPin, CheckCircle2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { getFormBudgetOptions } from "@/content/pricing";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { WhatsAppIcon } from "@/components/ui/Icons";
-import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { Button } from "@/components/ui/Button";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { submitContactForm } from "@/app/actions/contact";
 import { trackCustomEvent } from "@/components/analytics/Analytics";
@@ -21,25 +21,30 @@ const PROJECT_TYPE_OPTIONS: Record<"ar" | "en", SelectOption[]> = {
   ar: [
     { value: "متجر إلكتروني", label: "متجر إلكتروني مخصص (Next.js / Shopify)" },
     { value: "موقع شركة أو خدمات", label: "موقع تعريفي للشركة أو العيادة" },
-    { value: "صفحة هبوط إعلانية", label: "صفحة هبوط إعلانية سريعة (Landing Page)" },
-    { value: "نظام إداري أو برمجيات خاصة", label: "تطوير نظام مالي أو إداري مخصص" },
+    { value: "صفحة هبوط", label: "صفحة هبوط مركّزة لمنتج أو خدمة" },
+    { value: "نظام إداري أو لوحة تحكم مخصصة", label: "نظام مبيعات ومخزون أو لوحة تحكم مخصصة" },
   ],
   en: [
-    { value: "Online Store", label: "Custom E-Commerce (Next.js / Shopify)" },
-    { value: "Corporate Website", label: "Corporate or Clinic Website" },
-    { value: "Landing Page", label: "High-Converting Landing Page" },
-    { value: "Custom Software", label: "Custom Management System" },
+    { value: "Online Store", label: "Custom E-Commerce Store (Next.js / Shopify)" },
+    { value: "Corporate Website", label: "Company or Clinic Website" },
+    { value: "Landing Page", label: "Focused Landing Page" },
+    { value: "Custom System & Dashboard", label: "Custom Business System & Dashboard" },
   ],
 };
 
 export function ContactView() {
   const { content, locale } = useLanguage();
-  const { brand } = content;
+  const { brand, contactPage } = content;
   const isAr = locale === "ar";
   const [isPending, startTransition] = useTransition();
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [fieldErrors, setFieldErrors] = useState<{ name?: string; whatsapp?: string; email?: string }>({});
+  const [fieldErrors, setFieldErrors] = useState<{
+    name?: string;
+    whatsapp?: string;
+    email?: string;
+    message?: string;
+  }>({});
 
   const projectTypes = PROJECT_TYPE_OPTIONS[locale as "ar" | "en"] || PROJECT_TYPE_OPTIONS.ar;
   const budgetOptions = getFormBudgetOptions(locale);
@@ -54,16 +59,66 @@ export function ContactView() {
 
   // Prefilled WhatsApp Fallback
   const generatedWhatsAppMsg = isAr
-    ? `السلام عليكم يا بشمهندس رضوان، اسمي ${name || "..."} وحابب أستفسر عن ${projectType}، الميزانية المقترحة: ${budget}.${message ? `\nتفاصيل: ${message}` : ""}`
-    : `Hello Radwan, my name is ${name || "..."} and I'm inquiring about a ${projectType}, proposed scope: ${budget}.${message ? `\nNotes: ${message}` : ""}`;
+    ? `السلام عليكم فريق Daly Dev، اسمي ${name || "..."} وحابب أستفسر عن ${projectType}، الميزانية المقترحة: ${budget}.${message ? `\nتفاصيل: ${message}` : ""}`
+    : `Hello Daly Dev team, my name is ${name || "..."} and I'm inquiring about ${projectType}, proposed budget: ${budget}.${message ? `\nNotes: ${message}` : ""}`;
 
   const fallbackWhatsAppUrl = buildWhatsAppUrl(generatedWhatsAppMsg);
+
+  const focusField = (fieldId: string) => {
+    const el = document.getElementById(fieldId);
+    if (el) el.focus();
+  };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage(null);
     setFieldErrors({});
     const formData = new FormData(e.currentTarget);
+
+    // Client-side preflight matching server rules so focus and ARIA alerts work without native popups
+    const trimmedName = name.trim();
+    if (!trimmedName || trimmedName.length < 2 || trimmedName.length > 80) {
+      setFieldErrors({
+        name: isAr
+          ? "يرجى كتابة اسمك الكريم (من 2 إلى 80 حرفاً)."
+          : "Please enter your name (2–80 characters).",
+      });
+      focusField("contact-name");
+      return;
+    }
+
+    const cleanPhone = whatsapp.trim().replace(/[\s\-\+\(\)]/g, "");
+    if (!cleanPhone || !/^(?:20|0)?1[0125]\d{8}$/.test(cleanPhone)) {
+      setFieldErrors({
+        whatsapp: isAr
+          ? "يرجى إدخال رقم هاتف أو واتساب مصري صحيح (مثال: 01012345678)."
+          : "Please enter a valid Egyptian mobile number (e.g. 01012345678).",
+      });
+      focusField("contact-whatsapp");
+      return;
+    }
+
+    const trimmedEmail = email.trim();
+    if (trimmedEmail && (trimmedEmail.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail))) {
+      setFieldErrors({
+        email: isAr
+          ? "يرجى إدخال بريد إلكتروني صحيح أو تركه فارغاً."
+          : "Please enter a valid email address or leave it blank.",
+      });
+      focusField("contact-email");
+      return;
+    }
+
+    if (message.trim().length > 2000) {
+      setFieldErrors({
+        message: isAr
+          ? "الرسالة طويلة جداً (الحد الأقصى 2000 حرف)."
+          : "Message is too long (maximum 2000 characters).",
+      });
+      focusField("contact-message");
+      return;
+    }
+
     startTransition(async () => {
       const res = await submitContactForm(formData);
       if (res.ok) {
@@ -77,18 +132,28 @@ export function ContactView() {
                 ? "يرجى إدخال رقم هاتف أو واتساب مصري صحيح (مثال: 01012345678)."
                 : "Please enter a valid Egyptian mobile number (e.g. 01012345678).",
             });
+            focusField("contact-whatsapp");
           } else if (res.field === "name") {
             setFieldErrors({
               name: isAr
                 ? "يرجى كتابة اسمك الكريم (من 2 إلى 80 حرفاً)."
                 : "Please enter your name (2–80 characters).",
             });
+            focusField("contact-name");
           } else if (res.field === "email") {
             setFieldErrors({
               email: isAr
                 ? "يرجى إدخال بريد إلكتروني صحيح أو تركه فارغاً."
                 : "Please enter a valid email address or leave it blank.",
             });
+            focusField("contact-email");
+          } else if (res.field === "message") {
+            setFieldErrors({
+              message: isAr
+                ? "الرسالة طويلة جداً (الحد الأقصى 2000 حرف)."
+                : "Message is too long (maximum 2000 characters).",
+            });
+            focusField("contact-message");
           } else {
             setErrorMessage(
               isAr ? "يرجى التحقق من صحة البيانات المدخلة." : "Please check your inputs."
@@ -139,19 +204,32 @@ export function ContactView() {
                       ? "شكراً لك. سنراجع متطلبات مشروعك ونتواصل معك عبر واتساب مباشرة."
                       : "Thank you. We will review your project requirements and message you on WhatsApp shortly."}
                   </p>
-                  <div className="pt-2">
-                    <WhatsAppLink
+                  <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <Button
+                      variant="whatsapp"
+                      size="md"
                       href={fallbackWhatsAppUrl}
-                      source="contact_form_success"
-                      className="btn-whatsapp w-full sm:w-auto"
+                      whatsAppSource="contact_form_success"
+                      className="w-full sm:w-auto"
                     >
-                      <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
-                      <span>{isAr ? "أو تحدث معنا فوراً على واتساب" : "Or Chat Directly on WhatsApp"}</span>
-                    </WhatsAppLink>
+                      {isAr ? "أو تحدث معنا فوراً على واتساب" : "Or Chat Directly on WhatsApp"}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="md"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setErrorMessage("");
+                      }}
+                      className="w-full sm:w-auto"
+                    >
+                      {isAr ? "إرسال طلب آخر" : "Send Another Inquiry"}
+                    </Button>
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
+                <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                   {/* Honeypot field */}
                   <div className="hidden" aria-hidden="true">
                     <input
@@ -167,21 +245,20 @@ export function ContactView() {
                     <div
                       role="alert"
                       aria-live="assertive"
-                      className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-start space-y-2.5"
+                      className="p-4 rounded-xl bg-red-500/10 border border-red-500/25 text-start space-y-2.5"
                     >
-                      <p className="text-xs sm:text-sm font-semibold text-[#B91C1C]">
+                      <p className="text-sm font-semibold text-[#991B1B]">
                         {errorMessage}
                       </p>
                       <div>
-                        <a
+                        <Button
+                          variant="whatsapp"
+                          size="sm"
                           href={fallbackWhatsAppUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-whatsapp !h-9 !text-xs inline-flex"
+                          whatsAppSource="contact_sidebar"
                         >
-                          <WhatsAppIcon className="w-3.5 h-3.5 fill-current shrink-0 text-white" />
-                          <span>{isAr ? "إرسال الطلب عبر واتساب مباشرة" : "Send Directly via WhatsApp"}</span>
-                        </a>
+                          {isAr ? "إرسال الطلب عبر واتساب مباشرة" : "Send Directly via WhatsApp"}
+                        </Button>
                       </div>
                     </div>
                   )}
@@ -206,10 +283,10 @@ export function ContactView() {
                         aria-invalid={Boolean(fieldErrors.name)}
                         aria-describedby={fieldErrors.name ? "name-error" : undefined}
                         placeholder={isAr ? "مثال: أحمد محمد" : "e.g. John Doe"}
-                        className="w-full h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
+                        className="w-full h-11 px-3.5 rounded-[var(--radius-input)] bg-surface-2 border border-border text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
                       />
                       {fieldErrors.name && (
-                        <p id="name-error" role="alert" className="text-xs text-[#B91C1C] mt-1 font-medium">
+                        <p id="name-error" role="alert" className="text-sm text-[#991B1B] mt-1.5 font-medium">
                           {fieldErrors.name}
                         </p>
                       )}
@@ -235,10 +312,10 @@ export function ContactView() {
                         aria-describedby={fieldErrors.whatsapp ? "whatsapp-error" : undefined}
                         placeholder="01xxxxxxxxx"
                         dir="ltr"
-                        className="w-full h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand tabular-nums"
+                        className="w-full h-11 px-3.5 rounded-[var(--radius-input)] bg-surface-2 border border-border text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand tabular-nums"
                       />
                       {fieldErrors.whatsapp && (
-                        <p id="whatsapp-error" role="alert" className="text-xs text-[#B91C1C] mt-1 font-medium">
+                        <p id="whatsapp-error" role="alert" className="text-sm text-[#991B1B] mt-1.5 font-medium">
                           {fieldErrors.whatsapp}
                         </p>
                       )}
@@ -267,7 +344,7 @@ export function ContactView() {
                       className="w-full h-11 px-3.5 rounded-[var(--radius-input)] bg-surface-2 border border-border text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
                     />
                     {fieldErrors.email && (
-                      <p id="email-error" role="alert" className="text-xs text-[#B91C1C] mt-1 font-medium">
+                      <p id="email-error" role="alert" className="text-sm text-[#991B1B] mt-1.5 font-medium">
                         {fieldErrors.email}
                       </p>
                     )}
@@ -283,7 +360,7 @@ export function ContactView() {
                       name="projectType"
                       value={projectType}
                       onChange={(e) => setProjectType(e.target.value)}
-                      className="w-full h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-sm text-main focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
+                      className="w-full h-11 px-3.5 rounded-[var(--radius-input)] bg-surface-2 border border-border text-sm text-main focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
                     >
                       {projectTypes.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -303,7 +380,7 @@ export function ContactView() {
                       name="budget"
                       value={budget}
                       onChange={(e) => setBudget(e.target.value)}
-                      className="w-full h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-sm text-main focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
+                      className="w-full h-11 px-3.5 rounded-[var(--radius-input)] bg-surface-2 border border-border text-sm text-main focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
                     >
                       {budgetOptions.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -315,34 +392,54 @@ export function ContactView() {
 
                   {/* Notes / Message */}
                   <div>
-                    <label htmlFor="contact-message" className="text-sm font-bold text-main block mb-1.5">
-                      {isAr ? "ملاحظات أو روابط مراجع" : "Project Notes or References"}
-                    </label>
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <label htmlFor="contact-message" className="text-sm font-bold text-main block">
+                        {isAr ? "ملاحظات أو روابط مراجع" : "Project Notes or References"}
+                      </label>
+                      <span className="text-sm tabular-nums text-muted" dir="ltr">
+                        {message.length} / 2000
+                      </span>
+                    </div>
                     <textarea
                       id="contact-message"
                       name="message"
                       rows={4}
+                      maxLength={2000}
                       value={message}
-                      onChange={(e) => setMessage(e.target.value)}
+                      onChange={(e) => {
+                        setMessage(e.target.value);
+                        if (fieldErrors.message) setFieldErrors((prev) => ({ ...prev, message: undefined }));
+                      }}
+                      aria-invalid={Boolean(fieldErrors.message)}
+                      aria-describedby={fieldErrors.message ? "message-error" : "message-hint"}
                       placeholder={isAr ? "اشرح فكرتك باختصار، وما هي أهم أهدافك من الموقع..." : "Briefly describe your vision and key objectives..."}
-                      className="w-full p-3.5 rounded-lg bg-surface-2 border border-border text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
+                      className="w-full p-3.5 rounded-[var(--radius-input)] bg-surface-2 border border-border text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
                     />
+                    <p id="message-hint" className="text-sm text-muted mt-1.5">
+                      {isAr
+                        ? "كلما كان الوصف أوضح، أمكننا تحديد النطاق والتكلفة بدقة في الرد الأول."
+                        : "Sharing your goals or reference links helps us scope timeline and estimate faster."}
+                    </p>
+                    {fieldErrors.message && (
+                      <p id="message-error" role="alert" className="text-sm text-[#991B1B] mt-1.5 font-medium">
+                        {fieldErrors.message}
+                      </p>
+                    )}
                   </div>
 
                   {/* Submit Button + Privacy Note */}
                   <div className="space-y-3">
-                    <button
+                    <Button
                       type="submit"
-                      disabled={isPending}
-                      className="btn-primary w-full h-11 text-sm font-semibold"
+                      variant="primary"
+                      size="md"
+                      fullWidth
+                      loading={isPending}
                     >
-                      <Send className="w-4 h-4 shrink-0" />
-                      <span>
-                        {isPending
-                          ? (isAr ? "جاري الإرسال..." : "Sending...")
-                          : (isAr ? "إرسال طلب المشروع" : "Submit Inquiry")}
-                      </span>
-                    </button>
+                      {isPending
+                        ? (isAr ? "جاري الإرسال..." : "Sending...")
+                        : (isAr ? "إرسال طلب المشروع" : "Submit Inquiry")}
+                    </Button>
 
                     <p className="text-sm text-muted text-center">
                       {isAr ? "بإرسال النموذج، فإنك توافق على " : "By submitting, you agree to our "}
@@ -371,23 +468,25 @@ export function ContactView() {
 
               {/* WhatsApp Fast Track */}
               <div className="p-4 rounded-lg bg-whatsapp/10 border border-whatsapp/20 space-y-2">
-                <div className="flex items-center gap-2 text-whatsapp font-bold text-sm">
+                <div className="flex items-center gap-2 text-[#166534] font-bold text-sm">
                   <WhatsAppIcon className="w-4 h-4 fill-current shrink-0" />
-                  <span>{isAr ? "تواصل فوري عبر واتساب" : "Instant WhatsApp"}</span>
+                  <span>{contactPage.chatPrompt}</span>
                 </div>
                 <p className="text-sm text-secondary leading-relaxed">
                   {isAr
-                    ? "رد مباشر من المهندس المسؤول في أقرب وقت خلال ساعات العمل."
-                    : "Direct response from lead software engineer during business hours."}
+                    ? "تواصل مباشر عبر واتساب لمناقشة متطلبات مشروعك."
+                    : "Message us directly on WhatsApp to discuss your project requirements."}
                 </p>
-                <WhatsAppLink
+                <Button
+                  variant="whatsapp"
+                  size="md"
+                  fullWidth
                   href={buildWhatsAppUrl(isAr ? "السلام عليكم، حابب أستفسر عن تطوير موقع مع Daly Dev." : "Hello, I'd like to consult about web development.")}
-                  source="contact_sidebar"
-                  className="btn-whatsapp btn-md w-full mt-2"
+                  whatsAppSource="contact_sidebar"
+                  className="mt-2"
                 >
-                  <WhatsAppIcon className="w-3.5 h-3.5 fill-current shrink-0 text-white" />
-                  <span>{isAr ? "محادثة فورية على واتساب" : "Chat on WhatsApp"}</span>
-                </WhatsAppLink>
+                  {isAr ? "تواصل عبر واتساب" : "Chat on WhatsApp"}
+                </Button>
               </div>
 
               {/* Phone & Office Location */}
@@ -405,7 +504,7 @@ export function ContactView() {
                 <div>
                   <span className="text-sm text-muted block">{isAr ? "ساعات العمل" : "Working Hours"}</span>
                   <span className="text-sm text-secondary">
-                    {isAr ? "السبت - الخميس: 9:00 ص - 7:00 م" : "Sat - Thu: 9:00 AM - 7:00 PM"}
+                    {contactPage.workingHoursValue}
                   </span>
                 </div>
 

@@ -18,7 +18,7 @@ interface ShowcaseTab {
   titleEn: string;
   categoryAr: string;
   categoryEn: string;
-  domain: string;
+  verifiedUrl?: string;
   image: string;
   link: string;
 }
@@ -31,29 +31,27 @@ const SHOWCASE_TABS: ShowcaseTab[] = [
     titleEn: "Dentista Store",
     categoryAr: "متجر مستلزمات طبية",
     categoryEn: "Dental Supplies Storefront",
-    domain: "dentista-clinic.store",
     image: "/projects/dentista.webp",
     link: "/portfolio",
   },
   {
     id: "dashboard",
     number: "02",
-    titleAr: "لوحة تحكم إدارية",
-    titleEn: "Admin Dashboard",
-    categoryAr: "نظام مبيعات ومخزون مخصص",
-    categoryEn: "Sales & Inventory CMS",
-    domain: "app.dalydev.internal",
+    titleAr: "لوحة تحكم العمليات",
+    titleEn: "Operations Dashboard",
+    categoryAr: "نظام متابعة الطلبات والعمليات",
+    categoryEn: "Service Dispatch & Operations System",
     image: "/projects/mg-dashboard.webp",
     link: "/systems",
   },
   {
     id: "ecommerce",
     number: "03",
-    titleAr: "متجر إلكتروني متكامل",
-    titleEn: "E-Commerce Store",
-    categoryAr: "متجر كود مخصص مع InstaPay و COD",
-    categoryEn: "Hand-Coded Next.js Storefront",
-    domain: "mg-home.online",
+    titleAr: "موقع MG Home",
+    titleEn: "MG Home Website",
+    categoryAr: "موقع خدمات وتهيئة محركات البحث",
+    categoryEn: "Next.js Service Website",
+    verifiedUrl: "https://www.mg-home.online",
     image: "/projects/mg-home.webp",
     link: "/portfolio",
   },
@@ -119,8 +117,11 @@ export function WorkShowcase() {
           <div className="w-full bg-[#09090B] p-1.5 sm:p-2 rounded-[16px] border border-white/15 text-white">
             {/* Bezel Top Bar */}
             <div className="h-9 px-3.5 bg-[#09090B] flex items-center justify-between text-xs border-b border-white/[0.06] mb-1.5">
-              <span dir="ltr" className="tabular-nums text-[11px] text-neutral-400 truncate">
-                https://{currentTab.domain}
+              <span
+                dir={currentTab.verifiedUrl ? "ltr" : isAr ? "rtl" : "ltr"}
+                className="tabular-nums text-[12px] text-neutral-300 truncate"
+              >
+                {currentTab.verifiedUrl || (isAr ? currentTab.categoryAr : currentTab.categoryEn)}
               </span>
 
               <Link

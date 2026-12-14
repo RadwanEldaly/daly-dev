@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { trackCustomEvent } from "@/components/analytics/Analytics";
-import { WhatsAppIcon } from "@/components/ui/Icons";
+import { Button } from "@/components/ui/Button";
 
 export function SpeedAuditCta() {
   const { locale } = useLanguage();
@@ -47,13 +47,12 @@ export function SpeedAuditCta() {
             onChange={(e) => setUrl(e.target.value)}
             aria-label={isAr ? "رابط موقعك لفحص السرعة" : "Your website domain for speed audit"}
             placeholder={isAr ? "رابط موقعك (domain.com)" : "yourdomain.com"}
-            className="h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-xs sm:text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand w-full sm:w-64 tabular-nums"
+            className="h-11 px-3.5 rounded-lg bg-surface-2 border border-border text-sm text-main placeholder:text-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand w-full sm:w-64 tabular-nums"
             dir="ltr"
           />
-          <button type="submit" className="btn-whatsapp h-11 text-xs sm:text-sm whitespace-nowrap">
-            <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
-            <span>{isAr ? "افحص موقعك مجاناً" : "Audit My Site"}</span>
-          </button>
+          <Button type="submit" variant="whatsapp" size="md" className="shrink-0">
+            {isAr ? "افحص موقعك مجاناً" : "Audit My Site"}
+          </Button>
         </form>
       </div>
     </div>

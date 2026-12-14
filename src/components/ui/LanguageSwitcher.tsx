@@ -42,7 +42,7 @@ export function LanguageSwitcher({ className, variant = "default" }: LanguageSwi
         aria-label={ariaLabel}
         title={ariaLabel}
         className={cn(
-          "min-h-11 min-w-11 px-3 text-[13px] font-semibold font-latin rounded-[var(--radius-button)] bg-white/10 hover:bg-white/20 text-white inline-flex items-center justify-center transition-colors select-none cursor-pointer shrink-0",
+          "min-h-9 min-w-9 h-9 w-9 px-0 text-[12px] font-semibold font-latin rounded-full border border-white/25 bg-transparent text-white inline-flex items-center justify-center transition-all duration-300 ease-out [@media(hover:hover)]:hover:bg-white [@media(hover:hover)]:hover:text-[#090D10] [@media(hover:hover)]:hover:border-white motion-safe:active:scale-95 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B9EB8] select-none cursor-pointer shrink-0",
           className
         )}
       >
@@ -58,7 +58,7 @@ export function LanguageSwitcher({ className, variant = "default" }: LanguageSwi
       aria-label={ariaLabel}
       title={ariaLabel}
       className={cn(
-        "inline-flex items-center justify-center min-h-11 min-w-11 px-3 py-2 rounded-[var(--radius-button)] text-[13px] font-semibold font-latin border border-subtle bg-surface hover:border-brand-border hover:bg-surface-2 text-secondary hover:text-brand transition-colors select-none",
+        "inline-flex items-center justify-center min-h-10 min-w-10 h-10 w-10 rounded-full text-xs font-semibold font-latin border border-white/25 bg-transparent text-white transition-all duration-300 ease-out [@media(hover:hover)]:hover:bg-white [@media(hover:hover)]:hover:text-[#090D10] [@media(hover:hover)]:hover:border-white motion-safe:active:scale-95 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B9EB8] select-none cursor-pointer shrink-0",
         className
       )}
     >

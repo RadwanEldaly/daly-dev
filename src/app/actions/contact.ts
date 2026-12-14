@@ -4,29 +4,35 @@ export type ContactActionResult =
   | { ok: true }
   | { ok: false; error: "validation" | "config" | "send"; field?: string };
 
+function getFormString(formData: FormData, key: string): string {
+  const value = formData.get(key);
+  return typeof value === "string" ? value : "";
+}
+
 export async function submitContactForm(formData: FormData): Promise<ContactActionResult> {
   // Honeypot field for spam prevention (silent success)
-  const honeypot = formData.get("website_url_hp");
+  const honeypot = getFormString(formData, "website_url_hp").trim();
   if (honeypot) {
     return { ok: true };
   }
 
-  const rawName = (formData.get("name") as string) || "";
+  const rawName = getFormString(formData, "name");
   const name = rawName.trim().replace(/[\r\n]+/g, " ");
 
-  const rawWhatsapp = ((formData.get("whatsapp") || formData.get("phone")) as string) || "";
+  const rawWhatsapp =
+    getFormString(formData, "whatsapp") || getFormString(formData, "phone");
   const rawCleanPhone = rawWhatsapp.trim().replace(/[\r\n]+/g, " ");
 
-  const rawEmail = (formData.get("email") as string) || "";
+  const rawEmail = getFormString(formData, "email");
   const email = rawEmail.trim().replace(/[\r\n]+/g, "");
 
-  const rawProjectType = (formData.get("projectType") as string) || "General";
+  const rawProjectType = getFormString(formData, "projectType") || "General";
   const projectType = rawProjectType.trim().replace(/[\r\n]+/g, " ").slice(0, 80);
 
-  const rawBudget = (formData.get("budget") as string) || "Unspecified";
+  const rawBudget = getFormString(formData, "budget") || "Unspecified";
   const budget = rawBudget.trim().replace(/[\r\n]+/g, " ").slice(0, 100);
 
-  const rawMessage = (formData.get("message") as string) || "";
+  const rawMessage = getFormString(formData, "message");
   const message = rawMessage.trim();
 
   // Server-side validation: name required, 2-80 chars
@@ -79,6 +85,7 @@ export async function submitContactForm(formData: FormData): Promise<ContactActi
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
+      signal: AbortSignal.timeout(10_000),
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${apiKey}`,

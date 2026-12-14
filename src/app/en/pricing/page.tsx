@@ -6,7 +6,7 @@ import { PricingView } from "@/components/pages/PricingView";
 const content = siteContent.en;
 
 export const metadata: Metadata = {
-  title: "Packages & Transparent Pricing",
+  title: "Packages & Pricing",
   description: content.pricingPage.subtitle,
   alternates: {
     canonical: "/en/pricing",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Transparent Web & E-Commerce Packages",
+    title: "Web & E-Commerce Packages",
     description: content.pricingPage.subtitle,
     url: `${content.brand.siteUrl}/en/pricing`,
     siteName: content.brand.name,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Packages & Transparent Pricing",
+    title: "Packages & Pricing",
     description: content.pricingPage.subtitle,
     images: ["/opengraph-image"],
   },

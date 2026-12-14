@@ -5,9 +5,9 @@ import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { HorizontalCollection } from "@/components/ui/HorizontalCollection";
 import { ScrollImageReveal } from "@/components/motion/ScrollImageReveal";
-import { WhatsAppIcon } from "@/components/ui/Icons";
-import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { Button } from "@/components/ui/Button";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { CaseStudyItem } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -32,47 +32,58 @@ export function PortfolioView() {
 
   return (
     <div className="py-6 bg-bg transition-colors">
-      {/* Category Filter Tabs */}
-      <FadeIn className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-10 sm:mb-14">
-        {filterTabs.map((tab) => {
-          const isSelected = activeCategory === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveCategory(tab.id)}
-              className={cn(
-                "min-h-11 px-4 py-2.5 rounded-[var(--radius-button)] text-sm font-semibold transition-all select-none cursor-pointer",
-                isSelected
-                  ? "bg-neutral-950 text-white font-bold"
-                  : "bg-surface border border-border text-secondary hover:text-main hover:border-border-strong"
-              )}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
+      {/* Category Filter Tabs (Horizontal scrollable strip on mobile, wrapped on sm+) */}
+      <FadeIn className="mb-10 sm:mb-14">
+        <div className="flex sm:flex-wrap items-center justify-start gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {filterTabs.map((tab) => {
+            const isSelected = activeCategory === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveCategory(tab.id)}
+                className={cn(
+                  "min-h-11 px-4 py-2.5 rounded-[var(--radius-button)] text-sm font-semibold transition-all select-none cursor-pointer whitespace-nowrap shrink-0",
+                  isSelected
+                    ? "bg-neutral-950 text-white font-bold"
+                    : "bg-surface border border-border text-secondary hover:text-main hover:border-border-strong"
+                )}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
       </FadeIn>
 
-      {/* Case Studies Gallery Grid */}
-      <div className="space-y-12 sm:space-y-16">
+      {/* Case Studies: Horizontal snap strip on mobile < 768px; Vertical showcase stack >= 768px */}
+      <HorizontalCollection
+        key={activeCategory}
+        label={portfolioPage.title}
+        breakpoint="md"
+        desktopLayout="stack"
+        itemWidth="wide"
+        className="md:space-y-12 lg:space-y-16"
+      >
         {filteredItems.map((project: CaseStudyItem, index: number) => {
           const problemText = project.caseStudy?.problem || project.challenge;
           const solutionText = project.caseStudy?.solution || project.solution;
 
           return (
-            <FadeIn key={project.slug} delay={0.05 * (index + 1)}>
-              <div className="card-classic bg-surface overflow-hidden group">
+            <div key={project.slug} className="card-classic bg-surface overflow-hidden group">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
                   {/* Visual Media Column (Browser Viewport) */}
                   <div className="lg:col-span-7 bg-surface-2 p-4 sm:p-6 lg:p-8 flex flex-col justify-center border-b lg:border-b-0 lg:border-e border-border">
                     {/* Browser Chrome Header */}
                     <div className="flex items-center justify-between pb-3 mb-3 border-b border-border text-xs">
-                      <span className="truncate max-w-[240px] sm:max-w-[300px] text-[11px] sm:text-xs text-secondary tabular-nums" dir="ltr">
-                        https://{project.domain}
+                      <span
+                        className="truncate max-w-[260px] sm:max-w-[340px] text-xs text-secondary tabular-nums"
+                        dir={project.url ? "ltr" : isAr ? "rtl" : "ltr"}
+                      >
+                        {project.url || project.clientType}
                       </span>
 
-                      <span className="text-[11px] text-muted">{project.category}</span>
+                      <span className="text-xs text-muted">{project.category}</span>
                     </div>
 
                     {/* Viewport Screenshot */}
@@ -155,25 +166,24 @@ export function PortfolioView() {
                   </div>
                 </div>
               </div>
-            </FadeIn>
           );
         })}
-      </div>
+      </HorizontalCollection>
 
       {/* Single contextual WhatsApp CTA for Portfolio section */}
       <div className="mt-12 flex justify-center">
-        <WhatsAppLink
+        <Button
+          variant="whatsapp"
+          size="md"
           href={buildWhatsAppUrl(
             isAr
               ? "السلام عليكم، تصفحت معرض أعمال Daly Dev وأود مناقشة مشروع مشابه لنشاطي."
               : "Hello, I viewed the Daly Dev portfolio and would like to discuss a similar project."
           )}
-          source="portfolio_card"
-          className="btn-whatsapp"
+          whatsAppSource="portfolio_card"
         >
-          <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-white" />
-          <span>{isAr ? "ناقش مشروعاً مشابهاً لنشاطك" : "Discuss a Similar Project"}</span>
-        </WhatsAppLink>
+          {isAr ? "ناقش مشروعاً مشابهاً لنشاطك" : "Discuss a Similar Project"}
+        </Button>
       </div>
     </div>
   );

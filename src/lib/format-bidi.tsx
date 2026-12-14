@@ -1,7 +1,7 @@
 import React from "react";
 
 const BIDI_TOKEN_REGEX =
-  /(\.online|Google Tag Manager|Performance Max|Tailwind CSS|Google Ads|Meta Pixel|TypeScript|InstaPay|WhatsApp|Supabase|Shopify|Next\.js|React|Liquid|COD|SEO|\d+\s*[–-]\s*\d+)/g;
+  /(\.online|Google Tag Manager|Performance Max|Tailwind CSS|Google Ads|Meta Pixel|TypeScript|InstaPay|WhatsApp|Supabase|Shopify|Daly Dev|Next\.js|React|Liquid|COD|SEO|\d+\s*[–-]\s*\d+)/g;
 
 /**
  * Ensures micro-typography for mixed Latin/Arabic text:
@@ -11,7 +11,7 @@ const BIDI_TOKEN_REGEX =
 export function renderBidiText(text: string): React.ReactNode {
   if (!text) return text;
 
-  const normalized = text.replace(/\s+\./g, ".");
+  const normalized = text.replace(/\s+\.(?![a-zA-Z0-9])/g, ".");
   const parts = normalized.split(BIDI_TOKEN_REGEX);
   if (parts.length === 1) return normalized;
 
@@ -35,7 +35,11 @@ export function renderBidiText(text: string): React.ReactNode {
         }
         if (/^[A-Za-z.]/.test(part)) {
           return (
-            <bdi key={index} dir="ltr">
+            <bdi
+              key={index}
+              dir="ltr"
+              className={part === "Daly Dev" ? "whitespace-nowrap" : undefined}
+            >
               {part}
             </bdi>
           );

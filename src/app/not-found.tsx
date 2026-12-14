@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Button } from "@/components/ui/Button";
 import "@/app/globals.css";
 import { readexPro } from "@/app/fonts";
 
@@ -15,12 +15,12 @@ export default function RootNotFound() {
             The requested page could not be found.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-            <Link href="/" className="btn-primary w-full sm:w-auto">
+            <Button variant="primary" size="md" locale="ar" href="/" className="w-full sm:w-auto">
               الرئيسية (عربي)
-            </Link>
-            <Link href="/en" className="btn-secondary w-full sm:w-auto">
+            </Button>
+            <Button variant="secondary" size="md" locale="en" href="/en" className="w-full sm:w-auto">
               Home (English)
-            </Link>
+            </Button>
           </div>
         </div>
       </body>

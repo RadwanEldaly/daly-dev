@@ -125,7 +125,7 @@ export default async function OGImage() {
               textAlign: "center",
             }}
           >
-            High-Performance Web Engineering & Custom E-Commerce
+            Websites, Online Stores & Custom Business Systems
           </div>
 
           {/* Badges */}
@@ -151,7 +151,7 @@ export default async function OGImage() {
                 fontSize: "16px",
               }}
             >
-              Next.js 16 & React 19
+              Free .online Domain (Year 1)
             </div>
             <div
               style={{
@@ -163,7 +163,7 @@ export default async function OGImage() {
                 fontSize: "16px",
               }}
             >
-              Shopify Headless & Theme Development
+              COD & InstaPay
             </div>
             <div
               style={{
@@ -175,7 +175,7 @@ export default async function OGImage() {
                 fontSize: "16px",
               }}
             >
-              Sub-second Core Web Vitals
+              Next.js & Shopify
             </div>
           </div>
         </div>

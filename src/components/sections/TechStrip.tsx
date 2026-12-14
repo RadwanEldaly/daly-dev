@@ -35,15 +35,15 @@ function MarqueeItem({
   return (
     <div
       className={cn(
-        "inline-flex items-center px-6 sm:px-8 font-medium select-none shrink-0",
+        "inline-flex items-center px-5 sm:px-7 font-medium select-none shrink-0",
         surface === "dark"
-          ? "text-[17px] sm:text-[19px] text-white"
+          ? "text-sm sm:text-[15px] text-white/75"
           : "text-[20px] sm:text-[22px] text-main",
         isExtra && "tech-marquee-extra"
       )}
     >
-      <span className="inline-flex items-center gap-2.5">
-        <TechLogo id={id} size={surface === "dark" ? 24 : 30} surface={surface} withLabel />
+      <span className="inline-flex items-center gap-2">
+        <TechLogo id={id} size={surface === "dark" ? 20 : 30} surface={surface} withLabel />
         <span>{tech.name}</span>
       </span>
     </div>
@@ -61,7 +61,7 @@ export function TechStrip({ variant = "section" }: { variant?: "section" | "hero
       className={cn(
         "w-full relative",
         isHero
-          ? "z-20 py-5 sm:py-6 text-white"
+          ? "z-20 py-3.5 sm:py-4 text-white/80"
           : "py-14 sm:py-18 bg-bg text-main"
       )}
     >
@@ -73,11 +73,11 @@ export function TechStrip({ variant = "section" }: { variant?: "section" | "hero
         />
       )}
 
-      <div className={cn("relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6", isHero ? "mb-4" : "mb-8")}>
+      <div className={cn("relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6", isHero ? "mb-2.5" : "mb-8")}>
         <p
           className={cn(
             "text-center font-normal",
-            isHero ? "text-sm text-white/85" : "text-sm sm:text-base text-secondary"
+            isHero ? "text-sm text-white/60" : "text-sm sm:text-base text-secondary"
           )}
         >
           {isAr ? "نُطوّر بتقنيات حديثة" : "Built with modern technology"}
@@ -92,7 +92,14 @@ export function TechStrip({ variant = "section" }: { variant?: "section" | "hero
       </div>
 
       {/* Full-width Seamless CSS Marquee (dir="ltr" on viewport so RTL never anchors right edge) */}
-      <div className="tech-marquee-viewport relative z-10 py-1 w-full" dir="ltr" aria-hidden="true">
+      <div
+        className={cn(
+          "tech-marquee-viewport relative z-10 py-1 w-full",
+          isHero && "opacity-75 hover:opacity-100 transition-opacity duration-300"
+        )}
+        dir="ltr"
+        aria-hidden="true"
+      >
         <div className="tech-marquee-track">
           <div className="flex items-center shrink-0">
             {REPEATED_GROUP.map((id, i) => (

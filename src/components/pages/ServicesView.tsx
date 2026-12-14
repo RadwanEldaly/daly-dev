@@ -2,7 +2,7 @@
 
 import { Check, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { formatDeliveryWindow, getPackageDeliveryBounds } from "@/content/pricing";
+import { formatDeliveryWindow } from "@/content/pricing";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SpeedAuditCta } from "@/components/ui/SpeedAuditCta";
 import { ServiceRows } from "@/components/sections/ServiceRows";
@@ -12,41 +12,41 @@ export function ServicesView() {
   const isAr = locale === "ar";
   const { servicesPage } = content;
 
-  const deliveryText = formatDeliveryWindow(locale, getPackageDeliveryBounds());
+  const deliveryText = formatDeliveryWindow(locale);
 
   const comparisonRows = isAr
     ? [
         {
-          aspect: "السرعة والأداء",
-          dalyDev: "سريع جداً على الموبايل",
-          traditional: "أبطأ بسبب كثرة الإضافات",
+          aspect: "البنية والأداء على الجوال",
+          dalyDev: "بنية مخصصة خفيفة بدون إضافات زائدة",
+          traditional: "تعتمد على قوالب وإضافات متعددة تزيد وزن الصفحة",
         },
         {
-          aspect: "تجربة الشراء والدفع",
-          dalyDev: "سلة سريعة، InstaPay وCOD بنقرة واحدة",
-          traditional: "خطوات شراء متعددة ومملة",
+          aspect: "تجربة الشراء والدفع المحلي",
+          dalyDev: "تدفق طلب مباشر يدعم InstaPay و COD",
+          traditional: "خطوات شراء أطول وتخصيص محدود للدفع المحلي",
         },
         {
-          aspect: "مدة التسليم والتشغيل",
+          aspect: "مدة التسليم والتنفيذ",
           dalyDev: deliveryText,
-          traditional: "مدة تنفيذ أطول",
+          traditional: "تختلف حسب القالب والوسيط وتعديلات الجهات المتعددة",
         },
       ]
     : [
         {
-          aspect: "Speed & Performance",
-          dalyDev: "Fast mobile loading",
-          traditional: "Slower due to heavy plugins",
+          aspect: "Architecture & Mobile Experience",
+          dalyDev: "Lean custom codebase without template plugin bloat",
+          traditional: "Template builds stacked with multiple third-party plugins",
         },
         {
-          aspect: "Checkout & Payments",
-          dalyDev: "One-click cart, COD & InstaPay",
-          traditional: "Clunky multi-page checkout",
+          aspect: "Checkout & Local Workflows",
+          dalyDev: "Streamlined checkout tailored for COD and InstaPay",
+          traditional: "Multi-step generic checkouts with limited local adaptation",
         },
         {
-          aspect: "Delivery Timeline",
+          aspect: "Delivery Approach",
           dalyDev: deliveryText,
-          traditional: "Longer delivery timeline",
+          traditional: "Depends on template constraints and vendor handoffs",
         },
       ];
 

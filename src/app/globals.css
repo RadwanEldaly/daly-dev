@@ -17,9 +17,72 @@
   --text-2: #A1A1AA;
   --text-3: #8A8A93;
 
+  --brand-from: #FF5A1F;
+  --brand-to: #FFB36B;
+
   --btn-bg: #FFFFFF;
   --btn-fg: #000000;
   --btn-hover: #E4E4E7;
+
+  /* Global Button Design System Tokens (Midnight Steel + Polarity Adaptive) */
+  --btn-pill-bg: #FFFFFF;
+  --btn-pill-fg: #090D10;
+  --btn-pill-hover-bg: #090D10;
+  --btn-pill-hover-fg: #FFFFFF;
+  --btn-pill-border: rgba(255, 255, 255, 0.14);
+  --btn-pill-hover-border: rgba(255, 255, 255, 0.25);
+  --btn-glass-hover-bg: rgba(30, 44, 55, 0.56);
+  --btn-glass-hover-border: rgba(91, 158, 184, 0.36);
+  --btn-icon-hover-bg: rgba(30, 44, 55, 0.56);
+
+  --pillar-angle: 135deg;
+  --pillar-highlight-pos: 0% 0%;
+  --pillar-highlight: rgba(255, 255, 255, 0.12);
+  --pillar-1-from: #3730A3;
+  --pillar-1-to: #5B21B6;
+  --pillar-1-fg: #FFFFFF;
+  --pillar-1-muted: #E2E8F0;
+  --pillar-2-from: #064E3B;
+  --pillar-2-to: #115E59;
+  --pillar-2-fg: #FFFFFF;
+  --pillar-2-muted: #E2E8F0;
+  --pillar-3-from: #92400E;
+  --pillar-3-to: #9A3412;
+  --pillar-3-fg: #FFFFFF;
+  --pillar-3-muted: #F1F5F9;
+  --pillar-4-from: #9D174D;
+  --pillar-4-to: #9F1239;
+  --pillar-4-fg: #FFFFFF;
+  --pillar-4-muted: #F1F5F9;
+  --pillar-card-border: rgba(255, 255, 255, 0.12);
+  --bento-code-bg: radial-gradient(circle at var(--pillar-highlight-pos), var(--pillar-highlight) 0%, transparent 54%), linear-gradient(var(--pillar-angle), var(--pillar-1-from) 0%, var(--pillar-1-to) 100%);
+  --bento-store-bg: radial-gradient(circle at var(--pillar-highlight-pos), var(--pillar-highlight) 0%, transparent 54%), linear-gradient(var(--pillar-angle), var(--pillar-2-from) 0%, var(--pillar-2-to) 100%);
+  --bento-pricing-bg: radial-gradient(circle at var(--pillar-highlight-pos), var(--pillar-highlight) 0%, transparent 54%), linear-gradient(var(--pillar-angle), var(--pillar-3-from) 0%, var(--pillar-3-to) 100%);
+  --bento-chat-bg: radial-gradient(circle at var(--pillar-highlight-pos), var(--pillar-highlight) 0%, transparent 54%), linear-gradient(var(--pillar-angle), var(--pillar-4-from) 0%, var(--pillar-4-to) 100%);
+  --bento-panel-bg: #1A1D24;
+  --bento-panel-subtle: #232732;
+  --bento-panel-border: rgba(255, 255, 255, 0.14);
+  --bento-panel-shadow: 0 20px 40px rgba(0, 0, 0, 0.36);
+  --bento-grain-opacity: 0.05;
+
+  --sys-angle: 135deg;
+  --sys-highlight-pos: 0% 0%;
+  --sys-highlight: rgba(255, 255, 255, 0.14);
+  --sys-1-from: #6B3F0B;
+  --sys-1-to: #8C4108;
+  --sys-1-tint: rgba(217, 119, 6, 0.14);
+  --sys-1-ink: #FCD34D;
+  --sys-2-from: #173D9E;
+  --sys-2-to: #055585;
+  --sys-2-tint: rgba(37, 99, 235, 0.14);
+  --sys-2-ink: #93C5FD;
+  --sys-3-from: #13502A;
+  --sys-3-to: #324D0E;
+  --sys-3-tint: rgba(22, 163, 74, 0.14);
+  --sys-3-ink: #86EFAC;
+  --sys-panel-bg: #1A1D24;
+  --sys-panel-border: rgba(255, 255, 255, 0.16);
+  --sys-panel-shadow: 0 24px 48px rgba(0, 0, 0, 0.42);
 
   --brand: var(--text);
   --brand-border: var(--border-strong);
@@ -27,6 +90,8 @@
 
   --whatsapp: #15803D;
   --whatsapp-hover: #166534;
+  --whatsapp-accent: #25D366;
+  --whatsapp-accent-hover: #1EBE5D;
   --status-green: #22C55E;
 
   /* Ambient Gold & Silver Glow Tokens (static pre-rendered asset + single intensity knob) */
@@ -58,9 +123,68 @@
   --text: #FAFAFA;
   --text-2: #A1A1AA;
   --text-3: #8A8A93;
+  --brand-from: #FF5A1F;
+  --brand-to: #FFB36B;
+
   --btn-bg: #FFFFFF;
   --btn-fg: #000000;
   --btn-hover: #E4E4E7;
+  --btn-pill-bg: #FFFFFF;
+  --btn-pill-fg: #090D10;
+  --btn-pill-hover-bg: #090D10;
+  --btn-pill-hover-fg: #FFFFFF;
+  --btn-pill-border: rgba(255, 255, 255, 0.14);
+  --btn-pill-hover-border: rgba(255, 255, 255, 0.25);
+  --btn-glass-hover-bg: rgba(30, 44, 55, 0.56);
+  --btn-glass-hover-border: rgba(91, 158, 184, 0.36);
+  --btn-icon-hover-bg: rgba(30, 44, 55, 0.56);
+  --pillar-angle: 135deg;
+  --pillar-highlight-pos: 0% 0%;
+  --pillar-highlight: rgba(255, 255, 255, 0.12);
+  --pillar-1-from: #3730A3;
+  --pillar-1-to: #5B21B6;
+  --pillar-1-fg: #FFFFFF;
+  --pillar-1-muted: #E2E8F0;
+  --pillar-2-from: #064E3B;
+  --pillar-2-to: #115E59;
+  --pillar-2-fg: #FFFFFF;
+  --pillar-2-muted: #E2E8F0;
+  --pillar-3-from: #92400E;
+  --pillar-3-to: #9A3412;
+  --pillar-3-fg: #FFFFFF;
+  --pillar-3-muted: #F1F5F9;
+  --pillar-4-from: #9D174D;
+  --pillar-4-to: #9F1239;
+  --pillar-4-fg: #FFFFFF;
+  --pillar-4-muted: #F1F5F9;
+  --pillar-card-border: rgba(255, 255, 255, 0.12);
+  --bento-code-bg: radial-gradient(circle at var(--pillar-highlight-pos), var(--pillar-highlight) 0%, transparent 54%), linear-gradient(var(--pillar-angle), var(--pillar-1-from) 0%, var(--pillar-1-to) 100%);
+  --bento-store-bg: radial-gradient(circle at var(--pillar-highlight-pos), var(--pillar-highlight) 0%, transparent 54%), linear-gradient(var(--pillar-angle), var(--pillar-2-from) 0%, var(--pillar-2-to) 100%);
+  --bento-pricing-bg: radial-gradient(circle at var(--pillar-highlight-pos), var(--pillar-highlight) 0%, transparent 54%), linear-gradient(var(--pillar-angle), var(--pillar-3-from) 0%, var(--pillar-3-to) 100%);
+  --bento-chat-bg: radial-gradient(circle at var(--pillar-highlight-pos), var(--pillar-highlight) 0%, transparent 54%), linear-gradient(var(--pillar-angle), var(--pillar-4-from) 0%, var(--pillar-4-to) 100%);
+  --bento-panel-bg: #1A1D24;
+  --bento-panel-subtle: #232732;
+  --bento-panel-border: rgba(255, 255, 255, 0.14);
+  --bento-panel-shadow: 0 20px 40px rgba(0, 0, 0, 0.36);
+  --bento-grain-opacity: 0.05;
+  --sys-angle: 135deg;
+  --sys-highlight-pos: 0% 0%;
+  --sys-highlight: rgba(255, 255, 255, 0.14);
+  --sys-1-from: #6B3F0B;
+  --sys-1-to: #8C4108;
+  --sys-1-tint: rgba(217, 119, 6, 0.14);
+  --sys-1-ink: #FCD34D;
+  --sys-2-from: #173D9E;
+  --sys-2-to: #055585;
+  --sys-2-tint: rgba(37, 99, 235, 0.14);
+  --sys-2-ink: #93C5FD;
+  --sys-3-from: #13502A;
+  --sys-3-to: #324D0E;
+  --sys-3-tint: rgba(22, 163, 74, 0.14);
+  --sys-3-ink: #86EFAC;
+  --sys-panel-bg: #1A1D24;
+  --sys-panel-border: rgba(255, 255, 255, 0.16);
+  --sys-panel-shadow: 0 24px 48px rgba(0, 0, 0, 0.42);
   --brand: var(--text);
   --brand-border: var(--border-strong);
   --subtle: var(--border);
@@ -81,6 +205,62 @@
   --btn-bg: #0A0A0A;
   --btn-fg: #FFFFFF;
   --btn-hover: #27272A;
+  --btn-pill-bg: #FFFFFF;
+  --btn-pill-fg: #090D10;
+  --btn-pill-hover-bg: #090D10;
+  --btn-pill-hover-fg: #FFFFFF;
+  --btn-pill-border: rgba(9, 13, 16, 0.16);
+  --btn-pill-hover-border: rgba(255, 255, 255, 0.25);
+  --btn-glass-hover-bg: rgba(30, 44, 55, 0.06);
+  --btn-glass-hover-border: rgba(38, 56, 69, 0.22);
+  --btn-icon-hover-bg: rgba(30, 44, 55, 0.08);
+  --pillar-angle: 135deg;
+  --pillar-highlight-pos: 0% 0%;
+  --pillar-highlight: rgba(255, 255, 255, 0.12);
+  --pillar-1-from: #4F46E5;
+  --pillar-1-to: #7C3AED;
+  --pillar-1-fg: #FFFFFF;
+  --pillar-1-muted: #F8FAFC;
+  --pillar-2-from: #065F46;
+  --pillar-2-to: #0F766E;
+  --pillar-2-fg: #FFFFFF;
+  --pillar-2-muted: #F8FAFC;
+  --pillar-3-from: #F59E0B;
+  --pillar-3-to: #F97316;
+  --pillar-3-fg: #090D10;
+  --pillar-3-muted: #18181B;
+  --pillar-4-from: #BE185D;
+  --pillar-4-to: #BE123C;
+  --pillar-4-fg: #FFFFFF;
+  --pillar-4-muted: #F8FAFC;
+  --pillar-card-border: rgba(9, 13, 16, 0.08);
+  --bento-code-bg: radial-gradient(circle at var(--pillar-highlight-pos), var(--pillar-highlight) 0%, transparent 54%), linear-gradient(var(--pillar-angle), var(--pillar-1-from) 0%, var(--pillar-1-to) 100%);
+  --bento-store-bg: radial-gradient(circle at var(--pillar-highlight-pos), var(--pillar-highlight) 0%, transparent 54%), linear-gradient(var(--pillar-angle), var(--pillar-2-from) 0%, var(--pillar-2-to) 100%);
+  --bento-pricing-bg: radial-gradient(circle at var(--pillar-highlight-pos), var(--pillar-highlight) 0%, transparent 54%), linear-gradient(var(--pillar-angle), var(--pillar-3-from) 0%, var(--pillar-3-to) 100%);
+  --bento-chat-bg: radial-gradient(circle at var(--pillar-highlight-pos), var(--pillar-highlight) 0%, transparent 54%), linear-gradient(var(--pillar-angle), var(--pillar-4-from) 0%, var(--pillar-4-to) 100%);
+  --bento-panel-bg: #FFFFFF;
+  --bento-panel-subtle: #F6F8FA;
+  --bento-panel-border: rgba(9, 13, 16, 0.1);
+  --bento-panel-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+  --bento-grain-opacity: 0.05;
+  --sys-angle: 135deg;
+  --sys-highlight-pos: 0% 0%;
+  --sys-highlight: rgba(255, 255, 255, 0.14);
+  --sys-1-from: #7C3F08;
+  --sys-1-to: #92400E;
+  --sys-1-tint: #FFFBEB;
+  --sys-1-ink: #7C3F08;
+  --sys-2-from: #1D4ED8;
+  --sys-2-to: #0369A1;
+  --sys-2-tint: #EFF6FF;
+  --sys-2-ink: #1D4ED8;
+  --sys-3-from: #166534;
+  --sys-3-to: #3F6212;
+  --sys-3-tint: #F0FDF4;
+  --sys-3-ink: #166534;
+  --sys-panel-bg: #FFFFFF;
+  --sys-panel-border: rgba(9, 13, 16, 0.1);
+  --sys-panel-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
   --brand: var(--text);
   --brand-border: var(--border-strong);
   --subtle: var(--border);
@@ -208,28 +388,212 @@ summary:focus-visible {
 
 @layer components {
 
-  /* Plain Buttons: 44px height, radius 12px, no shadows, no gradients */
+  .bento-card-grain {
+    position: relative;
+  }
+
+  html[dir="rtl"] .bento-card,
+  [dir="rtl"] .bento-card {
+    --pillar-angle: 225deg;
+    --pillar-highlight-pos: 100% 0%;
+  }
+
+  html[dir="rtl"] .systems-scope,
+  [dir="rtl"] .systems-scope {
+    --sys-angle: 225deg;
+    --sys-highlight-pos: 100% 0%;
+  }
+
+  @media (hover: hover) {
+    .systems-tab-inactive:hover {
+      background-color: var(--sys-hover-tint);
+    }
+  }
+
+  .systems-dashboard-card {
+    background: var(--sys-panel-bg);
+    border: 1px solid var(--sys-panel-border);
+    box-shadow: var(--sys-panel-shadow);
+  }
+
+  @keyframes heroDeviceIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-device-laptop {
+    animation: heroDeviceIn 300ms var(--ease-out) both;
+  }
+
+  .hero-device-phone {
+    animation: heroDeviceIn 320ms var(--ease-out) 100ms both;
+  }
+
+  .hero-device-bubble {
+    animation: heroDeviceIn 280ms var(--ease-out) 200ms both;
+  }
+
+  .hero-visual-parallax {
+    transition: transform 300ms ease-out;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .hero-visual-stage:hover .hero-visual-parallax-laptop {
+      transform: translateY(-6px);
+    }
+
+    .hero-visual-stage:hover .hero-visual-parallax-phone {
+      transform: translate3d(-6px, -6px, 0);
+    }
+
+    html[dir="rtl"] .hero-visual-stage:hover .hero-visual-parallax-phone {
+      transform: translate3d(6px, -6px, 0);
+    }
+
+    .hero-visual-stage:hover .hero-visual-parallax-bubble {
+      transform: translate3d(0, -6px, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-device-laptop,
+    .hero-device-phone,
+    .hero-device-bubble {
+      animation: none;
+    }
+
+    .hero-visual-parallax {
+      transition: none;
+    }
+  }
+
+  .bento-floating-chip {
+    background: #FFFFFF;
+    color: #090D10;
+    border: 1px solid rgba(9, 13, 16, 0.08);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+  }
+
+  @keyframes systemsPanelIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .systems-panel-enter {
+    animation: systemsPanelIn 220ms var(--ease-out) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .systems-panel-enter {
+      animation: none;
+    }
+  }
+
+  .bento-card-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--bento-grain-opacity, 0.035);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .bento-ui-panel {
+    background: var(--bento-panel-bg);
+    border: 1px solid var(--bento-panel-border);
+    box-shadow: var(--bento-panel-shadow);
+  }
+
+  .bento-parallax-primary,
+  .bento-parallax-secondary {
+    transition: transform 300ms ease-out;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .bento-card:hover .bento-parallax-primary {
+      transform: translateY(-6px);
+    }
+
+    .bento-card:hover .bento-parallax-secondary {
+      transform: translate3d(-4px, -8px, 0);
+    }
+
+    html[dir="rtl"] .bento-card:hover .bento-parallax-secondary {
+      transform: translate3d(4px, -8px, 0);
+    }
+  }
+
+  .btn-pill-circle-swap {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: 100%;
+    transform: translateY(-50%) translateX(-100%);
+    transition:
+      inset-inline-start 300ms ease-out,
+      transform 300ms ease-out,
+      background-color 300ms ease-out,
+      color 300ms ease-out,
+      box-shadow 300ms ease-out;
+  }
+
+  html[dir="rtl"] .btn-pill-circle-swap,
+  [dir="rtl"] .btn-pill-circle-swap {
+    transform: translateY(-50%) translateX(100%);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .group:hover .btn-pill-circle-swap {
+      inset-inline-start: 0%;
+      transform: translateY(-50%) translateX(0%);
+    }
+  }
+
+  /* Touch devices: keep secondary CTAs transparent yet clearly recognizable */
+  @media (hover: none) {
+    .btn-glass-secondary {
+      text-decoration: underline;
+      text-decoration-color: rgba(91, 158, 184, 0.48);
+      text-underline-offset: 6px;
+    }
+  }
+
+  /* Fallback Button Utility Classes */
   .btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    height: 44px;
-    padding: 0 20px;
-    border-radius: var(--radius-button);
-    font-weight: 500;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 9999px;
+    font-weight: 600;
     font-size: 14px;
     line-height: 1.25;
     white-space: nowrap;
-    background-color: var(--btn-bg);
-    color: var(--btn-fg);
-    border: 1px solid transparent;
+    background-color: var(--btn-pill-bg);
+    color: var(--btn-pill-fg);
+    border: 1px solid var(--btn-pill-border);
     cursor: pointer;
-    transition: background-color 0.15s ease, opacity 0.15s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
   }
 
   .btn-primary:hover {
-    background-color: var(--btn-hover);
+    background-color: var(--btn-pill-hover-bg);
+    color: var(--btn-pill-hover-fg);
+    border-color: var(--btn-pill-hover-border);
   }
 
   .btn-secondary {
@@ -237,45 +601,43 @@ summary:focus-visible {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    height: 44px;
-    padding: 0 20px;
-    border-radius: var(--radius-button);
-    font-weight: 500;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 9999px;
+    font-weight: 600;
     font-size: 14px;
     line-height: 1.25;
     white-space: nowrap;
     background-color: transparent;
     color: var(--text);
-    border: 1px solid var(--border-strong);
+    border: 1px solid transparent;
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
-  }
-
-  .btn-secondary:hover {
-    background-color: var(--surface-2);
+    transition: color 0.3s ease-out, transform 0.3s ease-out;
   }
 
   .btn-whatsapp {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    height: 44px;
-    padding: 0 20px;
-    border-radius: var(--radius-button);
-    font-weight: 500;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 9999px;
+    font-weight: 600;
     font-size: 14px;
     line-height: 1.25;
     white-space: nowrap;
-    background-color: var(--whatsapp);
-    color: #FFFFFF;
-    border: 1px solid transparent;
+    background-color: var(--btn-pill-bg);
+    color: var(--btn-pill-fg);
+    border: 1px solid var(--btn-pill-border);
     cursor: pointer;
-    transition: background-color 0.15s ease, transform 0.1s ease;
+    transition: background-color 0.3s ease-out, color 0.3s ease-out, border-color 0.3s ease-out, transform 0.3s ease-out;
   }
 
   .btn-whatsapp:hover {
-    background-color: var(--whatsapp-hover);
+    background-color: var(--btn-pill-hover-bg);
+    color: var(--btn-pill-hover-fg);
+    border-color: var(--btn-pill-hover-border);
   }
 
   /* WhatsApp Outline Variant */
@@ -284,17 +646,17 @@ summary:focus-visible {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    height: 44px;
+    min-height: 44px;
     padding: 0 20px;
-    border-radius: var(--radius-button);
+    border-radius: 9999px;
     font-weight: 600;
     font-size: 14px;
     line-height: 1.25;
     background-color: transparent;
-    color: #22C55E;
-    border: 1px solid #22C55E;
+    color: #25D366;
+    border: 1px solid rgba(37, 211, 102, 0.5);
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
   }
 
   .section-light .btn-whatsapp-outline {
@@ -303,7 +665,7 @@ summary:focus-visible {
   }
 
   .btn-whatsapp-outline:hover {
-    background-color: rgba(34, 197, 94, 0.08);
+    background-color: rgba(37, 211, 102, 0.08);
   }
 
   .section-light .btn-whatsapp-outline:hover {
@@ -329,43 +691,16 @@ summary:focus-visible {
     font-size: 15px !important;
   }
 
-  /* Button lift on pointer hover, zero translate on active press */
-  @media (hover: hover) {
-    .btn-primary:hover,
-    .btn-secondary:hover,
-    .btn-whatsapp:hover,
-    .btn-whatsapp-outline:hover {
-      transform: translateY(-1px);
+  @media (prefers-reduced-motion: reduce) {
+    .btn-pill,
+    .btn-glass-secondary,
+    .btn-icon,
+    .btn-arrow-icon {
+      transition: none !important;
+      transform: none !important;
+      translate: none !important;
+      scale: none !important;
     }
-  }
-
-  .btn-primary:active,
-  .btn-secondary:active,
-  .btn-whatsapp:active,
-  .btn-whatsapp-outline:active {
-    transform: translateY(0);
-  }
-
-  /* Arrow shift 3px in reading direction on button hover */
-  .btn-primary svg:last-child,
-  .btn-secondary svg:last-child,
-  .btn-whatsapp svg:last-child,
-  .btn-whatsapp-outline svg:last-child {
-    transition: transform 200ms var(--ease-out);
-  }
-
-  .btn-primary:hover svg:last-child,
-  .btn-secondary:hover svg:last-child,
-  .btn-whatsapp:hover svg:last-child,
-  .btn-whatsapp-outline:hover svg:last-child {
-    transform: translateX(3px);
-  }
-
-  html[dir="rtl"] .btn-primary:hover svg:last-child,
-  html[dir="rtl"] .btn-secondary:hover svg:last-child,
-  html[dir="rtl"] .btn-whatsapp:hover svg:last-child,
-  html[dir="rtl"] .btn-whatsapp-outline:hover svg:last-child {
-    transform: translateX(-3px);
   }
 
   /* Card: unified card radius, 1px hairline border, hover border change only (no shift) */
@@ -400,12 +735,8 @@ summary:focus-visible {
     position: sticky;
     top: calc(5.5rem + var(--stack-idx, 0) * 1.5rem);
     max-height: 75svh;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  .stack-card {
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    will-change: transform, opacity;
+    transform: translateZ(0);
   }
 }
 
@@ -419,11 +750,175 @@ summary:focus-visible {
   }
 }
 
+@keyframes tech-marquee-rtl {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.section-dark.hero-canvas-bg {
+  --brand-from: #FF5A1F;
+  --brand-to: #FFB36B;
+  background-color: #070707;
+}
+
+.hero-backdrop-static {
+  background-color: #070707;
+  background-image:
+    radial-gradient(ellipse 68% 42% at 96% 96%, color-mix(in srgb, var(--brand-to) 38%, transparent) 0%, color-mix(in srgb, var(--brand-from) 24%, transparent) 38%, transparent 72%),
+    radial-gradient(ellipse 92% 34% at 72% 84%, color-mix(in srgb, var(--brand-from) 28%, transparent) 0%, transparent 66%),
+    radial-gradient(ellipse 84% 26% at 54% 62%, color-mix(in srgb, var(--brand-to) 16%, transparent) 0%, transparent 64%),
+    radial-gradient(ellipse 98% 28% at 38% 40%, color-mix(in srgb, var(--brand-from) 12%, transparent) 0%, transparent 62%);
+}
+
+html[dir="rtl"] .hero-backdrop-static {
+  background-image:
+    radial-gradient(ellipse 68% 42% at 4% 96%, color-mix(in srgb, var(--brand-to) 38%, transparent) 0%, color-mix(in srgb, var(--brand-from) 24%, transparent) 38%, transparent 72%),
+    radial-gradient(ellipse 92% 34% at 28% 84%, color-mix(in srgb, var(--brand-from) 28%, transparent) 0%, transparent 66%),
+    radial-gradient(ellipse 84% 26% at 46% 62%, color-mix(in srgb, var(--brand-to) 16%, transparent) 0%, transparent 64%),
+    radial-gradient(ellipse 98% 28% at 62% 40%, color-mix(in srgb, var(--brand-from) 12%, transparent) 0%, transparent 62%);
+}
+
+@keyframes hero-big-type-ltr {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes hero-big-type-rtl {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-big-type-viewport {
+  direction: ltr;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+.hero-big-type-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: hero-big-type-ltr 60s linear infinite;
+}
+
+html[dir="rtl"] .hero-big-type-track {
+  animation-name: hero-big-type-rtl;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-big-type-track {
+    animation: none !important;
+    transform: translate3d(0, 0, 0);
+  }
+  .hero-big-type-dup {
+    display: none !important;
+  }
+}
+
 .tech-marquee-viewport {
   direction: ltr;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+}
+
+.founder-card {
+  background-color: #0B0E14;
+  background-image: radial-gradient(circle at 100% 0%, rgba(255, 90, 31, 0.14) 0%, transparent 48%);
+}
+
+html[dir="rtl"] .founder-card {
+  background-image: radial-gradient(circle at 0% 0%, rgba(255, 90, 31, 0.14) 0%, transparent 48%);
+}
+
+.founder-photo-backdrop {
+  background: linear-gradient(135deg, rgba(12, 48, 128, 0.36) 0%, rgba(11, 14, 20, 0) 74%);
+}
+
+html[dir="rtl"] .founder-photo-backdrop {
+  background: linear-gradient(225deg, rgba(12, 48, 128, 0.36) 0%, rgba(11, 14, 20, 0) 74%);
+}
+
+.founder-photo-mask {
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+}
+
+@media (min-width: 1024px) {
+  .founder-photo-mask {
+    -webkit-mask-image: linear-gradient(to right, #000 60%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 60%, transparent 100%);
+  }
+
+  html[dir="rtl"] .founder-photo-mask {
+    -webkit-mask-image: linear-gradient(to left, #000 60%, transparent 100%);
+    mask-image: linear-gradient(to left, #000 60%, transparent 100%);
+  }
+}
+
+.founder-glass-panel {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .founder-glass-panel {
+    background-color: #151923;
+  }
+}
+
+.founder-photo-media,
+.team-member-card {
+  transition: transform 300ms ease-out;
+}
+
+.founder-glass-panel {
+  transition: transform 300ms ease-out;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .founder-card:hover .founder-photo-media {
+    transform: translate3d(6px, 0, 0);
+  }
+
+  html[dir="rtl"] .founder-card:hover .founder-photo-media {
+    transform: translate3d(-6px, 0, 0);
+  }
+
+  .founder-card:hover .founder-glass-panel {
+    transform: translateY(-4px);
+  }
+
+  .team-member-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .founder-photo-media,
+  .founder-glass-panel,
+  .team-member-card {
+    transition: none !important;
+  }
+}
+
+.hero-marquee-item {
+  transition: color 200ms ease;
 }
 
 .tech-marquee-track {
@@ -434,6 +929,10 @@ summary:focus-visible {
   backface-visibility: hidden;
   contain: layout style;
   animation: tech-marquee 34s linear infinite;
+}
+
+html[dir="rtl"] .tech-marquee-track {
+  animation-name: tech-marquee-rtl;
 }
 
 @media (hover: hover) {
@@ -451,9 +950,12 @@ summary:focus-visible {
     width: 100%;
     flex-wrap: wrap;
     justify-content: center;
-    row-gap: 1rem;
+    gap: 0.75rem 1.5rem;
     animation: none !important;
     will-change: auto;
+  }
+  .hero-marquee-item {
+    margin-right: 0 !important;
   }
   .tech-marquee-dup,
   .tech-marquee-extra {
@@ -463,6 +965,7 @@ summary:focus-visible {
     position: static !important;
     top: auto !important;
     max-height: none !important;
+    will-change: auto !important;
   }
 
   *,

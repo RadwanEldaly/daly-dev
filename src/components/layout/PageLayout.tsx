@@ -46,13 +46,13 @@ function PageLayoutInner({
       {/* Header Navbar */}
       <Navbar />
 
-      {/* Page Header (Dark) */}
+      {/* Page Header (Dark) — top padding clears the fixed 48px docked notch cleanly */}
       <div
         className={cn(
           "section-dark transition-colors",
           headerAmbientGlow
-            ? "relative overflow-hidden isolate [contain:layout_paint_style] section-pad"
-            : "py-14 sm:py-16 md:py-20"
+            ? "relative overflow-hidden isolate [contain:layout_paint_style] pt-[calc(48px+48px+env(safe-area-inset-top,0px))] pb-14 sm:pb-16 lg:pb-20"
+            : "pt-[calc(48px+40px+env(safe-area-inset-top,0px))] pb-12 sm:pt-[calc(48px+48px)] sm:pb-16 md:pb-20"
         )}
       >
         {headerAmbientGlow && <AmbientGlow variant="hero" />}

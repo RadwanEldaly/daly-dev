@@ -1,4 +1,12 @@
 import { WHATSAPP_PHONE_RAW, WHATSAPP_PHONE_FORMATTED } from "@/lib/whatsapp";
+import { SHARED_PACKAGES } from "./pricing";
+
+// Optional external social/marketplace profiles — populate URLs when live; empty values are automatically hidden.
+const EXTERNAL_PROFILES = {
+  googleBusinessUrl: "", // TODO(radwan): Google Business Profile URL
+  behanceUrl: "", // TODO(radwan): Behance Profile URL
+  upworkUrl: "", // TODO(radwan): Upwork Agency URL
+};
 
 export type Locale = "ar" | "en";
 
@@ -29,10 +37,13 @@ export interface PackageTier {
   id: string;
   name: string;
   tagline: string;
+  bestFor?: string;
+  scopeBoundary?: string;
   price?: string;
   priceLabel?: string;
   timeline?: string;
   features: string[];
+  notIncluded?: string;
   ctaText: string;
   whatsappMessage: string;
   isPopular?: boolean;
@@ -66,6 +77,10 @@ export interface WorkStep {
   step: string;
   title: string;
   description: string;
+  clientInput?: string;
+  ourAction?: string;
+  deliverable?: string;
+  approvalPoint?: string;
 }
 
 export interface ServiceDetailItem {
@@ -101,12 +116,15 @@ export interface ServiceCatalogItem {
     | "corporate"
     | "landing-pages"
     | "shopify"
-    | "google-ads"
     | "sales-systems";
   title: string;
   line: string;
   techIds: TechId[];
   expandedSummary: string;
+  need: string;
+  problem: string;
+  built: string;
+  delivered: string;
   chips: string[];
   timeline: string;
 }
@@ -169,6 +187,61 @@ export interface PrincipleItem {
   description: string;
 }
 
+export interface PillarsUiContent {
+  codeEditor: {
+    floatingChip: string;
+    statusRight: string;
+  };
+  checkout: {
+    orderLabel: string;
+    item1Name: string;
+    item1Price: string;
+    item2Name: string;
+    item2Price: string;
+    subtotalLabel: string;
+    subtotalValue: string;
+    shippingLabel: string;
+    shippingValue: string;
+    totalLabel: string;
+    totalValue: string;
+    paymentTitle: string;
+    methodCod: string;
+    methodInstapay: string;
+    methodCard: string;
+    soonTag: string;
+    confirmCta: string;
+    toastText: string;
+  };
+  pricingDoc: {
+    floatingChip: string;
+    projectTitle: string;
+    statusApproved: string;
+    scopeTitle: string;
+    rows: { name: string; note: string; price: string }[];
+    totalLabel: string;
+    totalValue: string;
+    deliverablesTitle: string;
+    deliverables: string[];
+    approvedLabel: string;
+    clientInitials: string;
+    dateLabel: string;
+  };
+  chat: {
+    updateChip: string;
+    engineerName: string;
+    engineerInitials: string;
+    clientLabel: string;
+    clientInitials: string;
+    messages: { sender: "client" | "engineer"; text: string; time: string }[];
+    progressTitle: string;
+    progressPercent: string;
+    steps: string[];
+    reviewLabel: string;
+    approveBtn: string;
+    requestChangeBtn: string;
+  };
+}
+
 export interface AboutPageContent {
   badge: string;
   title: string;
@@ -178,6 +251,7 @@ export interface AboutPageContent {
   principlesBadge: string;
   principlesTitle: string;
   principles: PrincipleItem[];
+  pillarsUi: PillarsUiContent;
   stats: { value: string; label: string }[];
   stackBadge: string;
   stackTitle: string;
@@ -260,27 +334,36 @@ export interface ContactPageContent {
 }
 
 
+export type SystemAccentTone = "amber" | "blue" | "green";
+
 export interface SystemShowcaseItem {
   id: string;
   slug: string;
   title: string;
+  shortTitle: string;
   client: string;
+  sector: string;
   tagline: string;
   description: string;
   image: string;
   accent: string;
+  accentTone: SystemAccentTone;
   badge: string;
+  floatingChip: string;
   architecture: {
     frontend: string;
     backend: string;
     database: string;
     realtime: string;
+    backendChips: string[];
+    realtimeChips: string[];
   };
   metrics: {
     label: string;
     value: string;
     change?: string;
   }[];
+  shortFeatures: string[];
   keyFeatures: string[];
   workflow: string[];
 }
@@ -289,8 +372,11 @@ export interface SystemsPageContent {
   badge: string;
   title: string;
   subtitle: string;
+  introHeadline: string;
   intro: string;
+  discussCta: string;
   tabLabel: string;
+  viewProjectCta: string;
   items: SystemShowcaseItem[];
   architectureTitle: string;
   architectureSubtitle: string;
@@ -310,6 +396,7 @@ export interface TeamMember {
   badge?: string;
   specialties: string[];
   bio?: string;
+  linkedin?: string;
 }
 
 export interface TeamSectionContent {
@@ -375,6 +462,22 @@ export interface SiteContentData {
     badge: string;
     title: string;
     subtitle: string;
+    seeWorkLink: string;
+    visualLabels: {
+      design: {
+        rtlGlyph: string;
+        ltrGlyph: string;
+        directionTag: string;
+      };
+      technical: {
+        speedLabel: string;
+        speedUnit: string;
+        stackChips: string[];
+      };
+      market: {
+        chips: { id: "cod" | "instapay" | "whatsapp"; label: string }[];
+      };
+    };
     items: WhyUsItem[];
   };
   services: {
@@ -400,9 +503,12 @@ export interface SiteContentData {
     title: string;
     name: string;
     role: string;
+    lead: string;
+    leadMuted: string;
     bio: string;
     imagePath: string;
     storyLink: string;
+    facts: { label: string; value: string }[];
     links: FounderLink[];
   };
   howWeWork: {
@@ -471,20 +577,20 @@ export const siteContent: Record<Locale, SiteContentData> = {
       facebookUrl: "https://facebook.com/dalydev.web",
       instagramUrl: "https://instagram.com/dalydev.web",
       portfolioUrl: "https://portofolio-web-alpha-three.vercel.app/",
-      googleBusinessUrl: "", // TODO(radwan): Google Business Profile URL
+      googleBusinessUrl: EXTERNAL_PROFILES.googleBusinessUrl,
       linkedinUrl: "https://linkedin.com/in/radwan-eldaly-a0b079353",
-      behanceUrl: "", // TODO(radwan): Behance Profile URL
-      upworkUrl: "", // TODO(radwan): Upwork Agency URL
+      behanceUrl: EXTERNAL_PROFILES.behanceUrl,
+      upworkUrl: EXTERNAL_PROFILES.upworkUrl,
       siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://dalydev.online",
       logoPath: "/brand/logo.png",
-      freeDomainNote: "دومين .online مجاناً لأول سنة باسم براندك",
+      freeDomainNote: SHARED_PACKAGES.ar.domainNote,
       location: "القاهرة، مصر",
     },
     navigation: {
       links: [
         { label: "الرئيسية", href: "/" },
         { label: "خدماتنا", href: "/services" },
-        { label: "الأنظمة واللوحة تحكم", href: "/systems" },
+        { label: "الأنظمة ولوحات التحكم", href: "/systems" },
         { label: "سابقة الأعمال", href: "/portfolio" },
         { label: "الباقات والأسعار", href: "/pricing" },
         { label: "عن الاستوديو", href: "/about" },
@@ -501,10 +607,10 @@ export const siteContent: Record<Locale, SiteContentData> = {
     },
     hero: {
       badge: "حلول برمجية وتجارة إلكترونية للسوق المصري",
-      badgeDomainNote: "دومين .online مجاناً للسنة الأولى",
+      badgeDomainNote: "دومين .online مجاني للسنة الأولى",
       heading: "نحوّل مشروعك إلى متجر إلكتروني أو موقع سريع يجذب عملاء أكتر",
       subheading:
-        "تصميم وبرمجة مخصصة بأحدث التقنيات، متوافقة مع الموبايل، مع ربط الدفع عند الاستلام (COD) و InstaPay، بالإضافة إلى دومين .online مجاناً لأول سنة باسم براندك.",
+        "تصميم وبرمجة مخصصة متوافقة مع الجوال، مع ربط الدفع عند الاستلام (COD) و InstaPay، ودومين .online مجاني للسنة الأولى للمشاريع الجديدة عند توفر الاسم.",
       primaryCtaText: "تواصل معنا عبر واتساب",
       primaryCtaMessage:
         "السلام عليكم، محتاج أستفسر عن تصميم وبرمجة موقع لمشروعي مع Daly Dev.",
@@ -532,28 +638,48 @@ export const siteContent: Record<Locale, SiteContentData> = {
       ],
     },
     whyUs: {
-      badge: "لماذا نحن",
-      title: "لماذا تختار Daly Dev لمشروعك؟",
+      badge: "لماذا Daly Dev",
+      title: "لماذا يختار أصحاب الأعمال Daly Dev بدلاً من القوالب الجاهزة؟",
       subtitle:
-        "نركز على التفاصيل التقنية وتجربة العميل التي ترفع مبيعاتك وتوفر عليك المجهود",
+        "ثلاث ركائز عملية تفصل بين موقع مجرد واجهة، ومنصة رقمية تخدم مبيعاتك وتفاصيل عملك اليومي",
+      seeWorkLink: "شاهد أعمالنا",
+      visualLabels: {
+        design: {
+          rtlGlyph: "أ",
+          ltrGlyph: "A",
+          directionTag: "RTL + LTR",
+        },
+        technical: {
+          speedLabel: "أداء PageSpeed للجوال",
+          speedUnit: "/ 100",
+          stackChips: ["Next.js", "TypeScript"],
+        },
+        market: {
+          chips: [
+            { id: "cod", label: "الدفع عند الاستلام" },
+            { id: "instapay", label: "InstaPay" },
+            { id: "whatsapp", label: "واتساب" },
+          ],
+        },
+      },
       items: [
         {
-          id: "speed",
-          title: "يفتح بسرعة على باقات الموبايل",
+          id: "design-quality",
+          title: "جودة التصميم ووضوح الرسالة",
           description:
-            "مواقع مبنية بـ Next.js و React، تفتح في أقل من ثانية حتى مع ضعف الإنترنت لضمان عدم خسارة أي عميل محتمل.",
+            "تنسيق بصري متوازن يدعم العربية RTL والإنجليزية LTR بسلاسة، يبرز قيمة نشاطك ويوجه الزائر لخطوة التواصل أو الطلب بدون تشتيت.",
         },
         {
-          id: "checkout",
-          title: "تجربة شراء مصممة للمستخدم المصري",
+          id: "technical-quality",
+          title: "كفاءة تقنية وسرعة حقيقية على الجوال",
           description:
-            "دعم InstaPay والدفع عند الاستلام (COD) في خطوات واضحة ومباشرة تناسب سلوك الشراء الحقيقي في مصر.",
+            "كود مخصص بـ Next.js وTypeScript بدون تضخم إضافات القوالب الجاهزة، ليفتح الموقع بسلاسة على باقات الإنترنت المحدودة ويحافظ على ثبات الأداء.",
         },
         {
-          id: "all-in-one",
-          title: "باقة متكاملة جاهزة للانطلاق فوراً",
+          id: "business-understanding",
+          title: "فهم عملي لدورة العمل في مصر",
           description:
-            "تصميم، برمجة، استضافة، ودومين .online مجاني بدون أي تعقيد تقني أو اشتراكات شهرية مفاجئة عليك.",
+            "نصمم التدفق حول ما يحتاجه المشتري المصري وفريقك فعلياً: دفع عند الاستلام، تأكيد InstaPay، ربط مباشر بواتساب، ولوحة تشغيل واضحة.",
         },
       ],
     },
@@ -561,7 +687,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       badge: "خدماتنا المتخصصة",
       title: "حلول برمجية مصممة خصيصاً لاحتياج نشاطك",
       subtitle:
-        "نقدم لك بنية تقنية قوية وتصاميم عصرية تميزك عن المنافسين وتضاعف تحويل الزوار لعملاء",
+        "نقدم لك بنية تقنية قوية وتصاميم عصرية توضح قيمة خدماتك وتسهّل على الزوار التواصل وطلب الخدمة",
       items: [
         {
           id: "ecommerce",
@@ -589,14 +715,14 @@ export const siteContent: Record<Locale, SiteContentData> = {
         },
         {
           id: "landing-pages",
-          title: "صفحات الهبوط للإعلانات (Landing Pages)",
+          title: "صفحات الهبوط والتحويل المباشر",
           description:
-            "صفحات سريعة مصممة لحملات فيسبوك وجوجل لرفع معدل التحويل واستقبال الطلبات فوراً.",
+            "صفحات سريعة وواضحة تركز على منتج أو خدمة محددة وتقود الزائر مباشرة للطلب عبر واتساب.",
           deliverables: [
-            "يفتح بسرعة على الموبايل لتقليل تكلفة النقرة",
-            "تصميم لزيادة التحويل المباشر",
-            "ربط فوري بواتساب وميتا بيكسل",
-            "متوافق تماماً مع الهواتف الذكية",
+            "سرعة عالية على الموبايل وتصفح خالٍ من التشتيت",
+            "هيكلة واضحة للعرض والإقناع",
+            "ربط فوري بواتساب وتتبع الزيارات",
+            "توافق كامل مع جميع الشاشات",
           ],
         },
         {
@@ -638,8 +764,8 @@ export const siteContent: Record<Locale, SiteContentData> = {
           title: "MG Home",
           category: "موقع خدمي",
           description:
-            "موقع لشركة خدمات صيانة منزلية وتكييفات، مصمم لسرعة الحجز والتواصل المباشر عبر واتساب والاتصال من إعلانات جوجل.",
-          tags: ["Next.js", "SEO", "Google Ads"],
+            "موقع لشركة خدمات صيانة منزلية وتكييفات، مصمم لسرعة الحجز والتواصل المباشر عبر واتساب والاتصال الهاتفي.",
+          tags: ["Next.js", "SEO", "Lead Conversion"],
           url: "https://www.mg-home.online",
           image: "/projects/mg-home.webp",
           accent: "#10B981",
@@ -669,7 +795,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           title: "لمعة جدة (Lamaat Jeddah)",
           category: "موقع خدمي",
           description:
-            "موقع للشركة الأولى لخدمات النظافة والتعقيم الفندقي بجدة، مصمم لحجز المواعيد الفوري والاتصال المباشر من حملات التسويق.",
+            "موقع متكامل لخدمات النظافة والتعقيم الفندقي بجدة، مصمم لحجز المواعيد الفوري والاتصال المباشر.",
           tags: ["Next.js", "SEO", "Lead Generation"],
           image: "/projects/lamaat-jeddah.webp",
           accent: "#16A34A",
@@ -717,9 +843,9 @@ export const siteContent: Record<Locale, SiteContentData> = {
       ],
     },
     team: {
-      badge: "فريق العمل المتخصص",
-      title: "الكفاءات التقنية والتسويقية خلف نجاح مشاريعك",
-      subtitle: "فريق عمل متكامل يجمع بين الهندسة البرمجية وتطوير المتاجر وإدارة الحملات الإعلانية لتحقيق أعلى نمو وعائد على الاستثمار لنشاطك.",
+      badge: "فريق العمل والهندسة",
+      title: "قيادة التنفيذ وفريق العمل في Daly Dev",
+      subtitle: "تعاون مباشر مع المؤسس وقائد التطوير رضوان الدالي وفريقنا المختص لتنفيذ موقعك أو نظامك بوضوح وانضباط.",
       members: [
         {
           number: "01",
@@ -729,7 +855,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           initials: "RE",
           badge: "مؤسس الاستوديو",
           specialties: ["Next.js & React", "Shopify Stores", "Web ERP Systems", "Code Architecture"],
-          bio: "مطور ويب متخصص في بناء المواقع والمتاجر الإلكترونية السريعة وعالية التحويل، وتطوير أنظمة الويب المخصصة للشركات والمصانع بالسوق المصري.",
+          bio: "مطور ويب يقود التخطيط والتنفيذ الهندسي للمواقع والمتاجر الإلكترونية وأنظمة الويب المخصصة للشركات.",
         },
         {
           number: "02",
@@ -737,40 +863,27 @@ export const siteContent: Record<Locale, SiteContentData> = {
           role: "Google Ads Manager",
           image: "/ali-mohammed.webp",
           initials: "AM",
-          badge: "متخصص معتمد",
-          specialties: ["Google Search & PMax", "Conversion API (CAPI)", "ROAS Scaling", "Lead Generation"],
-          bio: "خبير معتمد في إطلاق وإدارة حملات Google Ads و Performance Max وربط Conversion API (CAPI) لتعظيم العائد على الإنفاق الإعلاني وتحقيق أعلى تحويلات.",
-        },
-        {
-          number: "03",
-          name: "أخصائي ميديا بايينج",
-          role: "Media Buyer",
-          isPlaceholder: true,
-          placeholderText: "قريباً",
-          initials: "MB",
-          badge: "شاغر معتمد",
-          specialties: ["Meta Ads (FB & IG)", "Audience Targeting", "Creative Testing", "Scale Strategies"],
-        },
-        {
-          number: "04",
-          name: "أخصائي إعلانات تيك توك",
-          role: "TikTok Ads Specialist",
-          isPlaceholder: true,
-          placeholderText: "قريباً",
-          initials: "TT",
-          badge: "شاغر معتمد",
-          specialties: ["TikTok Ads Manager", "Spark Ads & Trends", "E-Commerce Funnels", "Pixel Tracking"],
+          badge: "إدارة حملات جوجل",
+          specialties: ["Google Ads", "Conversion Tracking"],
+          bio: "مسؤول إدارة حملات Google Ads وتنسيق قياس التحويلات كخدمة مساندة عند طلب العميل لها.",
         },
       ],
     },
     founder: {
-      badge: "عن المطوّر",
-      title: "من وراء Daly Dev؟",
+      badge: "عن المؤسس",
+      title: "من يقود التنفيذ في Daly Dev؟",
       name: "رضوان الدالي",
-      role: "مؤسس ومطوّر ويب في Daly Dev",
-      bio: "أنا رضوان الدالي، مطوّر ويب من القاهرة، أعمل في بناء مواقع ومتاجر سريعة ومتوافقة مع الموبايل باستخدام Next.js و React و Shopify. أنفّذ مشروعك بنفسي من الفكرة حتى الإطلاق دون وسطاء.",
+      role: "Founder & Lead Developer",
+      lead: "مطور ويب من القاهرة أقود التصميم والبرمجة في Daly Dev.",
+      leadMuted: "عمل هندسي مباشر معك من تحديد النطاق حتى الإطلاق.",
+      bio: "أنا رضوان الدالي، مطوّر ويب من القاهرة أقود التصميم والبرمجة في Daly Dev بالتعاون مع فريقنا المختص. نعمل معك بشكل مباشر من تحديد النطاق وحتى الإطلاق لتسليم مواقع ومتاجر وأنظمة أعمال واضحة وعملية.",
       imagePath: "/founder.jpg",
       storyLink: "اقرأ قصة الاستوديو وفلسفتنا",
+      facts: [
+        { label: "المقر", value: "القاهرة" },
+        { label: "التخصص", value: "مواقع وأنظمة" },
+        { label: "التقنيات", value: "Next.js · Shopify" },
+      ],
       links: [
         {
           label: "سابقة الأعمال الكاملة",
@@ -796,93 +909,59 @@ export const siteContent: Record<Locale, SiteContentData> = {
     },
     howWeWork: {
       badge: "رحلة العمل",
-      title: "كيف ننفذ موقعك خطوة بخطوة؟",
-      subtitle: "آلية عمل واضحة ومرتبة تضمن سرعة التنفيذ وتسليم المشروع في وقته",
+      title: "كيف ننفذ مشروعك خطوة بخطوة؟",
+      subtitle: "منهجية واضحة تحدد مدخلاتك، خطواتنا الهندسية، المخرجات، ونقاط الاعتماد في كل مرحلة",
       steps: [
         {
           step: "01",
-          title: "نناقش فكرة مشروعك وأهدافه",
+          title: "فهم النشاط وتحديد النطاق",
           description:
-            "جلسة نفهم فيها هوية براندك وعملاءك وهدف الموقع.",
+            "جلسة عملية نحدد فيها أهداف المشروع، رحلة العميل المطلوبة، والأولويات التي تخدم نشاطك مباشرة.",
+          clientInput: "نبذة عن النشاط، أمثلة مواقع تعجبك، وقائمة الخدمات أو المنتجات الأساسية.",
+          ourAction: "تحليل رحلة العميل وتحديد البنية التقنية ونطاق التسليم والجدول الزمني.",
+          deliverable: "خطة نطاق واضحة (Scope) وخريطة صفحات وميزات محددة.",
+          approvalPoint: "اعتماد الخطة والنطاق النهائي قبل بدء التصميم.",
         },
         {
           step: "02",
-          title: "نصمم ونعرض عليك النسخة الأولية",
+          title: "هيكلة الواجهات والمحتوى المبدئي",
           description:
-            "نعد نموذج التصميم المبدئي وتوزيع الواجهات ونتأكد من ملاءمته لتجربة المستخدم قبل البرمجة.",
+            "نصمم توزيع الشاشات والعناوين وأزرار التحويل على الجوال وسطح المكتب قبل كتابة كود الإنتاج.",
+          clientInput: "الشعار، الصور الفعلية أو النصوص الأساسية المتوفرة.",
+          ourAction: "بناء تصميم الواجهات المتجاوبة باللغتين وتنظيم تسلسل عرض المحتوى.",
+          deliverable: "نسخة تصميم/معاينة أولية تفاعلية قابلة للتصفح على الجوال.",
+          approvalPoint: "اعتماد الشكل العام وتجربة التصفح قبل التطوير البرمجي الكامل.",
         },
         {
           step: "03",
-          title: "نبرمج ونربط الدفع والدومين",
+          title: "البرمجة والربط والدفع المحلي",
           description:
-            "بناء الكود الفعلي وربط وسائل الدفع (InstaPay / COD) وحجز دومين .online المجاني وتهيئته.",
+            "نكتب الكود الفعلي ونربط السلة أو النماذج بواتساب وبوابات الدفع المحلي وإعداد النطاق.",
+          clientInput: "بيانات الدومين، رقم الواتساب التجاري، وتفاصيل التحويل/الدفع عند الاستلام.",
+          ourAction: "تطوير الكود، ربط قاعدة البيانات/لوحة التحكم، وتهيئة .online والاستضافة.",
+          deliverable: "بيئة اختبار حية (Staging Link) لتجربة كافة الأزرار والنماذج.",
+          approvalPoint: "مراجعة وتجربة العميل الكاملة وتأكيد جاهزية الإطلاق.",
         },
         {
           step: "04",
-          title: "نطلق الموقع ونسلمك كل الصلاحيات",
+          title: "فحص الأداء والإطلاق والتسليم",
           description:
-            "اختبار الأداء على الموبايل وإطلاق الموقع رسمياً.",
+            "نجري اختبارات السرعة والتجاوب على مختلف الشاشات ثم نطلق الموقع رسمياً ونسلمك كل الصلاحيات.",
+          clientInput: "التأكيد النهائي للإطلاق وحضور جلسة التسليم المختصرة.",
+          ourAction: "نشر النسخة النهائية، فحص Core Web Vitals والروابط، وتسليم الكود والحسابات.",
+          deliverable: "الموقع/النظام حيّاً بالكامل مع الكود المصدري وصلاحيات الإدارة الكاملة.",
+          approvalPoint: "توقيع وإقرار استلام المشروع مكتملاً وجاهزاً للتشغيل.",
         },
       ],
     },
     packages: {
       badge: "الباقات والعروض",
       title: "اختر الباقة المناسبة لمرحلة نمو نشاطك",
-      subtitle: "باقات متكاملة تشمل كل ما تحتاجه للظهور أونلاين والانطلاق بدون مصاريف مفاجئة",
-      popularBadgeDefault: "الأكثر طلباً",
-      packageIncludesLabel: "محتويات الباقة:",
-      note: "الدومين مجاني للسنة الأولى، والتجديد بعدها على العميل.",
-      items: [
-        {
-          id: "landing-page",
-          name: "باقة البداية (Landing Page)",
-          tagline: "مناسبة للمنتج الواحد أو الحملات الإعلانية المركزة والمباشرة",
-          features: [
-            "صفحة هبوط احترافية عالية التحويل",
-            "دومين .online مجاني لأول سنة",
-            "ربط واتساب مباشر لاستقبال الاستفسارات والطلبات",
-            "تصميم فائق السرعة ومتوافق مع الموبايل بنسبة 100%",
-            "بنية برمجية مهيأة للإعلانات الممولة وميتا بيكسل",
-          ],
-          ctaText: "استفسر عن الباقة عبر واتساب",
-          whatsappMessage:
-            "السلام عليكم، حابب أستفسر عن باقة البداية (Landing Page) من Daly Dev.",
-          isPopular: false,
-        },
-        {
-          id: "business-pro",
-          name: "باقة الأعمال (Business Pro)",
-          tagline: "الخيار الأمثل للشركات والعيادات ومقدمي الخدمات الباحثين عن التميز",
-          features: [
-            "موقع متكامل متعدد الصفحات (الرئيسية، الخدمات، عنا، اتصل بنا)",
-            "تهيئة SEO أساسي للظهور والمنافسة في بحث جوجل",
-            "دومين .online مجاني لأول سنة",
-            "لوحة تحكم سهلة وسلسة لإدارة وتعديل المحتوى",
-            "تصميم عصري يعكس احترافية وثقة البراند",
-          ],
-          ctaText: "استفسر عن الباقة عبر واتساب",
-          whatsappMessage:
-            "السلام عليكم، حابب أستفسر عن باقة الأعمال (Business Pro) من Daly Dev.",
-          isPopular: true,
-          popularBadge: "الأكثر طلباً",
-        },
-        {
-          id: "ecommerce",
-          name: "باقة المتاجر (E-Commerce)",
-          tagline: "متجر متكامل لبيع المنتجات وإدارتها واستقبال المدفوعات والطلبات",
-          features: [
-            "متجر متكامل لعرض المنتجات وتصنيفاتها بوضوح",
-            "سلة مشتريات ذكية وسريعة (Cart Drawer)",
-            "ربط الدفع عند الاستلام (COD) وتأكيد تحويلات InstaPay",
-            "دومين .online مجاني لأول سنة",
-            "لوحة تحكم كاملة لإدارة الطلبات والعملاء والمخزون",
-          ],
-          ctaText: "استفسر عن الباقة عبر واتساب",
-          whatsappMessage:
-            "السلام عليكم، حابب أستفسر عن باقة المتاجر (E-Commerce) من Daly Dev.",
-          isPopular: false,
-        },
-      ],
+      subtitle: "باقات متكاملة تشمل التصميم والبرمجة وإعداد الدومين والاستضافة لبدء مشروعك بوضوح",
+      popularBadgeDefault: SHARED_PACKAGES.ar.popularBadge,
+      packageIncludesLabel: SHARED_PACKAGES.ar.includesLabel,
+      note: SHARED_PACKAGES.ar.domainNote,
+      items: SHARED_PACKAGES.ar.items,
     },
     faq: {
       badge: "الأسئلة الشائعة",
@@ -892,12 +971,11 @@ export const siteContent: Record<Locale, SiteContentData> = {
         {
           question: "كم يستغرق تنفيذ الموقع أو المتجر؟",
           answer:
-            "من 3 إلى 7 أيام عمل حسب حجم المشروع والمتطلبات المحددة بعد استلام كافة التفاصيل والمحتوى من العميل.",
+            "تُحدد مدة التسليم حسب نطاق ومتطلبات المشروع بعد استلام كافة التفاصيل والمحتوى من العميل.",
         },
         {
           question: "هل أحتاج لشراء دومين أو استضافة بشكل منفصل؟",
-          answer:
-            "لا، الباقات تشمل دومين .online مجاني لأول سنة وتجهيز الاستضافة السحابية بالكامل بدون أي تعقيد أو مصاريف مخفية.",
+          answer: SHARED_PACKAGES.ar.domainNote,
         },
         {
           question: "كيف أستلم المدفوعات من العملاء في مصر؟",
@@ -931,9 +1009,9 @@ export const siteContent: Record<Locale, SiteContentData> = {
     },
     seo: {
       title: "Daly Dev | استوديو تطوير المواقع والمتاجر الإلكترونية في مصر",
-      tagline: "تصميم وبرمجة مواقع ومتاجر إلكترونية احترافية",
+      tagline: "تصميم وبرمجة مواقع ومتاجر إلكترونية وأنظمة مخصصة",
       description:
-        "تصميم وبرمجة مخصصة بأحدث التقنيات (Next.js & Shopify)، متوافقة 100% مع الموبايل، مع ربط InstaPay والدفع عند الاستلام (COD) ودومين .online مجاناً لأول سنة.",
+        "تصميم وبرمجة مخصصة بأحدث التقنيات (Next.js & Shopify)، متوافقة مع الجوال، مع ربط InstaPay والدفع عند الاستلام (COD) ودومين .online مجاني للسنة الأولى.",
       keywords: [
         "تصميم مواقع في مصر",
         "تطوير متاجر إلكترونية مصر",
@@ -951,69 +1029,79 @@ export const siteContent: Record<Locale, SiteContentData> = {
       badge: "الخدمات الهندسية",
       title: "حلول برمجية متطورة مصممة لتنمية نشاطك",
       subtitle:
-        "نحن لا نستخدم قوالب ووردبريس بطيئة؛ نبني لك كوداً مخصصاً فائق السرعة والأمان يرفع معدلات التحويل ويمنح عميلك تجربة سلسة.",
+        "نبني مواقع ومتاجر إلكترونية بكود مخصص بدلاً من القوالب الثقيلة، لتوفير أداء مستقر وتجربة واضحة للزائر على الجوال.",
       intro:
         "في Daly Dev نركز على القيمة الحقيقية: موقع سريع، شكل براند موثوق، وتجربة شراء بدون تعقيد تناسب سلوك المستهلك المصري.",
       catalog: [
         {
           id: "ecommerce",
           title: "متاجر إلكترونية",
-          line: "سلة ومخزون ولوحة طلبات مع خيارات دفع محلية.",
+          line: "سلة سريعة ومخزون ولوحة طلبات بدفع محلي يناسب السوق المصري.",
           techIds: ["nextjs", "instapay"],
           expandedSummary:
             "متجر متكامل بصفحات تفتح بسلاسة على الموبايل وتظهر بوضوح في محركات البحث، مع سلة مشتريات ومخزون ولوحة طلبات وربط الدفع عند الاستلام وتأكيد التحويلات.",
+          need: "تحويل عرض منتجاتك إلى متجر فعلي يستقبل الطلبات بوضوح على الجوال دون الاعتماد على الرسائل اليدوية.",
+          problem: "المتاجر المبنية بقوالب ثقيلة تبطئ التصفح على باقات الهاتف وتربك المشتري بخطوات دفع غير مألوفة.",
+          built: "واجهة متجر مخصصة بـ Next.js مع فلاتر واضحة، سلة شراء سريعة، وتدفق طلب يدعم الدفع عند الاستلام وInstaPay.",
+          delivered: "متجر جاهز للنشر ولوحة لإدارة الطلبات والمنتجات، مع تدريب عملي على التشغيل.",
           chips: ["Next.js", "COD", "InstaPay"],
-          timeline: "من 5 إلى 7 أيام",
+          timeline: formatDeliveryWindow("ar"),
         },
         {
           id: "corporate",
           title: "مواقع شركات",
-          line: "موقع واضح لشركتك يظهر في نتائج بحث جوجل ويفتح بسرعة.",
+          line: "حضور رقمي موثوق لشركتك أو عيادتك يظهر بوضوح في جوجل.",
           techIds: ["nextjs", "tailwindcss"],
           expandedSummary:
             "موقع تعريفي متكامل لشركتك بواجهات متجاوبة مصممة بـ Tailwind CSS على الموبايل والتابلت والكمبيوتر، مع صفحات منظمة لخدماتك وظهور واضح في محركات البحث.",
+          need: "تمثيل احترافي لنشاط الشركة أو العيادة وبناء ثقة فورية لدى العملاء والشركاء.",
+          problem: "غياب موقع منظم أو الاعتماد على صفحات اجتماعية فقط يجعل عرض الخدمات وطلب المواعيد غير مهيكل.",
+          built: "موقع متعدد الصفحات متجاوب بالكامل مع هيكلة SEO نظيفة ونماذج تواصل وحجز موصولة مباشرة ببريدك وواتساب.",
+          delivered: "موقع رسمي باسم نشاطك مع تهيئة محركات البحث الأساسية وربط النطاق والاستضافة.",
           chips: ["Next.js", "SEO", "React"],
-          timeline: "من 5 إلى 8 أيام",
+          timeline: formatDeliveryWindow("ar"),
         },
         {
           id: "landing-pages",
           title: "صفحات هبوط",
-          line: "صفحات مصممة لتحويل زوار الإعلانات لطلبات مع ربط مباشر بواتساب.",
+          line: "صفحة واحدة مركّزة مصممة لتحويل الزيارات إلى طلبات واتساب مباشرة.",
           techIds: ["nextjs", "meta", "whatsapp"],
           expandedSummary:
-            "صفحة هبوط مخصصة لحملاتك الإعلانية على باقات الموبايل، مربوطة بـ Meta Pixel لقياس الزيارات والطلبات، مع أزرار WhatsApp مباشرة لاستقبال طلبات العملاء فوراً.",
-          chips: ["Next.js", "Pixel", "WhatsApp"],
-          timeline: "من 3 إلى 4 أيام",
+            "صفحة هبوط مخصصة تفتح بسرعة على باقات الموبايل، مربوطة بأحداث التتبع لقياس الزيارات والطلبات، مع أزرار WhatsApp مباشرة لاستقبال طلبات العملاء فوراً.",
+          need: "إطلاق عرض محدد أو منتج رئيسي بسرعة وتوجيه الزوار مباشرة لطلب الخدمة أو الشراء.",
+          problem: "تشتت الزائر داخل مواقع عامة أو بطء التحميل يقلل نسبة من يكملون خطوة التواصل أو الطلب.",
+          built: "صفحة هبوط خفيفة وسريعة بتسلسل إقناع واضح، أزرار واتساب جاهزة بالرسالة، وتهيئة لأدوات قياس الزيارات.",
+          delivered: "صفحة منشورة جاهزة للربط مع نطاقك وقياس التحويلات، مع تسليم كامل الكود.",
+          chips: ["Next.js", "Tracking", "WhatsApp"],
+          timeline: formatDeliveryWindow("ar"),
         },
         {
           id: "shopify",
           title: "تطوير Shopify",
-          line: "تخصيص ثيمات Liquid وتطوير سلة منزلقة سريعة.",
+          line: "تخصيص ثيمات Liquid وسلة شراء سريعة لرفع أداء متجرك على الجوال.",
           techIds: ["shopify"],
           expandedSummary:
             "نخصص ثيم متجرك على منصة Shopify بلغة Liquid ونبني سلة منزلقة مخصصة بدلاً من القالب الافتراضي، مع تحسين عرض المنتجات وتجربة الشراء على الموبايل.",
-          chips: ["Shopify", "Liquid", "Cart Drawer"],
-          timeline: "من 3 إلى 5 أيام",
-        },
-        {
-          id: "google-ads",
-          title: "إعلانات جوجل",
-          line: "حملات إعلانية مستهدفة تجلب عملاء مؤهلين وعائداً قابلاً للقياس.",
-          techIds: ["google-ads", "google-tag-manager"],
-          expandedSummary:
-            "نجهز حملات البحث وPerformance Max على Google Ads ونربط التتبع عبر Google Tag Manager لقياس عدد العملاء المحتملين والطلبات من كل حملة بدقة.",
-          chips: ["Search", "Performance Max", "Tracking"],
-          timeline: "من 2 إلى 3 أيام",
+          need: "تطوير واجهة متجرك القائم على Shopify ليتماشى مع هوية علامتك التجارية دون قيود القالب الافتراضي.",
+          problem: "الثيمات الجاهزة وإضافاتها الثقيلة تسبب بطء الموبايل وضعف تنسيق اللغة العربية RTL أو سلة مربكة.",
+          built: "أقسام مخصصة بلغة Liquid، سلة شراء منزلقة سريعة، وضبط عرض المقاسات والخطوط العربية.",
+          delivered: "تحديثات كود نظيفة مباشرة داخل ثيم متجرك على Shopify دون اشتراكات تطبيقات إضافية.",
+          chips: ["Shopify", "Liquid", "Mobile UX"],
+          timeline: formatDeliveryWindow("ar"),
         },
         {
           id: "sales-systems",
-          title: "أنظمة المبيعات واللوحة تحكم",
-          line: "تتبع العملاء المحتملين والمبيعات والتقارير في لوحة تحكم واحدة.",
+          title: "أنظمة المبيعات ولوحات التحكم",
+          line: "متابعة المخزون والعملاء والفواتير في لوحة تشغيل مخصصة لنشاطك.",
           techIds: ["nextjs", "supabase", "typescript"],
           expandedSummary:
-            "نظام مبيعات ولوحة تحكم مخصصة لإدارة العملاء والطلبات، مع قاعدة بيانات وتسجيل دخول عبر Supabase وبنية برمجية مكتوبة بـ TypeScript لاكتشاف الأخطاء أثناء التطوير.",
-          chips: ["CRM", "Pipeline", "Reports"],
-          timeline: "من 7 إلى 14 يوماً",
+            "نظام مبيعات ولوحة تحكم مخصصة لإدارة العملاء والطلبات والمخزون، مع قاعدة بيانات وتسجيل دخول بصلاحيات عبر Supabase وبنية برمجية مكتوبة بـ TypeScript.",
+          need: "توحيد متابعة العملاء المحتملين أو حركة المخزون والفواتير بدلاً من الملفات المتفرقة.",
+          problem: "الاعتماد على جداول إكسل اليدوية أو برامج جامدة لا تناسب دورة عملك يسبب أخطاء وتأخيراً في المتابعة.",
+          built: "تطبيق ويب مخصص بلوحة تحكم فورية، قاعدة بيانات مؤمنة، صلاحيات للموظفين، وتقارير تشغيلية واضحة.",
+          delivered: "منظومة تشغيل خاصة بنشاطك مع صلاحيات كاملة وتدريب للفريق على الاستخدام اليومي.",
+          chips: ["ERP", "CRM", "Reports"],
+          timeline: formatDeliveryWindow("ar"),
         },
       ],
       items: [
@@ -1021,12 +1109,12 @@ export const siteContent: Record<Locale, SiteContentData> = {
           id: "ecommerce",
           number: "01",
           title: "المتاجر الإلكترونية المخصصة (Next.js & React)",
-          tagline: "موقع يفتح في أقل من ثانية ويتحمل ضغط الزيارات وقت الحملات الإعلانية",
+          tagline: "بنية سريعة مصممة لتصفح الكتالوج بسلاسة على الموبايل وإتمام الطلب بدون تعقيد",
           description:
             "نطوّر متاجرك الإلكترونية باستخدام Next.js و Tailwind CSS، مع سلة مشتريات منزلقة ذكية لا تتطلب إعادة تحميل الصفحة، وربط كامل مع InstaPay والدفع عند الاستلام.",
           features: [
             "تصفح كتالوج فائق السرعة وفلاتر ذكية حسب السعر والمقاس واللون",
-            "سلة منزلقة Cart Drawer ذكية ترفع متوسط قيمة الطلب AOV",
+            "سلة منزلقة Cart Drawer ذكية تسرّع مراجعة الطلب وتعديله بوضوح",
             "صفحة دفع محلية مخصصة بدون تعقيد تدعم InstaPay و COD",
             "لوحة تحكم إدارية سهلة لإدارة المنتجات والطلبات والتخفيضات",
           ],
@@ -1038,7 +1126,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           ],
           techStack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS"],
           idealFor: "البراندات، المتاجر المحلية، والشركات التي تحتاج تجربة بيع متطورة",
-          timeline: "من 5 إلى 7 أيام عمل",
+          timeline: formatDeliveryWindow("ar"),
         },
         {
           id: "shopify",
@@ -1046,21 +1134,21 @@ export const siteContent: Record<Locale, SiteContentData> = {
           title: "تطوير وتخصيص متاجر Shopify الاحترافية",
           tagline: "تعديلات برمجية عميقة وتحسين واجهات الموبايل لزيادة مبيعات متجرك القائم",
           description:
-            "إذا كنت تعتمد على Shopify، فنحن نساعدك على تجاوز قيود الثيمات المجانية من خلال بناء سيكشنز مخصصة بلغة Liquid، وسلة Cart Drawer سريعة، وتحسين سرعة التحميل.",
+            "إذا كنت تعتمد على Shopify، فنحن نساعدك على تجاوز قيود الثيمات المجانية من خلال بناء سيكشنز مخصصة بلغة Liquid، وسلة Cart Drawer سريعة، وتحسين تجربة الجوال.",
           features: [
             "برمجة سيكشنز مخصصة في الثيم باستخدام Liquid و JavaScript",
             "تطوير سلة منزلقة Cart Drawer مع مؤشر للشحن المجاني",
             "حل مشاكل العرض والتنسيق على مختلف مقاسات الهواتف",
-            "ربط بيكسل الإعلانات وتطبيقات التتبع دون إبطاء المتجر",
+            "ربط أدوات قياس الزيارات والتحويلات دون إبطاء المتجر",
           ],
           deliverables: [
             "كود Liquid نظيف متوافق مع معايير شوبيفاي",
-            "تحسين مؤشرات Core Web Vitals",
+            "تحسين بنية العرض واستجابة المتجر على الجوال",
             "تعديل وتنسيق الخطوط العربية والاتجاه RTL",
           ],
           techStack: ["Shopify Liquid", "HTML5", "CSS3 / Sass", "JavaScript"],
-          idealFor: "أصحاب متاجر Shopify الذين يعانون من بطء المتجر أو ضعف تحويل الموبايل",
-          timeline: "من 3 إلى 5 أيام عمل",
+          idealFor: "أصحاب متاجر Shopify الذين يعانون من بطء المتجر أو ضعف تنسيق الموبايل",
+          timeline: formatDeliveryWindow("ar"),
         },
         {
           id: "corporate",
@@ -1070,41 +1158,41 @@ export const siteContent: Record<Locale, SiteContentData> = {
           description:
             "موقع الشركة ليس مجرد كارت شخصي، بل أداة لإقناع العميل بجدارتك. نصمم واجهات راقية للشركات والعيادات ومكاتب الاستشارات مع نماذج حجز واستفسار مهيأة للـ SEO.",
           features: [
-            "تصميم واجهات براند تعكس الهوية المؤسسية باحترافية تامة",
-            "تهيئة محركات البحث الأساسية (Technical & On-Page SEO) للتصدر محلياً",
+            "تصميم واجهات براند تعكس الهوية المؤسسية بوضوح",
+            "تهيئة محركات البحث الأساسية (Technical & On-Page SEO)",
             "نماذج تواصل وحجز مواعيد سريعة موصولة مباشرة بواتساب وبريدك",
             "دعم كامل للغتين العربية والإنجليزية مع ضبط الخطوط والاتجاهات",
           ],
           deliverables: [
             "موقع متعدد الصفحات (الرئيسية، عنا، الخدمات، اتصل بنا)",
             "تهيئة خرائط الموقع Sitemap وبيانات Schema للمؤسسات",
-            "دومين .online مجاناً لأول سنة",
+            "دومين .online مجاني للسنة الأولى (للمشاريع الجديدة عند توفر الاسم)",
           ],
           techStack: ["Next.js", "Tailwind CSS", "Framer Motion", "SEO Schema"],
           idealFor: "الشركات، العيادات الطبية، المكاتب الهندسية، ومقدمي الخدمات",
-          timeline: "من 4 إلى 6 أيام عمل",
+          timeline: formatDeliveryWindow("ar"),
         },
         {
           id: "landing-pages",
           number: "04",
-          title: "صفحات الهبوط الإعلانية عالية التحويل",
-          tagline: "صفحات سريعة مصممة خصيصاً لحملات فيسبوك وجوجل لتحقيق أعلى عائد على الإنفاق",
+          title: "صفحات الهبوط والتحويل المباشر",
+          tagline: "صفحات سريعة مصممة لإبراز منتج أو خدمة محددة وتوجيه الزائر مباشرة نحو الطلب",
           description:
-            "كل ثانية تأخير في فتح صفحة الإعلان تكلّفك خسارة 20% من عملائك. نبني صفحات هبوط تفتح في لمح البصر مع تسلسل إقناع مدروس ومسار شراء مباشر نحو واتساب.",
+            "التحميل السريع والرسالة الواضحة هما أساس تحويل الزائر إلى عميل. نبني صفحات هبوط خفيفة تركز على منتج واحد أو عرض محدد مع مسار طلب مباشر عبر واتساب أو نموذج الحجز.",
           features: [
-            "سرعة تحميل قياسية (أقل من ثانية على شبكات الـ 4G)",
-            "هيكلية بصرية تركز على إبراز المنتج وعرض القيمة والشهادات الواقعية",
+            "هيكلية خفيفة وسريعة الفتح متوافقة مع باقات الجوال",
+            "هيكلية بصرية تركز على إبراز المنتج وعرض القيمة وتفاصيل الضمان",
             "أزرار Call-to-Action واضحة تفتح واتساب برسالة مجهزة مسبقاً",
-            "جاهزية كاملة لربط Meta Pixel، TikTok Pixel، و Google Tag Manager",
+            "جاهزية كاملة لربط أدوات قياس الزيارات مثل Google Tag Manager و Meta Pixel",
           ],
           deliverables: [
-            "صفحة هبوط فائقة السرعة ومتوافقة مع الموبايل",
-            "ربط دومين فرعي أو رئيسي مجاني",
+            "صفحة هبوط خفيفة ومتوافقة مع الموبايل",
+            "دومين .online مجاني للسنة الأولى (للمشاريع الجديدة عند توفر الاسم)",
             "إعداد أحداث التحويل Conversion Events",
           ],
-          techStack: ["Next.js", "Tailwind CSS", "Meta Pixel Integration"],
-          idealFor: "المسوقين، صناع المحتوى، وأصحاب العروض الخاصة والمنتجات الواحدة",
-          timeline: "من 2 إلى 3 أيام عمل",
+          techStack: ["Next.js", "Tailwind CSS", "Analytics Integration"],
+          idealFor: "أصحاب المنتجات الواحدة، العروض الموسمية، والخدمات السريعة",
+          timeline: formatDeliveryWindow("ar"),
         },
       ],
       comparisonTitle: "ليه كود Daly Dev يتفوق على ووردبريس والقوالب الجاهزة؟",
@@ -1112,29 +1200,29 @@ export const siteContent: Record<Locale, SiteContentData> = {
         "مقارنة عملية بين أسلوبنا الهندسي الحديث وبناء المواقع بالطرق التقليدية القديمة",
       comparisonRows: [
         {
-          aspect: "سرعة التحميل على الموبايل",
-          dalyDev: "سريع جداً على الموبايل (كود Next.js نظيف)",
-          traditional: "من 4 إلى 8 ثوانٍ بسبب كثرة الإضافات والملفات غير الضرورية",
+          aspect: "الأداء على الجوال",
+          dalyDev: "بنية مخصصة خفيفة (Next.js) بدون تضخم إضافات",
+          traditional: "تعتمد على قوالب وإضافات متعددة تزيد وزن الصفحة",
         },
         {
-          aspect: "تجربة المستخدم وسلوك الشراء",
-          dalyDev: "مخصصة للمشتري المصري (دعم InstaPay و COD وسلة ذكية)",
-          traditional: "قوالب أجنبية معربة بشكل ركيك تسبب ارتباك المشتري",
+          aspect: "تجربة المستخدم والدفع المحلي",
+          dalyDev: "مخصصة للمشتري المصري (دعم InstaPay و COD وسلة سريعة)",
+          traditional: "قوالب عامة بتخصيص محدود لتدفق الدفع المحلي",
         },
         {
-          aspect: "الأمان والاستقرار",
-          dalyDev: "أعلى درجات الأمان واستضافة سحابية عالمية بدون ثغرات إضافات",
-          traditional: "عرضة متكررة للاختراق وتلف الموقع بعد تحديثات الإضافات",
+          aspect: "الاعتمادية والصيانة",
+          dalyDev: "اعتماد أقل على الإضافات الخارجية وتحديثات أوضح للكود",
+          traditional: "كثرة الإضافات تزيد تعقيد الصيانة والتعارضات",
         },
         {
-          aspect: "سرعة التسليم والتنفيذ",
-          dalyDev: "من 3 إلى 7 أيام عمل بتواصل مباشر مع المطوّر",
-          traditional: "من 3 إلى 8 أسابيع وسط سلسلة من الوسطاء والمسؤولين",
+          aspect: "مدة التنفيذ",
+          dalyDev: "تُحدد المدة حسب نطاق ومتطلبات المشروع بوضوح منذ البداية",
+          traditional: "مدة أطول مع تعدد مراحل القوالب والمراجعات",
         },
         {
           aspect: "التكلفة والمصاريف اللاحقة",
-          dalyDev: "سعر ثابت شفاف بدون اشتراكات إضافات شهرية أو سنوية مفاجئة",
-          traditional: "مصاريف تجديد سنوية مرتفعة للاستضافات وثيمات وووردبريس",
+          dalyDev: "نطاق سعر واضح لمرحلة البناء دون رسوم إضافات شهرية إجبارية",
+          traditional: "تراكم اشتراكات القوالب والإضافات المدفوعة مع الوقت",
         },
       ],
       processTitle: "كيف نضمن جودة التنفيذ في كل مرحلة؟",
@@ -1180,14 +1268,14 @@ export const siteContent: Record<Locale, SiteContentData> = {
           accent: "#10B981",
           domain: "mg-home.online",
           description:
-            "موقع لشركة خدمات صيانة منزلية وتكييفات، مصمم خصيصاً لاستقبال طلبات الصيانة المباشرة من حملات بحث جوجل وإعلانات فيسبوك.",
+            "موقع لشركة خدمات صيانة منزلية وتكييفات، مصمم خصيصاً لاستقبال طلبات الصيانة المباشرة عبر الهاتف وواتساب مع حضور منظم في نتائج البحث.",
           challenge:
             "العميل يحتاج إلى تحويل أكبر عدد ممكن من الباحثين عن خدمات الصيانة العاجلة إلى اتصالات هاتفية ومحادثات واتساب فورية.",
           solution:
-            "بناء صفحات هبوط سريعة جداً مع أزرار اتصال وواتساب عائمة وظاهرة دائماً، وتهيئة متكاملة مع Google Ads و SEO.",
-          tags: ["Next.js", "SEO", "Google Ads", "Lead Generation"],
+            "بناء صفحات هبوط سريعة جداً مع أزرار اتصال وواتساب عائمة وظاهرة دائماً، وتهيئة متكاملة لمحركات البحث المحلية (SEO).",
+          tags: ["Next.js", "SEO", "Lead Conversion", "Mobile UX"],
           image: "/projects/mg-home.webp",
-          metrics: ["تحميل أقل من ثانية واحدة", "أزرار اتصال سريع مباشرة", "تصدر نتائج البحث المحلية"],
+          metrics: ["تهيئة سريعة لباقات الجوال", "أزرار اتصال وواتساب مباشرة", "بنية مهيأة لمحركات البحث المحلية"],
           url: "https://www.mg-home.online",
           isFeatured: true,
         },
@@ -1217,14 +1305,14 @@ export const siteContent: Record<Locale, SiteContentData> = {
           accent: "#16A34A",
           domain: "lamaat-jeddah.com",
           description:
-            "موقع للشركة الأولى لخدمات النظافة والتعقيم الفندقي بجدة، مصمم لحجز المواعيد الفوري والاتصال المباشر من حملات التسويق.",
+            "موقع متكامل لخدمات النظافة والتعقيم الفندقي بجدة، مصمم لحجز المواعيد الفوري والاتصال المباشر.",
           challenge:
             "الحصول على حجوزات فورية وسريعة من عملاء المنازل والشركات والفنادق في جدة مع سهولة اختيار الباقة والخدمة.",
           solution:
             "واجهة سريعة ومريحة مع مؤشرات ثقة واضحة (ضمان ذهبي، مواد آمنة) وأزرار حجز فوري عبر واتساب والاتصال.",
           tags: ["Next.js", "SEO", "Lead Generation", "Mobile UX"],
           image: "/projects/lamaat-jeddah.webp",
-          metrics: ["حجز فوري في 3 خطوات", "تقييم 4.98 نجوم", "اتصال هاتفي مباشر"],
+          metrics: ["حجز فوري في 3 خطوات", "عرض واضح للباقات والخدمات", "اتصال هاتفي مباشر"],
           isFeatured: true,
         },
         {
@@ -1260,7 +1348,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
             "لوحة تحكم إدارية بـ Next.js و React ذات سرعة استجابة فائقة، مع دعم استيراد إكسيل وفواتير البيع الفورية والنسخ الاحتياطي.",
           tags: ["Next.js", "React", "TypeScript", "ERP Dashboard"],
           image: "/projects/eldaly-wood.webp",
-          metrics: ["متابعة فورية للمخزون", "إدارة فواتير دقيقة", "لوحة تحكم محاسبي كامل"],
+          metrics: ["متابعة حركات المخزون", "تنظيم الفواتير والحسابات", "إدارة الموردين والعملاء"],
           isFeatured: false,
         },
         {
@@ -1273,12 +1361,12 @@ export const siteContent: Record<Locale, SiteContentData> = {
           description:
             "تطوير واجهة متجر شوبيفاي لعلامة تجارية متخصصة في ملابس الأطفال، مع التركيز على تحسين تجربة الشراء من الموبايل.",
           challenge:
-            "الثيم السابق كان يعاني من بطء شديد وسلة مشتريات مربكة تسببت في تسرب العملاء قبل إتمام الطلب.",
+            "الثيم السابق كان بطيئاً وسلة المشتريات غير واضحة على الهاتف مما يصعّب إتمام الطلب.",
           solution:
             "أعدنا برمجة سيكشنز مخصصة بـ Liquid، وأضفنا Cart Drawer سريع بلمسة واحدة مع مؤشر للشحن المجاني، وضبطنا القائمة على الشاشات الصغيرة.",
           tags: ["Shopify", "Liquid", "Cart Drawer", "Mobile UX"],
           image: "/projects/disney-kidz.webp",
-          metrics: ["تقليل زمن تحميل الصفحات بنسبة 40%", "سلة منزلقة فورية", "تنسيق متناسق للمقاسات"],
+          metrics: ["واجهة Liquid مخصصة", "سلة منزلقة فورية", "تنسيق واضح للمقاسات على الجوال"],
           isFeatured: true,
         },
         {
@@ -1289,14 +1377,14 @@ export const siteContent: Record<Locale, SiteContentData> = {
           accent: "#F59E0B",
           domain: "kemo-footwear.store",
           description:
-            "متجر إلكتروني لأحدث تشكيلات الأحذية الرياضية، يركز على العرض المرئي الجذاب وانتقالات الصفحات السلسة.",
+            "متجر إلكتروني لأحدث تشكيلات الأحذية الرياضية، يركز على العرض المرئي الواضح وسهولة التنقل بين المنتجات.",
           challenge:
-            "إبراز تفاصيل المنتجات والزويا والألوان بسرعة استجابة عالية بدون تأخير في التحميل لمستخدمي باقات الداتا.",
+            "عرض زوايا وتفاصيل الأحذية بوضوح على شاشات الهاتف دون تعقيد تجربة الطلب.",
           solution:
-            "تصميم واجهات داكنة مريحة للعين مع تحسين الصور بصيغة WebP التفاعلية، ودعم الطلب بلمسة واحدة عبر واتساب و COD.",
+            "تصميم واجهات داكنة مريحة للعين مع ضغط الصور بصيغة WebP، ودعم الطلب المباشر عبر واتساب و COD.",
           tags: ["Next.js", "React", "Tailwind CSS", "E-Commerce"],
           image: "/projects/kemo.webp",
-          metrics: ["عرض صور فائق الدقة بدون بطء", "طلب سريع بـ 3 نقرات", "معدل ارتداد منخفض جداً"],
+          metrics: ["عرض منتجات متجاوب", "طلب سريع عبر واتساب و COD", "تصفح سلس بين الأقسام"],
           isFeatured: false,
         },
         {
@@ -1347,43 +1435,101 @@ export const siteContent: Record<Locale, SiteContentData> = {
         "استوديو تطوير رقمي تأسس في القاهرة لمساعدة المشاريع المصرية الطموحة في الحصول على حضور رقمي احترافي بأعلى كفاءة هندسية وبدون تكاليف باهظة.",
       storyHeading: "القصة والرؤية",
       storyParagraphs: [
-        "بدأت Daly Dev من ملاحظة فجوة واضحة في السوق المصري: أصحاب الأعمال إما أن يدفعوا مبالغ طائلة لوكالات تسويق تقليدية تسلمهم مواقع بطيئة مبنية على قوالب ووردبريس ممتلئة بالإضافات، أو يلجأوا لخيارات غير موثوقة تنتهي بمشاريع غير مكتملة ودعم فني منقطع.",
-        "قررت أن أقدّم بديلاً حقيقياً: استوديو يركز على الكود النظيف، السرعة الفائقة، والتواصل المباشر بين صاحب النشاط والمطوّر الذي يبني الموقع بنفسه.",
-        "اليوم، نستخدم أحدث التقنيات مثل Next.js و React و Tailwind و Shopify لنضمن أن كل موقع نطلقه يفتح في لمح البصر على هواتف المستخدمين في مصر، مع تكامل سلس للدفع عند الاستلام وInstaPay والدومين المجاني.",
+        "بدأت Daly Dev من ملاحظة فجوة واضحة في السوق المصري: أصحاب الأعمال إما أن يدفعوا مبالغ طائلة لوكالات تقليدية تسلمهم مواقع بطيئة مبنية على قوالب ووردبريس ممتلئة بالإضافات، أو يلجأوا لخيارات غير موثوقة تنتهي بمشاريع غير مكتملة ودعم منقطع.",
+        "قررت أن أقدّم بديلاً عملياً: استوديو بقيادة هندسية يركز على الكود النظيف، الأداء المستقر، والتواصل المباشر مع الفريق الذي يبني المشروع.",
+        "اليوم، نستخدم Next.js و React و Tailwind و Shopify لنبني مواقع ومتاجر تفتح بسلاسة على هواتف المستخدمين في مصر، مع دعم الدفع عند الاستلام وInstaPay، ودومين .online مجاني للسنة الأولى عند توفر الاسم.",
       ],
       principlesBadge: "مبادئنا الأساسية",
       principlesTitle: "4 ركائز نلتزم بها في كل سطر كود",
       principles: [
         {
           number: "01",
-          title: "كود نقي بدون حشو (Zero Bloat)",
-          description:
-            "نرفض الاعتماد على القوالب الجاهزة أو عشرات الإضافات التي تبطئ الموقع وتعرضه للثغرات؛ نكتب كوداً مخصصاً يؤدي الغرض بدقة وبأعلى سرعة.",
+          title: "كود نقي بدون حشو",
+          description: "كود مخصص سريع التحميل وخالٍ من إضافات القوالب الثقيلة.",
         },
         {
           number: "02",
-          title: "مصمم للسوق والمستخدم المصري",
-          description:
-            "نفهم تماماً طبيعة المشتري في مصر: أهمية سرعة التحميل على باقات الموبايل، سهولة تحويلات InstaPay، ووضوح الدفع عند الاستلام.",
+          title: "مصمم للسوق المصري",
+          description: "سرعة على باقات الموبايل ودعم الدفع المحلي وواتساب.",
         },
         {
           number: "03",
-          title: "شفافية مطلقة بدون مصاريف خفية",
-          description:
-            "أسعارنا واضحة وباقاتنا محددة المخرجات بدقة. لن تفاجأ بفواتير غير متفق عليها أو اشتراكات شهرية مفاجئة.",
+          title: "تسعير شفاف ومحدد",
+          description: "نطاق عمل موثق وبنود واضحة بدون تكاليف مفاجئة.",
         },
         {
           number: "04",
-          title: "تواصل مباشر مع المطوّر المنفذ",
-          description:
-            "أنت تتحدث مباشرة مع من يكتب الكود (رضوان الدالي)، مما يختصر وقت التنسيق ويضمن تنفيذ متطلباتك بدقة واحترافية.",
+          title: "تواصل هندسي مباشر",
+          description: "متابعة ومراجعة مباشرة مع الفريق المنفذ في كل مرحلة.",
         },
       ],
+      pillarsUi: {
+        codeEditor: {
+          floatingChip: "0 إضافات",
+          statusRight: "0 اعتماديات زائدة",
+        },
+        checkout: {
+          orderLabel: "طلب #204",
+          item1Name: "تيشيرت قطن",
+          item1Price: "550 ج.م",
+          item2Name: "حقيبة قماش",
+          item2Price: "320 ج.م",
+          subtotalLabel: "المجموع",
+          subtotalValue: "870 ج.م",
+          shippingLabel: "الشحن",
+          shippingValue: "50 ج.م",
+          totalLabel: "الإجمالي",
+          totalValue: "920 ج.م",
+          paymentTitle: "طريقة الدفع",
+          methodCod: "الدفع عند الاستلام",
+          methodInstapay: "InstaPay",
+          methodCard: "بطاقة بنكية",
+          soonTag: "قريباً",
+          confirmCta: "تأكيد الطلب",
+          toastText: "تم تأكيد الطلب عبر واتساب",
+        },
+        pricingDoc: {
+          floatingChip: "سعر محدد",
+          projectTitle: "موقع شركة متكامل",
+          statusApproved: "معتمد",
+          scopeTitle: "بنود النطاق",
+          rows: [
+            { name: "تصميم الواجهات", note: "حتى 5 صفحات", price: "5,000 ج.م" },
+            { name: "تطوير Next.js و SEO", note: "بناء متجاوب", price: "7,500 ج.م" },
+            { name: "ربط النماذج والتسليم", note: "البريد وواتساب", price: "2,500 ج.م" },
+          ],
+          totalLabel: "الإجمالي",
+          totalValue: "15,000 ج.م",
+          deliverablesTitle: "المخرجات",
+          deliverables: ["كود مصدري كامل", "ربط الدومين والإطلاق"],
+          approvedLabel: "معتمد من العميل",
+          clientInitials: "ع.م",
+          dateLabel: "مثال توضيحي",
+        },
+        chat: {
+          updateChip: "تم نشر التحديث",
+          engineerName: "رضوان · التطوير",
+          engineerInitials: "ر",
+          clientLabel: "العميل",
+          clientInitials: "ع",
+          messages: [
+            { sender: "client", text: "هل تم ضبط زر واتساب على الموبايل؟", time: "10:12" },
+            { sender: "engineer", text: "نعم، ورفعت رابط المعاينة للمراجعة.", time: "10:14" },
+            { sender: "client", text: "ممتاز، التصميم والأداء سريعان.", time: "10:18" },
+          ],
+          progressTitle: "تقدم المرحلة",
+          progressPercent: "75%",
+          steps: ["النطاق", "التصميم", "البرمجة"],
+          reviewLabel: "مراجعة العميل",
+          approveBtn: "اعتماد",
+          requestChangeBtn: "تعديل",
+        },
+      },
       stats: [
-        { value: "+2", label: "سنوات خبرة متخصصة" },
-        { value: "100%", label: "تسليم في الموعد المحدد" },
-        { value: "Fast", label: "سرعة تحميل عالية على الموبايل" },
-        { value: "24/7", label: "دعم فني وتواصل مستمر" },
+        { value: "مباشر", label: "تنفيذ بقيادة هندسية مباشرة" },
+        { value: "حسب النطاق", label: "جدول تسليم واضح ومتفق عليه" },
+        { value: "RTL/LTR", label: "بناء ثنائي اللغة عربي وإنجليزي" },
+        { value: "كامل", label: "ملكية كاملة للكود والبيانات" },
       ],
       stackBadge: "تقنياتنا المعتمدة",
       stackTitle: "أدوات متطورة نبني بها مشاريع المستقبل",
@@ -1411,12 +1557,12 @@ export const siteContent: Record<Locale, SiteContentData> = {
         {
           name: "TypeScript",
           category: "Language",
-          description: "كود منظم وخالٍ من الأخطاء يضمن استقرار الموقع على المدى الطويل.",
+          description: "كتابة كود بنوعية بيانات دقيقة تقلل الأخطاء البرمجية وتسهّل الصيانة على المدى الطويل.",
         },
         {
           name: "Vercel Cloud",
           category: "Infrastructure",
-          description: "استضافة سحابية عالمية تقدم أسرع زمن استجابة للزوار من مصر.",
+          description: "استضافة سحابية عالمية تدعم سرعة الوصول للمستخدمين في مصر والمنطقة.",
         },
       ],
       ctaHeadline: "لنتحدث عن مشروعك القادم",
@@ -1425,10 +1571,10 @@ export const siteContent: Record<Locale, SiteContentData> = {
     },
     pricingPage: {
       badge: "الأسعار والباقات",
-      title: "استثمار واضح وشفاف يحقق لك أعلى عائد",
+      title: "باقات واضحة تناسب مرحلة نمو مشروعك",
       subtitle:
-        "باقات متكاملة ومصممة لتناسب مختلف مراحل نمو مشروعك، تشمل التصميم والبرمجة وحجز الدومين والاستضافة بدون أي مصاريف مستترة.",
-      popularBadge: "الأكثر طلباً واختياراً",
+        "باقات متكاملة ومصممة لتناسب مختلف مراحل نمو مشروعك، تشمل التصميم والبرمجة وإعداد الدومين والاستضافة.",
+      popularBadge: SHARED_PACKAGES.ar.popularBadge,
       guarantees: [
         "الكود ملكك بالكامل",
         "تسليم المصدر كاملاً",
@@ -1443,7 +1589,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
             "استضافة سحابية فائقة السرعة",
             "نسخ احتياطي أسبوعي للموقع وقاعدة البيانات",
             "تحديثات الأمان وتوافق المتصفحات",
-            "دعم فني واستجابة خلال 24 ساعة",
+            "متابعة فنية وتنسيق عبر واتساب خلال ساعات العمل",
           ],
         },
         {
@@ -1459,59 +1605,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           ],
         },
       ],
-      tiers: [
-        {
-          id: "landing-page",
-          name: "باقة البداية (Landing Page)",
-          tagline: "مثالية للمنتج الفردي، إطلاق العروض الخاصة، أو الحملات الإعلانية المباشرة",
-          features: [
-            "صفحة هبوط مخصصة تفتح بسرعة على الموبايل",
-            "دومين .online مجاني للسنة الأولى باسم براندك",
-            "زر واتساب ذكي لاستقبال الطلبات والاستفسارات بلمسة واحدة",
-            "تهيئة Meta Pixel و Google Tag Manager لتتبع الإعلانات",
-            "تسليم سريع خلال 3 أيام عمل",
-          ],
-          ctaText: "اطلب باقة البداية عبر واتساب",
-          whatsappMessage:
-            "السلام عليكم، حابب أطلب باقة البداية (Landing Page) لمشروعي من Daly Dev.",
-          isPopular: false,
-        },
-        {
-          id: "business-pro",
-          name: "باقة الأعمال (Business Pro)",
-          tagline: "الحل المتكامل للشركات، العيادات، والمكاتب التي تبحث عن حضور موثوق",
-          features: [
-            "موقع متعدد الصفحات (الرئيسية، خدماتنا، سابقة الأعمال، عنا، اتصل بنا)",
-            "تهيئة محركات البحث (SEO) للظهور في بحث جوجل محلياً",
-            "دومين .online مجاني للسنة الأولى باسم شركتك",
-            "نماذج حجز واستفسار متقدمة تصل مباشرة لبريدك وواتساب",
-            "لوحة تحكم إدارية سهلة لتعديل النصوص والصور في أي وقت",
-            "تسليم خلال 4 إلى 6 أيام عمل",
-          ],
-          ctaText: "اطلب باقة الأعمال عبر واتساب",
-          whatsappMessage:
-            "السلام عليكم، حابب أطلب باقة الأعمال (Business Pro) لمشروعي من Daly Dev.",
-          isPopular: true,
-          popularBadge: "الأكثر طلباً",
-        },
-        {
-          id: "ecommerce",
-          name: "باقة المتاجر (Full E-Commerce)",
-          tagline: "متجر إلكتروني شامل لبيع المنتجات وإدارة الطلبات واستقبال المدفوعات",
-          features: [
-            "متجر متكامل بـ Next.js أو Shopify مع فلاتر للمنتجات والتصنيفات",
-            "سلة مشتريات منزلقة Cart Drawer لرفع متوسط قيمة الشراء",
-            "ربط الدفع عند الاستلام (COD) وتأكيد تحويلات InstaPay المباشرة",
-            "لوحة تحكم كاملة لمتابعة الطلبات، العملاء، ومراقبة المخزون",
-            "دومين .online مجاني للسنة الأولى",
-            "تسليم خلال 5 إلى 7 أيام عمل مع تدريب كامل على الاستخدام",
-          ],
-          ctaText: "اطلب باقة المتاجر عبر واتساب",
-          whatsappMessage:
-            "السلام عليكم، حابب أطلب باقة المتاجر (E-Commerce) لمشروعي من Daly Dev.",
-          isPopular: false,
-        },
-      ],
+      tiers: SHARED_PACKAGES.ar.items,
       addonsBadge: "خدمات إضافية وتطويرات",
       addonsTitle: "خيارات إضافية لتوسيع إمكانيات موقعك",
       addonsSubtitle: "يمكنك إضافة أي من هذه المزايا لباقاتك حسب متطلبات نشاطك المحددة",
@@ -1543,12 +1637,12 @@ export const siteContent: Record<Locale, SiteContentData> = {
         {
           question: "كيف يتم سداد قيمة المشروع؟",
           answer:
-            "طريقة الدفع واضحة ومريحة: 50% دفعة أولى لبدء العمل وحجز الدومين والاستضافة، والـ 50% المتبقية بعد مراجعة الموقع وتجربته واعتماده بالكامل وقبل التسليم النهائي.",
+            "طريقة الدفع واضحة ومريحة: 50% دفعة أولى لبدء العمل وإعداد النطاق والاستضافة، والـ 50% المتبقية بعد مراجعة الموقع وتجربته واعتماده بالكامل قبل الإطلاق النهائي.",
         },
         {
-          question: "هل توجد أي مصاريف شهرية مفاجئة؟",
+          question: "هل توجد مصاريف شهرية أو رسوم تجديد لاحقة؟",
           answer:
-            "لا على الإطلاق. لا توجد أي مصاريف شهرية إجبارية. الاستضافة السحابية والدومين مشمولان مجاناً لأول سنة كاملة، والتجديد السنوي للدومين فقط في السنوات التالية.",
+            "لا توجد أي رسوم بناء شهرية. تشمل الباقات دومين .online مجاني للسنة الأولى (للمشاريع الجديدة عند توفر الاسم)، ويدفع العميل تجديد الدومين من السنة الثانية بالسعر الرسمي لمسجّل النطاقات، كما تُوضَّح شروط الاستضافة بعد الإطلاق حسب نطاق المشروع عند التعاقد.",
         },
         {
           question: "هل يمكنني تعديل أو ترقية الباقة لاحقاً؟",
@@ -1571,153 +1665,189 @@ export const siteContent: Record<Locale, SiteContentData> = {
       projectTypes: [
         { id: "ecommerce", label: "متجر إلكتروني لبيع منتجات" },
         { id: "corporate", label: "موقع شركة أو خدمات أو عيادة" },
-        { id: "landing", label: "صفحة هبوط إعلانية لمنتج واحد" },
+        { id: "landing", label: "صفحة هبوط لمنتج أو خدمة" },
         { id: "shopify", label: "تطوير أو تعديل متجر شوبيفاي قائم" },
-        { id: "other", label: "فكرة أخرى أو تطبيق مخصص" },
+        { id: "systems", label: "نظام مخصص أو لوحة تحكم إدارة عمليات" },
       ],
       step2Title: "2. ما هو الموعد المستهدف للإطلاق؟",
       timelines: [
-        { id: "urgent", label: "عاجل (خلال 3 إلى 5 أيام)" },
-        { id: "standard", label: "عادي (خلال أسبوع إلى أسبوعين)" },
-        { id: "flexible", label: "مرن (أنا في مرحلة التخطيط)" },
+        { id: "urgent", label: "أولوية قصوى (يُحدد حسب الجاهزية والنطاق)" },
+        { id: "standard", label: "جدول تنفيذ قياسي حسب الباقة" },
+        { id: "flexible", label: "مرن (في مرحلة التخطيط)" },
       ],
       step3Title: "3. ما هي الباقة أو النطاق المناسب لمشروعك؟",
       budgets: [
-        { id: "starter", label: "باقة البداية (صفحة هبوط سريعة)" },
-        { id: "business", label: "باقة الأعمال (موقع متكامل للشركات)" },
-        { id: "store", label: "باقة المتاجر (متجر متكامل بـ InstaPay)" },
+        { id: "starter", label: "باقة البداية (تبدأ من 7,000 ج.م)" },
+        { id: "business", label: "باقة الأعمال (تبدأ من 15,000 ج.م)" },
+        { id: "store", label: "باقة المتاجر (تبدأ من 30,000 ج.م)" },
         { id: "custom", label: "ميزانية خاصة حسب المواصفات" },
       ],
       step4Title: "4. هل لديك أي تفاصيل إضافية تحب توضيحها؟ (اختياري)",
       notesPlaceholder: "اكتب هنا نوع نشاطك، رابط موقعك الحالي إن وجد، أو أي ميزة خاصة تريد إضافتها...",
       sendWhatsAppButton: "إرسال ملخص المشروع عبر واتساب مباشرة",
       directContactTitle: "قنوات التواصل المباشر",
-      directContactSubtitle: "يمكنك أيضاً محادثتنا أو الاتصال بنا مباشرة في أي وقت",
-      chatPrompt: "محادثة فورية عبر واتساب",
+      directContactSubtitle: "يمكنك أيضاً محادثتنا أو الاتصال بنا عبر القنوات التالية",
+      chatPrompt: "تواصل مباشر عبر واتساب",
       callPrompt: "اتصال هاتفي مباشر",
       workingHoursLabel: "ساعات العمل والتواصل:",
-      workingHoursValue: "طوال أيام الأسبوع من 10 صباحاً حتى 10 مساءً (بتوقيت القاهرة)",
+      workingHoursValue: "متاحون على مدار 24 ساعة، طوال أيام الأسبوع.",
       locationLabel: "الموقع الجغرافي:",
       locationValue: "القاهرة، جمهورية مصر العربية",
     },
     systemsPage: {
       badge: "الأنظمة البرمجية ولوحات التحكم",
-      title: "هندسة أنظمة تشغيل ولوحة تحكم مخصصة لإدارة العمليات",
-      subtitle: "نبني أنظمة ويب متكاملة، ولوحات تحكم فورية، وأنظمة ERP مخصصة لإدارة المخزون والتوريدات وتحليلات الإعلانات بدقة متناهية وسرعة استجابة فورية.",
-      intro: "النشاط المتنامي لا يمكن إدارته بملفات إكسل متناثرة أو برامج معقدة غير ملائمة. في Daly Dev، نصمم النظام بالكامل حول دورة عملك الحقيقية، مع ربط مباشر بواتساب، وصلاحيات للموظفين، ومزامنة لحظية بين الفروع والمخازن.",
-      tabLabel: "اختر النظام لاستعراض لوحة التحكم والمواصفات:",
+      title: "هندسة أنظمة تشغيل ولوحات تحكم مخصصة لإدارة العمليات والمبيعات",
+      subtitle: "نبني أنظمة ويب متكاملة، ولوحات متابعة فورية، وأنظمة ERP مخصصة لتقليل أخطاء الجرد اليدوي وربط المبيعات والتقارير بدورة عملك الفعلية.",
+      introHeadline: "أنظمة مصممة حول طريقة عمل فريقك الفعلية.",
+      intro: "صلاحيات للموظفين، مزامنة المخزون والحسابات لحظياً، وتنبيهات واتساب.",
+      discussCta: "استشارة لبناء نظام شركتك",
+      tabLabel: "استكشف أنظمتنا",
+      viewProjectCta: "عرض المشروع",
       items: [
         {
           id: "eldaly-wood",
           slug: "eldaly-wood",
           title: "نظام الدالي لتجارة وتصنيع الأخشاب",
+          shortTitle: "نظام الأخشاب ERP",
           client: "مصانع ومخازن الدالي للأخشاب (دمياط - القاهرة)",
-          tagline: "نظام ERP مخصص لإدارة حركات أخشاب الزان والموسكي، تتبع المقاسات بالأمتار المكعبة، وحسابات الموردين والعملاء.",
-          description: "لوحة إدارة عمليات متكاملة صُممت خصيصاً لتجار ومصنعي الأخشاب لحل معضلة قياسات الخشب المعقدة (أطوال وسماكات وتكعيب بالمتر المكعب)، ومتابعة الدفعات النقدية والشيكات الآجلة مع تنبيهات واتساب للموردين والعملاء.",
+          sector: "مصانع الأخشاب، دمياط",
+          tagline: "نظام ERP لتكعيب الأخشاب وإدارة المخازن والحسابات بدقة.",
+          description: "يستبدل الدفاتر اليدوية بحسابات التكعيب الآلية ودفاتر الموردين والعملاء ومزامنة المخزون اللحظية عبر الفروع.",
           image: "/projects/eldaly-wood.webp",
-          accent: "#0D9488",
+          accent: "#D97706",
+          accentTone: "amber",
           badge: "نظام تشغيل تجاري نشط",
+          floatingChip: "مزامنة لحظية",
           architecture: {
-            frontend: "Next.js 15 App Router & Tailwind CSS",
-            backend: "Node.js Edge Runtime & Server Actions",
-            database: "PostgreSQL (Neon Serverless) + Prisma ORM",
-            realtime: "WebSockets لحركات المخزن اللحظية",
+            frontend: "Next.js 15 & Tailwind CSS",
+            backend: "Node.js Edge & Server Actions",
+            database: "PostgreSQL & Prisma ORM",
+            realtime: "WebSockets للمخزون اللحظي",
+            backendChips: ["Node.js Edge", "Server Actions"],
+            realtimeChips: ["WebSockets"],
           },
           metrics: [
-            { label: "حركة مخزنية مسجلة", value: "1,450+", change: "شهرياً" },
-            { label: "سرعة استعلامات الجرد", value: "0.3s", change: "Edge Caching" },
-            { label: "دقة حساب التكعيب", value: "100%", change: "Zero Errors" },
-            { label: "توفير هدر الحسابات", value: "40%", change: "شهرياً" },
+            { label: "وحدة القياس", value: "التكعيب الآلي", change: "بالمتر المكعب" },
+            { label: "متابعة المخزون", value: "وارد ومنصرف", change: "تحديث فوري" },
+            { label: "الحسابات والعملاء", value: "سجل مزدوج", change: "نقدي وآجل" },
+            { label: "المستندات والتنبيهات", value: "أذون وواتساب", change: "تقارير دورية" },
+          ],
+          shortFeatures: [
+            "تكعيب الخشب آلياً",
+            "دفتر حسابات مزدوج",
+            "تنبيهات واتساب",
           ],
           keyFeatures: [
-            "حاسبة تكعيب خشب فورية بالأمتار المكعبة والأطوال التجارية",
-            "دفتر حسابات مالي مزدوج لكل مورد وعميل مع سجل السدادات",
-            "توليد فواتير ضريبية وأذون صرف مخزني مع باركود سريع",
-            "إرسال كشوف الحساب وإشعارات السداد عبر واتساب تلقائياً",
-            "صلاحيات دقيقة لأمناء المخازن، المحاسبين، والإدارة العليا",
+            "تسعير المقاسات والأطوال التجارية للزان والموسكي",
+            "متابعة الشيكات الآجلة ومديونيات الموردين والعملاء",
+            "توليد فواتير ضريبية وأذون صرف بالباركود",
+            "إرسال كشوف الحساب تلقائياً عبر واتساب",
+            "صلاحيات دقيقة لأمناء المخازن والمحاسبين والإدارة",
           ],
           workflow: [
-            "تسجيل وارد الخشب وتوزيع الكميات على عنابر التخزين",
-            "تسعير الصفقات وتثبيت نسب الخصم المعتمدة للعملاء",
-            "إصدار إذن الصرف وخصم الكميات من المخزون فورياً",
-            "مزامنة الأرصدة وإصدار التقرير المالي اليومي للإدارة",
+            "تسجيل وارد الأخشاب بالمخازن",
+            "تحديد الأسعار ونسب الخصم",
+            "إصدار إذن صرف بالباركود",
+            "مزامنة الأرصدة والتقرير اليومي",
           ],
         },
         {
           id: "mg-dashboard",
           slug: "mg-dashboard",
-          title: "لوحة تحليلات وإعلانات MG Home",
+          title: "لوحة متابعة الطلبات والعمليات MG Home",
+          shortTitle: "لوحة متابعة الطلبات",
           client: "MG Home لخدمات الصيانة والتكييفات",
-          tagline: "لوحة تتبع مركزية لحملات Google Ads والتحويل المباشر لمكالمات وواتساب وخط سير الفنيين.",
-          description: "نظام قياس أداء الحملات التسويقية التي تحول بيانات الزوار في الموقع إلى أرقام واضحة: من أي إعلان أتى العميل؟ ما الخدمة المطلوبة؟ وكم استغرق الرد عليه وتعيين الفني؟ مع ربط تلقائي بـ Meta Conversions API و Google Ads Offline Conversions.",
+          sector: "صيانة التكييفات والأجهزة",
+          tagline: "لوحة تشغيل مركزية لربط طلبات الصيانة وتوزيع الفنيين ميدانياً.",
+          description: "توثق نقرات الهاتف وواتساب في الموقع وتوزع الطلبات على الفنيين حسب المنطقة مع متابعة الضمان.",
           image: "/projects/mg-dashboard.webp",
-          accent: "#06B6D4",
-          badge: "لوحة تحليلات تسويقية",
+          accent: "#2563EB",
+          accentTone: "blue",
+          badge: "لوحة تشغيل ومتابعة الطلبات",
+          floatingChip: "توزيع مباشر",
           architecture: {
-            frontend: "React 19 & Next.js Analytics Suite",
-            backend: "Google Ads API & Meta CAPI Webhooks",
-            database: "ClickHouse / PostgreSQL Analytics",
-            realtime: "Server-Sent Events (SSE) للتنبيهات الفورية",
+            frontend: "React 19 & Next.js Suite",
+            backend: "Server Actions & Webhooks",
+            database: "ClickHouse / PostgreSQL",
+            realtime: "Server-Sent Events للتنبيهات",
+            backendChips: ["Next.js Server Actions", "Attribution Webhooks"],
+            realtimeChips: ["Server-Sent Events (SSE)"],
           },
           metrics: [
-            { label: "معدل تحويل الزوار لطلبات", value: "18.4%", change: "+35% نمو" },
-            { label: "زمن الرد على العميل", value: "3.2 min", change: "استجابة فورية" },
-            { label: "دقة تتبع النقرات والاتصال", value: "99.2%", change: "CAPI Ready" },
-            { label: "خفض تكلفة العميل المكتسب", value: "-28%", change: "CPA Reduction" },
+            { label: "قنوات الاستقبال", value: "واتساب والهاتف", change: "توثيق تلقائي" },
+            { label: "التوجيه الميداني", value: "حسب المنطقة", change: "توزيع الفنيين" },
+            { label: "متابعة التذاكر", value: "حالة الطلب", change: "من الفتح للإغلاق" },
+            { label: "الضمان والسجل", value: "أرشيف كامل", change: "تقارير دورية" },
+          ],
+          shortFeatures: [
+            "توثيق واتساب والاتصال",
+            "توزيع حسب المنطقة",
+            "أرشيف الضمان",
           ],
           keyFeatures: [
-            "تتبع دقيق لكل نقرة على زر الاتصال وزر الواتساب في الموقع",
-            "توزيع أوتوماتيكي لطلبات الصيانة على الفنيين حسب المنطقة الجغرافية",
-            "لوحة تحكم إحصائية تعرض العائد الإعلاني الحقيقي (ROAS)",
-            "سجل المكالمات والرسائل الواردة مع تقييم جودة الخدمة",
-            "تنبيهات فورية للإدارة عند وجود طلب صيانة عاجل لم يتم الرد عليه",
+            "ربط مصدر الزيارة بنقرات الاتصال وواتساب",
+            "جدولة زيارات الصيانة وتعيين أقرب فني",
+            "قياس سرعة الرد ومعدل إغلاق البلاغات",
+            "حفظ تقييمات العملاء وتاريخ أجهزة الصيانة",
+            "تنبيهات تصعيد فورية للطلبات العاجلة",
           ],
           workflow: [
-            "التقاط نقرة العميل في الموقع وربطها بمعرف الحملة الإعلانية",
-            "إنشاء تذكرة خدمة فورية وإشعار المشرف الميداني عبر واتساب",
-            "تسجيل نتيجة الزيارة وتحديث حالة الفاتورة ونظام الإعلانات",
-            "احتساب أرباح كل حملة إعلانية بدقة وبدون تقديرات عشوائية",
+            "توثيق طلب العميل ومصدره",
+            "توجيه التذكرة للمشرف الميداني",
+            "تحديث حالة الصيانة والضمان",
+            "مراجعة تقارير زمن الاستجابة",
           ],
         },
         {
           id: "vantage-telemetry",
           slug: "vantage-telemetry",
           title: "نظام Vantage لإدارة الملاعب وتحليل أداء الرياضيين",
+          shortTitle: "نظام النادي الرياضي",
           client: "أكاديمية Vantage للتنس والرياضات التنافسية",
-          tagline: "نظام رقمية متقدمة لجدولة الملاعب، اشتراكات اللاعبين، وتتبع قياسات السرعة والضربات الذكية.",
-          description: "حل متكامل للأندية والأكاديميات الرياضية يشمل نظام حجز ملاعب فوري يمنع التعارض، مع لوحة مدربين لتقييم أداء اللاعبين ومتابعة تجديد الاشتراكات عبر InstaPay والمحافظ الإلكترونية.",
+          sector: "أكاديمية تنس تنافسية",
+          tagline: "منصة ذكية لحجز الملاعب واشتراكات InstaPay وتتبع أداء اللاعبين.",
+          description: "تجمع جدول حجز الملاعب الفوري وتأكيد مدفوعات InstaPay وسجلات سرعة الضربات واللياقة في منصة موحدة.",
           image: "/projects/vantage.webp",
-          accent: "#0D9488",
-          badge: "نظام رياضية متقدمة",
+          accent: "#059669",
+          accentTone: "green",
+          badge: "منصة تشغيل للأندية الرياضية",
+          floatingChip: "قياسات الملاعب",
           architecture: {
-            frontend: "Next.js App Router & Canvas Telemetry Charts",
-            backend: "Node.js Edge Middleware & Redis Queues",
+            frontend: "Next.js & Telemetry Charts",
+            backend: "Node.js Edge & Redis Queues",
             database: "PostgreSQL & Supabase Auth",
-            realtime: "WebSockets لجدول الملاعب التفاعلي",
+            realtime: "WebSockets لجدول الملاعب",
+            backendChips: ["Node.js Edge", "Redis Queues"],
+            realtimeChips: ["WebSockets"],
           },
           metrics: [
-            { label: "حجوزات ملاعب مؤتمتة", value: "100%", change: "Zero Conflicts" },
-            { label: "معدل تجديد العضويات", value: "92%", change: "Auto-Reminders" },
-            { label: "لاعبين ومشاركين نشطين", value: "380+", change: "شهرياً" },
-            { label: "زمن تثبيت الحجز", value: "12s", change: "Instant Booking" },
+            { label: "جدولة الملاعب", value: "فحص التعارض", change: "لحظي ومنظم" },
+            { label: "سداد الاشتراكات", value: "InstaPay", change: "مراجعة الإيصال" },
+            { label: "سجل اللاعبين", value: "الأداء واللياقة", change: "متابعة المدرب" },
+            { label: "تنظيم الجلسات", value: "تقويم مركزي", change: "تنبيهات مجدولة" },
+          ],
+          shortFeatures: [
+            "منع تعارض الملاعب",
+            "مراجعة إيصال InstaPay",
+            "مؤشرات أداء اللاعب",
           ],
           keyFeatures: [
-            "جدول ملاعب تفاعلي لحظي يمنع أي حجز مزدوج بنسبة 100%",
-            "تأكيد فوري لاشتراكات InstaPay مع مراجعة صورة الإيصال آلياً",
-            "سجل طبي وتدريبي لكل لاعب مع تقارير تطور السرعة واللياقة",
-            "إشعارات مجدولة بتذكير بمواعيد التمارين والبطولات القادمة",
-            "لوحة إدارة الاشتراكات وحسابات المدربين ونسب التدريب الخاص",
+            "حجز ملاعب فوري يمنع تداخل المواعيد",
+            "مراجعة آلية لإيصالات التحويل وتجديد الباقات",
+            "تتبع سرعة الإرسال واللياقة وتقارير المباريات",
+            "تذكير تلقائي بمواعيد التمارين والبطولات القادمة",
+            "إدارة جداول المدربين ونسب الحصص الخاصة",
           ],
           workflow: [
-            "اختيار الملعب والساعة المتاحة عبر واجهة الموبايل السريعة",
-            "تحويل الرسوم عبر InstaPay وتأكيد الحجز فورياً",
-            "إشعار المدرب وإضافة الجلسة لتقويم التدريب المركزي",
-            "تسجيل مؤشرات الأداء بعد انتهاء التدريب لمتابعة تطور اللاعب",
+            "اختيار الملعب والساعة المتاحة",
+            "سداد الرسوم عبر InstaPay",
+            "تحديث تقويم المدرب تلقائياً",
+            "تسجيل مؤشرات الأداء بعد التدريب",
           ],
         },
       ],
       architectureTitle: "معاييرنا الهندسية في بناء الأنظمة السحابية",
-      architectureSubtitle: "نستخدم أحدث بنية تقنية عالمية تجمع بين أقصى سرعة استجابة، أمان قواعد البيانات، واستقرار التشغيل 24/7 دون أي توقف.",
+      architectureSubtitle: "نبني أنظمة ويب مخصصة ببنية حديثة تركز على استقرار البيانات، صلاحيات المستخدمين، ووضوح متابعة العمليات اليومية.",
       ctaHeadline: "هل تحتاج إلى نظام مخصص لإدارة مخزونك ومبيعاتك وعملياتك؟",
       ctaDescription: "تحدث مباشرة مع مهندس البرمجيات في Daly Dev لنناقش تفاصيل دورة عملك ونبني لك نموذجاً أولياً يحل تحدياتك بأعلى كفاءة.",
     },
@@ -1732,13 +1862,13 @@ export const siteContent: Record<Locale, SiteContentData> = {
       facebookUrl: "https://facebook.com/dalydev.web",
       instagramUrl: "https://instagram.com/dalydev.web",
       portfolioUrl: "https://portofolio-web-alpha-three.vercel.app/",
-      googleBusinessUrl: "", // TODO(radwan): Google Business Profile URL
+      googleBusinessUrl: EXTERNAL_PROFILES.googleBusinessUrl,
       linkedinUrl: "https://linkedin.com/in/radwan-eldaly-a0b079353",
-      behanceUrl: "", // TODO(radwan): Behance Profile URL
-      upworkUrl: "", // TODO(radwan): Upwork Agency URL
+      behanceUrl: EXTERNAL_PROFILES.behanceUrl,
+      upworkUrl: EXTERNAL_PROFILES.upworkUrl,
       siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://dalydev.online",
       logoPath: "/brand/logo.png",
-      freeDomainNote: "Free .online domain for year one under your brand",
+      freeDomainNote: SHARED_PACKAGES.en.domainNote,
       location: "Cairo, Egypt",
     },
     navigation: {
@@ -1765,7 +1895,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
       badgeDomainNote: "Free .online domain for year one",
       heading: "We turn your business into a fast e-commerce store or website that attracts more clients",
       subheading:
-        "Custom design and engineering with modern technologies, mobile-first, integrated with Cash on Delivery (COD) and InstaPay, plus a free .online domain for the first year.",
+        "Custom mobile-first design and engineering with Cash on Delivery (COD) and InstaPay integration, plus a free .online domain for the first year (for new projects, subject to availability).",
       primaryCtaText: "Chat on WhatsApp",
       primaryCtaMessage:
         "Hello, I'd like to inquire about website design and development with Daly Dev.",
@@ -1793,28 +1923,48 @@ export const siteContent: Record<Locale, SiteContentData> = {
       ],
     },
     whyUs: {
-      badge: "Why Us",
-      title: "Why build your digital presence with Daly Dev?",
+      badge: "Why Daly Dev",
+      title: "Why businesses choose Daly Dev over off-the-shelf templates",
       subtitle:
-        "We focus on technical rigor and regional user experience to drive sales and eliminate operational hassle",
+        "Three practical standards that turn your site from a static brochure into a reliable sales and operations tool",
+      seeWorkLink: "See our work",
+      visualLabels: {
+        design: {
+          rtlGlyph: "أ",
+          ltrGlyph: "A",
+          directionTag: "RTL + LTR",
+        },
+        technical: {
+          speedLabel: "PageSpeed Mobile",
+          speedUnit: "/ 100",
+          stackChips: ["Next.js", "TypeScript"],
+        },
+        market: {
+          chips: [
+            { id: "cod", label: "Cash on Delivery" },
+            { id: "instapay", label: "InstaPay" },
+            { id: "whatsapp", label: "WhatsApp" },
+          ],
+        },
+      },
       items: [
         {
-          id: "speed",
-          title: "High loading speed on cellular data",
+          id: "design-quality",
+          title: "Design Quality & Clear Messaging",
           description:
-            "Engineered with Next.js and React to load in under a second even on weak mobile networks, ensuring zero lost prospects.",
+            "Disciplined visual hierarchy across Arabic RTL and English LTR that communicates your value clearly and guides visitors directly to inquiry or checkout.",
         },
         {
-          id: "checkout",
-          title: "Checkout tailored for Egyptian buyers",
+          id: "technical-quality",
+          title: "Technical Quality & Real Mobile Speed",
           description:
-            "Frictionless InstaPay confirmation and Cash on Delivery (COD) in clear steps aligned with local purchasing habits.",
+            "Hand-written Next.js and TypeScript code without bloated template plugins, delivering fast loads over cellular networks and predictable stability.",
         },
         {
-          id: "all-in-one",
-          title: "Complete package ready to launch",
+          id: "business-understanding",
+          title: "Practical Egyptian Market Understanding",
           description:
-            "Design, code, cloud hosting setup, and a free .online domain without technical burden or surprise monthly fees.",
+            "Built around how local buyers and teams actually operate: Cash on Delivery, InstaPay confirmation, direct WhatsApp handoffs, and structured admin panels.",
         },
       ],
     },
@@ -1850,14 +2000,14 @@ export const siteContent: Record<Locale, SiteContentData> = {
         },
         {
           id: "landing-pages",
-          title: "High-Converting Ad Pages",
+          title: "Focused Conversion Landing Pages",
           description:
-            "Fast landing pages built for Facebook and Google Ads to turn clicks into orders.",
+            "Fast, focused single-page experiences built around one product or offer to turn mobile visits into direct WhatsApp orders.",
           deliverables: [
-            "Sub-second Ad Landing Speed",
-            "Conversion-Focused UX",
-            "Direct WhatsApp Routing",
-            "Meta & Google Ads Ready",
+            "Clean mobile-first load speed without visual clutter",
+            "Conversion-focused narrative structure",
+            "Direct WhatsApp & analytics event routing",
+            "Consistent cross-device layout",
           ],
         },
         {
@@ -1899,8 +2049,8 @@ export const siteContent: Record<Locale, SiteContentData> = {
           title: "MG Home",
           category: "Service Website",
           description:
-            "Appliance and HVAC maintenance platform designed for rapid inquiry conversion from Google Ads.",
-          tags: ["Next.js", "SEO", "Google Ads"],
+            "Appliance and HVAC maintenance platform designed for rapid inquiry conversion via direct phone calls and WhatsApp.",
+          tags: ["Next.js", "SEO", "Lead Conversion"],
           url: "https://www.mg-home.online",
           image: "/projects/mg-home.webp",
           accent: "#10B981",
@@ -1930,7 +2080,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           title: "Lamaat Jeddah",
           category: "Service Website",
           description:
-            "Premier hotel-grade cleaning and sanitation services platform in Jeddah, optimized for instant booking and lead capture.",
+            "Hotel-grade cleaning and sanitation services platform in Jeddah, built for direct appointment booking and inquiry routing.",
           tags: ["Next.js", "SEO", "Lead Generation"],
           image: "/projects/lamaat-jeddah.webp",
           accent: "#16A34A",
@@ -1978,9 +2128,9 @@ export const siteContent: Record<Locale, SiteContentData> = {
       ],
     },
     team: {
-      badge: "Specialized Studio Team",
-      title: "The Engineering & Growth Specialists Driving Your Business",
-      subtitle: "A dedicated studio team uniting high-performance software engineering with data-driven advertising to scale your business sustainably.",
+      badge: "Studio Engineering",
+      title: "Studio Leadership & Execution Team",
+      subtitle: "Direct collaboration with Founder & Lead Developer Radwan Eldaly and our execution team—clear scope, direct engineering, and structured delivery.",
       members: [
         {
           number: "01",
@@ -1990,7 +2140,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           initials: "RE",
           badge: "Studio Founder",
           specialties: ["Next.js & React", "Shopify Stores", "Web ERP Systems", "Code Architecture"],
-          bio: "Web engineer specializing in building high-performance, conversion-focused websites and e-commerce stores, plus custom web ERP systems for businesses and manufacturers.",
+          bio: "Web developer leading software planning, storefront architecture, and custom business systems.",
         },
         {
           number: "02",
@@ -1998,40 +2148,27 @@ export const siteContent: Record<Locale, SiteContentData> = {
           role: "Google Ads Manager",
           image: "/ali-mohammed.webp",
           initials: "AM",
-          badge: "Certified Specialist",
-          specialties: ["Google Search & PMax", "Conversion API (CAPI)", "ROAS Scaling", "Lead Generation"],
-          bio: "Certified specialist managing Google Search & Performance Max campaigns with precision Conversion API (CAPI) tracking to scale ROAS and drive qualified acquisitions.",
-        },
-        {
-          number: "03",
-          name: "Media Buyer Specialist",
-          role: "Media Buyer",
-          isPlaceholder: true,
-          placeholderText: "Coming Soon",
-          initials: "MB",
-          badge: "Verified Role",
-          specialties: ["Meta Ads (FB & IG)", "Audience Targeting", "Creative Testing", "Scale Strategies"],
-        },
-        {
-          number: "04",
-          name: "TikTok Ads Specialist",
-          role: "TikTok Ads Specialist",
-          isPlaceholder: true,
-          placeholderText: "Coming Soon",
-          initials: "TT",
-          badge: "Verified Role",
-          specialties: ["TikTok Ads Manager", "Spark Ads & Trends", "E-Commerce Funnels", "Pixel Tracking"],
+          badge: "Google Ads",
+          specialties: ["Google Ads", "Conversion Tracking"],
+          bio: "Manages Google Ads and campaign conversion tracking as a supporting service when requested after launch.",
         },
       ],
     },
     founder: {
-      badge: "About the Developer",
-      title: "Who is behind Daly Dev?",
+      badge: "About the Founder",
+      title: "Who leads execution at Daly Dev?",
       name: "Radwan Eldaly",
-      role: "Founder & Lead Developer at Daly Dev",
-      bio: "I'm Radwan Eldaly, a Cairo-based web developer engineering fast, mobile-friendly websites and stores using Next.js, React, and Shopify. I personally build and launch your project from concept to live deployment without middlemen.",
+      role: "Founder & Lead Developer",
+      lead: "Cairo-based web developer leading design and engineering at Daly Dev.",
+      leadMuted: "Direct engineering collaboration from scope through production launch.",
+      bio: "I'm Radwan Eldaly, a Cairo-based web developer leading design and engineering at Daly Dev alongside our team. We collaborate directly with you from scoping through launch to deliver practical websites, online stores, and custom business systems.",
       imagePath: "/founder.jpg",
       storyLink: "Read Studio Story & Ethos",
+      facts: [
+        { label: "Based in", value: "Cairo" },
+        { label: "Focus", value: "Web & Systems" },
+        { label: "Stack", value: "Next.js · Shopify" },
+      ],
       links: [
         {
           label: "Full Portfolio",
@@ -2058,92 +2195,58 @@ export const siteContent: Record<Locale, SiteContentData> = {
     howWeWork: {
       badge: "Our Process",
       title: "How we ship your project step by step",
-      subtitle: "A clear, structured workflow ensuring rapid execution and punctual delivery",
+      subtitle: "A structured workflow defining your inputs, our engineering actions, concrete deliverables, and clear approval checkpoints",
       steps: [
         {
           step: "01",
-          title: "Discovery & Alignment",
+          title: "Business Alignment & Scope",
           description:
-            "In-depth consultation to map out brand identity, audience profiles, and tangible commercial goals.",
+            "Working session to map out your operational goals, customer journey, and core conversion priorities.",
+          clientInput: "Business overview, reference sites you like, and your core services or product catalog.",
+          ourAction: "Map buyer flows and lock technical architecture, deliverables, and realistic milestones.",
+          deliverable: "Written scope sheet with defined pages and functional features.",
+          approvalPoint: "Client sign-off on scope and deliverables before design begins.",
         },
         {
           step: "02",
-          title: "UI/UX Architecture",
+          title: "UI Architecture & Interactive Preview",
           description:
-            "Wireframing interfaces and validating user journeys before writing any production code.",
+            "Structuring mobile and desktop layouts, messaging hierarchy, and inquiry paths before full engineering.",
+          clientInput: "Brand logo files, real photography, and key product or service details.",
+          ourAction: "Design responsive RTL/LTR layouts and organize visual copy and conversion prompts.",
+          deliverable: "Interactive preview prototype testable across phone and desktop viewports.",
+          approvalPoint: "Visual layout and user journey approval prior to full development.",
         },
         {
           step: "03",
-          title: "Development & Payments",
+          title: "Engineering & Local Payment Wiring",
           description:
-            "Writing production-ready code, integrating InstaPay and COD workflows, and provisioning your free .online domain.",
+            "Writing clean production code, integrating WhatsApp, COD & InstaPay checkout flows, and setting up your domain.",
+          clientInput: "Preferred domain name, business WhatsApp line, and payment/shipping instructions.",
+          ourAction: "Build production application, connect admin/database modules, and configure hosting + .online.",
+          deliverable: "Live staging URL to test every form, cart drawer action, and workflow step.",
+          approvalPoint: "Full functional review and launch readiness confirmation.",
         },
         {
           step: "04",
-          title: "Performance & Handover",
+          title: "Performance Audit & Handover",
           description:
-            "Rigorous mobile performance audits, live deployment, and complete administrative credentials handover.",
+            "Verifying mobile speed, responsiveness, and links before publishing live and transferring complete ownership.",
+          clientInput: "Final go-live approval and short handover walkthrough session.",
+          ourAction: "Deploy to production, audit Core Web Vitals and links, and transfer accounts & source code.",
+          deliverable: "Live production site/system, full repository code, and admin access.",
+          approvalPoint: "Signed completion handover confirming operational readiness.",
         },
       ],
     },
     packages: {
       badge: "Packages & Scope",
       title: "Choose the package tailored to your growth stage",
-      subtitle: "Comprehensive solutions including everything required to launch without surprise fees",
-      popularBadgeDefault: "Most Popular",
-      packageIncludesLabel: "Package Scope:",
-      note: "The domain is free for year one; subsequent annual renewals are handled by the client.",
-      items: [
-        {
-          id: "landing-page",
-          name: "Starter Landing Page",
-          tagline: "Engineered for single-product sales or focused direct-response campaigns",
-          features: [
-            "High-converting single-page experience",
-            "Free .online domain for year one",
-            "Direct WhatsApp routing for leads and orders",
-            "Ultra-fast, 100% mobile-friendly layout",
-            "Clean technical foundation ready for paid ads",
-          ],
-          ctaText: "Inquire via WhatsApp",
-          whatsappMessage:
-            "Hello, I'd like to inquire about the Starter Landing Page package from Daly Dev.",
-          isPopular: false,
-        },
-        {
-          id: "business-pro",
-          name: "Business Pro Platform",
-          tagline: "The premier solution for companies, clinics, and professional services",
-          features: [
-            "Full multi-page site (Home, Services, About, Contact)",
-            "Core Google SEO setup to build organic visibility",
-            "Free .online domain for year one",
-            "Intuitive content management dashboard",
-            "Modern editorial design reflecting brand authority",
-          ],
-          ctaText: "Inquire via WhatsApp",
-          whatsappMessage:
-            "Hello, I'd like to inquire about the Business Pro package from Daly Dev.",
-          isPopular: true,
-          popularBadge: "Most Popular",
-        },
-        {
-          id: "ecommerce",
-          name: "Full E-Commerce Store",
-          tagline: "Complete storefront to showcase products, collect payments, and manage orders",
-          features: [
-            "Structured catalog with filtering and clear layouts",
-            "Responsive slide-out Cart Drawer",
-            "Cash on Delivery (COD) & InstaPay confirmation flow",
-            "Free .online domain for year one",
-            "Comprehensive dashboard for orders, customers, and inventory",
-          ],
-          ctaText: "Inquire via WhatsApp",
-          whatsappMessage:
-            "Hello, I'd like to inquire about the Full E-Commerce package from Daly Dev.",
-          isPopular: false,
-        },
-      ],
+      subtitle: "Comprehensive solutions covering design, engineering, domain setup, and hosting",
+      popularBadgeDefault: SHARED_PACKAGES.en.popularBadge,
+      packageIncludesLabel: SHARED_PACKAGES.en.includesLabel,
+      note: SHARED_PACKAGES.en.domainNote,
+      items: SHARED_PACKAGES.en.items,
     },
     faq: {
       badge: "FAQ",
@@ -2153,12 +2256,11 @@ export const siteContent: Record<Locale, SiteContentData> = {
         {
           question: "How long does it take to deliver a website or store?",
           answer:
-            "Typically 3 to 7 business days depending on the project scope once all assets and copy are received.",
+            "Delivery time depends on project scope and requirements once all project details and content are finalized.",
         },
         {
           question: "Do I need to purchase hosting or a domain separately?",
-          answer:
-            "No. All packages include a free .online domain for your first year and turnkey hosting setup with zero technical hassle for you.",
+          answer: SHARED_PACKAGES.en.domainNote,
         },
         {
           question: "How do I receive payments from customers in Egypt?",
@@ -2192,9 +2294,9 @@ export const siteContent: Record<Locale, SiteContentData> = {
     },
     seo: {
       title: "Daly Dev | Web & E-Commerce Development Studio in Egypt",
-      tagline: "Professional Web & E-Commerce Engineering",
+      tagline: "Websites, Online Stores & Custom Systems",
       description:
-        "Custom design and engineering with modern technologies (Next.js & Shopify), 100% mobile-first, integrated with Cash on Delivery (COD) and InstaPay, plus a free .online domain for the first year.",
+        "Custom design and engineering with modern technologies (Next.js & Shopify), mobile-first layout, Cash on Delivery (COD) and InstaPay workflows, plus a free .online domain for the first year.",
       keywords: [
         "web design egypt",
         "ecommerce development egypt",
@@ -2217,62 +2319,72 @@ export const siteContent: Record<Locale, SiteContentData> = {
         {
           id: "ecommerce",
           title: "Online Stores",
-          line: "Fast cart, stock control, and local checkout.",
+          line: "Fast cart, inventory control, and local checkout tailored for Egypt.",
           techIds: ["nextjs", "instapay"],
           expandedSummary:
             "Server-rendered store pages that load smoothly on mobile and index cleanly in search engines, complete with cart, inventory, and COD / InstaPay order confirmation.",
+          need: "Turn your catalog into a structured storefront taking mobile orders without manual DM bottlenecks.",
+          problem: "Heavy templates slow down cellular browsing and lose buyers inside unfamiliar multi-step checkouts.",
+          built: "Custom Next.js storefront with clear filtering, slide-out cart drawer, and COD + InstaPay verification.",
+          delivered: "Live production store plus product/order dashboard and team handover.",
           chips: ["Next.js", "COD", "InstaPay"],
-          timeline: "5–7 days",
+          timeline: formatDeliveryWindow("en"),
         },
         {
           id: "corporate",
           title: "Company Sites",
-          line: "Clear company presence, Core SEO, and fast mobile loading.",
+          line: "Credible web presence, Core SEO, and fast mobile loading.",
           techIds: ["nextjs", "tailwindcss"],
           expandedSummary:
             "We build pages in Next.js so they are server-rendered for speed and search visibility, and style interfaces with Tailwind CSS for consistent layouts across mobile, tablet, and desktop.",
+          need: "Present your company, clinic, or practice credibly and make booking straightforward.",
+          problem: "Relying solely on social pages or outdated templates hides your expertise and scatters inquiries.",
+          built: "Responsive multi-page website with clean technical SEO and forms wired straight to email and WhatsApp.",
+          delivered: "Branded production website with search indexing basics, domain setup, and cloud hosting.",
           chips: ["Next.js", "SEO", "React"],
-          timeline: "5–8 days",
+          timeline: formatDeliveryWindow("en"),
         },
         {
           id: "landing-pages",
           title: "Landing Pages",
-          line: "Ad landing pages built to turn clicks into WhatsApp orders.",
+          line: "Focused single-page sites engineered to turn visits into WhatsApp orders.",
           techIds: ["nextjs", "meta", "whatsapp"],
           expandedSummary:
-            "Built with Next.js to open fast on mobile data, wired with Meta Pixel to track ad visits and orders, and connected to pre-filled WhatsApp order buttons.",
-          chips: ["Next.js", "Pixel", "WhatsApp"],
-          timeline: "3–4 days",
+            "Built with Next.js to load quickly on mobile data, wired with analytics events to measure traffic and orders, and connected to pre-filled WhatsApp inquiry buttons.",
+          need: "Launch a focused offer or flagship product quickly and send visitors straight to order.",
+          problem: "Sending targeted traffic to cluttered homepages causes drop-offs before visitors reach contact actions.",
+          built: "Lightweight, persuasion-structured landing page with pre-filled WhatsApp CTAs and event tracking.",
+          delivered: "Live fast-loading page wired to your domain and conversion metrics with full code handover.",
+          chips: ["Next.js", "Tracking", "WhatsApp"],
+          timeline: formatDeliveryWindow("en"),
         },
         {
           id: "shopify",
           title: "Shopify Dev",
-          line: "Custom Liquid themes and fast slide-out Cart Drawer.",
+          line: "Custom Liquid themes and faster mobile checkout without heavy apps.",
           techIds: ["shopify"],
           expandedSummary:
             "Custom Shopify Liquid sections and a slide-out cart drawer built around your store's mobile shopping flow instead of an out-of-the-box template.",
-          chips: ["Shopify", "Liquid", "Cart Drawer"],
-          timeline: "3–5 days",
-        },
-        {
-          id: "google-ads",
-          title: "Google Ads",
-          line: "Targeted campaigns that bring qualified leads and measurable ROI.",
-          techIds: ["google-ads", "google-tag-manager"],
-          expandedSummary:
-            "We set up Search and Performance Max campaigns and connect conversion tracking through Google Tag Manager so you can see how many leads each campaign brings.",
-          chips: ["Search", "Performance Max", "Tracking"],
-          timeline: "2–3 days",
+          need: "Upgrade your existing Shopify store layout and mobile buying journey beyond stock theme limits.",
+          problem: "Bloated pre-built themes and third-party scripts slow down mobile carts and break Arabic RTL alignment.",
+          built: "Bespoke Liquid theme sections, fast slide-out cart drawer, and polished RTL/LTR mobile sizing.",
+          delivered: "Clean Shopify theme code directly integrated into your store with zero extra app fees.",
+          chips: ["Shopify", "Liquid", "Mobile UX"],
+          timeline: formatDeliveryWindow("en"),
         },
         {
           id: "sales-systems",
-          title: "Sales Systems & Dashboards",
-          line: "Track leads, pipelines, and sales reports in one dashboard.",
+          title: "Sales & Inventory Systems",
+          line: "Track leads, stock movements, and invoices in one custom dashboard.",
           techIds: ["nextjs", "supabase", "typescript"],
           expandedSummary:
-            "We build the interface with Next.js, use Supabase for the database and authentication in systems that store operational records, and write the codebase in TypeScript so errors are caught during development rather than after launch.",
-          chips: ["CRM", "Pipeline", "Reports"],
-          timeline: "7–14 days",
+            "We build the interface with Next.js, use Supabase for the database and role authentication, and write the codebase in TypeScript for dependable daily operations.",
+          need: "Centralize customer leads, stock balances, invoices, and team updates inside one operational platform.",
+          problem: "Disconnected spreadsheets and rigid legacy tools create inventory drift and slow reporting.",
+          built: "Custom web dashboard with role permissions, real-time stock/ledger logic, and clean TypeScript code.",
+          delivered: "Private internal system tailored to your daily workflow with team access and onboarding.",
+          chips: ["ERP", "CRM", "Reports"],
+          timeline: formatDeliveryWindow("en"),
         },
       ],
       items: [
@@ -2280,12 +2392,12 @@ export const siteContent: Record<Locale, SiteContentData> = {
           id: "ecommerce",
           number: "01",
           title: "Custom E-Commerce Stores (Next.js & React)",
-          tagline: "High-performance architecture loading in under 1 second and effortlessly handling traffic surges",
+          tagline: "High-performance architecture built for fast mobile browsing and friction-free checkout",
           description:
             "We engineer custom online stores with Next.js and Tailwind CSS featuring instant Cart Drawers without page reloads, and streamlined checkout supporting InstaPay and Cash on Delivery.",
           features: [
             "Lightning-fast product catalog browsing with instant filtering",
-            "Slide-out Cart Drawer engineered to boost Average Order Value (AOV)",
+            "Slide-out Cart Drawer engineered for fast mobile cart review and quantity edits",
             "Localized frictionless checkout with InstaPay and COD verification",
             "Intuitive administrative dashboard to manage inventory and orders",
           ],
@@ -2297,73 +2409,73 @@ export const siteContent: Record<Locale, SiteContentData> = {
           ],
           techStack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS"],
           idealFor: "Growing retail brands and local merchants who want more online orders",
-          timeline: "5 to 7 business days",
+          timeline: formatDeliveryWindow("en"),
         },
         {
           id: "shopify",
           number: "02",
           title: "Professional Shopify Development & Customization",
-          tagline: "Deep code refinements and mobile UX enhancements to scale your existing storefront",
+          tagline: "Deep code refinements and mobile UX enhancements to support your existing storefront",
           description:
-            "If your store is on Shopify, we help you overcome template constraints by authoring bespoke Liquid sections, instant cart drawers, and fine-tuning mobile conversion paths.",
+            "If your store is on Shopify, we help you overcome template constraints by authoring bespoke Liquid sections, instant cart drawers, and fine-tuning mobile navigation.",
           features: [
             "Custom Liquid sections built for your store's branding",
-            "High-converting slide-out Cart Drawer with free shipping indicators",
-            "Viewport and layout bug fixes across all mobile screen dimensions",
-            "Advertising pixel and tracking script integration without performance penalty",
+            "Slide-out Cart Drawer with free shipping indicators",
+            "Viewport and layout refinements across mobile screen dimensions",
+            "Clean analytics and conversion tracking integration without performance penalty",
           ],
           deliverables: [
             "Clean, Shopify-standard Liquid code",
-            "Core Web Vitals optimization and speed boost",
+            "Mobile layout and loading optimizations",
             "Arabic RTL typography and font pairing adjustments",
           ],
           techStack: ["Shopify Liquid", "HTML5", "CSS3 / Sass", "JavaScript"],
-          idealFor: "Shopify merchants seeking faster speeds and higher mobile conversions",
-          timeline: "3 to 5 business days",
+          idealFor: "Shopify merchants seeking cleaner layouts and responsive mobile experiences",
+          timeline: formatDeliveryWindow("en"),
         },
         {
           id: "corporate",
           number: "03",
           title: "Corporate, Clinic & Professional Practice Websites",
-          tagline: "Authoritative digital presence establishing trust and commanding client confidence",
+          tagline: "Authoritative digital presence establishing clarity and client confidence",
           description:
-            "A corporate website is your primary business asset. We design elegant, fast websites for companies, clinics, and consultancies with Google SEO optimization and rapid booking forms.",
+            "A corporate website is your primary business asset. We design clean, responsive websites for companies, clinics, and consultancies with technical SEO structure and booking forms.",
           features: [
             "Custom visual layout built around your company's services",
-            "On-page and technical SEO architecture to rank in local Google searches",
+            "On-page and technical SEO structure for search visibility",
             "Direct inquiry and consultation scheduling routing to WhatsApp & email",
             "Full bilingual Arabic & English support with balanced typography",
           ],
           deliverables: [
             "Multi-page platform (Home, About, Services, Case Studies, Contact)",
             "XML Sitemap, Schema markup, and Google Search Console indexing",
-            "Free .online domain for year one",
+            "Free .online domain for the first year (for new projects when available)",
           ],
           techStack: ["Next.js", "Tailwind CSS", "Framer Motion", "SEO Schema"],
-          idealFor: "Enterprises, medical clinics, legal practices, and consulting agencies",
-          timeline: "4 to 6 business days",
+          idealFor: "Businesses, medical clinics, legal practices, and consulting firms",
+          timeline: formatDeliveryWindow("en"),
         },
         {
           id: "landing-pages",
           number: "04",
-          title: "High-Converting Ad Landing Pages",
-          tagline: "Sub-second load times engineered specifically for Meta & Google Ads campaigns",
+          title: "Focused Conversion Landing Pages",
+          tagline: "Lean single-page experiences built around one product or service to turn visits into inquiries",
           description:
-            "Every second of delay costs 20% in campaign drop-offs. We build landing pages that render instantly on mobile networks with focused persuasive flows leading directly to WhatsApp conversions.",
+            "Clarity and fast mobile rendering drive action. We build lightweight landing pages around a focused value proposition and clear path directly to WhatsApp or inquiry submission.",
           features: [
-            "Benchmark load speeds (under 1 second on cellular networks)",
-            "Visual hierarchy emphasizing product value propositions and real proof",
+            "Lightweight asset architecture designed for fast mobile loading",
+            "Visual hierarchy emphasizing core product value and clear scope details",
             "Prominent Call-to-Action buttons launching pre-filled WhatsApp chats",
-            "Pre-configured Meta Pixel, TikTok Pixel, and Google Tag Manager triggers",
+            "Clean event wiring for Google Tag Manager and conversion tracking tools",
           ],
           deliverables: [
-            "High-performance mobile-first landing page",
-            "Free primary or subdomain configuration",
+            "Responsive mobile-first landing page",
+            "Free .online domain for the first year (for new projects when available)",
             "Conversion tracking event architecture",
           ],
-          techStack: ["Next.js", "Tailwind CSS", "Meta Pixel Integration"],
-          idealFor: "Marketers, single-product campaigns, and direct-response offers",
-          timeline: "2 to 3 business days",
+          techStack: ["Next.js", "Tailwind CSS", "Analytics Integration"],
+          idealFor: "Single-product launches, seasonal offers, and direct service bookings",
+          timeline: formatDeliveryWindow("en"),
         },
       ],
       comparisonTitle: "Why Daly Dev Custom Code Outperforms WordPress Templates",
@@ -2371,29 +2483,29 @@ export const siteContent: Record<Locale, SiteContentData> = {
         "A practical comparison between modern software engineering and traditional agency methods",
       comparisonRows: [
         {
-          aspect: "Mobile Cellular Loading Speed",
-          dalyDev: "Fast mobile loading (clean Next.js bundle)",
-          traditional: "4 to 8+ seconds due to dozens of bloated plugins and legacy CSS",
+          aspect: "Mobile Architecture & Weight",
+          dalyDev: "Lean custom codebase (Next.js) without template plugin bloat",
+          traditional: "Heavier page payloads caused by multiple bundled plugins",
         },
         {
-          aspect: "Regional UX & Checkout Habits",
-          dalyDev: "Built for Egyptian buyers (InstaPay, Cash on Delivery, fast cart drawer)",
-          traditional: "Generic translated templates creating buyer confusion and cart abandonment",
+          aspect: "Regional UX & Checkout Workflows",
+          dalyDev: "Built for Egyptian buyers (InstaPay, Cash on Delivery, clear cart flow)",
+          traditional: "Generic translated templates with limited local checkout customization",
         },
         {
-          aspect: "Security & Reliability",
-          dalyDev: "Global cloud edge infrastructure with zero vulnerable plugin attack vectors",
-          traditional: "Frequent database vulnerabilities and crashes after plugin updates",
+          aspect: "Maintainability & Stability",
+          dalyDev: "Clean codebase with minimal third-party plugin dependencies",
+          traditional: "Higher maintenance risk when overlapping plugins update",
         },
         {
-          aspect: "Turnaround Time",
-          dalyDev: "3 to 7 business days with direct developer communication",
-          traditional: "4 to 8+ weeks across complex bureaucratic agency layers",
+          aspect: "Delivery Schedule",
+          dalyDev: "Delivery time depends on project scope and agreed milestones",
+          traditional: "Multi-week turnarounds across template layers and handoffs",
         },
         {
-          aspect: "Pricing & Long-term Costs",
-          dalyDev: "Fixed transparent pricing with zero compulsory monthly plugin licenses",
-          traditional: "High ongoing annual costs for premium hosting, page builders, and add-ons",
+          aspect: "Cost Clarity",
+          dalyDev: "Scoped build investment with no mandatory plugin subscriptions",
+          traditional: "Recurring third-party builder and premium plugin license renewals",
         },
       ],
       processTitle: "How We Ensure Quality at Every Stage",
@@ -2439,14 +2551,14 @@ export const siteContent: Record<Locale, SiteContentData> = {
           accent: "#10B981",
           domain: "mg-home.online",
           description:
-            "Lead-generation platform for home appliance and HVAC maintenance, optimized for rapid conversion from Google Ads and direct WhatsApp inquiries.",
+            "Lead-generation platform for home appliance and HVAC maintenance, optimized for rapid conversion via direct calls and WhatsApp inquiries.",
           challenge:
             "The client required maximum phone and WhatsApp inquiries from local homeowners searching for urgent appliance and air conditioning repairs.",
           solution:
             "Lightweight Next.js landing architecture with persistent 1-tap call and WhatsApp buttons, paired with structured local SEO data.",
-          tags: ["Next.js", "SEO", "Google Ads", "Lead Generation"],
+          tags: ["Next.js", "SEO", "Lead Conversion", "Mobile UX"],
           image: "/projects/mg-home.webp",
-          metrics: ["Under 1s Load Time", "Instant Call Actions", "Top Local Search Ranking"],
+          metrics: ["Fast Mobile-First Architecture", "Instant Call & WhatsApp Actions", "Local SEO Structure"],
           url: "https://www.mg-home.online",
           isFeatured: true,
         },
@@ -2476,14 +2588,14 @@ export const siteContent: Record<Locale, SiteContentData> = {
           accent: "#16A34A",
           domain: "lamaat-jeddah.com",
           description:
-            "Premier hotel-grade cleaning and sanitation services platform in Jeddah, optimized for instant booking and lead capture.",
+            "Hotel-grade cleaning and sanitation services platform in Jeddah, built for direct appointment booking and inquiry routing.",
           challenge:
             "Converting visitors searching for urgent home or commercial cleaning services into confirmed bookings and calls.",
           solution:
             "Rapid-load interface featuring prominent trust badges (Gold Guarantee, Safe Materials) and seamless WhatsApp / Call routing.",
           tags: ["Next.js", "SEO", "Lead Generation", "Mobile UX"],
           image: "/projects/lamaat-jeddah.webp",
-          metrics: ["3-Step Instant Booking", "4.98 Star Rating", "Direct Call Routing"],
+          metrics: ["3-Step Instant Booking", "Clear Package Breakdown", "Direct Call Routing"],
           isFeatured: true,
         },
         {
@@ -2519,7 +2631,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
             "Built a responsive Next.js dashboard featuring Excel import/export, rapid invoice generation, and automated cloud backups.",
           tags: ["Next.js", "React", "TypeScript", "ERP Dashboard"],
           image: "/projects/eldaly-wood.webp",
-          metrics: ["Real-time Stock Telemetry", "Accurate Invoicing", "Complete Accounting ERP"],
+          metrics: ["Stock Movement Logs", "Customer & Supplier Ledgers", "Invoice Management"],
           isFeatured: false,
         },
         {
@@ -2530,14 +2642,14 @@ export const siteContent: Record<Locale, SiteContentData> = {
           accent: "#8B5CF6",
           domain: "disneykidz.online",
           description:
-            "Comprehensive Shopify storefront development for a prominent children's apparel brand, focusing on high-converting mobile experiences.",
+            "Comprehensive Shopify storefront development for a children's apparel brand, focusing on clearer mobile product browsing and checkout.",
           challenge:
-            "The previous off-the-shelf theme suffered from high cart abandonment on smartphones due to a slow, confusing multi-step checkout.",
+            "The previous off-the-shelf theme created friction on smartphones due to a heavy, confusing mobile cart flow.",
           solution:
             "We programmed bespoke Liquid sections and integrated a lightweight Cart Drawer with free shipping indicators and responsive size selectors.",
           tags: ["Shopify", "Liquid", "Cart Drawer", "Mobile UX"],
           image: "/projects/disney-kidz.webp",
-          metrics: ["40% Faster Page Render", "Instant Cart Drawer", "Intuitive Mobile Sizing"],
+          metrics: ["Bespoke Liquid Sections", "Slide-Out Cart Drawer", "Intuitive Mobile Sizing"],
           isFeatured: true,
         },
         {
@@ -2548,14 +2660,14 @@ export const siteContent: Record<Locale, SiteContentData> = {
           accent: "#F59E0B",
           domain: "kemo-footwear.store",
           description:
-            "An e-commerce storefront for sportswear and athletic footwear, emphasizing high-fidelity product imagery and fluid browsing transitions.",
+            "An e-commerce storefront for sportswear and athletic footwear, emphasizing clean product imagery and straightforward mobile browsing.",
           challenge:
-            "Displaying high-resolution multi-angle sneaker photographs without degrading loading times for shoppers on cellular data.",
+            "Displaying multi-angle footwear photos clearly while keeping cellular browsing responsive.",
           solution:
-            "Next-gen WebP image delivery pipeline with a sleek dark aesthetic and direct WhatsApp single-tap ordering.",
+            "Next-gen WebP image delivery pipeline with a dark product aesthetic and direct WhatsApp & COD ordering.",
           tags: ["Next.js", "React", "Tailwind CSS", "E-Commerce"],
           image: "/projects/kemo.webp",
-          metrics: ["Crisp High-Res Imagery", "3-Tap Quick Checkout", "Ultra-low Bounce Rate"],
+          metrics: ["Optimized WebP Imagery", "Direct WhatsApp & COD Flow", "Clean Category Navigation"],
           isFeatured: false,
         },
         {
@@ -2607,8 +2719,8 @@ export const siteContent: Record<Locale, SiteContentData> = {
       storyHeading: "Our Story & Vision",
       storyParagraphs: [
         "Daly Dev was founded to solve a pervasive problem in the Egyptian market: ambitious businesses were forced to choose between overpriced agencies charging exorbitant retainers for sluggish WordPress templates, or unreliable freelance gigs that lead to broken deadlines.",
-        "I wanted to offer a principled alternative: a studio where you communicate directly with the engineer building your product, using modern software stacks that prioritize sub-second speeds, clean code, and authentic conversion rates.",
-        "Today, we leverage Next.js, React, Tailwind, and Shopify to build websites and storefronts that load instantly on Egyptian mobile networks, complete with localized checkout flows (InstaPay & COD) and free .online domains.",
+        "I wanted to offer a structured alternative: an engineer-led studio where you collaborate directly with Radwan Eldaly and the team building your product, using modern software stacks built for clean mobile performance.",
+        "Today, we leverage Next.js, React, Tailwind, and Shopify to build websites and storefronts designed for Egyptian mobile networks, complete with localized checkout workflows (InstaPay & COD) and a free .online domain for the first year when available.",
       ],
       principlesBadge: "Core Principles",
       principlesTitle: "4 Pillars Behind Every Line of Code We Ship",
@@ -2616,33 +2728,91 @@ export const siteContent: Record<Locale, SiteContentData> = {
         {
           number: "01",
           title: "Zero Bloat Engineering",
-          description:
-            "We reject bulky page builders and unnecessary plugins. We author purposeful, clean code tailored strictly to your business objectives.",
+          description: "Purpose-built Next.js code without heavy page builders or plugins.",
         },
         {
           number: "02",
           title: "Egyptian Market-First UX",
-          description:
-            "We understand local buyer habits: the necessity of sub-second cellular speeds, frictionless InstaPay transfers, and clear Cash on Delivery options.",
+          description: "Tuned for cellular speeds, Cash on Delivery, and InstaPay.",
         },
         {
           number: "03",
           title: "Radical Pricing Transparency",
-          description:
-            "Our scope is clearly documented with fixed tiers. You will never encounter hidden maintenance charges or surprise invoices.",
+          description: "Documented scope with fixed tiers and zero hidden fees.",
         },
         {
           number: "04",
-          title: "Direct Founder Access",
-          description:
-            "You collaborate directly with Radwan Eldaly. Zero account managers, zero bureaucratic friction, and 100% accountability.",
+          title: "Direct Engineering Access",
+          description: "Collaborate directly with the developer building every milestone.",
         },
       ],
+      pillarsUi: {
+        codeEditor: {
+          floatingChip: "0 plugins",
+          statusRight: "0 unused deps",
+        },
+        checkout: {
+          orderLabel: "Order #204",
+          item1Name: "Cotton Oversized Tee",
+          item1Price: "550 EGP",
+          item2Name: "Canvas Tote Bag",
+          item2Price: "320 EGP",
+          subtotalLabel: "Subtotal",
+          subtotalValue: "870 EGP",
+          shippingLabel: "Shipping",
+          shippingValue: "50 EGP",
+          totalLabel: "Total",
+          totalValue: "920 EGP",
+          paymentTitle: "Payment method",
+          methodCod: "Cash on Delivery",
+          methodInstapay: "InstaPay",
+          methodCard: "Card",
+          soonTag: "Soon",
+          confirmCta: "Confirm order",
+          toastText: "Order confirmed via WhatsApp",
+        },
+        pricingDoc: {
+          floatingChip: "Fixed price",
+          projectTitle: "Business Website",
+          statusApproved: "Approved",
+          scopeTitle: "Project scope",
+          rows: [
+            { name: "UI Architecture", note: "Up to 5 pages", price: "5,000 EGP" },
+            { name: "Next.js & SEO Build", note: "Mobile-first", price: "7,500 EGP" },
+            { name: "Forms & Handover", note: "Email + WhatsApp", price: "2,500 EGP" },
+          ],
+          totalLabel: "Total",
+          totalValue: "15,000 EGP",
+          deliverablesTitle: "Deliverables",
+          deliverables: ["Full source code", "Live domain launch"],
+          approvedLabel: "Approved by client",
+          clientInitials: "CL",
+          dateLabel: "Sample quote",
+        },
+        chat: {
+          updateChip: "Update posted",
+          engineerName: "Radwan · Dev",
+          engineerInitials: "RE",
+          clientLabel: "Client",
+          clientInitials: "CL",
+          messages: [
+            { sender: "client", text: "Is the mobile WhatsApp flow wired up?", time: "10:12" },
+            { sender: "engineer", text: "Yes—live preview link is ready to review.", time: "10:14" },
+            { sender: "client", text: "Looks great, loads fast on cellular.", time: "10:18" },
+          ],
+          progressTitle: "Build milestone",
+          progressPercent: "75%",
+          steps: ["Scope", "Design", "Engineering"],
+          reviewLabel: "Client review",
+          approveBtn: "Approve",
+          requestChangeBtn: "Request change",
+        },
+      },
       stats: [
-        { value: "Direct", label: "Direct Engineer-Led Build" },
-        { value: "100%", label: "Punctual Delivery Rate" },
-        { value: "Fast", label: "Optimized Mobile Load Time" },
-        { value: "Direct", label: "Direct Founder Support" },
+        { value: "Direct", label: "Engineer-Led Team Execution" },
+        { value: "Scoped", label: "Schedule Agreed Before Kickoff" },
+        { value: "RTL/LTR", label: "Full Bilingual Engineering" },
+        { value: "Full", label: "Code & Asset Ownership" },
       ],
       stackBadge: "Our Technology Stack",
       stackTitle: "Modern Tools for Durable Digital Platforms",
@@ -2650,12 +2820,12 @@ export const siteContent: Record<Locale, SiteContentData> = {
         {
           name: "Next.js 16",
           category: "Framework",
-          description: "The gold standard for high-speed, SEO-optimized modern web applications.",
+          description: "Modern framework engineered for structured, SEO-friendly web applications.",
         },
         {
           name: "React 19",
           category: "UI Library",
-          description: "Building responsive, tactile interfaces that react instantly to user taps.",
+          description: "Responsive interface architecture built for smooth desktop and mobile interaction.",
         },
         {
           name: "Tailwind CSS v4",
@@ -2665,29 +2835,29 @@ export const siteContent: Record<Locale, SiteContentData> = {
         {
           name: "Shopify Liquid",
           category: "E-Commerce",
-          description: "Authoring custom sections and performance-tuned e-commerce themes.",
+          description: "Authoring custom sections and storefront refinements tailored to your brand.",
         },
         {
           name: "TypeScript",
           category: "Language",
-          description: "Strict typing guaranteeing reliability and stability across all viewports.",
+          description: "Strong typing that catches bugs early and keeps codebases easier to maintain over time.",
         },
         {
           name: "Vercel Edge",
           category: "Infrastructure",
-          description: "Global content delivery network ensuring low latency across Egypt and the MENA region.",
+          description: "Global cloud hosting supporting responsive delivery across Egypt and MENA.",
         },
       ],
-      ctaHeadline: "Let's discuss your upcoming venture",
+      ctaHeadline: "Let's discuss your upcoming project",
       ctaDescription:
-        "Message us directly on WhatsApp to discuss your website, store, or ad campaign.",
+        "Message us directly on WhatsApp to discuss your website, online store, or custom web system.",
     },
     pricingPage: {
-      badge: "Transparent Pricing",
-      title: "Predictable Investment Delivering Tangible Commercial Value",
+      badge: "Packages & Pricing",
+      title: "Clear Packages Built Around Your Growth Stage",
       subtitle:
-        "Comprehensive turnkey packages tailored for every business stage, including design, development, domain provisioning, and hosting with zero hidden surprises.",
-      popularBadge: "Most Popular Choice",
+        "Comprehensive turnkey packages tailored for every business stage, including design, development, domain provisioning, and hosting.",
+      popularBadge: SHARED_PACKAGES.en.popularBadge,
       guarantees: [
         "100% Code Ownership",
         "Full Source Handover",
@@ -2702,7 +2872,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
             "Ultra-fast cloud hosting setup",
             "Weekly automated backups",
             "Security and browser updates",
-            "24-hour response support",
+            "Technical support via WhatsApp during working hours",
           ],
         },
         {
@@ -2718,59 +2888,7 @@ export const siteContent: Record<Locale, SiteContentData> = {
           ],
         },
       ],
-      tiers: [
-        {
-          id: "landing-page",
-          name: "Starter Landing Page",
-          tagline: "Engineered for single-product launches, direct campaigns, and targeted advertising",
-          features: [
-            "Custom single-page site loading in under 1 second",
-            "Free .online domain for year one under your brand",
-            "Smart WhatsApp routing button for instant inquiry and order capture",
-            "Meta Pixel and Google Tag Manager conversion setup",
-            "Rapid turnaround in 3 business days",
-          ],
-          ctaText: "Order Starter via WhatsApp",
-          whatsappMessage:
-            "Hello, I'd like to order the Starter Landing Page package for my business from Daly Dev.",
-          isPopular: false,
-        },
-        {
-          id: "business-pro",
-          name: "Business Pro Platform",
-          tagline: "The premier multi-page architecture for companies, clinics, and professional practices",
-          features: [
-            "Multi-page architecture (Home, Services, Portfolio, About, Contact)",
-            "On-page and technical SEO setup to rank in local Google searches",
-            "Free .online domain for year one under your brand",
-            "Interactive booking and inquiry forms routed to WhatsApp & email",
-            "Intuitive administrative dashboard for effortless content updates",
-            "Delivered within 4 to 6 business days",
-          ],
-          ctaText: "Order Business Pro via WhatsApp",
-          whatsappMessage:
-            "Hello, I'd like to order the Business Pro package for my business from Daly Dev.",
-          isPopular: true,
-          popularBadge: "Most Popular",
-        },
-        {
-          id: "ecommerce",
-          name: "Full E-Commerce Store",
-          tagline: "Complete modern storefront to catalog products, collect payments, and manage orders",
-          features: [
-            "Complete Next.js or Shopify store with catalog filtering and search",
-            "Frictionless slide-out Cart Drawer engineered to boost checkout rates",
-            "Cash on Delivery (COD) and direct InstaPay payment verification",
-            "Comprehensive dashboard for order fulfillment and inventory tracking",
-            "Free .online domain for year one under your brand",
-            "Delivered in 5 to 7 business days with complete handover training",
-          ],
-          ctaText: "Order E-Commerce via WhatsApp",
-          whatsappMessage:
-            "Hello, I'd like to order the Full E-Commerce package for my business from Daly Dev.",
-          isPopular: false,
-        },
-      ],
+      tiers: SHARED_PACKAGES.en.items,
       addonsBadge: "Add-ons & Enhancements",
       addonsTitle: "Tailor Your Platform with Specialized Capabilities",
       addonsSubtitle: "Modular upgrades available to enhance any package as your operations expand",
@@ -2802,12 +2920,12 @@ export const siteContent: Record<Locale, SiteContentData> = {
         {
           question: "How are project payments structured?",
           answer:
-            "We use a straightforward 50/50 model: a 50% initial deposit upon project kickoff to reserve server provisioning and domain setup, and the remaining 50% upon final client sign-off and approval prior to live launch.",
+            "We use a clear 50/50 model: 50% deposit upon kickoff to initiate design, hosting configuration, and domain setup, and 50% upon final client sign-off prior to launch.",
         },
         {
-          question: "Are there any recurring monthly charges?",
+          question: "Are there any recurring fees or renewal costs?",
           answer:
-            "None. There are no mandatory monthly fees. Turnkey cloud hosting and your .online domain are complimentary for the entire first year.",
+            "There are no mandatory build subscriptions. Packages include a free .online domain for the first year (for new projects, subject to availability), with year-two renewal paid by the client at the registrar's official rate. Post-launch hosting terms are confirmed by project scope at kickoff.",
         },
         {
           question: "Can I upgrade my package in the future?",
@@ -2829,154 +2947,190 @@ export const siteContent: Record<Locale, SiteContentData> = {
       step1Title: "1. What type of website or platform do you need?",
       projectTypes: [
         { id: "ecommerce", label: "E-Commerce store to sell products" },
-        { id: "corporate", label: "Corporate, clinic, or service website" },
-        { id: "landing", label: "High-converting single-product landing page" },
+        { id: "corporate", label: "Company, clinic, or service website" },
+        { id: "landing", label: "Focused single-product landing page" },
         { id: "shopify", label: "Shopify development or customization" },
-        { id: "other", label: "Custom web application or unique idea" },
+        { id: "systems", label: "Custom business system or operations dashboard" },
       ],
       step2Title: "2. What is your target launch timeline?",
       timelines: [
-        { id: "urgent", label: "Urgent (within 3 to 5 business days)" },
-        { id: "standard", label: "Standard (within 1 to 2 weeks)" },
+        { id: "urgent", label: "Priority (depends on scope & asset readiness)" },
+        { id: "standard", label: "Standard (agreed schedule per package)" },
         { id: "flexible", label: "Flexible (currently in planning phase)" },
       ],
       step3Title: "3. What scope or package fits your budget?",
       budgets: [
-        { id: "starter", label: "Starter (Landing page focus)" },
-        { id: "business", label: "Business Pro (Multi-page company site)" },
-        { id: "store", label: "E-Commerce (Store with InstaPay & COD)" },
-        { id: "custom", label: "Custom scope based on exact specs" },
+        { id: "starter", label: "Starter (From 7,000 EGP)" },
+        { id: "business", label: "Business (From 15,000 EGP)" },
+        { id: "store", label: "Online Store (From 30,000 EGP)" },
+        { id: "custom", label: "Custom scope based on requirements" },
       ],
       step4Title: "4. Any additional context or links? (Optional)",
       notesPlaceholder: "Tell us about your industry, current website link if any, or key features you require...",
       sendWhatsAppButton: "Send Project Brief via WhatsApp Directly",
       directContactTitle: "Direct Studio Channels",
-      directContactSubtitle: "You can also connect with our lead developer immediately",
-      chatPrompt: "Instant WhatsApp Chat",
+      directContactSubtitle: "You can also message or call us through the channels below",
+      chatPrompt: "Direct WhatsApp Chat",
       callPrompt: "Direct Phone Call",
-      workingHoursLabel: "Studio Hours:",
-      workingHoursValue: "7 days a week, 10:00 AM – 10:00 PM (Cairo Time)",
+      workingHoursLabel: "Working Hours:",
+      workingHoursValue: "Available 24 hours a day, 7 days a week.",
       locationLabel: "Location:",
       locationValue: "Cairo, Egypt",
     },
     systemsPage: {
       badge: "Enterprise Systems & Dashboards",
       title: "Engineered Internal Systems & Real-Time Operational Dashboards",
-      subtitle: "We build custom ERP tools, sales and inventory dashboards, and internal systems around your actual daily workflow.",
-      intro: "Growing businesses cannot scale on messy Excel spreadsheets or rigid legacy software. At Daly Dev, we build custom web-based operating platforms with granular role permissions, instant WhatsApp automation, and real-time synchronization between branches and warehouses.",
-      tabLabel: "Select a system to inspect its dashboard interface and technical specifications:",
+      subtitle: "We build custom ERP modules, sales and inventory dashboards, and internal tools tailored around your daily business operations.",
+      introHeadline: "Systems built around how your team actually works.",
+      intro: "Staff permissions, live stock and ledger sync, WhatsApp alerts.",
+      discussCta: "Discuss a Business System",
+      tabLabel: "Explore our systems",
+      viewProjectCta: "View project",
       items: [
         {
           id: "eldaly-wood",
           slug: "eldaly-wood",
           title: "Eldaly Wood Manufacturing & Timber ERP",
+          shortTitle: "Timber ERP",
           client: "Eldaly Timber Mills & Warehouses (Damietta - Cairo)",
-          tagline: "Custom timber trade ERP handling cubic meter calculations, bulk lumber grading, supplier ledgers, and cash disbursements.",
-          description: "An enterprise operations platform engineered for timber importers and furniture manufacturers. Solves complex multi-dimensional volumetric wood mathematics (length, thickness, cubic meters), with real-time supplier debit ledgers, check receivables, and automated WhatsApp balance statements.",
+          sector: "Timber mills, Damietta",
+          tagline: "Volumetric timber ERP for lumber mills and multi-branch warehouses.",
+          description: "Replaces manual notebooks with automated cubic-meter calculations, dual supplier-client ledgers, and instant stock sync across branches.",
           image: "/projects/eldaly-wood.webp",
-          accent: "#0D9488",
+          accent: "#D97706",
+          accentTone: "amber",
           badge: "Active Industrial ERP",
+          floatingChip: "Live stock sync",
           architecture: {
-            frontend: "Next.js 15 App Router & Tailwind CSS",
-            backend: "Node.js Edge Runtime & Server Actions",
-            database: "PostgreSQL (Neon Serverless) + Prisma ORM",
-            realtime: "WebSockets for instant inventory changes",
+            frontend: "Next.js 15 & Tailwind CSS",
+            backend: "Node.js Edge & Server Actions",
+            database: "PostgreSQL & Prisma ORM",
+            realtime: "WebSockets",
+            backendChips: ["Node.js Edge", "Server Actions"],
+            realtimeChips: ["WebSockets"],
           },
           metrics: [
-            { label: "Monthly Stock Movements", value: "1,450+", change: "Audited" },
-            { label: "Inventory Query Speed", value: "0.3s", change: "Edge Caching" },
-            { label: "Calculation Accuracy", value: "100%", change: "Zero Errors" },
-            { label: "Accounting Waste Saved", value: "40%", change: "Monthly" },
+            { label: "Measurement Engine", value: "Volumetric Calc", change: "Cubic Meters" },
+            { label: "Inventory Logs", value: "In / Out Sync", change: "Stock Tracking" },
+            { label: "Financial Ledgers", value: "Double-Entry", change: "Cash & Credit" },
+            { label: "Reporting & Alerts", value: "Dispatch & WhatsApp", change: "Statements" },
+          ],
+          shortFeatures: [
+            "Volumetric lumber math",
+            "Double-entry ledger",
+            "WhatsApp alerts",
           ],
           keyFeatures: [
-            "Real-time volumetric lumber math engine (cubic meters & trade specs)",
-            "Double-entry accounting ledger for suppliers and commercial buyers",
-            "Barcode-integrated dispatch notes and formal tax invoices",
-            "Automated customer statement delivery via WhatsApp Cloud API",
-            "Granular role-based security: Warehousemen, Accountants, Directors",
+            "Multi-thickness trade size and grade pricing",
+            "Check receivables and buyer credit limits",
+            "Barcode tax invoices and release slips",
+            "Automated WhatsApp Cloud balance reminders",
+            "Role access for warehousemen and directors",
           ],
           workflow: [
-            "Inspect and record incoming lumber shipments into warehouse bays",
-            "Price commercial deals with locked client credit boundaries",
-            "Generate dispatch release slips and deduct stock instantaneously",
-            "Sync receivables and deliver daily management P&L summaries",
+            "Log incoming lumber shipments",
+            "Lock client credit pricing",
+            "Issue barcode dispatch release",
+            "Sync daily branch ledger",
           ],
         },
         {
           id: "mg-dashboard",
           slug: "mg-dashboard",
-          title: "MG Home Lead Intelligence & Dispatch Dashboard",
+          title: "MG Home Operations & Dispatch Dashboard",
+          shortTitle: "Dispatch Dashboard",
           client: "MG Home HVAC & Appliance Services",
-          tagline: "Centralized tracking dashboard connecting Google Ads click-to-call events with field technician dispatch.",
-          description: "A specialized lead management engine that transforms website visitors into verified jobs. Pinpoints exactly which Google search keyword or social ad generated each call or WhatsApp conversation, logs response latency, and tracks field completion with Meta CAPI synchronization.",
+          sector: "HVAC & appliance service",
+          tagline: "Central dispatch dashboard routing service requests from call to close.",
+          description: "Captures every website phone call and WhatsApp inquiry, assigns field technicians by zone, and tracks warranty status.",
           image: "/projects/mg-dashboard.webp",
-          accent: "#06B6D4",
-          badge: "Marketing Intelligence",
+          accent: "#2563EB",
+          accentTone: "blue",
+          badge: "Service Dispatch & Operations",
+          floatingChip: "Dispatch live",
           architecture: {
-            frontend: "React 19 & Next.js Analytics Suite",
-            backend: "Google Ads API & Meta CAPI Webhooks",
-            database: "ClickHouse / PostgreSQL Analytics",
-            realtime: "Server-Sent Events (SSE) for instant alerts",
+            frontend: "React 19 & Next.js Suite",
+            backend: "Server Actions & Webhooks",
+            database: "ClickHouse / PostgreSQL",
+            realtime: "Server-Sent Events (SSE)",
+            backendChips: ["Next.js Server Actions", "Attribution Webhooks"],
+            realtimeChips: ["Server-Sent Events (SSE)"],
           },
           metrics: [
-            { label: "Visitor-to-Inquiry Rate", value: "18.4%", change: "+35% Growth" },
-            { label: "Average Response Time", value: "3.2 min", change: "Sub-4min" },
-            { label: "Call/WhatsApp Attribution", value: "99.2%", change: "CAPI Ready" },
-            { label: "Acquisition Cost Savings", value: "-28%", change: "CPA Reduction" },
+            { label: "Intake Channels", value: "Call & WhatsApp", change: "Logged Requests" },
+            { label: "Field Assignment", value: "Zone Routing", change: "Technician Queue" },
+            { label: "Ticket Tracking", value: "Status Lifecycle", change: "Open to Closed" },
+            { label: "Service History", value: "Warranty Archive", change: "Ops Reports" },
+          ],
+          shortFeatures: [
+            "Call & WhatsApp log",
+            "Zone dispatch queue",
+            "Warranty archive",
           ],
           keyFeatures: [
-            "100% accurate attribution tracking for phone calls and WhatsApp chats",
-            "Automatic geographical technician assignment based on customer zone",
-            "Live ROAS (Return On Ad Spend) analytics dashboard for management",
-            "Customer history archive with service rating and warranty log",
-            "Instant escalation alerts when high-priority repair calls go unhandled",
+            "Campaign attribution per inbound service click",
+            "Nearest zone technician dispatch queue",
+            "Response-time and queue SLA analytics",
+            "Customer service rating and repair history",
+            "Urgent alerts for unhandled repair calls",
           ],
           workflow: [
-            "Capture incoming customer inquiry and attach UTM and ad session data",
-            "Generate immediate dispatch ticket and alert territory supervisor",
-            "Log on-site diagnosis and update invoice status and ad conversion status",
-            "Calculate exact campaign profitability with zero guesswork",
+            "Capture inquiry and source",
+            "Route ticket to supervisor",
+            "Log repair and warranty status",
+            "Review SLA completion reports",
           ],
         },
         {
           id: "vantage-telemetry",
           slug: "vantage-telemetry",
           title: "Vantage Tennis Court Telemetry & Club ERP",
+          shortTitle: "Club ERP",
           client: "Vantage Tennis Academy & Competitive Club",
-          tagline: "Real-time court scheduling engine, player athletic telemetry, and automated recurring membership platform.",
-          description: "A comprehensive digital ecosystem for tennis academies featuring conflict-free court reservations, instant InstaPay payment reconciliation, coach assignments, and athlete performance telemetry tracking.",
+          sector: "Competitive tennis academy",
+          tagline: "Conflict-free court scheduling, InstaPay billing, and player performance telemetry.",
+          description: "Unifies mobile court reservations, automated InstaPay receipt checks, coach schedules, and athlete serve-speed metrics in one platform.",
           image: "/projects/vantage.webp",
-          accent: "#0D9488",
+          accent: "#059669",
+          accentTone: "green",
           badge: "Athletic Operations Platform",
+          floatingChip: "Court telemetry",
           architecture: {
-            frontend: "Next.js App Router & Canvas Telemetry Charts",
-            backend: "Node.js Edge Middleware & Redis Queues",
+            frontend: "Next.js & Telemetry Charts",
+            backend: "Node.js Edge & Redis Queues",
             database: "PostgreSQL & Supabase Auth",
-            realtime: "WebSockets for interactive court availability",
+            realtime: "WebSockets",
+            backendChips: ["Node.js Edge", "Redis Queues"],
+            realtimeChips: ["WebSockets"],
           },
           metrics: [
-            { label: "Automated Court Bookings", value: "100%", change: "Zero Conflicts" },
-            { label: "Membership Retention", value: "92%", change: "Auto-Reminders" },
-            { label: "Active Players Tracked", value: "380+", change: "Monthly" },
-            { label: "Booking Confirmation Speed", value: "12s", change: "Instant Booking" },
+            { label: "Court Scheduling", value: "Conflict Checks", change: "Interactive Grid" },
+            { label: "Membership Billing", value: "InstaPay Flows", change: "Receipt Review" },
+            { label: "Athlete Profiles", value: "Match & Fitness", change: "Coach Logs" },
+            { label: "Session Alerts", value: "Central Calendar", change: "Auto Reminders" },
+          ],
+          shortFeatures: [
+            "Conflict-free courts",
+            "InstaPay receipt sync",
+            "Athlete metrics",
           ],
           keyFeatures: [
-            "Interactive real-time court availability grid preventing double-booking",
-            "Instant InstaPay confirmation with automated receipt verification",
-            "Player physical fitness log, serve speed metrics, and match statistics",
-            "Automated schedule reminder notifications for matches and tournaments",
-            "Trainer timesheet tracking and private lesson commission calculations",
+            "Mobile slot booking with instant pass",
+            "Automated receipt parsing for monthly renewals",
+            "Serve speed and conditioning progress logs",
+            "Match and tournament reminder notifications",
+            "Trainer timesheets and private lesson splits",
           ],
           workflow: [
-            "Select available court, time slot, and preferred trainer on mobile",
-            "Transfer fees via InstaPay and receive instant booking pass",
-            "Sync trainer schedule and calendar invitations automatically",
-            "Log post-match athletic metrics to guide long-term athlete development",
+            "Reserve court slot on mobile",
+            "Verify InstaPay fee payment",
+            "Sync trainer calendar pass",
+            "Record post-match athlete telemetry",
           ],
         },
       ],
-      architectureTitle: "Our Engineering Standards for Mission-Critical Systems",
-      architectureSubtitle: "We engineer custom web platforms using industry-leading cloud architecture: sub-second latency, rock-solid data integrity, and 24/7 high availability.",
+      architectureTitle: "Our Engineering Standards for Custom Systems",
+      architectureSubtitle: "We build tailored web platforms focused on reliable data workflows, clear user permissions, and structured operational reporting.",
       ctaHeadline: "Ready to build a custom operating system for your business?",
       ctaDescription: "Connect directly with our lead software architect at Daly Dev. We will dissect your workflow and engineer a high-performance system built specifically for your operations.",
     },

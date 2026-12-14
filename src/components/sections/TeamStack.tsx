@@ -100,11 +100,11 @@ export function TeamStack() {
   const NextArrow = isAr ? ArrowLeft : ArrowRight;
 
   return (
-    <section id="team" className="w-full text-main transition-colors">
+    <section id="team" className="w-full scroll-mt-24 text-main transition-colors">
       {/* =========================================================
           1. HEADER RAIL (TOP OF SECTION)
          ========================================================= */}
-        <FadeIn className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-8 sm:mb-10">
+        <FadeIn className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-10">
           <div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-main">
               {copy.title || (isAr ? "فريق العمل" : "The team")}

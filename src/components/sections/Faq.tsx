@@ -5,7 +5,7 @@ import { Plus } from "lucide-react";
 import { RevealText } from "@/components/motion/RevealText";
 import { useLanguage } from "@/context/LanguageContext";
 import { landingCopy } from "@/content/landing";
-import { formatDeliveryWindow, getPackageDeliveryBounds } from "@/content/pricing";
+import { formatDeliveryWindow } from "@/content/pricing";
 import { cn } from "@/lib/utils";
 
 export function Faq() {
@@ -13,14 +13,14 @@ export function Faq() {
   const copy = landingCopy[locale].faq;
   const isAr = locale === "ar";
   const [open, setOpen] = useState<number | null>(0);
-  const deliveryWindow = formatDeliveryWindow(locale, getPackageDeliveryBounds());
+  const deliveryWindow = formatDeliveryWindow(locale);
   const items = copy.items.map((item, idx) =>
     idx === 0
       ? {
           ...item,
           a: isAr
-            ? `حسب الباقة: ${deliveryWindow} بعد استلام المحتوى.`
-            : `Depending on scope: ${deliveryWindow} after receiving your content.`,
+            ? `${deliveryWindow} بعد استلام كافة التفاصيل والمحتوى.`
+            : `${deliveryWindow} after receiving all project details and content.`,
         }
       : item
   );

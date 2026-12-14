@@ -1,10 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { formatDeliveryWindow, getPackageDeliveryBounds } from "@/content/pricing";
-import { WhatsAppIcon } from "@/components/ui/Icons";
-import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { formatDeliveryWindow } from "@/content/pricing";
+import { Button } from "@/components/ui/Button";
 import { AmbientGlow } from "@/components/ui/AmbientGlow";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { RevealText } from "@/components/motion/RevealText";
@@ -18,15 +16,15 @@ export function FinalCta({ includeSpeedAudit = false }: { includeSpeedAudit?: bo
   const isAr = locale === "ar";
   const contactHref = isAr ? "/contact" : "/en/contact";
   const whatsAppUrl = buildWhatsAppUrl(content.finalCta.ctaMessage);
-  const deliveryWindow = formatDeliveryWindow(locale, getPackageDeliveryBounds());
+  const deliveryWindow = formatDeliveryWindow(locale);
 
   const commitments = isAr
     ? [
-        `تسليم خلال ${deliveryWindow}`,
+        deliveryWindow,
         "الكود وملكية الموقع لك بالكامل",
       ]
     : [
-        `Delivery in ${deliveryWindow}`,
+        deliveryWindow,
         "Full code and domain ownership",
       ];
 
@@ -64,21 +62,24 @@ export function FinalCta({ includeSpeedAudit = false }: { includeSpeedAudit?: bo
 
             <FadeIn delay={0.14}>
               <div className="flex flex-col sm:flex-row items-center gap-3.5 w-full">
-                <WhatsAppLink
+                <Button
+                  variant="whatsapp"
+                  size="lg"
                   href={whatsAppUrl}
-                  source="final_cta"
-                  className="btn-whatsapp !h-13 !px-6 !text-base w-full sm:w-auto"
+                  whatsAppSource="final_cta"
+                  className="w-full sm:w-auto"
                 >
-                  <WhatsAppIcon className="w-5 h-5 fill-current shrink-0 text-white" />
-                  <span>{copy.button}</span>
-                </WhatsAppLink>
+                  {copy.button}
+                </Button>
 
-                <Link
+                <Button
+                  variant="secondary"
+                  size="lg"
                   href={contactHref}
-                  className="btn-secondary !h-13 !px-6 !text-base w-full sm:w-auto"
+                  className="w-full sm:w-auto"
                 >
-                  <span>{copy.secondary}</span>
-                </Link>
+                  {copy.secondary}
+                </Button>
               </div>
             </FadeIn>
           </div>

@@ -1,6 +1,4 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { WhatsAppIcon } from "@/components/ui/Icons";
+import { Button } from "@/components/ui/Button";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export default function NotFoundEn() {
@@ -23,20 +21,20 @@ export default function NotFoundEn() {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-          <Link href="/en" className="btn-primary w-full sm:w-auto">
-            <span>Return Home</span>
-            <ArrowRight className="w-4 h-4 shrink-0" />
-          </Link>
+          <Button variant="primary" size="md" locale="en" href="/en" className="w-full sm:w-auto">
+            Return Home
+          </Button>
 
-          <a
+          <Button
+            variant="whatsapp"
+            size="md"
+            locale="en"
             href={whatsAppUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-whatsapp-outline w-full sm:w-auto"
+            whatsAppSource="not_found_en"
+            className="w-full sm:w-auto"
           >
-            <WhatsAppIcon className="w-4 h-4 fill-current shrink-0" />
-            <span>Chat on WhatsApp</span>
-          </a>
+            Chat on WhatsApp
+          </Button>
         </div>
       </div>
     </div>

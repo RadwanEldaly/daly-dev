@@ -36,3 +36,9 @@ next-env.d.ts
 
 # Local QA screenshots
 /qa-screenshots/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example

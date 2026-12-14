@@ -62,4 +62,14 @@ describe("Contact Form Action & Validation", () => {
     const result = await submitContactForm(fd);
     expect(result).toEqual({ ok: false, error: "validation", field: "message" });
   });
+
+  it("rejects malformed optional email while allowing empty email", async () => {
+    const fd = new FormData();
+    fd.append("name", "Test User");
+    fd.append("whatsapp", "01123170163");
+    fd.append("email", "not-an-email");
+
+    const result = await submitContactForm(fd);
+    expect(result).toEqual({ ok: false, error: "validation", field: "email" });
+  });
 });

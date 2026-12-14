@@ -6,7 +6,7 @@ import { PricingView } from "@/components/pages/PricingView";
 const content = siteContent.ar;
 
 export const metadata: Metadata = {
-  title: "الباقات والأسعار الشفافة",
+  title: "الباقات والأسعار",
   description: content.pricingPage.subtitle,
   alternates: {
     canonical: "/pricing",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "الباقات والأسعار الشفافة",
+    title: "الباقات والأسعار",
     description: content.pricingPage.subtitle,
     images: ["/opengraph-image"],
   },

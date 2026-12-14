@@ -6,7 +6,9 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon, LinkedInIcon } from "@/components/ui/Icons";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { Button } from "@/components/ui/Button";
 import { useLanguage } from "@/context/LanguageContext";
+import { SITE_PAGES, getNavHref } from "@/content/navigation";
 import { renderBidiText } from "@/lib/format-bidi";
 
 export function Footer() {
@@ -15,10 +17,9 @@ export function Footer() {
   const isAr = locale === "ar";
   const homeHref = isAr ? "/" : "/en";
   const servicesHref = isAr ? "/services" : "/en/services";
-  const portfolioHref = isAr ? "/portfolio" : "/en/portfolio";
-  const pricingHref = isAr ? "/pricing" : "/en/pricing";
-  const aboutHref = isAr ? "/about" : "/en/about";
-  const privacyHref = isAr ? "/privacy" : "/en/privacy";
+  const companyFooterItems = SITE_PAGES.filter(
+    (p) => p.id !== "home" && p.id !== "services" && p.id !== "systems"
+  );
 
   const whatsAppUrl = buildWhatsAppUrl(
     isAr
@@ -28,7 +29,8 @@ export function Footer() {
 
   const scrollToTop = () => {
     if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
     }
   };
 
@@ -49,46 +51,48 @@ export function Footer() {
             {/* Social Links */}
             <div className="flex items-center gap-2 pt-2">
               {brand.facebookUrl && (
-                <a
+                <Button
+                  variant="icon"
+                  size="sm"
                   href={brand.facebookUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-lg bg-surface border border-border flex items-center justify-center text-secondary hover:text-main hover:border-border-strong transition-colors"
+                  external
                   aria-label="Facebook"
                 >
                   <FacebookIcon className="w-4 h-4" />
-                </a>
+                </Button>
               )}
               {brand.instagramUrl && (
-                <a
+                <Button
+                  variant="icon"
+                  size="sm"
                   href={brand.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-lg bg-surface border border-border flex items-center justify-center text-secondary hover:text-main hover:border-border-strong transition-colors"
+                  external
                   aria-label="Instagram"
                 >
                   <InstagramIcon className="w-4 h-4" />
-                </a>
+                </Button>
               )}
               {brand.linkedinUrl && (
-                <a
+                <Button
+                  variant="icon"
+                  size="sm"
                   href={brand.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-lg bg-surface border border-border flex items-center justify-center text-secondary hover:text-main hover:border-border-strong transition-colors"
+                  external
                   aria-label="LinkedIn"
                 >
                   <LinkedInIcon className="w-4 h-4" />
-                </a>
+                </Button>
               )}
-              <WhatsAppLink
+              <Button
+                variant="icon"
+                size="sm"
                 href={whatsAppUrl}
-                source="footer"
-                className="w-10 h-10 rounded-lg bg-surface border border-border flex items-center justify-center text-secondary hover:text-whatsapp hover:border-whatsapp transition-colors"
+                whatsAppSource="footer"
+                className="hover:!text-[#25D366] hover:!border-[#25D366]/60"
                 aria-label="WhatsApp"
               >
                 <WhatsAppIcon className="w-4 h-4 fill-current" />
-              </WhatsAppLink>
+              </Button>
             </div>
           </div>
 
@@ -119,11 +123,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href={`${servicesHref}#google-ads`} className="text-secondary hover:text-main transition-colors">
-                  {isAr ? "إعلانات جوجل" : "Google Ads"}
-                </Link>
-              </li>
-              <li>
                 <Link href={`${servicesHref}#sales-systems`} className="text-secondary hover:text-main transition-colors">
                   {isAr ? "أنظمة المبيعات ولوحة التحكم" : "Sales Systems & Dashboards"}
                 </Link>
@@ -136,32 +135,22 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Company Links (span 2) */}
+          {/* Column 3: Pages Links from shared SITE_PAGES (span 2) */}
           <div className="lg:col-span-2 space-y-3">
             <h4 className="text-[14px] font-semibold text-main">
-              {isAr ? "الشركة" : "Company"}
+              {isAr ? "الشركة والمحتوى" : "Company"}
             </h4>
             <ul className="space-y-2.5 text-[15px]">
-              <li>
-                <Link href={aboutHref} className="text-secondary hover:text-main transition-colors">
-                  {isAr ? "عن الاستوديو" : "About Us"}
-                </Link>
-              </li>
-              <li>
-                <Link href={portfolioHref} className="text-secondary hover:text-main transition-colors">
-                  {isAr ? "أعمالنا" : "Portfolio"}
-                </Link>
-              </li>
-              <li>
-                <Link href={pricingHref} className="text-secondary hover:text-main transition-colors">
-                  {isAr ? "الأسعار والباقات" : "Pricing"}
-                </Link>
-              </li>
-              <li>
-                <Link href={privacyHref} className="text-secondary hover:text-main transition-colors">
-                  {isAr ? "سياسة الخصوصية" : "Privacy Policy"}
-                </Link>
-              </li>
+              {companyFooterItems.map((item) => (
+                <li key={item.id}>
+                  <Link
+                    href={getNavHref(item, locale, false)}
+                    className="text-secondary hover:text-main transition-colors"
+                  >
+                    {item.title[locale]}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -205,13 +194,16 @@ export function Footer() {
             <p className="text-center sm:text-end">
               {renderBidiText(footer.bottomTagline)}
             </p>
-            <button
+            <Button
               type="button"
+              variant="secondary"
+              size="sm"
+              arrowDirection="none"
               onClick={scrollToTop}
-              className="text-sm text-secondary hover:text-main transition-colors cursor-pointer shrink-0 min-h-11 inline-flex items-center"
+              className="shrink-0"
             >
               {isAr ? "العودة للأعلى ↑" : "Back to top ↑"}
-            </button>
+            </Button>
           </div>
         </div>
       </div>

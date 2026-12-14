@@ -1,18 +1,14 @@
 import type { MetadataRoute } from "next";
+import { SITE_PAGES } from "@/content/navigation";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dalydev.online";
 
-  const routes = [
-    { path: "", priority: 1.0, freq: "weekly" as const },
-    { path: "services", priority: 0.9, freq: "monthly" as const },
-    { path: "portfolio", priority: 0.9, freq: "weekly" as const },
-    { path: "pricing", priority: 0.85, freq: "monthly" as const },
-    { path: "systems", priority: 0.85, freq: "monthly" as const },
-    { path: "about", priority: 0.8, freq: "monthly" as const },
-    { path: "contact", priority: 0.85, freq: "monthly" as const },
-    { path: "privacy", priority: 0.4, freq: "yearly" as const },
-  ];
+  const routes = SITE_PAGES.filter((p) => p.inSitemap !== false).map((p) => ({
+    path: p.path.replace(/^\//, ""),
+    priority: p.sitemapPriority ?? 0.8,
+    freq: p.sitemapFreq ?? ("monthly" as const),
+  }));
 
   const sitemapEntries: MetadataRoute.Sitemap = [];
 

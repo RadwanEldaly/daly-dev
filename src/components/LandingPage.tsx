@@ -14,7 +14,6 @@ import { AboutTeam } from "@/components/sections/AboutTeam";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Footer } from "@/components/layout/Footer";
-import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Preloader } from "@/components/motion/Preloader";
 
@@ -39,7 +38,7 @@ export function LandingPage({ locale }: LandingPageProps) {
           <Navbar />
 
           <main className="flex-1">
-            {/* 1. Hero (dark, with frosted TechStrip marquee at bottom) */}
+            {/* 1. Hero */}
             <Hero />
 
             {/* 2. WorkShowcase = light */}
@@ -88,7 +87,6 @@ export function LandingPage({ locale }: LandingPageProps) {
             <Footer />
           </div>
 
-          <FloatingWhatsApp />
         </div>
       </NavProvider>
     </LanguageProvider>

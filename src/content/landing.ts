@@ -10,6 +10,7 @@ export interface LandingCopy {
     rotatingWords: string[];
     sub: string;
     cta: string;
+    secondary: string;
     stats: { value: string; label: string }[];
   };
   marquee: string[];
@@ -31,10 +32,11 @@ export interface LandingCopy {
 export const landingCopy: Record<Locale, LandingCopy> = {
   ar: {
     hero: {
-      badge: "ويب، متاجر وأنظمة في فريق واحد",
+      badge: "ويب ومتاجر وأنظمة في فريق واحد",
       rotatingWords: ["موقعًا", "متجرًا", "نظامًا", "تطبيقًا"],
       sub: "مواقع ومتاجر مبنية بالكود، وإعلانات، ولوحة تحكم. كل ده في مكان واحد.",
       cta: "ابدأ مشروعك",
+      secondary: "شوف أعمالنا",
       stats: [
         { value: "3–7 أيام", label: "مدة التنفيذ حسب نطاق المشروع" },
         { value: "سنة كاملة", label: "دومين .online مجاني" },
@@ -82,6 +84,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       rotatingWords: ["website", "store", "system", "app"],
       sub: "Hand-coded websites and stores, advertising, and a dashboard. All working together in one place.",
       cta: "Start a project",
+      secondary: "See our work",
       stats: [
         { value: "3–7 days", label: "Delivery, based on project scope" },
         { value: "1 full year", label: "Free .online domain" },

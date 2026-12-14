@@ -1,51 +1,56 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpLeft, ArrowUpRight, Menu, X } from "lucide-react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/context/LanguageContext";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { ArrowCircle } from "@/components/ui/ArrowCircle";
 import { useNav } from "./NavContext";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { cn } from "@/lib/utils";
 
+gsap.registerPlugin(ScrollTrigger);
+
 interface NavItem {
   id: string;
   href: string;
-  hash: string;
   ar: string;
   en: string;
 }
 
 export function Navbar() {
   const { locale } = useLanguage();
-  const { setIsMobileMenuOpen } = useNav();
+  const { setIsMobileMenuOpen: setNavMenuOpen } = useNav();
   const isAr = locale === "ar";
-  const Arrow = isAr ? ArrowUpLeft : ArrowUpRight;
   const pathname = usePathname() || (isAr ? "/" : "/en");
   const isHome = pathname === "/" || pathname === "/en";
   const base = isAr ? "" : "/en";
-  const contactHref = isAr ? "/contact" : "/en/contact";
-
-  const navLinks: NavItem[] = [
-    { id: "services", href: `${base}/services`, hash: "#services", ar: "خدماتنا", en: "Services" },
-    { id: "process", href: `${base}/#process`, hash: "#process", ar: "كيف نعمل", en: "Process" },
-    { id: "portfolio", href: `${base}/portfolio`, hash: "#projects", ar: "أعمالنا", en: "Work" },
-    { id: "about", href: `${base}/about`, hash: "#about", ar: "من نحن", en: "About" },
-  ];
-
+  const contactHref = `${base}/contact`;
+  const navRef = useRef<HTMLElement>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
   const showGlass = isScrolled || !isHome;
 
+  const navLinks: NavItem[] = [
+    { id: "services", href: `${base}/services`, ar: "خدماتنا", en: "Services" },
+    { id: "portfolio", href: `${base}/portfolio`, ar: "أعمالنا", en: "Work" },
+    { id: "pricing", href: `${base}/pricing`, ar: "الأسعار", en: "Pricing" },
+    { id: "about", href: `${base}/about`, ar: "من نحن", en: "About" },
+  ];
+
   useEffect(() => {
-    const updateScroll = () => setIsScrolled(window.scrollY > 80);
-    updateScroll();
-    window.addEventListener("scroll", updateScroll, { passive: true });
-    return () => window.removeEventListener("scroll", updateScroll);
+    setIsScrolled(window.scrollY > 80);
+    const context = gsap.context(() => {
+      ScrollTrigger.create({
+        start: 80,
+        end: "max",
+        onUpdate: () => setIsScrolled(window.scrollY > 80),
+      });
+    }, navRef);
+    return () => context.revert();
   }, []);
 
   useEffect(() => {
@@ -53,31 +58,8 @@ export function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
-    setIsMobileMenuOpen(isMobileMenuOpen);
-  }, [isMobileMenuOpen, setIsMobileMenuOpen]);
-
-  useEffect(() => {
-    if (!isHome) {
-      setActiveSection("");
-      return;
-    }
-
-    const ids = ["services", "process", "projects", "about"];
-    const elements = ids.map((id) => document.getElementById(id)).filter((item): item is HTMLElement => Boolean(item));
-    if (!elements.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          setActiveSection(entry.target.id === "projects" ? "portfolio" : entry.target.id);
-        });
-      },
-      { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
-    );
-    elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
-  }, [isHome]);
+    setNavMenuOpen(isMobileMenuOpen);
+  }, [isMobileMenuOpen, setNavMenuOpen]);
 
   useEffect(() => {
     if (!isMobileMenuOpen) return;
@@ -88,135 +70,106 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [isMobileMenuOpen]);
 
-  const handleLinkClick = (item: NavItem) => {
-    setIsMobileMenuOpen(false);
-    if (item.id === "process" && isHome) {
-      document.querySelector("#process")?.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  const isLinkActive = (item: NavItem) => {
-    if (item.id === "process") return isHome && activeSection === "process";
-    if (item.id === "portfolio") return pathname.startsWith(item.href) || activeSection === "portfolio";
-    return pathname.replace(/\/$/, "") === item.href.replace(/\/$/, "") || activeSection === item.id;
-  };
+  const isActive = (item: NavItem) =>
+    pathname.replace(/\/$/, "") === item.href.replace(/\/$/, "");
+  const closeMenu = () => setIsMobileMenuOpen(false);
 
   return (
     <header
+      ref={navRef}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 text-white transition-all duration-300",
-        showGlass
-          ? "border-b border-white/[0.08] bg-[#090D10]/75 shadow-[0_8px_30px_rgba(0,0,0,0.12)] backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent"
+        "hero-navbar fixed inset-x-0 top-0 z-50",
+        showGlass && "hero-nav-glass"
       )}
     >
       <nav
         aria-label={isAr ? "التنقل الرئيسي" : "Main navigation"}
         dir={isAr ? "rtl" : "ltr"}
-        className="relative mx-auto flex h-[76px] w-full max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8"
+        className="relative mx-auto flex h-[76px] w-full max-w-[1280px] items-center justify-between gap-3 px-5 sm:px-8"
       >
-        <Link href={isAr ? "/" : "/en"} aria-label="Daly Dev Home" className="shrink-0">
+        <Link
+          href={isAr ? "/" : "/en"}
+          aria-label="Daly Dev Home"
+          className="shrink-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+        >
           <BrandLogo size="nav" />
         </Link>
 
-        <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 md:flex lg:gap-9">
-          {navLinks.map((item) => {
-            const active = isLinkActive(item);
-            return (
-              <Link
-                key={item.id}
-                href={item.id === "process" && isHome ? item.hash : item.href}
-                onClick={() => handleLinkClick(item)}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "whitespace-nowrap text-[13px] font-medium transition-colors hover:text-white",
-                  active ? "text-white" : "text-white/60"
-                )}
-              >
-                {isAr ? item.ar : item.en}
-              </Link>
-            );
-          })}
+        <div
+          dir={isAr ? "rtl" : "ltr"}
+          className="hero-nav-links absolute hidden items-center gap-7 md:flex lg:gap-9"
+        >
+          {navLinks.map((item) => (
+            <Link
+              key={item.id}
+              href={item.href}
+              aria-current={isActive(item) ? "page" : undefined}
+              className={cn(
+                "whitespace-nowrap text-[13px] font-medium focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]",
+                isActive(item) ? "text-white" : "text-white/65 hover:text-white"
+              )}
+            >
+              {isAr ? item.ar : item.en}
+            </Link>
+          ))}
         </div>
 
-        <div className="hidden shrink-0 items-center gap-3 md:flex">
-          <LanguageSwitcher className="!min-h-9 !min-w-10 !rounded-full !border-white/15 !bg-white/[0.04] !px-3 !py-1 !text-xs !text-white/75 hover:!bg-white/10 hover:!text-white" />
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+          <LanguageSwitcher variant="plain" />
           <Link
             href={contactHref}
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-[#F5F7F8] px-5 text-xs font-semibold text-[#090D10] transition-colors hover:bg-white"
+            className="arrow-pill arrow-pill-primary arrow-pill-compact text-xs font-semibold sm:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
           >
             <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
-            <Arrow className="h-3.5 w-3.5" />
+            <ArrowCircle direction={isAr ? "rtl" : "ltr"} size="small" />
           </Link>
-        </div>
-
-        <div className="flex items-center gap-2 md:hidden">
-          <LanguageSwitcher className="!min-h-10 !min-w-10 !rounded-full !border-white/15 !bg-white/[0.04] !px-3 !py-1 !text-xs !text-white" />
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen((open) => !open)}
             aria-label={isMobileMenuOpen ? (isAr ? "إغلاق القائمة" : "Close menu") : (isAr ? "فتح القائمة" : "Open menu")}
             aria-expanded={isMobileMenuOpen}
-            aria-controls="mobile-nav-drawer"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:bg-white/10"
+            aria-controls="mobile-nav-menu"
+            className="inline-flex min-h-11 items-center gap-2 rounded-sm px-1 text-xs font-medium text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] md:hidden"
           >
-            {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            <span aria-hidden="true" className="flex w-4 flex-col gap-1">
+              <span className="h-px w-full bg-current" />
+              <span className="h-px w-full bg-current" />
+            </span>
+            <span>{isAr ? "القائمة" : "Menu"}</span>
           </button>
         </div>
       </nav>
 
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <>
-            <motion.button
-              type="button"
-              aria-label={isAr ? "إغلاق القائمة" : "Close menu"}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 z-40 bg-black/55 md:hidden"
-            />
-            <motion.div
-              id="mobile-nav-drawer"
-              role="dialog"
-              aria-modal="true"
-              aria-label={isAr ? "قائمة التنقل" : "Navigation menu"}
-              dir={isAr ? "rtl" : "ltr"}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
-              className="absolute inset-x-3 top-[calc(100%+8px)] z-50 rounded-2xl border border-white/10 bg-[#10171C] p-3 shadow-2xl md:hidden"
-            >
-              <div className="flex flex-col gap-1">
-                {navLinks.map((item) => (
-                  <Link
-                    key={item.id}
-                    href={item.id === "process" && isHome ? item.hash : item.href}
-                    onClick={() => handleLinkClick(item)}
-                    className={cn(
-                      "flex min-h-12 items-center justify-between rounded-xl px-4 text-sm transition-colors",
-                      isLinkActive(item) ? "bg-white/10 text-white" : "text-white/70 hover:bg-white/[0.06] hover:text-white"
-                    )}
-                  >
-                    <span>{isAr ? item.ar : item.en}</span>
-                    <Arrow className="h-4 w-4 opacity-50" />
-                  </Link>
-                ))}
-              </div>
-              <Link
-                href={contactHref}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="mt-3 flex h-12 items-center justify-center gap-2 rounded-full bg-white text-sm font-semibold text-[#090D10]"
-              >
-                <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
-                <Arrow className="h-4 w-4" />
-              </Link>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+      {isMobileMenuOpen && (
+        <>
+          <button
+            type="button"
+            aria-label={isAr ? "إغلاق القائمة" : "Close menu"}
+            onClick={closeMenu}
+            className="fixed inset-0 z-40 bg-black/55 md:hidden"
+          />
+          <nav
+            id="mobile-nav-menu"
+            aria-label={isAr ? "قائمة التنقل" : "Mobile navigation"}
+            dir={isAr ? "rtl" : "ltr"}
+            className="absolute inset-x-3 top-[calc(100%+0.5rem)] z-50 rounded-2xl border border-white/10 bg-[#111315] p-4 md:hidden"
+          >
+            <div className="flex flex-col">
+              {navLinks.map((item) => (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  onClick={closeMenu}
+                  aria-current={isActive(item) ? "page" : undefined}
+                  className="min-h-12 py-3 text-sm text-white/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                >
+                  {isAr ? item.ar : item.en}
+                </Link>
+              ))}
+            </div>
+          </nav>
+        </>
+      )}
     </header>
   );
 }

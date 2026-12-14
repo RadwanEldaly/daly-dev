@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { useLanguage } from "@/context/LanguageContext";
 import { landingCopy } from "@/content/landing";
 import { formatDeliveryWindow, getPackageDeliveryBounds } from "@/content/pricing";
@@ -14,89 +14,6 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import { RevealText } from "@/components/motion/RevealText";
 import { TechStrip } from "@/components/sections/TechStrip";
 import { renderBidiText } from "@/lib/format-bidi";
-import { cn } from "@/lib/utils";
-
-const HERO_PROJECTS = [
-  {
-    src: "/projects/dentista.webp",
-    domain: "dentista-clinic.store",
-    altAr: "مشروع متجر Dentista الطبي",
-    altEn: "Dentista medical store project",
-  },
-  {
-    src: "/projects/mg-home.webp",
-    domain: "mg-home.online",
-    altAr: "موقع شركة MG Home لخدمات الصيانة",
-    altEn: "MG Home maintenance services website",
-  },
-  {
-    src: "/projects/eldaly-wood.webp",
-    domain: "eldaly-erp.online",
-    altAr: "نظام الدالي لإدارة المخزون والمبيعات",
-    altEn: "Eldaly Wood ERP sales and inventory dashboard",
-  },
-  {
-    src: "/projects/disney-kidz.webp",
-    domain: "disneykidz.online",
-    altAr: "متجر Disney Kidz لملابس الأطفال",
-    altEn: "Disney Kidz Shopify store",
-  },
-];
-
-const [showProjectBrowser, setShowProjectBrowser] = useState(false);
-
-useEffect(() => {
-  const mq = window.matchMedia("(min-width: 1024px)");
-  const update = () => setShowProjectBrowser(mq.matches);
-  update();
-  mq.addEventListener("change", update);
-  return () => mq.removeEventListener("change", update);
-}, []);
-
-function HeroProjectBrowser({ isAr }: { isAr: boolean }) {
-  const [activeIdx, setActiveIdx] = useState(0);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const id = window.setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % HERO_PROJECTS.length);
-    }, 5000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  const current = HERO_PROJECTS[activeIdx];
-
-  return (
-    <div className="w-full rounded-[14px] border border-white/15 bg-[#0A0A0A] overflow-hidden">
-      {/* Simple Browser Top Bar */}
-      <div className="h-9 px-4 bg-[#111111] border-b border-white/10 flex items-center justify-between">
-        <span className="tabular-nums text-[11px] text-neutral-400 truncate" dir="ltr">
-          https://{current.domain}
-        </span>
-      </div>
-
-      {/* Crossfading Real Project Screenshot */}
-      <div className="relative aspect-[16/10] w-full bg-black">
-        {HERO_PROJECTS.map((proj, idx) => (
-          <Image
-            key={proj.src}
-            src={proj.src}
-            alt={isAr ? proj.altAr : proj.altEn}
-            fill
-            priority={idx === 0}
-            sizes="(min-width: 1024px) 560px, 100vw"
-            className={cn(
-              "object-cover object-top transition-opacity duration-700 ease-out",
-              idx === activeIdx ? "opacity-100" : "opacity-0 pointer-events-none"
-            )}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export function Hero() {
   const { locale, content } = useLanguage();
@@ -110,9 +27,15 @@ export function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [canPlayVideo, setCanPlayVideo] = useState(false);
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.82, 1], [1, 1, 0.18]);
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, -42]);
+  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.975]);
 
+  useEffect(() => {
     const checkVideoSuitability = () => {
       const isDesktop = window.matchMedia("(min-width: 768px)").matches;
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -124,14 +47,11 @@ export function Hero() {
     };
 
     setCanPlayVideo(checkVideoSuitability());
-
     const mqWidth = window.matchMedia("(min-width: 768px)");
     const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const handleChange = () => setCanPlayVideo(checkVideoSuitability());
-
     mqWidth.addEventListener?.("change", handleChange);
     mqMotion.addEventListener?.("change", handleChange);
-
     return () => {
       mqWidth.removeEventListener?.("change", handleChange);
       mqMotion.removeEventListener?.("change", handleChange);
@@ -141,143 +61,88 @@ export function Hero() {
   useEffect(() => {
     if (!canPlayVideo) return;
     const videoEl = videoRef.current;
-    if (videoEl) {
-      videoEl.defaultMuted = true;
-      videoEl.muted = true;
-      videoEl.play().catch(() => {});
-    }
-
     const heroEl = heroRef.current;
-    if (!heroEl || !videoEl) return;
+    if (!videoEl || !heroEl) return;
 
+    videoEl.defaultMuted = true;
+    videoEl.muted = true;
+    videoEl.play().catch(() => {});
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            videoEl.play().catch(() => {});
-          } else {
-            videoEl.pause();
-          }
-        });
-      },
+      (entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) videoEl.play().catch(() => {});
+        else videoEl.pause();
+      }),
       { threshold: 0.05 }
     );
-
     observer.observe(heroEl);
     return () => observer.disconnect();
   }, [canPlayVideo]);
 
-  const deliveryBounds = getPackageDeliveryBounds();
-  const deliveryText = formatDeliveryWindow(locale, deliveryBounds);
+  const deliveryText = formatDeliveryWindow(locale, getPackageDeliveryBounds());
   const proofItems = isAr
-    ? [
-        `تسليم حسب الخدمة (${deliveryText})`,
-        "دومين .online مجاني",
-        "COD و InstaPay",
-      ]
-    : [
-        `Delivery by scope (${deliveryText})`,
-        "Free .online domain",
-        "COD & InstaPay",
-      ];
+    ? ["تسليم حسب نطاق المشروع (" + deliveryText + ")", "دومين .online مجاني للسنة الأولى", "COD و InstaPay"]
+    : ["Delivery by project scope (" + deliveryText + ")", "Free .online domain for year one", "COD & InstaPay"];
 
   return (
-    <section
-      id="hero"
-      ref={heroRef}
-      className="section-dark relative w-full min-h-[calc(100svh-64px)] flex flex-col justify-between overflow-hidden"
-    >
-      {/* Background Video (desktop) / Poster Fallback (mobile, save-data, reduced-motion) */}
-      <div
-        className="pointer-events-none absolute inset-0 w-full h-full overflow-hidden [contain:strict] -z-0"
-        aria-hidden="true"
-      >
+    <section id="hero" ref={heroRef} className="section-dark relative isolate flex min-h-[calc(100svh-64px)] w-full flex-col justify-between overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
         {canPlayVideo ? (
-          <video
-            ref={videoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            poster="/hero/beam-poster.webp"
-            className="w-full h-full object-cover object-center pointer-events-none opacity-60"
-            style={{
-              contain: "strict",
-              transform: "translate3d(0, 0, 0)",
-              backfaceVisibility: "hidden",
-            }}
-          >
+          <video ref={videoRef} autoPlay loop muted playsInline preload="metadata" poster="/hero/beam-poster.webp" className="h-full w-full object-cover object-center opacity-35">
             <source src="/hero/beam.mp4" type="video/mp4" />
           </video>
         ) : (
-          <div
-            className="w-full h-full bg-cover bg-center opacity-45"
-            style={{ backgroundImage: "url('/hero/beam-poster.webp')" }}
-          />
+          <div className="h-full w-full bg-cover bg-center opacity-30" style={{ backgroundImage: "url('/hero/beam-poster.webp')" }} />
         )}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(91,158,184,0.16),transparent_58%),linear-gradient(180deg,rgba(5,10,14,0.30),#090D10_94%)]" />
+        <div className="absolute inset-y-0 left-0 w-px bg-white/[0.08]" />
+        <div className="absolute inset-y-0 right-0 w-px bg-white/[0.08]" />
       </div>
 
-      {/* 2-Column Hero Grid (>=1024px) */}
-      <div className="max-w-[1200px] w-full mx-auto px-4 sm:px-6 relative z-20 flex-1 flex items-center py-8 sm:py-14 lg:py-18">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Start Column: H1, Sub, 2 Buttons, 1 Plain Sentence */}
-          <div className="lg:col-span-6 flex flex-col items-start text-start">
-            <RevealText
-              as="h1"
-              immediate
-              text={copy.heading}
-              highlight={copy.highlight}
-              className="text-[clamp(34px,5vw,60px)] font-semibold leading-[1.2] max-w-[18ch] mb-5"
-            />
+      <motion.div style={{ opacity: heroOpacity, y: heroY, scale: heroScale }} className="relative z-10 flex flex-1 items-center">
+        <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center px-5 pb-14 pt-20 text-center sm:px-8 sm:pb-20 sm:pt-24 lg:pb-24 lg:pt-28">
+          <FadeIn immediate className="mb-7">
+            <span className="inline-flex min-h-8 items-center gap-2 rounded-full border border-[#7EBAD1]/25 bg-[#18232B]/65 px-4 py-1.5 text-xs font-medium text-[#C4D5DF] backdrop-blur-sm sm:text-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#7EBAD1] shadow-[0_0_12px_rgba(126,186,209,0.8)]" />
+              {copy.badge}
+            </span>
+          </FadeIn>
 
-            <FadeIn delay={0.05} immediate>
-              <p className="text-[15px] sm:text-[17px] text-secondary max-w-[50ch] leading-relaxed font-normal mb-8">
-                {renderBidiText(copy.sub)}
-              </p>
-            </FadeIn>
+          <RevealText as="h1" immediate text={copy.heading} highlight={copy.highlight} className="mx-auto mb-6 max-w-[18ch] text-[clamp(2.35rem,6.3vw,5.25rem)] font-semibold leading-[1.2] tracking-[-0.035em] [text-wrap:balance] sm:leading-[1.16] [&_span]:text-white" />
 
-            <FadeIn delay={0.1} immediate className="w-full sm:w-auto">
-              <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full sm:w-auto mb-6">
-                <Link
-                  href={contactHref}
-                  className="btn-primary !h-12 !px-6 w-full sm:w-auto text-sm font-semibold group"
-                >
-                  <span>{copy.cta}</span>
-                  <DirectionArrow className="w-4 h-4 shrink-0" />
-                </Link>
+          <FadeIn delay={0.06} immediate>
+            <p className="mx-auto mb-9 max-w-[650px] text-[15px] font-normal leading-[1.9] text-[#C4D5DF]/80 sm:text-lg sm:leading-[1.85]">
+              {renderBidiText(copy.sub)}
+            </p>
+          </FadeIn>
 
-                <WhatsAppLink
-                  href={whatsAppUrl}
-                  source="hero"
-                  className="btn-secondary !h-12 !px-5 w-full sm:w-auto text-sm font-semibold"
-                >
-                  <WhatsAppIcon className="w-4 h-4 text-current shrink-0" />
-                  <span>{copy.secondary}</span>
-                </WhatsAppLink>
-              </div>
-            </FadeIn>
+          <FadeIn delay={0.1} immediate className="w-full sm:w-auto">
+            <div className="mb-9 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
+              <Link href={contactHref} className="btn-primary !h-12 !w-full !px-6 text-sm font-semibold group sm:!w-auto">
+                <span>{copy.cta}</span><DirectionArrow className="h-4 w-4 shrink-0" />
+              </Link>
+              <WhatsAppLink href={whatsAppUrl} source="hero" className="btn-secondary !h-12 !w-full !px-5 text-sm font-semibold sm:!w-auto">
+                <WhatsAppIcon className="h-4 w-4 shrink-0 text-current" /><span>{copy.secondary}</span>
+              </WhatsAppLink>
+            </div>
+          </FadeIn>
 
-            <FadeIn delay={0.14} immediate>
-              <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-secondary leading-relaxed">
-                {proofItems.map((item) => (
-                  <li key={item} className="inline-flex items-center">
-                    {renderBidiText(item)}
-                  </li>
-                ))}
-              </ul>
-            </FadeIn>
-          </div>
+          <FadeIn delay={0.14} immediate>
+            <ul className="flex max-w-[850px] flex-wrap items-center justify-center gap-x-5 gap-y-3 text-xs leading-relaxed text-[#C4D5DF]/75 sm:gap-x-8 sm:text-sm">
+              {proofItems.map((item) => <li key={item} className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-[#7EBAD1]" aria-hidden="true" />{renderBidiText(item)}</li>)}
+            </ul>
+          </FadeIn>
 
-          {/* End Column: Real Project Screenshot in Plain Browser Mockup */}
-          <div className="hidden lg:block lg:col-span-6 w-full">
-            {showProjectBrowser && <HeroProjectBrowser isAr={isAr} />}
-          </div>
+          <FadeIn delay={0.2} immediate>
+            <div className="mt-14 hidden items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-white/35 sm:flex">
+              <span className="h-px w-8 bg-[#5B9EB8]/60" />
+              <span>{isAr ? "حلول رقمية مصممة للنمو" : "Digital experiences built to grow"}</span>
+              <span className="h-px w-8 bg-[#5B9EB8]/60" />
+            </div>
+          </FadeIn>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Frosted Blur Technology Marquee Bar at Bottom of Hero */}
-      <TechStrip variant="hero" />
+      <div className="relative z-10 border-t border-white/[0.08]"><TechStrip variant="hero" /></div>
     </section>
   );
 }

@@ -581,3 +581,27 @@ html[dir="rtl"] .ambient-scrim-cta {
       linear-gradient(to bottom, transparent 92%, var(--glow-base) 100%);
   }
 }
+
+/* Daly Dev — minimal rotating-word hero intro */
+@keyframes daly-hero-intro {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.daly-hero-intro {
+  animation: daly-hero-intro 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daly-hero-intro {
+    animation: none;
+  }
+}

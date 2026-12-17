@@ -27,48 +27,73 @@ export function OurWorksSection() {
     if (!section || !cards.length) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const compactViewport = window.matchMedia("(max-width: 767px)");
-    if (reducedMotion.matches || compactViewport.matches) {
+    if (reducedMotion.matches) {
       gsap.set(cards, { clearProps: "all" });
       return;
     }
 
-    const ctx = gsap.context(() => {
-      const sectionRect = section.getBoundingClientRect();
-      const centerX = sectionRect.left + sectionRect.width / 2;
-      const centerY = sectionRect.top + Math.min(sectionRect.height, window.innerHeight) * 0.42;
+    let ctx: gsap.Context | null = null;
+    let cancelled = false;
 
-      cards.forEach((card, index) => {
-        const rect = card.getBoundingClientRect();
-        gsap.set(card, {
-          x: centerX - (rect.left + rect.width / 2),
-          y: centerY - (rect.top + rect.height / 2),
-          rotation: [-9, 6, -5, 8][index % 4],
-          scale: 0.9,
-          opacity: 0.35,
-          transformOrigin: "50% 50%",
+    const run = () => {
+      if (cancelled) return;
+      ctx = gsap.context(() => {
+        const isMobile = window.matchMedia("(max-width: 767px)").matches;
+        const sectionRect = section.getBoundingClientRect();
+        const centerX = sectionRect.left + sectionRect.width / 2;
+        const centerY =
+          sectionRect.top + Math.min(sectionRect.height, window.innerHeight) * 0.42;
+        const rotations = isMobile ? [-6, 4, -3, 5] : [-9, 6, -5, 8];
+
+        cards.forEach((card, index) => {
+          const rect = card.getBoundingClientRect();
+          gsap.set(card, {
+            x: centerX - (rect.left + rect.width / 2),
+            y: centerY - (rect.top + rect.height / 2),
+            rotation: rotations[index % rotations.length],
+            scale: isMobile ? 0.94 : 0.9,
+            opacity: isMobile ? 0.55 : 0.35,
+            transformOrigin: "50% 55%",
+            zIndex: cards.length - index,
+          });
         });
-      });
 
-      gsap.to(cards, {
-        x: 0,
-        y: 0,
-        rotation: 0,
-        scale: 1,
-        opacity: 1,
-        duration: 1.05,
-        ease: "power3.out",
-        stagger: 0.12,
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: section,
-          start: "top 78%",
-          once: true,
-        },
-      });
-    }, section);
+        gsap.to(cards, {
+          x: 0,
+          y: 0,
+          rotation: 0,
+          scale: 1,
+          opacity: 1,
+          zIndex: 1,
+          duration: isMobile ? 0.85 : 1.05,
+          ease: "power3.out",
+          stagger: isMobile ? 0.08 : 0.12,
+          clearProps: "transform,opacity,zIndex",
+          scrollTrigger: {
+            trigger: section,
+            start: "top 80%",
+            once: true,
+            invalidateOnRefresh: true,
+          },
+        });
+      }, section);
+    };
 
-    return () => ctx.revert();
+    const boot = async () => {
+      try {
+        await document.fonts?.ready;
+      } catch {
+        /* ignore */
+      }
+      if (cancelled) return;
+      requestAnimationFrame(() => requestAnimationFrame(run));
+    };
+    void boot();
+
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
   }, [locale]);
 
   return (
@@ -117,10 +142,12 @@ export function OurWorksSection() {
         </div>
 
         <div className={styles.grid}>
-          {PORTFOLIO_PROJECTS.map((project, index) => (
+          {PORTFOLIO_PROJECTS.slice(0, 4).map((project, index) => (
             <div
               key={project.id}
-              ref={(node) => { cardsRef.current[index] = node; }}
+              ref={(node) => {
+                cardsRef.current[index] = node;
+              }}
               className={styles.gridItem}
             >
               <MacFolderCard

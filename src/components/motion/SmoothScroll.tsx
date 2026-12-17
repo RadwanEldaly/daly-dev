@@ -43,16 +43,16 @@ export function SmoothScroll() {
 
     activeLenis = lenis;
 
-    const updateScrollTrigger = () => ScrollTrigger.update();
     const raf = (time: number) => lenis.raf(time * 1000);
 
-    lenis.on("scroll", updateScrollTrigger);
+    lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
-    const refreshScrollTriggers = () => ScrollTrigger.refresh();
+    let isActive = true;
     document.fonts?.ready?.then(() => {
-      refreshScrollTriggers();
+      if (!isActive) return;
+      ScrollTrigger.refresh();
       scrollToHash(window.location.hash);
     });
 
@@ -110,13 +110,13 @@ export function SmoothScroll() {
     });
 
     return () => {
-      window.clearTimeout(0);
+      isActive = false;
       window.cancelAnimationFrame(initialHashFrame);
       window.cancelAnimationFrame(secondInitialHashFrame);
       document.removeEventListener("click", onAnchorClick);
       window.removeEventListener("popstate", onHistoryNavigation);
 
-      lenis.off("scroll", updateScrollTrigger);
+      lenis.off("scroll", ScrollTrigger.update);
       gsap.ticker.remove(raf);
       gsap.ticker.lagSmoothing(500, 33);
       lenis.destroy();

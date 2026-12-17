@@ -1204,3 +1204,12 @@ html[dir="rtl"] .ambient-scrim-cta {
     scroll-behavior: auto;
   }
 }
+
+/* The process section is content-dense; keep it in document flow so it never
+   remains pinned over Services when navigating upward or using section links. */
+.home-stack-panel-flow {
+  position: relative;
+  top: auto;
+  min-height: auto;
+  z-index: auto !important;
+}

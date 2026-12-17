@@ -34,11 +34,12 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     if (reducedMotion.matches) return;
 
     const { gsap, ScrollTrigger } = ensureGsap();
+    const isDesktopWheel = window.matchMedia("(min-width: 768px)").matches;
     const lenis = new Lenis({
       duration: 1.1,
       easing: (time) => 1 - Math.pow(2, -10 * time),
       wheelMultiplier: 1,
-      smoothWheel: true,
+      smoothWheel: isDesktopWheel,
       syncTouch: false,
       anchors: false,
       autoRaf: false,

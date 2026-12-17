@@ -1,0 +1,200 @@
+.card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card:focus-visible {
+  outline: 2px solid #5B9EB8;
+  outline-offset: 5px;
+  border-radius: 14px;
+}
+
+.folderStage {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 320 / 250;
+  isolation: isolate;
+  perspective: 900px;
+}
+
+.folderShadow {
+  position: absolute;
+  z-index: -1;
+  left: 7%;
+  right: 7%;
+  bottom: 0;
+  height: 8%;
+  border-radius: 50%;
+  background: rgba(12, 32, 55, .42);
+  filter: blur(12px);
+  transform: translateY(5px);
+}
+
+.folderBack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 9px 8px rgba(10, 35, 65, .12));
+}
+
+.previewSheet {
+  position: absolute;
+  z-index: 1;
+  top: 17%;
+  left: 14%;
+  right: 14%;
+  height: 57%;
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 8px 8px 3px 3px;
+  background: #f7f8fa;
+  box-shadow: 0 3px 9px rgba(7, 27, 51, .2);
+  transform: translateY(0) rotate(-1deg);
+  transform-origin: 50% 100%;
+  transition: transform 380ms cubic-bezier(.2,.8,.2,1);
+}
+
+.previewImage {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.folderFront {
+  position: absolute;
+  z-index: 2;
+  inset: 45% 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(15, 72, 137, .65);
+  border-top-color: rgba(255,255,255,.32);
+  border-radius: 13px 13px 16px 16px;
+  background: linear-gradient(155deg, #398DE5 0%, #2475CD 46%, #1559A9 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.38),
+    inset 0 9px 16px rgba(255,255,255,.07),
+    0 9px 16px rgba(11, 43, 82, .2);
+  transform-origin: 50% 0;
+  transition: transform 380ms cubic-bezier(.2,.8,.2,1);
+}
+
+.frontHighlight {
+  position: absolute;
+  top: 0;
+  left: 7%;
+  right: 7%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.58), transparent);
+}
+
+.folderCategory {
+  position: relative;
+  z-index: 1;
+  max-width: 92%;
+  color: #fff;
+  font-family: var(--font-ibm-plex-arabic), sans-serif;
+  font-size: clamp(.76rem, 1.15vw, .98rem);
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(5, 32, 66, .24);
+  overflow-wrap: anywhere;
+}
+
+.projectMeta {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: clamp(10px, 1.35vw, 15px);
+  padding-inline: 3px;
+  text-align: start;
+}
+
+.projectTitle {
+  display: block;
+  max-width: 100%;
+  color: var(--text, #18232B);
+  font-family: var(--font-ibm-plex-arabic), var(--font-geist-sans), sans-serif;
+  font-size: clamp(.84rem, 1.25vw, 1rem);
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.projectType {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text-secondary, #66717A);
+  font-family: var(--font-ibm-plex-arabic), var(--font-geist-sans), sans-serif;
+  font-size: clamp(.68rem, .95vw, .8rem);
+  font-weight: 400;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card:hover .previewSheet {
+    transform: translateY(-10%) rotate(-1deg);
+  }
+
+  .card:hover .folderFront {
+    transform: rotateX(-5deg);
+  }
+}
+
+@media (max-width: 767px) {
+  .folderStage {
+    aspect-ratio: 320 / 252;
+  }
+
+  .folderFront {
+    inset-block-start: 46%;
+    border-radius: 10px 10px 12px 12px;
+  }
+
+  .folderCategory {
+    max-width: 94%;
+    font-size: clamp(.72rem, 3.15vw, .88rem);
+    line-height: 1.4;
+  }
+
+  .projectMeta {
+    gap: 3px;
+    margin-top: 9px;
+    padding-inline: 1px;
+  }
+
+  .projectTitle {
+    font-size: clamp(.78rem, 3.4vw, .9rem);
+    line-height: 1.4;
+  }
+
+  .projectType {
+    font-size: clamp(.65rem, 2.75vw, .75rem);
+    line-height: 1.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .previewSheet,
+  .folderFront {
+    transition: none !important;
+  }
+}

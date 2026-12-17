@@ -59,7 +59,7 @@ export function LandingPage({ locale }: LandingPageProps) {
               </div>
             </div>
 
-            <div className="home-stack-panel section-light">
+            <div className="home-stack-panel home-stack-panel-flow section-light">
               <Process />
             </div>
 

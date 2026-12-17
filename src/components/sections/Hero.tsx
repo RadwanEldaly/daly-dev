@@ -2,40 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { landingCopy, type HeroStackKey } from "@/content/landing";
+import { landingCopy } from "@/content/landing"
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { ArrowButton } from "@/components/ui/ArrowButton";
 import { renderBidiText } from "@/lib/format-bidi";
 import { cn } from "@/lib/utils";
+import { TechStrip } from "@/components/sections/TechStrip";
 import styles from "./Hero.module.css";
-
-const STACK_LABELS: Record<HeroStackKey, string> = {
-  nextjs: "Next.js",
-  react: "React",
-  typescript: "TypeScript",
-  tailwindcss: "Tailwind CSS",
-  shopify: "Shopify",
-  liquid: "Liquid",
-  supabase: "Supabase",
-  postgresql: "PostgreSQL",
-  nodejs: "Node.js",
-};
-
-function StackMark({ id }: { id: HeroStackKey }) {
-  const marks: Record<HeroStackKey, string> = {
-    nextjs: "N",
-    react: "◎",
-    typescript: "TS",
-    tailwindcss: "≋",
-    shopify: "S",
-    liquid: "◌",
-    supabase: "⌁",
-    postgresql: "◉",
-    nodejs: "JS",
-  };
-
-  return <span className={styles.stackMark} aria-hidden="true">{marks[id]}</span>;
-}
 
 const CODE_FRAGMENTS = [
   { text: "</>", className: styles.codeOne },
@@ -183,21 +156,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className={styles.techStrip}>
-        <div className={styles.techInner}>
-          <span className={styles.techLabel}>
-            {isAr ? "تقنيات التنفيذ الأساسية" : "Built with proven stack"}
-          </span>
-          <ul className={styles.techList}>
-            {copy.stackOrder.map((key) => (
-              <li key={key}>
-                <StackMark id={key} />
-                <span>{STACK_LABELS[key]}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      <TechStrip variant="hero" />
     </section>
   );
 }

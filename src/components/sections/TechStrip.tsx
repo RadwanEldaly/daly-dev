@@ -11,6 +11,10 @@ const MARQUEE_TECH_IDS: TechId[] = [
   "supabase",
   "typescript",
   "tailwindcss",
+  "google-ads",
+  "google-tag-manager",
+  "meta",
+  "whatsapp",
 ];
 
 // Repeat 3x per group (~2,900px+ wide) so 1920px and 2560px viewports never show empty edges

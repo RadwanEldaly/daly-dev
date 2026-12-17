@@ -39,7 +39,7 @@ export function WhyDalyDev() {
               trigger: sectionRef.current,
               start: "top 88%",
               end: "center 58%",
-              scrub: 0.6,
+              scrub: true,
             },
           }
         );

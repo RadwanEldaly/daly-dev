@@ -57,7 +57,9 @@ test.describe("Site Smoke Tests", () => {
             projectPanelPosition: section?.closest(".home-stack-panel")
               ? getComputedStyle(section.closest(".home-stack-panel") as HTMLElement).position
               : "missing",
-            frameRadius: getComputedStyle(document.querySelector(".home-stack-frame")!, "::after").borderRadius,
+            panelRadius: getComputedStyle(section?.closest(".home-stack-panel") as HTMLElement).borderBottomLeftRadius,
+            panelBackground: getComputedStyle(section?.closest(".home-stack-panel") as HTMLElement).backgroundColor,
+            panelBottomBorder: getComputedStyle(section?.closest(".home-stack-panel") as HTMLElement).borderBottomWidth,
             panelPosition: getComputedStyle(section?.closest(".home-stack-panel") as HTMLElement).position,
             footerExists: Boolean(footer),
           };
@@ -70,7 +72,9 @@ test.describe("Site Smoke Tests", () => {
         expect(layout.panelCount).toBe(11);
         expect(layout.projectPanelPosition).toBe(viewport.width >= 1024 ? "sticky" : "relative");
         expect(layout.panelPosition).toBe(viewport.width >= 1024 ? "sticky" : "relative");
-        expect(layout.frameRadius).toBe("24px");
+        expect(layout.panelRadius).toBe("24px");
+        expect(layout.panelBottomBorder).toBe("1px");
+        expect(layout.panelBackground).not.toBe("rgba(0, 0, 0, 0)");
         expect(layout.footerExists).toBe(true);
 
         await expectVisibleAndUncovered(page, page.locator("#projects h2"));

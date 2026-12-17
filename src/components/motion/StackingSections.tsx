@@ -15,7 +15,11 @@ interface StackingSectionsProps {
   stackOffset?: number;
 }
 
-/** One shared, native-scroll stack for every homepage section except the footer. */
+/**
+ * Shared homepage stacking: each panel rises and covers the previous one.
+ * Tall panels stay in document flow until their content is fully scrolled,
+ * then the following panel can cover them.
+ */
 export function StackingSections({ sections, stackOffset = 0 }: StackingSectionsProps) {
   useEffect(() => {
     const deck = document.querySelector<HTMLElement>("[data-stacked-deck]");
@@ -24,11 +28,15 @@ export function StackingSections({ sections, stackOffset = 0 }: StackingSections
     const panels = Array.from(deck.querySelectorAll<HTMLElement>("[data-stacked-panel]"));
     if (panels.length < 2) return;
 
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
     const measurePanels = () => {
       panels.forEach((panel) => {
         const surface = panel.querySelector<HTMLElement>("[data-stacked-surface]");
         if (!surface) return;
-        panel.toggleAttribute("data-stack-tall", surface.getBoundingClientRect().height > window.innerHeight + 16);
+        const tall = surface.scrollHeight > window.innerHeight * 1.08;
+        panel.toggleAttribute("data-stack-tall", tall);
       });
     };
     measurePanels();
@@ -37,24 +45,41 @@ export function StackingSections({ sections, stackOffset = 0 }: StackingSections
     const mobile = window.matchMedia("(max-width: 767px)").matches;
     const scale = mobile ? 0.985 : 0.96;
     const dim = mobile ? 0.88 : 0.72;
+
     const ctx = gsap.context(() => {
       panels.slice(1).forEach((panel, index) => {
         const previousPanel = panels[index];
         const covered = previousPanel.querySelector<HTMLElement>("[data-stacked-surface]");
-        if (!covered || previousPanel.hasAttribute("data-stack-tall")) return;
-        gsap.to(covered, {
-          scale,
-          opacity: dim,
-          transformOrigin: "50% 0%",
-          ease: "none",
-          scrollTrigger: {
-            trigger: panel,
-            start: "top bottom",
-            end: "top top",
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-        });
+        if (!covered) return;
+
+        const previousIsTall = previousPanel.hasAttribute("data-stack-tall");
+
+        gsap.fromTo(
+          covered,
+          { scale: 1, opacity: 1 },
+          {
+            scale,
+            opacity: dim,
+            transformOrigin: "50% 0%",
+            ease: "none",
+            scrollTrigger: previousIsTall
+              ? {
+                  trigger: previousPanel,
+                  start: "bottom bottom",
+                  endTrigger: panel,
+                  end: "top top",
+                  scrub: true,
+                  invalidateOnRefresh: true,
+                }
+              : {
+                  trigger: panel,
+                  start: "top bottom",
+                  end: "top top",
+                  scrub: true,
+                  invalidateOnRefresh: true,
+                },
+          }
+        );
       });
     }, deck);
 
@@ -63,14 +88,25 @@ export function StackingSections({ sections, stackOffset = 0 }: StackingSections
       ScrollTrigger.refresh();
     });
     panels.forEach((panel) => resizeObserver.observe(panel));
-    window.addEventListener("resize", measurePanels, { passive: true });
+
+    const onResize = () => {
+      measurePanels();
+      ScrollTrigger.refresh();
+    };
+    window.addEventListener("resize", onResize, { passive: true });
+
+    const fontsReady = document.fonts?.ready?.then(() => {
+      measurePanels();
+      ScrollTrigger.refresh();
+    });
 
     return () => {
       resizeObserver.disconnect();
-      window.removeEventListener("resize", measurePanels);
+      window.removeEventListener("resize", onResize);
       ctx.revert();
+      void fontsReady;
     };
-  }, []);
+  }, [sections.length]);
 
   if (sections.length === 0) return null;
 

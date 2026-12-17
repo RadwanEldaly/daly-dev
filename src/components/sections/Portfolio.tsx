@@ -215,7 +215,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
                     <div className="relative aspect-[16/9] w-full bg-surface overflow-hidden">
                       <div
                         data-portfolio-media
-                        className="w-full h-full will-change-transform"
+                        className="relative w-full h-full will-change-transform"
                       >
                         <Image
                           src={p.image || `/projects/${p.slug}.webp`}

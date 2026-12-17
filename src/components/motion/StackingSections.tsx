@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
-import { ensureGsap } from "@/lib/gsap";
+import type { CSSProperties, ReactNode } from "react";
 import styles from "./StackingSections.module.css";
 
 interface StackingSectionItem {
@@ -11,74 +10,50 @@ interface StackingSectionItem {
 }
 
 interface StackingSectionsProps {
-  sections: readonly [StackingSectionItem, StackingSectionItem, StackingSectionItem];
+  sections: readonly StackingSectionItem[];
+  stackOffset?: number;
 }
 
-export function StackingSections({ sections }: StackingSectionsProps) {
-  const wrapperRef = useRef<HTMLDivElement>(null);
+/**
+ * A small native-scroll deck. Panels share one flex-column scroll range;
+ * each new pane rises from below and leaves a narrow strip of the previous pane.
+ * No scroll hijacking, GSAP ticker, JS inertia, or scroll-event loop.
+ */
+export function StackingSections({
+  sections,
+  stackOffset = 16,
+}: StackingSectionsProps) {
+  if (sections.length === 0) return null;
 
-  useEffect(() => {
-    const wrapper = wrapperRef.current;
-    if (!wrapper) return;
-
-    const { gsap, ScrollTrigger } = ensureGsap();
-    gsap.registerPlugin(ScrollTrigger);
-
-    const panels = gsap.utils.toArray<HTMLElement>("[data-stacking-panel]", wrapper);
-    const media = gsap.matchMedia();
-    const context = gsap.context(() => {
-      media.add(
-        {
-          mobile: "(max-width: 767px)",
-          motion: "(prefers-reduced-motion: no-preference)",
-        },
-        (matchContext) => {
-          const conditions = matchContext.conditions as {
-            mobile: boolean;
-            motion: boolean;
-          };
-
-          if (!conditions.motion) return;
-
-          panels.slice(0, -1).forEach((panel, index) => {
-            const nextPanel = panels[index + 1];
-            if (!nextPanel) return;
-
-            gsap.to(panel, {
-              scale: conditions.mobile ? 0.96 : 0.92,
-              "--stack-dim": conditions.mobile ? 0.2 : 0.3,
-              ease: "none",
-              scrollTrigger: {
-                trigger: nextPanel,
-                start: "top bottom",
-                end: "top top",
-                scrub: true,
-                invalidateOnRefresh: true,
-              },
-            });
-          });
-        }
-      );
-
-    }, wrapper);
-
-    return () => {
-      media.revert();
-      context.revert();
-    };
-  }, []);
+  const deckStyle = {
+    "--stack-offset": `${stackOffset}px`,
+    "--stack-count": sections.length,
+  } as CSSProperties;
 
   return (
-    <div ref={wrapperRef} className={styles.wrapper}>
+    <div
+      data-stacked-deck
+      className={styles.deck}
+      style={deckStyle}
+    >
       {sections.map((section, index) => (
-        <section
+        <div
           key={section.id}
-          data-stacking-panel
-          className={`${styles.panel} ${section.className}`}
-          style={{ zIndex: index + 1 }}
+          data-stacked-panel
+          data-panel-id={section.id}
+          className={styles.panel}
+          style={{
+            "--stack-index": index,
+            zIndex: index + 1,
+          } as CSSProperties}
         >
-          {section.content}
-        </section>
+          <div
+            data-stacked-surface
+            className={`${styles.surface} ${section.className}`}
+          >
+            {section.content}
+          </div>
+        </div>
       ))}
     </div>
   );

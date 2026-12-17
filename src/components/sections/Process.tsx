@@ -211,7 +211,7 @@ export function Process() {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 lg:items-start">
           {/* Start Column: Sticky Intro + Desktop Stage Index */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
+          <div className="lg:col-span-5">
             {process.badge && (
               <p className="text-xs font-medium tracking-wide text-[var(--process-text-secondary)] mb-3">
                 {renderBidiText(process.badge)}

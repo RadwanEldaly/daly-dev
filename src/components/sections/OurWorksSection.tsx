@@ -1,22 +1,79 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/context/LanguageContext";
 import { ArrowButton } from "@/components/ui/ArrowButton";
 import { MacFolderCard } from "@/components/ui/MacFolderCard";
 import { ProjectModal } from "@/components/ui/ProjectModal";
 import { PORTFOLIO_PROJECTS, type PortfolioProject } from "@/data/projects";
+import styles from "./OurWorksSection.module.css";
 import { cn } from "@/lib/utils";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function OurWorksSection() {
   const { locale } = useLanguage();
   const isAr = locale === "ar";
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const portfolioHref = isAr ? "/portfolio" : "/en/portfolio";
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const cards = cardsRef.current.filter((card): card is HTMLDivElement => Boolean(card));
+    if (!section || !cards.length) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotion.matches) {
+      gsap.set(cards, { clearProps: "all" });
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      const sectionRect = section.getBoundingClientRect();
+      const centerX = sectionRect.left + sectionRect.width / 2;
+      const centerY = sectionRect.top + Math.min(sectionRect.height, window.innerHeight) * 0.42;
+
+      cards.forEach((card, index) => {
+        const rect = card.getBoundingClientRect();
+        gsap.set(card, {
+          x: centerX - (rect.left + rect.width / 2),
+          y: centerY - (rect.top + rect.height / 2),
+          rotation: [-9, 6, -5, 8][index % 4],
+          scale: 0.9,
+          opacity: 0.35,
+          transformOrigin: "50% 50%",
+        });
+      });
+
+      gsap.to(cards, {
+        x: 0,
+        y: 0,
+        rotation: 0,
+        scale: 1,
+        opacity: 1,
+        duration: 1.05,
+        ease: "power3.out",
+        stagger: 0.12,
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 78%",
+          once: true,
+        },
+      });
+    }, section);
+
+    return () => ctx.revert();
+  }, [locale]);
 
   return (
     <section
       id="projects"
+      ref={sectionRef}
       className="section-pad our-works-surface overflow-x-clip"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
@@ -58,14 +115,19 @@ export function OurWorksSection() {
           </ArrowButton>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-7 lg:gap-7 items-start">
-          {PORTFOLIO_PROJECTS.map((project) => (
-            <MacFolderCard
+        <div className={styles.grid}>
+          {PORTFOLIO_PROJECTS.map((project, index) => (
+            <div
               key={project.id}
-              project={project}
-              locale={locale}
-              onSelect={setSelectedProject}
-            />
+              ref={(node) => { cardsRef.current[index] = node; }}
+              className={styles.gridItem}
+            >
+              <MacFolderCard
+                project={project}
+                locale={locale}
+                onSelect={setSelectedProject}
+              />
+            </div>
           ))}
         </div>
       </div>

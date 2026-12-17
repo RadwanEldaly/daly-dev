@@ -1148,8 +1148,8 @@ html[dir="rtl"] .ambient-scrim-cta {
 }
 
 
-/* Native full-screen stacking: each panel pins to the viewport while the next
-   panel naturally scrolls over it. No JS scroll loop, easing, or added inertia. */
+/* Desktop: native sticky panels stack in document order. The next panel
+   covers the previous one without a JS scroll loop or artificial inertia. */
 .home-stack-panel {
   position: sticky;
   top: 0;
@@ -1157,24 +1157,45 @@ html[dir="rtl"] .ambient-scrim-cta {
   isolation: isolate;
 }
 
-/* Persistent, hairline side rails framing the stacked page. */
-.home-stack-frame::before,
+.home-stack-panel:nth-child(1) { z-index: 1; }
+.home-stack-panel:nth-child(2) { z-index: 2; }
+.home-stack-panel:nth-child(3) { z-index: 3; }
+.home-stack-panel:nth-child(4) { z-index: 4; }
+.home-stack-panel:nth-child(5) { z-index: 5; }
+.home-stack-panel:nth-child(6) { z-index: 6; }
+.home-stack-panel:nth-child(7) { z-index: 7; }
+.home-stack-panel:nth-child(8) { z-index: 8; }
+.home-stack-panel:nth-child(9) { z-index: 9; }
+.home-stack-panel:nth-child(10) { z-index: 10; }
+
+/* A single inset rounded frame replaces the unwanted straight side lines. */
 .home-stack-frame::after {
   content: "";
   position: fixed;
-  z-index: 45;
-  inset-block: 0;
-  width: 1px;
+  z-index: 100;
+  inset: 12px 24px;
+  border: 1px solid rgba(126, 186, 209, 0.28);
+  border-radius: 24px;
   pointer-events: none;
-  background: rgba(126, 186, 209, 0.3);
 }
 
-.home-stack-frame::before {
-  inset-inline-start: clamp(12px, 1.8vw, 28px);
-}
+/* Tablet and mobile: prioritize readable content and predictable touch scroll.
+   Sticky overlap is desktop-only because long sections cannot safely fit a phone. */
+@media (max-width: 1023px) {
+  .home-stack-panel {
+    position: relative;
+    top: auto;
+    min-height: auto;
+  }
 
-.home-stack-frame::after {
-  inset-inline-end: clamp(12px, 1.8vw, 28px);
+  .home-stack-panel:nth-child(n) {
+    z-index: auto;
+  }
+
+  .home-stack-frame::after {
+    inset: 8px;
+    border-radius: 24px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

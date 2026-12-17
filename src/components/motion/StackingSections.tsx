@@ -25,18 +25,15 @@ export function StackingSections({ sections }: StackingSectionsProps) {
     gsap.registerPlugin(ScrollTrigger);
 
     const panels = gsap.utils.toArray<HTMLElement>("[data-stacking-panel]", wrapper);
+    const media = gsap.matchMedia();
     const context = gsap.context(() => {
-      const media = gsap.matchMedia();
-
       media.add(
         {
-          desktop: "(min-width: 768px)",
           mobile: "(max-width: 767px)",
           motion: "(prefers-reduced-motion: no-preference)",
         },
         (matchContext) => {
           const conditions = matchContext.conditions as {
-            desktop: boolean;
             mobile: boolean;
             motion: boolean;
           };
@@ -63,10 +60,12 @@ export function StackingSections({ sections }: StackingSectionsProps) {
         }
       );
 
-      return () => media.revert();
     }, wrapper);
 
-    return () => context.revert();
+    return () => {
+      media.revert();
+      context.revert();
+    };
   }, []);
 
   return (

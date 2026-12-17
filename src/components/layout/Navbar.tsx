@@ -32,6 +32,7 @@ import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { ArrowButton } from "@/components/ui/ArrowButton";
 import { useNav } from "./NavContext";
 import { cn } from "@/lib/utils";
+import { scrollToSection } from "@/components/motion/SmoothScroll";
 
 const ICON_MAP: Record<NavIconName, LucideIcon> = {
   home: Home,
@@ -209,10 +210,7 @@ export function Navbar() {
       setIsOpen(false);
       if (isHome) {
         e.preventDefault();
-        const reduce =
-          typeof window !== "undefined" &&
-          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+        scrollToSection(0);
       }
     },
     [isHome]

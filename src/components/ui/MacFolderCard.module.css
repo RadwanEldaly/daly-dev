@@ -164,6 +164,10 @@
     aspect-ratio: 320 / 252;
   }
 
+  .folderShadow {
+    filter: blur(6px);
+  }
+
   .folderFront {
     inset-block-start: 46%;
     border-radius: 10px 10px 12px 12px;

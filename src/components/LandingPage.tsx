@@ -30,7 +30,7 @@ export function LandingPage({ locale }: LandingPageProps) {
     <LanguageProvider locale={locale}>
       <NavProvider>
         <div
-          className={`home-stack-frame relative min-h-screen bg-bg text-main flex flex-col ${
+          className={`relative min-h-screen bg-bg text-main flex flex-col ${
             isArabic ? "font-arabic" : "font-latin"
           }`}
           dir={isArabic ? "rtl" : "ltr"}
@@ -59,39 +59,58 @@ export function LandingPage({ locale }: LandingPageProps) {
               ]}
             />
 
-            <div className="home-stack-panel section-light">
-              <WhyDalyDev />
-              <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-                <div className="border-t border-border" />
-              </div>
-            </div>
-
-            <div className="home-stack-panel home-stack-panel-flow section-light">
+            <div className="home-flow-panel section-light">
               <Process />
             </div>
 
-            <div className="home-stack-panel section-light">
-              <OurWorksSection />
-            </div>
+            <StackingSections
+              sections={[
+                {
+                  id: "why-daly-dev",
+                  className: "section-light",
+                  content: (
+                    <>
+                      <WhyDalyDev />
+                      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+                        <div className="border-t border-border" />
+                      </div>
+                    </>
+                  ),
+                },
+                {
+                  id: "projects",
+                  className: "section-light",
+                  content: <OurWorksSection />,
+                },
+                {
+                  id: "packages",
+                  className: "section-light",
+                  content: <Packages />,
+                },
+              ]}
+            />
 
-            <div className="home-stack-panel section-light">
-              <Packages />
-            </div>
-
-            <div className="home-stack-panel section-dark">
+            <div className="home-flow-panel section-dark">
               <AboutTeam />
             </div>
 
-            <div className="home-stack-panel section-light">
-              <Faq />
-            </div>
-
-            <div className="home-stack-panel section-dark">
-              <FinalCta includeSpeedAudit />
-            </div>
+            <StackingSections
+              sections={[
+                {
+                  id: "faq",
+                  className: "section-light",
+                  content: <Faq />,
+                },
+                {
+                  id: "final-cta",
+                  className: "section-dark",
+                  content: <FinalCta includeSpeedAudit />,
+                },
+              ]}
+            />
           </main>
 
-          <div className="home-stack-panel section-dark">
+          <div className="home-flow-panel home-flow-panel-compact section-dark">
             <Footer />
           </div>
 

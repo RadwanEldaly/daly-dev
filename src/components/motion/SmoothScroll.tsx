@@ -1,66 +1,103 @@
 "use client";
 
 import { useEffect } from "react";
+import Lenis from "lenis";
 import { ensureGsap } from "@/lib/gsap";
+
+let activeLenis: Lenis | null = null;
+
+/** Scroll to an element using the shared site-wide Lenis instance when available. */
+export function scrollToSection(target: string | HTMLElement) {
+  if (activeLenis) {
+    activeLenis.scrollTo(target, { duration: 1.1 });
+    return;
+  }
+
+  const element = typeof target === "string"
+    ? document.querySelector<HTMLElement>(target)
+    : target;
+
+  element?.scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth",
+    block: "start",
+  });
+}
 
 export function SmoothScroll() {
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const { ScrollTrigger } = ensureGsap();
-    let refreshTimer: number | undefined;
-    const refreshScrollTriggers = () => {
-      window.clearTimeout(refreshTimer);
-      refreshTimer = window.setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 60);
-    };
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotion.matches) return;
+
+    const { gsap, ScrollTrigger } = ensureGsap();
+    const lenis = new Lenis({
+      duration: 1.1,
+      easing: (time) => 1 - Math.pow(2, -10 * time),
+      wheelMultiplier: 1,
+      smoothWheel: true,
+      syncTouch: false,
+      anchors: false,
+      autoRaf: false,
+    });
+
+    activeLenis = lenis;
+
+    const updateScrollTrigger = () => ScrollTrigger.update();
+    const raf = (time: number) => lenis.raf(time * 1000);
+
+    lenis.on("scroll", updateScrollTrigger);
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
+
+    const refreshScrollTriggers = () => ScrollTrigger.refresh();
+    document.fonts?.ready?.then(() => {
+      refreshScrollTriggers();
+      scrollToHash(window.location.hash);
+    });
 
     const getTargetForHash = (hash: string) => {
-      if (!hash || hash === "#") return;
+      if (!hash || hash === "#") return null;
 
       let id: string;
       try {
         id = decodeURIComponent(hash.slice(1));
       } catch {
-        return;
+        return null;
       }
 
       return document.getElementById(id);
     };
 
-    const scrollToHash = (hash: string, behavior: ScrollBehavior) => {
-      getTargetForHash(hash)?.scrollIntoView({ block: "start", behavior });
-    };
+    function scrollToHash(hash: string) {
+      const target = getTargetForHash(hash);
+      if (target) lenis.scrollTo(target, { duration: 1.1 });
+    }
 
-    document.fonts?.ready?.then(() => {
-      refreshScrollTriggers();
-      scrollToHash(window.location.hash, "auto");
-    });
-
-    // Handle each same-page hash once and preserve it in browser history.
-    const onAnchorClick = (e: MouseEvent) => {
-      const clicked = e.target;
+    // Route same-page anchor navigation through the shared Lenis instance.
+    const onAnchorClick = (event: MouseEvent) => {
+      const clicked = event.target;
       if (!(clicked instanceof Element)) return;
-      const target = clicked.closest<HTMLAnchorElement>('a[href*="#"]');
+
+      const anchor = clicked.closest<HTMLAnchorElement>('a[href*="#"]');
+      if (!anchor) return;
+
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.origin !== window.location.origin ||
+        url.pathname !== window.location.pathname ||
+        !url.hash
+      ) return;
+
+      const target = getTargetForHash(url.hash);
       if (!target) return;
-      const url = new URL(target.href, window.location.href);
-      if (url.pathname !== window.location.pathname || !url.hash) return;
-      if (!getTargetForHash(url.hash)) return;
 
-      e.preventDefault();
+      event.preventDefault();
       window.history.pushState(null, "", `${url.pathname}${url.search}${url.hash}`);
-      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth";
-      scrollToHash(url.hash, behavior);
+      lenis.scrollTo(target, { duration: 1.1 });
     };
 
-    const onHistoryNavigation = () => {
-      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth";
-      scrollToHash(window.location.hash, behavior);
-    };
+    const onHistoryNavigation = () => scrollToHash(window.location.hash);
 
     document.addEventListener("click", onAnchorClick);
     window.addEventListener("popstate", onHistoryNavigation);
@@ -68,16 +105,23 @@ export function SmoothScroll() {
     let secondInitialHashFrame = 0;
     const initialHashFrame = window.requestAnimationFrame(() => {
       secondInitialHashFrame = window.requestAnimationFrame(() =>
-        scrollToHash(window.location.hash, "auto")
+        scrollToHash(window.location.hash)
       );
     });
 
     return () => {
-      window.clearTimeout(refreshTimer);
+      window.clearTimeout(0);
       window.cancelAnimationFrame(initialHashFrame);
       window.cancelAnimationFrame(secondInitialHashFrame);
       document.removeEventListener("click", onAnchorClick);
       window.removeEventListener("popstate", onHistoryNavigation);
+
+      lenis.off("scroll", updateScrollTrigger);
+      gsap.ticker.remove(raf);
+      gsap.ticker.lagSmoothing(500, 33);
+      lenis.destroy();
+
+      if (activeLenis === lenis) activeLenis = null;
     };
   }, []);
 

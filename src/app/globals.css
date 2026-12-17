@@ -1148,50 +1148,28 @@ html[dir="rtl"] .ambient-scrim-cta {
 }
 
 
-/* Native stacked panels with independent opaque surfaces. */
-.home-stack-panel {
-  position: sticky;
-  top: 0;
+/* In-flow sections use the same 24px edge treatment without sticky overlap. */
+.home-flow-panel {
+  position: relative;
   min-height: 100svh;
-  isolation: isolate;
+  margin-inline: 24px;
+  overflow: clip;
   background-color: var(--bg);
-  border-inline: 1px solid rgba(126, 186, 209, 0.18);
-  border-bottom: 1px solid rgba(126, 186, 209, 0.24);
-  border-radius: 0 0 24px 24px;
+  border: 1px solid rgba(126, 186, 209, 0.24);
+  border-radius: 24px;
 }
 
-.home-stack-panel > section {
-  border-end-start-radius: inherit;
-  border-end-end-radius: inherit;
+.home-flow-panel > section {
+  border-radius: inherit;
 }
 
-.home-stack-panel:nth-child(1) { z-index: 1; }
-.home-stack-panel:nth-child(2) { z-index: 2; }
-.home-stack-panel:nth-child(3) { z-index: 3; }
-.home-stack-panel:nth-child(4) { z-index: 4; }
-.home-stack-panel:nth-child(5) { z-index: 5; }
-.home-stack-panel:nth-child(6) { z-index: 6; }
-.home-stack-panel:nth-child(7) { z-index: 7; }
-.home-stack-panel:nth-child(8) { z-index: 8; }
-.home-stack-panel:nth-child(9) { z-index: 9; }
-.home-stack-frame > .home-stack-panel { z-index: 11; }
+.home-flow-panel-compact {
+  min-height: auto;
+}
 
-/* Touch layouts stay in normal flow so long sections remain reachable. */
 @media (max-width: 1023px) {
-  .home-stack-panel {
-    position: relative;
-    top: auto;
-    min-height: auto;
-  }
-
-  .home-stack-panel:nth-child(n) {
-    z-index: auto;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-stack-panel {
-    scroll-behavior: auto;
+  .home-flow-panel {
+    margin-inline: 8px;
   }
 }
 

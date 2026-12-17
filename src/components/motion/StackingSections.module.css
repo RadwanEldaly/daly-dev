@@ -1,41 +1,55 @@
-.wrapper {
+.deck {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
   isolation: isolate;
+  padding-bottom: calc(var(--stack-count) * var(--stack-offset));
 }
 
 .panel {
   position: sticky;
   top: 0;
-  min-height: 100vh;
-  min-height: 100svh;
-  border-radius: 40px 40px 0 0;
-  transform-origin: center top;
-  --stack-dim: 0;
+  flex: 0 0 auto;
+  width: 100%;
+  padding-top: calc(var(--stack-index) * var(--stack-offset));
   isolation: isolate;
+}
+
+.surface {
+  position: relative;
+  min-height: 100svh;
+  margin-inline: 24px;
   overflow: clip;
   background-color: var(--bg);
+  color: var(--text);
+  border: 1px solid rgba(126, 186, 209, 0.24);
+  border-radius: 24px;
 }
 
-.panel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  border-radius: inherit;
-  background: #000;
-  opacity: var(--stack-dim);
-  pointer-events: none;
-}
+/* Touch-sized viewports keep native document flow and full content reachability.
+   The same 24px frame remains, but panels do not pin over one another. */
+@media (max-width: 1023px) {
+  .deck {
+    padding-bottom: 0;
+  }
 
-@media (max-width: 767px) {
   .panel {
-    border-radius: 24px 24px 0 0;
+    position: relative;
+    top: auto;
+    padding-top: 0;
+    z-index: auto !important;
+  }
+
+  .surface {
+    min-height: 100svh;
+    margin-inline: 8px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel {
-    transform: none !important;
-    --stack-dim: 0 !important;
+  .panel,
+  .surface {
+    scroll-behavior: auto;
   }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, useSpring } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 
 interface ScrollImageRevealProps {
   children: ReactNode;
@@ -22,15 +22,10 @@ export function ScrollImageReveal({ children, className }: ScrollImageRevealProp
     offset: ["start end", "center center"],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 26,
-    mass: 0.6,
-  });
-
-  const scale = useTransform(smoothProgress, [0, 1], [1.06, 1]);
-  const y = useTransform(smoothProgress, [0, 1], [18, 0]);
-  const opacity = useTransform(smoothProgress, [0, 0.35], [0.72, 1]);
+  // Bind visual progress directly to native scroll. No spring, timer, or added inertia.
+  const scale = useTransform(scrollYProgress, [0, 1], [1.06, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [18, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 0.35], [0.72, 1]);
 
   if (shouldReduce) {
     return <div className={className}>{children}</div>;

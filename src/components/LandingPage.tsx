@@ -30,7 +30,7 @@ export function LandingPage({ locale }: LandingPageProps) {
     <LanguageProvider locale={locale}>
       <NavProvider>
         <div
-          className={`relative min-h-screen bg-bg text-main flex flex-col ${
+          className={`home-stack-frame relative min-h-screen bg-bg text-main flex flex-col ${
             isArabic ? "font-arabic" : "font-latin"
           }`}
           dir={isArabic ? "rtl" : "ltr"}
@@ -40,46 +40,51 @@ export function LandingPage({ locale }: LandingPageProps) {
           <Navbar />
 
           <main className="flex-1">
-            <Hero />
+            <div className="home-stack-panel section-dark">
+              <Hero />
+            </div>
 
-            <div className="section-light">
+            <div className="home-stack-panel section-light">
               <WorkShowcase />
             </div>
 
-            <div className="section-dark">
+            <div className="home-stack-panel section-dark">
               <Services surface="dark" />
             </div>
 
-            <div className="section-light">
+            <div className="home-stack-panel section-light">
               <WhyDalyDev />
               <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
                 <div className="border-t border-border" />
               </div>
+            </div>
+
+            <div className="home-stack-panel section-light">
               <Process />
             </div>
 
-            <div className="section-light">
+            <div className="home-stack-panel section-light">
               <OurWorksSection />
             </div>
 
-            <div className="section-light">
+            <div className="home-stack-panel section-light">
               <Packages />
             </div>
 
-            <div className="section-dark">
+            <div className="home-stack-panel section-dark">
               <AboutTeam />
             </div>
 
-            <div className="section-light">
+            <div className="home-stack-panel section-light">
               <Faq />
             </div>
 
-            <div className="section-dark">
+            <div className="home-stack-panel section-dark">
               <FinalCta includeSpeedAudit />
             </div>
           </main>
 
-          <div className="section-dark">
+          <div className="home-stack-panel section-dark">
             <Footer />
           </div>
 

@@ -50,7 +50,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
               trigger: sectionRef.current,
               start: "top 90%",
               end: "top 58%",
-              scrub: 0.6,
+              scrub: true,
             },
           }
         );
@@ -73,7 +73,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
                   trigger: card,
                   start: "top 95%",
                   end: "bottom 20%",
-                  scrub: 0.65,
+                  scrub: true,
                 },
               }
             );
@@ -91,7 +91,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
                 trigger: card,
                 start: "top 94%",
                 end: "top 64%",
-                scrub: 0.55,
+                scrub: true,
               },
             }
           );
@@ -112,7 +112,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
                   trigger: nextCard,
                   start: "top 86%",
                   end: "top 24%",
-                  scrub: 0.6,
+                  scrub: true,
                 },
               }
             );
@@ -136,7 +136,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
                 trigger: card,
                 start: "top 94%",
                 end: "top 66%",
-                scrub: 0.55,
+                scrub: true,
               },
             }
           );

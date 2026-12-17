@@ -30,7 +30,7 @@ export function LandingPage({ locale }: LandingPageProps) {
     <LanguageProvider locale={locale}>
       <NavProvider>
         <div
-          className={`home-stack-frame relative min-h-screen bg-bg text-main flex flex-col ${
+          className={`relative min-h-screen bg-bg text-main flex flex-col ${
             isArabic ? "font-arabic" : "font-latin"
           }`}
           dir={isArabic ? "rtl" : "ltr"}

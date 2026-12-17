@@ -32,7 +32,7 @@ test.describe("Site Smoke Tests", () => {
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
   });
 
-  test("keeps homepage sections in normal document flow and all project folders usable", async ({ page }) => {
+  test("uses native stacked panels and keeps all project folders usable", async ({ page }) => {
     test.setTimeout(120_000);
     for (const viewport of [
       { width: 390, height: 844 },
@@ -53,7 +53,12 @@ test.describe("Site Smoke Tests", () => {
             columns: grid ? getComputedStyle(grid).gridTemplateColumns.split(" ").length : 0,
             folderCount: grid?.querySelectorAll("button").length ?? 0,
             projectSectionPosition: section ? getComputedStyle(section).position : "missing",
-            stickyPanels: document.querySelectorAll(".home-panel").length,
+            panelCount: document.querySelectorAll(".home-stack-panel").length,
+            projectPanelPosition: section?.closest(".home-stack-panel")
+              ? getComputedStyle(section.closest(".home-stack-panel") as HTMLElement).position
+              : "missing",
+            sideRailPosition: getComputedStyle(document.querySelector(".home-stack-frame")!, "::before").position,
+            sideRailWidth: getComputedStyle(document.querySelector(".home-stack-frame")!, "::before").width,
             footerExists: Boolean(footer),
           };
         });
@@ -62,7 +67,10 @@ test.describe("Site Smoke Tests", () => {
         expect(layout.folderCount).toBe(4);
         expect(layout.columns).toBe(viewport.width < 1024 ? 2 : 4);
         expect(layout.projectSectionPosition).toBe("static");
-        expect(layout.stickyPanels).toBe(0);
+        expect(layout.panelCount).toBe(11);
+        expect(layout.projectPanelPosition).toBe("sticky");
+        expect(layout.sideRailPosition).toBe("fixed");
+        expect(layout.sideRailWidth).toBe("1px");
         expect(layout.footerExists).toBe(true);
 
         await expectVisibleAndUncovered(page, page.locator("#projects h2"));

@@ -109,6 +109,11 @@
   text-wrap: balance;
 }
 
+.hero[dir="ltr"] .title,
+.hero[dir="ltr"] .description {
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
 .highlight {
   color: #ff6a32;
   text-shadow: 0 0 42px rgba(255, 90, 31, .13);

@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { Banknote, Gauge, Palette, Store, Zap } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { ensureGsap } from "@/lib/gsap";
 import { renderBidiText } from "@/lib/format-bidi";
 import { HorizontalCollection } from "@/components/ui/HorizontalCollection";
 import { Button } from "@/components/ui/Button";
@@ -18,36 +16,7 @@ export function WhyDalyDev() {
   const { whyUs } = content;
   const isAr = locale === "ar";
   const portfolioHref = isAr ? "/portfolio" : "/en/portfolio";
-  const sectionRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    if (!sectionRef.current) return;
-    const { gsap } = ensureGsap();
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          "[data-why-scrub]",
-          { opacity: 0.14, y: 24, scale: 0.985 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            stagger: 0.1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 88%",
-              end: "center 58%",
-              scrub: true,
-            },
-          }
-        );
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
 
   const numericSpeed =
     typeof SPEED_SCORE === "number"
@@ -56,14 +25,12 @@ export function WhyDalyDev() {
 
   return (
     <section
-      ref={sectionRef}
       id="why-daly-dev"
       className="section-pad bg-bg text-main transition-colors"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div
-          data-why-scrub
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 lg:mb-14 will-change-[transform,opacity]"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 lg:mb-14"
         >
           <div className="max-w-3xl">
             <p className="text-sm font-semibold text-muted mb-3">
@@ -109,8 +76,7 @@ export function WhyDalyDev() {
             return (
               <div
                 key={item.id}
-                data-why-scrub
-                className="h-full will-change-[transform,opacity]"
+                className="h-full"
               >
                 <article
                   className={cn(

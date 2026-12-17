@@ -1,0 +1,225 @@
+/*
+  Daly Dev — American-grade Software Company System
+  Visual Direction: Pure black & crisp white alternating panels,
+  plain classic typography, generous spacing.
+*/
+
+:root {
+  /* Default Black Scheme */
+  --bg: #000000;
+  --surface: #0A0A0A;
+  --surface-2: #111111;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #FAFAFA;
+  --text-2: #A1A1AA;
+  --text-3: #8A8A93;
+  --brand-from: #FF5A1F;
+  --brand-to: #FFB36B;
+  --btn-bg: #FFFFFF;
+  --btn-fg: #000000;
+  --btn-hover: #E4E4E7;
+  --btn-pill-bg: #FFFFFF;
+  --btn-pill-fg: #090D10;
+  --btn-pill-hover-bg: #090D10;
+  --btn-pill-hover-fg: #FFFFFF;
+  --btn-pill-border: rgba(255, 255, 255, 0.14);
+  --btn-pill-hover-border: rgba(255, 255, 255, 0.25);
+  --btn-glass-hover-bg: rgba(30, 44, 55, 0.56);
+  --btn-glass-hover-border: rgba(91, 158, 184, 0.36);
+  --btn-icon-hover-bg: rgba(30, 44, 55, 0.56);
+  --brand: var(--text);
+  --brand-border: var(--border-strong);
+  --subtle: var(--border);
+  --whatsapp: #15803D;
+  --whatsapp-hover: #166534;
+  --whatsapp-accent: #25D366;
+  --whatsapp-accent-hover: #1EBE5D;
+  --status-green: #22C55E;
+  --glow-base: #0A0A0A;
+  --glow-intensity: 1;
+  --radius-card: 14px;
+  --radius-button: 10px;
+  --radius-input: 10px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-base: 300ms;
+  --dur-reveal: 700ms;
+}
+
+.section-dark {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #0A0A0A;
+  --surface-2: #111111;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #FAFAFA;
+  --text-2: #A1A1AA;
+  --text-3: #8A8A93;
+  --btn-bg: #FFFFFF;
+  --btn-fg: #000000;
+  --btn-hover: #E4E4E7;
+  --btn-pill-bg: #FFFFFF;
+  --btn-pill-fg: #090D10;
+  --btn-pill-hover-bg: #090D10;
+  --btn-pill-hover-fg: #FFFFFF;
+  --brand: var(--text);
+  --brand-border: var(--border-strong);
+  --subtle: var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.section-light {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F4F4F5;
+  --border: rgba(0, 0, 0, 0.10);
+  --border-strong: rgba(0, 0, 0, 0.20);
+  --text: #0A0A0A;
+  --text-2: #3F3F46;
+  --text-3: #52525B;
+  --btn-bg: #0A0A0A;
+  --btn-fg: #FFFFFF;
+  --btn-hover: #27272A;
+  --btn-pill-bg: #FFFFFF;
+  --btn-pill-fg: #090D10;
+  --btn-pill-hover-bg: #090D10;
+  --btn-pill-hover-fg: #FFFFFF;
+  --brand: var(--text);
+  --brand-border: var(--border-strong);
+  --subtle: var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.our-works-surface {
+  color-scheme: light;
+  --bg: #faf9f6;
+  --surface: #fffefa;
+  --surface-2: #f1f0ec;
+  --border: rgba(31, 35, 38, 0.11);
+  --border-strong: rgba(31, 35, 38, 0.2);
+  --text: #202326;
+  --text-2: #62676a;
+  --text-3: #777d80;
+  background: var(--bg);
+  color: var(--text);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-brand: var(--brand);
+  --color-brand-border: var(--brand-border);
+  --color-subtle: var(--subtle);
+  --color-text-main: var(--text);
+  --color-text-secondary: var(--text-2);
+  --color-text-muted: var(--text-3);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-hover);
+  --color-status-green: var(--status-green);
+  --font-sans: var(--font-geist-sans), var(--font-readex), system-ui, -apple-system, sans-serif;
+  --font-arabic: var(--font-ibm-plex-arabic), var(--font-readex), var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-latin: var(--font-geist-sans), var(--font-readex), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+  background-color: var(--bg);
+  color: var(--text);
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+html[lang="ar"],
+.locale-ar {
+  font-family: var(--font-ibm-plex-arabic), var(--font-readex), var(--font-geist-sans), system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+.font-arabic {
+  font-family: var(--font-ibm-plex-arabic), var(--font-readex), var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.font-latin {
+  font-family: var(--font-geist-sans), var(--font-readex), system-ui, sans-serif;
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+.locale-ar h1,
+.locale-ar h2,
+.locale-ar h3,
+.locale-ar h4 {
+  line-height: 1.25;
+}
+
+html[lang="ar"] h1:not(.font-latin),
+html[lang="ar"] h2:not(.font-latin),
+html[lang="ar"] h3:not(.font-latin),
+html[lang="ar"] p:not(.font-latin),
+html[lang="ar"] span:not(.font-latin),
+.locale-ar h1:not(.font-latin),
+.locale-ar h2:not(.font-latin),
+.locale-ar h3:not(.font-latin),
+.locale-ar p:not(.font-latin),
+.locale-ar span:not(.font-latin) {
+  letter-spacing: normal !important;
+}
+
+html[lang="en"],
+.locale-en {
+  font-family: var(--font-geist-sans), var(--font-readex), system-ui, sans-serif;
+}
+
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3,
+.locale-en h1,
+.locale-en h2,
+.locale-en h3 {
+  letter-spacing: -0.03em;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+[id] {
+  scroll-margin-top: calc(5rem + env(safe-area-inset-top, 0px));
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}

@@ -7,22 +7,25 @@ import { ensureGsap } from "@/lib/gsap";
 let activeLenis: Lenis | null = null;
 
 /** Scroll to an element using the shared site-wide Lenis instance when available. */
-export function scrollToSection(target: string | HTMLElement) {
+export function scrollToSection(target: string | HTMLElement | number) {
   if (activeLenis) {
     activeLenis.scrollTo(target, { duration: 1.1 });
+    return;
+  }
+
+  const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "auto"
+    : "smooth";
+
+  if (typeof target === "number") {
+    window.scrollTo({ top: target, behavior });
     return;
   }
 
   const element = typeof target === "string"
     ? document.querySelector<HTMLElement>(target)
     : target;
-
-  element?.scrollIntoView({
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? "auto"
-      : "smooth",
-    block: "start",
-  });
+  element?.scrollIntoView({ behavior, block: "start" });
 }
 
 export function SmoothScroll() {

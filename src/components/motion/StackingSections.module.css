@@ -1,0 +1,40 @@
+.wrapper {
+  position: relative;
+  isolation: isolate;
+}
+
+.panel {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  border-radius: 40px 40px 0 0;
+  transform-origin: center top;
+  --stack-dim: 0;
+  isolation: isolate;
+  background-color: var(--bg);
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: inherit;
+  background: #000;
+  opacity: var(--stack-dim);
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .panel {
+    border-radius: 24px 24px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transform: none !important;
+    --stack-dim: 0 !important;
+  }
+}

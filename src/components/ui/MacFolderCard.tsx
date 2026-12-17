@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
 import type { PortfolioProject } from "@/data/projects";
 import styles from "./MacFolderCard.module.css";

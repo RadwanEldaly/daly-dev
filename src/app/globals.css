@@ -304,32 +304,7 @@
   color: var(--text);
 }
 
-/* Homepage panels layer over the previous panel while retaining natural content height. */
-.home-panel {
-  position: sticky;
-  top: min(0px, calc(100svh - var(--panel-height, 100svh)));
-  z-index: var(--panel-order);
-  min-height: 100svh;
-  border-radius: 1.25rem 1.25rem 0 0;
-  isolation: isolate;
-}
-
-.home-panel > .section-light,
-.home-panel > .section-dark {
-  border-radius: inherit;
-}
-
-.home-panel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgba(128, 128, 128, 0.16);
-  border-bottom: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 30;
-}
-
+/* Keep project visuals lightweight: no backdrop blur or filter layers. */
 .our-works-surface {
   color-scheme: light;
   --bg: #faf9f6;
@@ -344,28 +319,9 @@
   color: var(--text);
 }
 
-.folder-stage {
-  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.2));
-}
-
 .folder-flap-glass {
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}
-
-@media (max-width: 767px) {
-  .home-panel {
-    border-radius: 1rem 1rem 0 0;
-  }
-
-  .folder-stage {
-    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.18));
-  }
-
-  .folder-flap-glass {
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
-  }
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

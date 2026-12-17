@@ -1146,3 +1146,39 @@ html[dir="rtl"] .ambient-scrim-cta {
       linear-gradient(to bottom, transparent 92%, var(--glow-base) 100%);
   }
 }
+
+
+/* Native full-screen stacking: each panel pins to the viewport while the next
+   panel naturally scrolls over it. No JS scroll loop, easing, or added inertia. */
+.home-stack-panel {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  isolation: isolate;
+}
+
+/* Persistent, hairline side rails framing the stacked page. */
+.home-stack-frame::before,
+.home-stack-frame::after {
+  content: "";
+  position: fixed;
+  z-index: 45;
+  inset-block: 0;
+  width: 1px;
+  pointer-events: none;
+  background: rgba(126, 186, 209, 0.3);
+}
+
+.home-stack-frame::before {
+  inset-inline-start: clamp(12px, 1.8vw, 28px);
+}
+
+.home-stack-frame::after {
+  inset-inline-end: clamp(12px, 1.8vw, 28px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-stack-panel {
+    scroll-behavior: auto;
+  }
+}

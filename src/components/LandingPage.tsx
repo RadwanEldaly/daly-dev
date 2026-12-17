@@ -41,30 +41,10 @@ export function LandingPage({ locale }: LandingPageProps) {
           <main className="flex-1">
             <StackingSections
               sections={[
-                {
-                  id: "hero",
-                  className: "section-dark",
-                  content: <Hero />,
-                },
-                {
-                  id: "work-showcase",
-                  className: "section-light",
-                  content: <WorkShowcase />,
-                },
-                {
-                  id: "services",
-                  className: "section-dark",
-                  content: <Services surface="dark" />,
-                },
-              ]}
-            />
-
-            <div className="home-flow-panel section-light">
-              <Process />
-            </div>
-
-            <StackingSections
-              sections={[
+                { id: "hero", className: "section-dark", content: <Hero /> },
+                { id: "work-showcase", className: "section-light", content: <WorkShowcase /> },
+                { id: "services", className: "section-dark", content: <Services surface="dark" /> },
+                { id: "process", className: "section-light", content: <Process /> },
                 {
                   id: "why-daly-dev",
                   className: "section-light",
@@ -77,35 +57,11 @@ export function LandingPage({ locale }: LandingPageProps) {
                     </>
                   ),
                 },
-                {
-                  id: "projects",
-                  className: "section-light",
-                  content: <OurWorksSection />,
-                },
-                {
-                  id: "packages",
-                  className: "section-light",
-                  content: <Packages />,
-                },
-              ]}
-            />
-
-            <div className="home-flow-panel section-dark">
-              <AboutTeam />
-            </div>
-
-            <StackingSections
-              sections={[
-                {
-                  id: "faq",
-                  className: "section-light",
-                  content: <Faq />,
-                },
-                {
-                  id: "final-cta",
-                  className: "section-dark",
-                  content: <FinalCta includeSpeedAudit />,
-                },
+                { id: "projects", className: "section-light", content: <OurWorksSection /> },
+                { id: "packages", className: "section-light", content: <Packages /> },
+                { id: "about", className: "section-dark", content: <AboutTeam /> },
+                { id: "faq", className: "section-light", content: <Faq /> },
+                { id: "final-cta", className: "section-dark", content: <FinalCta includeSpeedAudit /> },
               ]}
             />
           </main>

@@ -67,7 +67,7 @@ test.describe("Site Smoke Tests", () => {
 
         expect(layout.documentWidth).toBeLessThanOrEqual(viewport.width);
         expect(layout.folderCount).toBe(4);
-        expect(layout.columns).toBe(viewport.width < 1024 ? 2 : 4);
+        expect(layout.columns).toBe(viewport.width < 640 ? 1 : viewport.width < 1024 ? 2 : 4);
         expect(layout.projectSectionPosition).toBe("static");
         expect(layout.panelCount).toBe(11);
         expect(layout.projectPanelPosition).toBe(viewport.width >= 1024 ? "sticky" : "relative");

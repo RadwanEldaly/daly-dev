@@ -57,7 +57,7 @@ test.describe("Site Smoke Tests", () => {
             projectPanelPosition: section?.closest(".home-stack-panel")
               ? getComputedStyle(section.closest(".home-stack-panel") as HTMLElement).position
               : "missing",
-            frameRadius: getComputedStyle(document.querySelector(".home-stack-frame")!).borderRadius,
+            frameRadius: getComputedStyle(document.querySelector(".home-stack-frame")!, "::after").borderRadius,
             panelPosition: getComputedStyle(section?.closest(".home-stack-panel") as HTMLElement).position,
             footerExists: Boolean(footer),
           };

@@ -117,7 +117,9 @@ test.describe("Site Smoke Tests", () => {
   test("project folders remain visually still when reduced motion is requested", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/en");
-    const firstFolder = page.locator("#projects .grid-cols-2 > button").first();
+    await page.locator("#projects").waitFor();
+    const firstFolder = page.locator("#projects button").first();
+    await expect(firstFolder).toBeAttached();
     await firstFolder.scrollIntoViewIfNeeded();
     await expect.poll(() => firstFolder.evaluate((element) => getComputedStyle(element).transform)).toBe("none");
   });

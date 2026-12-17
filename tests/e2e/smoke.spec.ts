@@ -47,34 +47,41 @@ test.describe("Site Smoke Tests", () => {
         const layout = await page.evaluate(() => {
           const grid = document.querySelector<HTMLElement>("#projects .grid-cols-2");
           const section = document.querySelector<HTMLElement>("#projects");
+          const projectPanel = section?.closest<HTMLElement>("[data-stacked-panel]");
+          const projectSurface = projectPanel?.querySelector<HTMLElement>("[data-stacked-surface]");
+          const processPanel = document.querySelector<HTMLElement>("#process")?.closest<HTMLElement>(".home-flow-panel");
+          const firstPanel = document.querySelector<HTMLElement>("[data-stacked-panel]");
+          const firstSurface = firstPanel?.querySelector<HTMLElement>("[data-stacked-surface]");
           const footer = document.querySelector("footer");
           return {
             documentWidth: document.documentElement.scrollWidth,
             columns: grid ? getComputedStyle(grid).gridTemplateColumns.split(" ").length : 0,
             folderCount: grid?.querySelectorAll("button").length ?? 0,
             projectSectionPosition: section ? getComputedStyle(section).position : "missing",
-            panelCount: document.querySelectorAll(".home-stack-panel").length,
-            projectPanelPosition: section?.closest(".home-stack-panel")
-              ? getComputedStyle(section.closest(".home-stack-panel") as HTMLElement).position
-              : "missing",
-            panelRadius: getComputedStyle(section?.closest(".home-stack-panel") as HTMLElement).borderBottomLeftRadius,
-            panelBackground: getComputedStyle(section?.closest(".home-stack-panel") as HTMLElement).backgroundColor,
-            panelBottomBorder: getComputedStyle(section?.closest(".home-stack-panel") as HTMLElement).borderBottomWidth,
-            panelPosition: getComputedStyle(section?.closest(".home-stack-panel") as HTMLElement).position,
+            stackedPanelCount: document.querySelectorAll("[data-stacked-panel]").length,
+            deckCount: document.querySelectorAll("[data-stacked-deck]").length,
+            projectPanelPosition: projectPanel ? getComputedStyle(projectPanel).position : "missing",
+            panelRadius: projectSurface ? getComputedStyle(projectSurface).borderRadius : "missing",
+            panelBackground: projectSurface ? getComputedStyle(projectSurface).backgroundColor : "missing",
+            panelBorder: projectSurface ? getComputedStyle(projectSurface).borderBottomWidth : "missing",
+            processPosition: processPanel ? getComputedStyle(processPanel).position : "missing",
+            firstSurfaceTop: firstSurface ? Math.round(firstSurface.getBoundingClientRect().top) : null,
             footerExists: Boolean(footer),
           };
         });
 
         expect(layout.documentWidth).toBeLessThanOrEqual(viewport.width);
         expect(layout.folderCount).toBe(4);
-        expect(layout.columns).toBe(viewport.width < 640 ? 1 : viewport.width < 1024 ? 2 : 4);
+        expect(layout.columns).toBe(viewport.width < 1024 ? 2 : 4);
         expect(layout.projectSectionPosition).toBe("static");
-        expect(layout.panelCount).toBe(11);
+        expect(layout.stackedPanelCount).toBe(8);
+        expect(layout.deckCount).toBe(3);
         expect(layout.projectPanelPosition).toBe(viewport.width >= 1024 ? "sticky" : "relative");
-        expect(layout.panelPosition).toBe(viewport.width >= 1024 ? "sticky" : "relative");
         expect(layout.panelRadius).toBe("24px");
-        expect(layout.panelBottomBorder).toBe("1px");
+        expect(layout.panelBorder).toBe("1px");
         expect(layout.panelBackground).not.toBe("rgba(0, 0, 0, 0)");
+        expect(layout.processPosition).toBe("relative");
+        expect(layout.firstSurfaceTop).toBe(0);
         expect(layout.footerExists).toBe(true);
 
         await expectVisibleAndUncovered(page, page.locator("#projects h2"));
@@ -109,11 +116,20 @@ test.describe("Site Smoke Tests", () => {
 
         for (const sectionId of ["process", "projects", "services"]) {
           await page.goto(`${route}#${sectionId}`);
+          await page.evaluate(() => document.fonts.ready);
           await expectVisibleAndUncovered(
             page,
             page.locator(`#${sectionId} h1, #${sectionId} h2`).first()
           );
         }
+
+        // Exercise both scroll directions: returning to the top must restore the Hero,
+        // not leave a later sticky pane covering it.
+        await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+        await page.waitForTimeout(100);
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+        await page.waitForTimeout(100);
+        await expectVisibleAndUncovered(page, page.locator("#hero h1"));
       }
     }
   });

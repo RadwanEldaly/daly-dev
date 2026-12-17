@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CheckCircle2, ExternalLink, Lock, X } from "lucide-react";
 import type { PortfolioProject } from "@/data/projects";
 import { cn } from "@/lib/utils";
+import { startSiteScroll, stopSiteScroll } from "@/components/motion/SmoothScroll";
 
 interface ProjectModalProps {
   project: PortfolioProject | null;
@@ -29,8 +30,24 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
     if (!project) return;
 
     previousFocusRef.current = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+
+    const body = document.body;
+    const html = document.documentElement;
+    const prev = {
+      bodyOverflow: body.style.overflow,
+      bodyPosition: body.style.position,
+      bodyTop: body.style.top,
+      bodyWidth: body.style.width,
+      htmlOverflow: html.style.overflow,
+      scrollY: window.scrollY,
+    };
+
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${prev.scrollY}px`;
+    body.style.width = "100%";
+    html.style.overflow = "hidden";
+    stopSiteScroll();
 
     const focusTimer = window.setTimeout(() => {
       closeBtnRef.current?.focus();
@@ -47,7 +64,15 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
     return () => {
       window.clearTimeout(focusTimer);
       window.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = prevOverflow;
+
+      body.style.overflow = prev.bodyOverflow;
+      body.style.position = prev.bodyPosition;
+      body.style.top = prev.bodyTop;
+      body.style.width = prev.bodyWidth;
+      html.style.overflow = prev.htmlOverflow;
+      startSiteScroll();
+      window.scrollTo(0, prev.scrollY);
+
       previousFocusRef.current?.focus?.();
     };
   }, [project, onClose]);
@@ -88,11 +113,10 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
             }
             onClick={(e) => e.stopPropagation()}
             className={cn(
-              "relative w-full max-w-[780px] max-h-[90svh] overflow-y-auto overscroll-contain touch-pan-y rounded-[20px] border border-border-strong bg-surface text-main shadow-[0_32px_72px_rgba(0,0,0,0.55)]",
+              "relative w-full max-w-[780px] max-h-[90svh] overflow-y-auto overscroll-contain touch-pan-y [overscroll-behavior:contain] rounded-[20px] border border-border-strong bg-surface text-main shadow-[0_32px_72px_rgba(0,0,0,0.55)]",
               isAr ? "text-right" : "text-left"
             )}
           >
-            {/* Header */}
             <div className="sticky top-0 z-20 flex items-start justify-between gap-4 px-5 py-4 sm:px-7 sm:py-5 border-b border-border bg-surface/95 backdrop-blur-md">
               <div className="min-w-0">
                 <span
@@ -128,9 +152,7 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
               </button>
             </div>
 
-            {/* Body */}
             <div className="p-5 sm:p-7 space-y-6">
-              {/* Large Project Preview + Switcher if 2 different screenshots */}
               <div className="space-y-2.5">
                 <div className="relative w-full aspect-[16/10] rounded-[14px] overflow-hidden border border-border bg-surface-2">
                   <Image
@@ -172,7 +194,6 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
                 )}
               </div>
 
-              {/* Short Description */}
               <p
                 className={cn(
                   "text-sm sm:text-base text-secondary",
@@ -182,7 +203,6 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
                 {project.description[locale]}
               </p>
 
-              {/* Challenge & Solution */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="rounded-[12px] border border-border bg-surface-2 p-4">
                   <h4
@@ -223,7 +243,6 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
                 </div>
               </div>
 
-              {/* Features & Verified Metrics */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <h4
@@ -280,7 +299,6 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
                 )}
               </div>
 
-              {/* Tech Stack (always LTR chips) */}
               <div>
                 <h4
                   className={cn(
@@ -302,7 +320,6 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
                 </div>
               </div>
 
-              {/* Footer CTA */}
               <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
                 {project.liveUrl ? (
                   <a

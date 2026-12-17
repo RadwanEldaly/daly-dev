@@ -58,10 +58,9 @@ function FounderCard({
             <Image
               src={founder.imagePath}
               alt={`${founder.name} — ${founder.role}`}
-              width={600}
-              height={600}
+              fill
               sizes="(max-width: 1024px) 440px, 480px"
-              className="h-full w-full object-cover object-[50%_20%]"
+              className="object-cover object-[50%_20%]"
             />
           </div>
         </div>

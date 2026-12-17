@@ -79,8 +79,7 @@ export default function EnglishRootLayout({
         className="min-h-screen bg-bg text-main antialiased selection:bg-surface-2 selection:text-main"
         suppressHydrationWarning
       >
-        <SmoothScroll />
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
         <Analytics />
       </body>
     </html>

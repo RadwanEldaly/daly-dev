@@ -1173,14 +1173,7 @@ html[dir="rtl"] .ambient-scrim-cta {
   }
 }
 
-/* The process section is content-dense; keep it in document flow so it never
-   remains pinned over Services when navigating upward or using section links. */
-.home-stack-panel-flow {
-  position: relative;
-  top: auto;
-  min-height: auto;
-  z-index: 5 !important;
-}
+
 
 
 /* Lenis: preserve native document flow and sticky positioning. */

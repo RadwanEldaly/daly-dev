@@ -4,6 +4,7 @@ import "@/app/globals.css";
 import { siteContent } from "@/content/site";
 import { Analytics } from "@/components/analytics/Analytics";
 import { ThemeAndJsonLdHead } from "@/components/layout/ThemeAndJsonLdHead";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 
 const defaultContent = siteContent.en;
 
@@ -78,6 +79,7 @@ export default function EnglishRootLayout({
         className="min-h-screen bg-bg text-main antialiased selection:bg-surface-2 selection:text-main"
         suppressHydrationWarning
       >
+        <SmoothScroll />
         {children}
         <Analytics />
       </body>

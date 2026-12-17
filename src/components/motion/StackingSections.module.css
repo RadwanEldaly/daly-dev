@@ -12,6 +12,7 @@
   transform-origin: center top;
   --stack-dim: 0;
   isolation: isolate;
+  overflow: clip;
   background-color: var(--bg);
 }
 

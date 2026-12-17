@@ -24,6 +24,7 @@
   aspect-ratio: 320 / 250;
   isolation: isolate;
   perspective: 900px;
+  transition: transform 380ms cubic-bezier(.2,.8,.2,1);
 }
 
 .folderShadow {
@@ -150,12 +151,16 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card:hover .folderStage {
+    transform: translateY(-6px);
+  }
+
   .card:hover .previewSheet {
-    transform: translateY(-10%) rotate(-1deg);
+    transform: translateY(-12%) rotate(-1deg);
   }
 
   .card:hover .folderFront {
-    transform: rotateX(-5deg);
+    transform: perspective(700px) rotateX(14deg);
   }
 }
 

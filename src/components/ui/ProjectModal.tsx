@@ -67,6 +67,7 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
           <motion.div
             key={project.id}
             role="dialog"
+            data-lenis-prevent
             aria-modal="true"
             aria-labelledby={titleId}
             initial={
@@ -87,7 +88,7 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
             }
             onClick={(e) => e.stopPropagation()}
             className={cn(
-              "relative w-full max-w-[780px] max-h-[90svh] overflow-y-auto rounded-[20px] border border-border-strong bg-surface text-main shadow-[0_32px_72px_rgba(0,0,0,0.55)]",
+              "relative w-full max-w-[780px] max-h-[90svh] overflow-y-auto overscroll-contain touch-pan-y rounded-[20px] border border-border-strong bg-surface text-main shadow-[0_32px_72px_rgba(0,0,0,0.55)]",
               isAr ? "text-right" : "text-left"
             )}
           >

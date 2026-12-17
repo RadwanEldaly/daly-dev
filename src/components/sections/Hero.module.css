@@ -284,7 +284,16 @@
 
   .headlineGlow {
     inset: 22% 0 30%;
-    filter: blur(34px);
+    filter: blur(24px);
+    animation: none;
+  }
+
+  .codeLayer {
+    opacity: .55;
+  }
+
+  .codeLayer span {
+    animation: none;
   }
 
   .codeLayer span {

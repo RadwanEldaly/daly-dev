@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import Lenis from "lenis";
 import { ensureGsap } from "@/lib/gsap";
 
@@ -28,7 +28,7 @@ export function scrollToSection(target: string | HTMLElement | number) {
   element?.scrollIntoView({ behavior, block: "start" });
 }
 
-export function SmoothScroll() {
+export function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reducedMotion.matches) return;
@@ -128,5 +128,5 @@ export function SmoothScroll() {
     };
   }, []);
 
-  return null;
+  return <>{children}</>;
 }

@@ -1201,5 +1201,5 @@ html[dir="rtl"] .ambient-scrim-cta {
   position: relative;
   top: auto;
   min-height: auto;
-  z-index: auto !important;
+  z-index: 5 !important;
 }

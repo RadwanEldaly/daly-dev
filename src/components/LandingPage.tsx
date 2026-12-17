@@ -16,7 +16,6 @@ import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
-import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Preloader } from "@/components/motion/Preloader";
 import { StackingSections } from "@/components/motion/StackingSections";
 
@@ -37,7 +36,6 @@ export function LandingPage({ locale }: LandingPageProps) {
           dir={isArabic ? "rtl" : "ltr"}
         >
           <Preloader />
-          <SmoothScroll />
           <Navbar />
 
           <main className="flex-1">

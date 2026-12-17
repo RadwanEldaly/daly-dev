@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { readexPro, geistSans } from "@/app/fonts";
+import { readexPro, geistSans, ibmPlexSansArabic } from "@/app/fonts";
 import "@/app/globals.css";
 import { siteContent } from "@/content/site";
 import { Analytics } from "@/components/analytics/Analytics";
@@ -68,7 +68,7 @@ export default function EnglishRootLayout({
     <html
       lang="en"
       dir="ltr"
-      className={`locale-en ${geistSans.variable} ${readexPro.variable}`}
+      className={`locale-en ${geistSans.variable} ${readexPro.variable} ${ibmPlexSansArabic.variable}`}
       suppressHydrationWarning
     >
       <head>

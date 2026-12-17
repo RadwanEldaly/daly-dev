@@ -29,81 +29,113 @@ export function StackingSections({ sections, stackOffset = 0 }: StackingSections
     if (panels.length < 2) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-
-    const measurePanels = () => {
+    if (reduced) {
       panels.forEach((panel) => {
-        const surface = panel.querySelector<HTMLElement>("[data-stacked-surface]");
-        if (!surface) return;
-        const tall = surface.scrollHeight > window.innerHeight * 1.08;
-        panel.toggleAttribute("data-stack-tall", tall);
+        panel.removeAttribute("data-stack-tall");
+        const covered = panel.querySelector<HTMLElement>("[data-stacked-surface]");
+        if (covered) {
+          covered.style.transform = "";
+          covered.style.opacity = "";
+        }
       });
-    };
-    measurePanels();
+      return;
+    }
 
     const { gsap, ScrollTrigger } = ensureGsap();
-    const mobile = window.matchMedia("(max-width: 767px)").matches;
-    const scale = mobile ? 0.985 : 0.96;
-    const dim = mobile ? 0.88 : 0.72;
+    let ctx: ReturnType<typeof gsap.context> | null = null;
+    let lastSignature = "";
 
-    const ctx = gsap.context(() => {
-      panels.slice(1).forEach((panel, index) => {
-        const previousPanel = panels[index];
-        const covered = previousPanel.querySelector<HTMLElement>("[data-stacked-surface]");
-        if (!covered) return;
+    const measureSignature = () => {
+      return panels
+        .map((panel) => {
+          const surface = panel.querySelector<HTMLElement>("[data-stacked-surface]");
+          if (!surface) return "0";
+          const tall = surface.scrollHeight > window.innerHeight * 1.08;
+          panel.toggleAttribute("data-stack-tall", tall);
+          return `${Math.round(surface.scrollHeight)}:${tall ? 1 : 0}`;
+        })
+        .join("|");
+    };
 
-        const previousIsTall = previousPanel.hasAttribute("data-stack-tall");
+    const buildTriggers = () => {
+      ctx?.revert();
+      const mobile = window.matchMedia("(max-width: 767px)").matches;
+      const scale = mobile ? 0.985 : 0.96;
+      const dim = mobile ? 0.88 : 0.72;
 
-        gsap.fromTo(
-          covered,
-          { scale: 1, opacity: 1 },
-          {
-            scale,
-            opacity: dim,
-            transformOrigin: "50% 0%",
-            ease: "none",
-            scrollTrigger: previousIsTall
-              ? {
-                  trigger: previousPanel,
-                  start: "bottom bottom",
-                  endTrigger: panel,
-                  end: "top top",
-                  scrub: true,
-                  invalidateOnRefresh: true,
-                }
-              : {
-                  trigger: panel,
-                  start: "top bottom",
-                  end: "top top",
-                  scrub: true,
-                  invalidateOnRefresh: true,
-                },
-          }
-        );
-      });
-    }, deck);
+      ctx = gsap.context(() => {
+        panels.slice(1).forEach((panel, index) => {
+          const previousPanel = panels[index];
+          const covered = previousPanel.querySelector<HTMLElement>("[data-stacked-surface]");
+          if (!covered) return;
+
+          const previousIsTall = previousPanel.hasAttribute("data-stack-tall");
+          gsap.set(covered, { clearProps: "transform,opacity" });
+
+          gsap.fromTo(
+            covered,
+            { scale: 1, opacity: 1 },
+            {
+              scale,
+              opacity: dim,
+              transformOrigin: "50% 0%",
+              ease: "none",
+              scrollTrigger: previousIsTall
+                ? {
+                    trigger: previousPanel,
+                    start: "bottom bottom",
+                    endTrigger: panel,
+                    end: "top top",
+                    scrub: true,
+                    invalidateOnRefresh: true,
+                  }
+                : {
+                    trigger: panel,
+                    start: "top bottom",
+                    end: "top top",
+                    scrub: true,
+                    invalidateOnRefresh: true,
+                  },
+            }
+          );
+        });
+      }, deck);
+    };
+
+    const refresh = () => {
+      const signature = measureSignature();
+      if (signature !== lastSignature) {
+        lastSignature = signature;
+        buildTriggers();
+      } else {
+        ScrollTrigger.refresh();
+      }
+    };
+
+    refresh();
 
     const resizeObserver = new ResizeObserver(() => {
-      measurePanels();
-      ScrollTrigger.refresh();
+      refresh();
     });
     panels.forEach((panel) => resizeObserver.observe(panel));
 
-    const onResize = () => {
-      measurePanels();
-      ScrollTrigger.refresh();
-    };
+    const onResize = () => refresh();
     window.addEventListener("resize", onResize, { passive: true });
 
     const fontsReady = document.fonts?.ready?.then(() => {
-      measurePanels();
-      ScrollTrigger.refresh();
+      refresh();
     });
+
+    const onLoad = (event: Event) => {
+      if (event.target instanceof HTMLImageElement) refresh();
+    };
+    deck.addEventListener("load", onLoad, true);
 
     return () => {
       resizeObserver.disconnect();
       window.removeEventListener("resize", onResize);
-      ctx.revert();
+      deck.removeEventListener("load", onLoad, true);
+      ctx?.revert();
       void fontsReady;
     };
   }, [sections.length]);

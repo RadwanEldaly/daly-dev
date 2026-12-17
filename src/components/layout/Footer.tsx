@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { useLanguage } from "@/context/LanguageContext";
 import { SITE_PAGES, getNavHref } from "@/content/navigation";
 import { renderBidiText } from "@/lib/format-bidi";
+import { scrollToSection } from "@/components/motion/SmoothScroll";
 
 export function Footer() {
   const { content, locale } = useLanguage();
@@ -27,12 +28,7 @@ export function Footer() {
       : "Hello, I am contacting you through the Daly Dev website."
   );
 
-  const scrollToTop = () => {
-    if (typeof window !== "undefined") {
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-    }
-  };
+  const scrollToTop = () => scrollToSection(0);
 
   return (
     <footer className="bg-surface-2 pt-12 md:pt-16 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:pb-8 overflow-hidden transition-colors">

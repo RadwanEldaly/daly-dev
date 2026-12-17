@@ -18,6 +18,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Preloader } from "@/components/motion/Preloader";
+import { StackingSections } from "@/components/motion/StackingSections";
 
 interface LandingPageProps {
   locale: Locale;
@@ -40,17 +41,25 @@ export function LandingPage({ locale }: LandingPageProps) {
           <Navbar />
 
           <main className="flex-1">
-            <div className="home-stack-panel section-dark">
-              <Hero />
-            </div>
-
-            <div className="home-stack-panel section-light">
-              <WorkShowcase />
-            </div>
-
-            <div className="home-stack-panel section-dark">
-              <Services surface="dark" />
-            </div>
+            <StackingSections
+              sections={[
+                {
+                  id: "hero",
+                  className: "section-dark",
+                  content: <Hero />,
+                },
+                {
+                  id: "work-showcase",
+                  className: "section-light",
+                  content: <WorkShowcase />,
+                },
+                {
+                  id: "services",
+                  className: "section-dark",
+                  content: <Services surface="dark" />,
+                },
+              ]}
+            />
 
             <div className="home-stack-panel section-light">
               <WhyDalyDev />

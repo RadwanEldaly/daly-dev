@@ -27,7 +27,8 @@ export function OurWorksSection() {
     if (!section || !cards.length) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches) {
+    const compactViewport = window.matchMedia("(max-width: 767px)");
+    if (reducedMotion.matches || compactViewport.matches) {
       gsap.set(cards, { clearProps: "all" });
       return;
     }

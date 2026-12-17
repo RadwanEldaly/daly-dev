@@ -4,7 +4,6 @@
   flex-direction: column;
   width: 100%;
   isolation: isolate;
-  padding-bottom: calc(var(--stack-count) * var(--stack-offset));
 }
 
 .panel {
@@ -12,8 +11,13 @@
   top: 0;
   flex: 0 0 auto;
   width: 100%;
-  padding-top: calc(var(--stack-index) * var(--stack-offset));
   isolation: isolate;
+}
+
+/* Oversized sections stay in normal document flow so every line can scroll past. */
+.panel[data-stack-tall] {
+  position: relative;
+  top: auto;
 }
 
 .surface {
@@ -24,32 +28,20 @@
   background-color: var(--bg);
   color: var(--text);
   border: 1px solid rgba(126, 186, 209, 0.24);
-  border-radius: 24px;
+  border-radius: 24px 24px 0 0;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
-/* Touch-sized viewports keep native document flow and full content reachability.
-   The same 24px frame remains, but panels do not pin over one another. */
-@media (max-width: 1023px) {
-  .deck {
-    padding-bottom: 0;
-  }
-
-  .panel {
-    position: relative;
-    top: auto;
-    padding-top: 0;
-    z-index: auto !important;
-  }
-
+@media (max-width: 767px) {
   .surface {
     min-height: 100svh;
     margin-inline: 8px;
+    border-radius: 20px 20px 0 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel,
-  .surface {
-    scroll-behavior: auto;
-  }
+  .panel { position: relative; top: auto; }
+  .surface { transform: none !important; opacity: 1 !important; }
 }

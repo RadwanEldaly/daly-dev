@@ -84,6 +84,18 @@
   --sys-panel-border: rgba(255, 255, 255, 0.16);
   --sys-panel-shadow: 0 24px 48px rgba(0, 0, 0, 0.42);
 
+  --folder-back-from: #263845;
+  --folder-back-mid: #1B2832;
+  --folder-back-to: #111A22;
+  --folder-back-stroke: rgba(126, 186, 209, 0.28);
+  --folder-flap-bg: linear-gradient(165deg, rgba(38, 56, 69, 0.72) 0%, rgba(24, 35, 43, 0.84) 55%, rgba(14, 21, 27, 0.92) 100%);
+  --folder-flap-border: rgba(126, 186, 209, 0.24);
+  --folder-flap-specular: rgba(196, 213, 223, 0.45);
+  --folder-flap-text: #E6F0F5;
+  --folder-flap-muted: #93B4C7;
+  --folder-shadow-ambient: 0 22px 44px -10px rgba(0, 0, 0, 0.65);
+  --folder-shadow-contact: 0 6px 14px -4px rgba(0, 0, 0, 0.78);
+
   --brand: var(--text);
   --brand-border: var(--border-strong);
   --subtle: var(--border);
@@ -185,6 +197,18 @@
   --sys-panel-bg: #1A1D24;
   --sys-panel-border: rgba(255, 255, 255, 0.16);
   --sys-panel-shadow: 0 24px 48px rgba(0, 0, 0, 0.42);
+
+  --folder-back-from: #263845;
+  --folder-back-mid: #1B2832;
+  --folder-back-to: #111A22;
+  --folder-back-stroke: rgba(126, 186, 209, 0.28);
+  --folder-flap-bg: linear-gradient(165deg, rgba(38, 56, 69, 0.72) 0%, rgba(24, 35, 43, 0.84) 55%, rgba(14, 21, 27, 0.92) 100%);
+  --folder-flap-border: rgba(126, 186, 209, 0.24);
+  --folder-flap-specular: rgba(196, 213, 223, 0.45);
+  --folder-flap-text: #E6F0F5;
+  --folder-flap-muted: #93B4C7;
+  --folder-shadow-ambient: 0 22px 44px -10px rgba(0, 0, 0, 0.65);
+  --folder-shadow-contact: 0 6px 14px -4px rgba(0, 0, 0, 0.78);
   --brand: var(--text);
   --brand-border: var(--border-strong);
   --subtle: var(--border);
@@ -261,11 +285,93 @@
   --sys-panel-bg: #FFFFFF;
   --sys-panel-border: rgba(9, 13, 16, 0.1);
   --sys-panel-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
+
+  --folder-back-from: #C9D8E4;
+  --folder-back-mid: #B6C9D9;
+  --folder-back-to: #9FB7CB;
+  --folder-back-stroke: rgba(38, 56, 69, 0.22);
+  --folder-flap-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.78) 0%, rgba(232, 240, 247, 0.82) 56%, rgba(213, 226, 237, 0.9) 100%);
+  --folder-flap-border: rgba(38, 56, 69, 0.16);
+  --folder-flap-specular: rgba(255, 255, 255, 0.92);
+  --folder-flap-text: #090D10;
+  --folder-flap-muted: #3A5263;
+  --folder-shadow-ambient: 0 20px 38px -12px rgba(9, 13, 16, 0.22);
+  --folder-shadow-contact: 0 6px 12px -4px rgba(9, 13, 16, 0.28);
   --brand: var(--text);
   --brand-border: var(--border-strong);
   --subtle: var(--border);
   background: var(--bg);
   color: var(--text);
+}
+
+/* Homepage panels layer over the previous panel while retaining natural content height. */
+.home-panel {
+  position: sticky;
+  top: min(0px, calc(100svh - var(--panel-height, 100svh)));
+  z-index: var(--panel-order);
+  min-height: 100svh;
+  border-radius: 1.25rem 1.25rem 0 0;
+  isolation: isolate;
+}
+
+.home-panel > .section-light,
+.home-panel > .section-dark {
+  border-radius: inherit;
+}
+
+.home-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(128, 128, 128, 0.16);
+  border-bottom: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.our-works-surface {
+  color-scheme: light;
+  --bg: #faf9f6;
+  --surface: #fffefa;
+  --surface-2: #f1f0ec;
+  --border: rgba(31, 35, 38, 0.11);
+  --border-strong: rgba(31, 35, 38, 0.2);
+  --text: #202326;
+  --text-2: #62676a;
+  --text-3: #777d80;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.folder-stage {
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.2));
+}
+
+.folder-flap-glass {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+@media (max-width: 767px) {
+  .home-panel {
+    border-radius: 1rem 1rem 0 0;
+  }
+
+  .folder-stage {
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.18));
+  }
+
+  .folder-flap-glass {
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
 }
 
 @theme inline {
@@ -372,7 +478,7 @@ body {
 
 /* Anchors offset for sticky navbar */
 [id] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: calc(5rem + env(safe-area-inset-top, 0px));
 }
 
 /* Interactive focus rings */

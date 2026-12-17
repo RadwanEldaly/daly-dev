@@ -1,15 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
-import Lenis from "lenis";
 import { ensureGsap } from "@/lib/gsap";
 
 export function SmoothScroll() {
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const { gsap, ScrollTrigger } = ensureGsap();
-    const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
+    const { ScrollTrigger } = ensureGsap();
     let refreshTimer: number | undefined;
     const refreshScrollTriggers = () => {
       window.clearTimeout(refreshTimer);
@@ -18,56 +15,69 @@ export function SmoothScroll() {
       }, 60);
     };
 
-    document.fonts?.ready?.then(refreshScrollTriggers);
+    const getTargetForHash = (hash: string) => {
+      if (!hash || hash === "#") return;
 
-    // Completely disable Lenis on touch/mobile devices so mobile uses 100% native hardware momentum scrolling
-    const isTouch = window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
-    const isDesktop = window.matchMedia("(pointer: fine) and (min-width: 1024px)").matches;
+      let id: string;
+      try {
+        id = decodeURIComponent(hash.slice(1));
+      } catch {
+        return;
+      }
 
-    if (isReduced || isTouch || !isDesktop) {
-      return () => {
-        window.clearTimeout(refreshTimer);
-      };
-    }
-
-    // Desktop only: ultra-light Lenis synced cleanly to GSAP ticker + ScrollTrigger
-    const lenis = new Lenis({
-      lerp: 0.12,
-      wheelMultiplier: 1.0,
-      touchMultiplier: 0,
-      smoothWheel: true,
-      syncTouch: false,
-      infinite: false,
-    });
-
-    lenis.on("scroll", ScrollTrigger.update);
-
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
+      return document.getElementById(id);
     };
 
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+    const scrollToHash = (hash: string, behavior: ScrollBehavior) => {
+      getTargetForHash(hash)?.scrollIntoView({ block: "start", behavior });
+    };
 
-    // Smooth scroll for anchor clicks with offset 5rem (80px)
+    document.fonts?.ready?.then(() => {
+      refreshScrollTriggers();
+      scrollToHash(window.location.hash, "auto");
+    });
+
+    // Handle each same-page hash once and preserve it in browser history.
     const onAnchorClick = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="#"]');
+      const clicked = e.target;
+      if (!(clicked instanceof Element)) return;
+      const target = clicked.closest<HTMLAnchorElement>('a[href*="#"]');
       if (!target) return;
       const url = new URL(target.href, window.location.href);
       if (url.pathname !== window.location.pathname || !url.hash) return;
-      const element = document.querySelector(url.hash);
-      if (element) {
-        e.preventDefault();
-        lenis.scrollTo(element as HTMLElement, { offset: -80 });
-      }
+      if (!getTargetForHash(url.hash)) return;
+
+      e.preventDefault();
+      window.history.pushState(null, "", `${url.pathname}${url.search}${url.hash}`);
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth";
+      scrollToHash(url.hash, behavior);
     };
+
+    const onHistoryNavigation = () => {
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth";
+      scrollToHash(window.location.hash, behavior);
+    };
+
     document.addEventListener("click", onAnchorClick);
+    window.addEventListener("popstate", onHistoryNavigation);
+
+    let secondInitialHashFrame = 0;
+    const initialHashFrame = window.requestAnimationFrame(() => {
+      secondInitialHashFrame = window.requestAnimationFrame(() =>
+        scrollToHash(window.location.hash, "auto")
+      );
+    });
 
     return () => {
       window.clearTimeout(refreshTimer);
+      window.cancelAnimationFrame(initialHashFrame);
+      window.cancelAnimationFrame(secondInitialHashFrame);
       document.removeEventListener("click", onAnchorClick);
-      gsap.ticker.remove(tick);
-      lenis.destroy();
+      window.removeEventListener("popstate", onHistoryNavigation);
     };
   }, []);
 

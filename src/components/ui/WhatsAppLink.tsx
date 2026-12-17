@@ -47,8 +47,9 @@ export function WhatsAppLink({
     });
 
     // Push dataLayer event whatsapp_click
-    if (typeof window !== "undefined" && Array.isArray((window as any).dataLayer)) {
-      (window as any).dataLayer.push({
+    const win = window as Window & { dataLayer?: Record<string, unknown>[] };
+    if (typeof window !== "undefined" && Array.isArray(win.dataLayer)) {
+      win.dataLayer.push({
         event: "whatsapp_click",
         whatsapp_source: source,
         ...(plan ? { plan } : {}),

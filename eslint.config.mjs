@@ -1,10 +1,20 @@
-import nextPlugin from "@next/eslint-plugin-next";
+import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
+import nextTypescript from "eslint-config-next/typescript";
 
 const eslintConfig = [
-  nextPlugin.configs["core-web-vitals"],
   {
-    ignores: [".next/**", "node_modules/**", "build/**"],
+    ignores: [
+      ".next/**",
+      "**/.next/**",
+      "out/**",
+      "build/**",
+      "node_modules/**",
+      "**/node_modules/**",
+      "daly-dev/**",
+    ],
   },
+  ...nextCoreWebVitals,
+  ...nextTypescript,
 ];
 
 export default eslintConfig;

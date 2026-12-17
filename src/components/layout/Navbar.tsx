@@ -27,7 +27,6 @@ import {
   isNavItemActive,
   type NavGroupId,
   type NavIconName,
-  type SitePageItem,
 } from "@/content/navigation";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { ArrowButton } from "@/components/ui/ArrowButton";
@@ -61,6 +60,13 @@ export function Navbar() {
   const [isHidden, setIsHidden] = useState(false);
   const [hasFocusWithin, setHasFocusWithin] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setIsOpen(false);
+    setIsHidden(false);
+  }
 
   const notchRef = useRef<HTMLDivElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
@@ -73,18 +79,9 @@ export function Navbar() {
     setIsMobileMenuOpen(isOpen);
   }, [isOpen, setIsMobileMenuOpen]);
 
-  // Close expanded panel cleanly on route change
-  useEffect(() => {
-    setIsOpen(false);
-    setIsHidden(false);
-  }, [pathname]);
-
   // Track active in-page section when on Home
   useEffect(() => {
-    if (!isHome) {
-      setActiveSection("");
-      return;
-    }
+    if (!isHome) return;
     const target = document.getElementById("process");
     if (!target) return;
 
@@ -206,20 +203,6 @@ export function Navbar() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen]);
-
-  const handleLinkClick = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>, item: SitePageItem) => {
-      setIsOpen(false);
-      if (item.hash && isHome) {
-        const target = document.querySelector(item.hash);
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: "smooth" });
-        }
-      }
-    },
-    [isHome]
-  );
 
   const handleLogoClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -359,7 +342,7 @@ export function Navbar() {
                             item,
                             pathname,
                             locale,
-                            activeSection
+                            isHome ? activeSection : ""
                           );
                           const href = getNavHref(item, locale, isHome);
 
@@ -367,7 +350,7 @@ export function Navbar() {
                             <Link
                               key={item.id}
                               href={href}
-                              onClick={(e) => handleLinkClick(e, item)}
+                              onClick={() => setIsOpen(false)}
                               aria-current={active ? "page" : undefined}
                               className={cn(
                                 "group flex items-center gap-3 px-2.5 py-2 sm:p-2.5 rounded-xl border transition-colors text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",

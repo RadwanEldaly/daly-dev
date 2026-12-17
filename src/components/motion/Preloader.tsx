@@ -19,8 +19,8 @@ export function Preloader() {
     // Skip for returning visitors within the same session
     try {
       if (sessionStorage.getItem("daly-preloader") || sessionStorage.getItem("daly-preloaded")) {
-        setDone(true);
-        return;
+        const rafId = requestAnimationFrame(() => setDone(true));
+        return () => cancelAnimationFrame(rafId);
       }
     } catch {}
 
@@ -28,8 +28,8 @@ export function Preloader() {
     const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (isMobile || isReduced) {
-      setDone(true);
-      return;
+      const rafId = requestAnimationFrame(() => setDone(true));
+      return () => cancelAnimationFrame(rafId);
     }
 
     const duration = 650; // DALY-012: <= 700ms count (fast, deliberate, smooth)

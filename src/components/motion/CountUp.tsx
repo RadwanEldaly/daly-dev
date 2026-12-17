@@ -27,7 +27,6 @@ export function CountUp({
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
-      setValue(target);
       return;
     }
 

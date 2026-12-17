@@ -40,7 +40,7 @@ export function Services({ surface = "dark" }: { surface?: "light" | "dark" }) {
               trigger: sectionRef.current,
               start: "top 90%",
               end: "top 58%",
-              scrub: 0.6,
+              scrub: true,
             },
           }
         );

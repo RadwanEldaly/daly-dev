@@ -1,4 +1,4 @@
 @import "tailwindcss";
+@import "./globals-base.css";
 @import "./globals-part-1.css";
-@import "./globals-part-2.css";
-@import "./globals-part-3.css";
+@import "./globals-components.css";

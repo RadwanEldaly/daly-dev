@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { gsap } from "gsap";
 import { useLanguage } from "@/context/LanguageContext";
 import { landingCopy } from "@/content/landing";
 import { ArrowCircle } from "@/components/ui/ArrowCircle";
@@ -10,198 +8,116 @@ import { ArrowCircle } from "@/components/ui/ArrowCircle";
 export function Hero() {
   const { locale } = useLanguage();
   const copy = landingCopy[locale].hero;
-  const isAr = locale === "ar";
-  const widestWord = copy.rotatingWords.reduce(
-    (widest, word) => (word.length > widest.length ? word : widest),
-    ""
-  );
-  const heroRef = useRef<HTMLElement>(null);
-  const wordRefs = useRef<Array<HTMLSpanElement | null>>([]);
-  const primaryCtaRef = useRef<HTMLAnchorElement>(null);
-  const secondaryCtaRef = useRef<HTMLAnchorElement>(null);
-  const contactHref = isAr ? "/contact" : "/en/contact";
-  const portfolioHref = isAr ? "/portfolio" : "/en/portfolio";
-
-  useEffect(() => {
-    const words = copy.rotatingWords
-      .map((_, index) => wordRefs.current[index])
-      .filter((word): word is HTMLSpanElement => word !== null);
-
-    if (!heroRef.current || words.length === 0) return;
-
-    const magnetCleanup: Array<() => void> = [];
-    const context = gsap.context(() => {
-      const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-
-      gsap.set(words, {
-        opacity: 0,
-        yPercent: prefersReducedMotion ? 0 : 110,
-      });
-      gsap.set(words[0], { opacity: 1, yPercent: 0 });
-
-      if (!prefersReducedMotion) {
-        const timeline = gsap.timeline({ repeat: -1 });
-        words.forEach((currentWord, index) => {
-          const nextWord = words[(index + 1) % words.length];
-          timeline
-            .to({}, { duration: 2.5 })
-            .set(nextWord, { opacity: 0, yPercent: 110 })
-            .to(currentWord, {
-              opacity: 0,
-              yPercent: -110,
-              duration: 0.42,
-              ease: "power2.in",
-            })
-            .to(
-              nextWord,
-              { opacity: 1, yPercent: 0, duration: 0.46, ease: "power3.out" },
-              "<0.08"
-            );
-        });
-
-        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-          const buttons = [primaryCtaRef.current, secondaryCtaRef.current].filter(
-            (button): button is HTMLAnchorElement => button !== null
-          );
-          buttons.forEach((button) => {
-            const moveX = gsap.quickTo(button, "x", {
-              duration: 0.22,
-              ease: "power3.out",
-            });
-            const moveY = gsap.quickTo(button, "y", {
-              duration: 0.22,
-              ease: "power3.out",
-            });
-            const handlePointerMove = (event: PointerEvent) => {
-              const bounds = button.getBoundingClientRect();
-              const offsetX = (event.clientX - bounds.left) / bounds.width - 0.5;
-              const offsetY = (event.clientY - bounds.top) / bounds.height - 0.5;
-              moveX(gsap.utils.clamp(-8, 8, offsetX * 16) * (isAr ? -1 : 1));
-              moveY(gsap.utils.clamp(-8, 8, offsetY * 16));
-            };
-            const reset = () => {
-              moveX(0);
-              moveY(0);
-            };
-
-            button.addEventListener("pointermove", handlePointerMove);
-            button.addEventListener("pointerleave", reset);
-            magnetCleanup.push(() => {
-              button.removeEventListener("pointermove", handlePointerMove);
-              button.removeEventListener("pointerleave", reset);
-            });
-          });
-        }
-      }
-    }, heroRef);
-
-    return () => {
-      magnetCleanup.forEach((cleanup) => cleanup());
-      context.revert();
-    };
-  }, [copy.rotatingWords, isAr]);
+  const isArabic = locale === "ar";
 
   return (
     <section
       id="hero"
-      ref={heroRef}
-      dir={isAr ? "rtl" : "ltr"}
-      className="hero-panel relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden px-5 pb-6 pt-24 text-center sm:px-8 sm:pb-9 sm:pt-28"
+      className="home-hero relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden px-5 pb-7 pt-28 text-center sm:px-8 sm:pb-9 sm:pt-32"
+      aria-labelledby="home-hero-title"
     >
-      <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="home-hero__grid pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 items-center justify-center">
-        <div className="flex w-full flex-col items-center">
-          <p
-            className={`mb-6 text-xs font-medium text-[var(--muted)] sm:mb-8 sm:text-sm ${
-              isAr ? "tracking-normal" : "tracking-[0.14em]"
-            }`}
+      <svg
+        className="home-hero__geometry pointer-events-none absolute inset-0 h-full w-full"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="home-geometry-line" x1="180" y1="120" x2="1270" y2="790" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#7EBAD1" stopOpacity="0.02" />
+            <stop offset="0.48" stopColor="#7EBAD1" stopOpacity="0.72" />
+            <stop offset="1" stopColor="#C4D5DF" stopOpacity="0.08" />
+          </linearGradient>
+          <radialGradient id="home-geometry-node">
+            <stop stopColor="#C4D5DF" stopOpacity="0.72" />
+            <stop offset="1" stopColor="#7EBAD1" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <g className="home-geometry-organic" stroke="url(#home-geometry-line)" strokeWidth="1.15">
+          <path className="home-geometry-trace home-geometry-trace--one" pathLength="1000" d="M-150 680C60 570 90 300 300 265C474 235 498 525 680 515C864 505 894 160 1090 174C1252 186 1292 430 1580 270" />
+          <path className="home-geometry-trace home-geometry-trace--two" pathLength="1000" d="M-170 765C85 700 188 475 340 438C520 394 580 678 760 670C958 662 1010 345 1164 352C1322 358 1385 552 1580 470" />
+          <path className="home-geometry-trace home-geometry-trace--three" pathLength="1000" d="M-90 230C105 330 184 118 365 130C550 142 556 350 730 362C905 374 1025 90 1195 116C1348 140 1400 265 1540 225" />
+        </g>
+
+        <g className="home-geometry-parametric" stroke="#7EBAD1" strokeOpacity="0.26" strokeWidth="1">
+          <path d="M720 90V810" />
+          <path d="M110 450H1330" />
+          <path d="M350 170L1090 730" strokeOpacity="0.13" />
+          <path d="M1090 170L350 730" strokeOpacity="0.13" />
+          <path d="M510 450C510 334 604 240 720 240C836 240 930 334 930 450C930 566 836 660 720 660C604 660 510 566 510 450Z" strokeOpacity="0.24" />
+          <path d="M430 450C430 290 560 160 720 160C880 160 1010 290 1010 450C1010 610 880 740 720 740C560 740 430 610 430 450Z" strokeOpacity="0.14" />
+          <path d="M610 450C610 389 659 340 720 340C781 340 830 389 830 450C830 511 781 560 720 560C659 560 610 511 610 450Z" strokeOpacity="0.2" />
+        </g>
+
+        <g className="home-geometry-nodes">
+          <circle cx="300" cy="265" r="18" fill="url(#home-geometry-node)" />
+          <circle cx="300" cy="265" r="3" fill="#C4D5DF" fillOpacity="0.8" />
+          <circle cx="1090" cy="174" r="16" fill="url(#home-geometry-node)" />
+          <circle cx="1090" cy="174" r="2.8" fill="#7EBAD1" />
+          <circle cx="760" cy="670" r="15" fill="url(#home-geometry-node)" />
+          <circle cx="760" cy="670" r="2.6" fill="#C4D5DF" />
+          <circle cx="365" cy="130" r="12" fill="url(#home-geometry-node)" />
+          <circle cx="365" cy="130" r="2.2" fill="#7EBAD1" />
+          <circle cx="1164" cy="352" r="12" fill="url(#home-geometry-node)" />
+          <circle cx="1164" cy="352" r="2.2" fill="#C4D5DF" />
+        </g>
+      </svg>
+
+      <div className="home-hero__content relative z-10 mx-auto flex w-full max-w-[1120px] flex-1 flex-col items-center justify-center">
+        <p className="home-hero__eyebrow mb-7 inline-flex items-center gap-3 text-[10px] font-semibold uppercase sm:mb-9 sm:text-xs">
+          <span className="home-hero__eyebrow-line" aria-hidden="true" />
+          <span>{copy.badge}</span>
+          <span className="home-hero__eyebrow-line" aria-hidden="true" />
+        </p>
+
+        <h1
+          id="home-hero-title"
+          className="home-hero__title max-w-[1080px] text-[clamp(2.35rem,7.2vw,6.25rem)] font-medium"
+        >
+          <span className="home-hero__title-line block">{copy.headingLead}</span>
+          <span className="home-hero__title-line block">
+            <span className="home-hero__title-accent">{copy.headingAccent}</span>
+            {" "}
+            {copy.headingTail}
+          </span>
+        </h1>
+
+        <p className="home-hero__description mt-7 max-w-[650px] text-sm leading-8 sm:mt-9 sm:text-base sm:leading-9">
+          {copy.sub}
+        </p>
+
+        <div className="mt-9 flex w-full flex-col items-center justify-center gap-3 sm:mt-11 sm:w-auto sm:flex-row sm:gap-4">
+          <Link
+            href={isArabic ? "/contact" : "/en/contact"}
+            className="home-hero__button home-hero__button--primary w-full sm:w-auto"
           >
-            {copy.badge}
-          </p>
-
-          <h1
-            aria-label={`${isAr ? "نبني لك" : "We build you"} ${copy.rotatingWords[0]} ${
-              isAr ? "يشتغل لصالحك." : "that works for you."
-            }`}
-            className={`mb-5 max-w-full text-[clamp(1.9rem,7vw,5.5rem)] font-medium text-[var(--text)] sm:mb-7 ${
-              isAr
-                ? "leading-[1.32] tracking-normal"
-                : "leading-[1.12] tracking-[-0.04em]"
-            }`}
+            <span>{copy.cta}</span>
+            <ArrowCircle direction={isArabic ? "rtl" : "ltr"} />
+          </Link>
+          <Link
+            href={isArabic ? "/portfolio" : "/en/portfolio"}
+            className="home-hero__button home-hero__button--secondary w-full sm:w-auto"
           >
-            <span className="block">
-              {isAr ? "نبني لك" : "We build you a"}{" "}
-              <span className="hero-rotator text-[var(--accent)]" aria-hidden="true">
-                <span className="hero-rotator-reserve">{widestWord}</span>
-                {copy.rotatingWords.map((word, index) => (
-                  <span
-                    key={word}
-                    ref={(element) => {
-                      wordRefs.current[index] = element;
-                    }}
-                    className={`hero-word ${index === 0 ? "hero-word-active" : ""}`}
-                    style={
-                      index === 0
-                        ? { opacity: 1, transform: "translateY(0)" }
-                        : undefined
-                    }
-                  >
-                    {word}
-                  </span>
-                ))}
-              </span>
-            </span>
-            <span className="block">
-              {isAr ? "يشتغل لصالحك." : "that works for you."}
-            </span>
-          </h1>
-
-          <p className="mb-8 max-w-[620px] text-sm leading-7 text-[var(--muted)] sm:mb-10 sm:text-base sm:leading-8">
-            {copy.sub}
-          </p>
-
-          <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-8">
-            <Link
-              ref={primaryCtaRef}
-              href={contactHref}
-              className="arrow-pill arrow-pill-primary arrow-pill-large hero-magnetic text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
-            >
-              <span>{copy.cta}</span>
-              <ArrowCircle direction={isAr ? "rtl" : "ltr"} />
-            </Link>
-            <Link
-              ref={secondaryCtaRef}
-              href={portfolioHref}
-              className="arrow-pill arrow-pill-secondary arrow-pill-large hero-secondary hero-magnetic text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
-            >
-              <span className="hero-secondary-label">{copy.secondary}</span>
-              <ArrowCircle direction={isAr ? "rtl" : "ltr"} variant="outlined" />
-            </Link>
-          </div>
+            <span>{copy.secondary}</span>
+            <ArrowCircle direction={isArabic ? "rtl" : "ltr"} variant="outlined" />
+          </Link>
         </div>
       </div>
 
-      <ul className="relative z-10 mx-auto grid w-full max-w-[960px] grid-cols-3 border-t border-[var(--hairline)] pt-5 sm:pt-6">
-        {copy.stats.map((stat, index) => (
-          <li
-            key={stat.label}
-            className="flex flex-col items-center gap-1 px-1 sm:gap-2 sm:px-3"
-          >
-            <span
-              dir={index === 2 ? "ltr" : "auto"}
-              className="text-[11px] font-medium text-[var(--text)] sm:text-sm"
-            >
-              {stat.value}
-            </span>
-            <span className="text-[9px] leading-4 text-[var(--muted)] sm:text-xs">
-              {stat.label}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <div className="home-hero__footer relative z-10 mx-auto flex w-full max-w-[1240px] items-center justify-between gap-4">
+        <span className="home-hero__footer-label">
+          {isArabic ? "تصميم وتطوير تجارب رقمية" : "Digital design & development"}
+        </span>
+        <Link href="#about" className="home-hero__scroll-link">
+          <span>{copy.scrollLabel}</span>
+          <span className="home-hero__scroll-mark" aria-hidden="true">↓</span>
+        </Link>
+        <span className="home-hero__footer-index" dir="ltr">01 — 03</span>
+      </div>
     </section>
   );
 }

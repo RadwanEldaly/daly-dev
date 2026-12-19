@@ -33,7 +33,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-surface-2 pt-12 md:pt-16 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:pb-8 overflow-hidden transition-colors">
+    <footer data-home-snap className="bg-surface-2 pt-12 md:pt-16 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:pb-8 overflow-hidden transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         {/* 4-Column Layout */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12">

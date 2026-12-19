@@ -19,9 +19,9 @@
   --background: #090B0D;
   --panel-light: #F3F2EE;
   --muted: #A0A5AC;
-  --accent: #8DF0CE;
+  --accent: #737373;
   --hero-highlight: #8AAF43;
-  --editorial-accent: #5F8E91;
+  --editorial-accent: #737373;
   --hero-bg-start: #07090A;
   --hero-bg-end: #0D1214;
   --cta-surface: #F2F3F5;
@@ -138,8 +138,8 @@
   z-index: 0;
   background: linear-gradient(
     0deg,
-    rgba(141, 240, 206, 0.07) 0%,
-    rgba(141, 240, 206, 0) 30%
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0) 30%
   );
   content: "";
   pointer-events: none;

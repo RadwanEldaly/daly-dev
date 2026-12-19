@@ -123,9 +123,11 @@ export function Navbar() {
   }, [isMobileMenuOpen]);
 
   const normalizedPath = pathname.replace(/\/$/, "") || "/";
-  const isActive = (item: NavItem) =>
-    normalizedPath === item.href.replace(/\/$/, "") ||
-    (item.id !== "home" && normalizedPath.startsWith(`${item.href}/`));
+  const isActive = (item: NavItem) => {
+    const itemPath = item.href.replace(/\/$/, "") || "/";
+    return normalizedPath === itemPath ||
+      (item.id !== "home" && normalizedPath.startsWith(itemPath + "/"));
+  };
   const closeMenu = () => setIsMobileMenuOpen(false);
   const foreground = navTheme === "light" ? "#0A0A0A" : "#FFFFFF";
 
@@ -145,7 +147,7 @@ export function Navbar() {
           aria-label="Daly Dev Home"
           className="relative z-20 shrink-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
         >
-          <BrandLogo size="nav" tone={navTheme} />
+          <BrandLogo size="nav" tone={navTheme === "dark" ? "light" : "dark"} />
         </Link>
 
         <div

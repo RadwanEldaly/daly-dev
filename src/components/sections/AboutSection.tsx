@@ -24,7 +24,7 @@ export function AboutSection() {
         </div>
 
         <div className="mt-4 grid gap-4 md:mt-10 md:grid-cols-[0.88fr_1.12fr] md:items-center md:gap-12 lg:gap-20" dir="ltr">
-          <figure data-home-reveal className="relative h-40 overflow-hidden bg-surface-2 sm:h-44 md:h-[min(68svh,680px)] md:min-h-[22rem]">
+          <figure data-home-reveal className="relative h-[240px] overflow-hidden bg-surface-2 sm:h-[260px] md:h-[min(68svh,680px)] md:min-h-[22rem]">
             <Image
               src="/brand/hero-showcase.jpg"
               alt={isArabic ? "حاسوب وهاتف يعرضان لوحة تحكم لمتجر إلكتروني" : "Laptop and phone displaying an online store dashboard"}

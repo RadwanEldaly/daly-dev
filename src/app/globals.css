@@ -73,6 +73,8 @@
   --btn-bg: #FFFFFF;
   --btn-fg: #000000;
   --btn-hover: #E4E4E7;
+  --cta-surface: #FFFFFF;
+  --cta-ink: #000000;
   --brand: var(--text);
   --brand-border: var(--border-strong);
   --subtle: var(--border);
@@ -93,6 +95,8 @@
   --btn-bg: #0A0A0A;
   --btn-fg: #FFFFFF;
   --btn-hover: #27272A;
+  --cta-surface: #000000;
+  --cta-ink: #FFFFFF;
   --brand: var(--text);
   --brand-border: var(--border-strong);
   --subtle: var(--border);

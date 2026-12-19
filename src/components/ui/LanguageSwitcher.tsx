@@ -25,12 +25,6 @@ export function LanguageSwitcher({ className, variant = "default" }: LanguageSwi
     targetPath = cleanPath === "" ? "/" : cleanPath;
   }
 
-  const handleSwitch = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    const currentHash = typeof window !== "undefined" ? window.location.hash : "";
-    window.location.href = `${targetPath}${currentHash}`;
-  };
-
   const label = content.navigation.langSwitchLabel;
   const ariaLabel = isArabic ? "Switch language to English" : "تغيير اللغة إلى العربية";
 
@@ -38,7 +32,6 @@ export function LanguageSwitcher({ className, variant = "default" }: LanguageSwi
     return (
       <a
         href={targetPath}
-        onClick={handleSwitch}
         aria-label={ariaLabel}
         title={ariaLabel}
         className={cn(
@@ -55,7 +48,6 @@ export function LanguageSwitcher({ className, variant = "default" }: LanguageSwi
     return (
       <a
         href={targetPath}
-        onClick={handleSwitch}
         aria-label={ariaLabel}
         title={ariaLabel}
         className={cn(
@@ -71,7 +63,6 @@ export function LanguageSwitcher({ className, variant = "default" }: LanguageSwi
   return (
     <a
       href={targetPath}
-      onClick={handleSwitch}
       aria-label={ariaLabel}
       title={ariaLabel}
       className={cn(

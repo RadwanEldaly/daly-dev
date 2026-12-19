@@ -30,6 +30,7 @@ export function TechLogo({
       alt={withLabel ? "" : tech.name}
       width={size}
       height={size}
+      style={{ width: size, height: size }}
       loading="eager"
       className={cn("shrink-0 object-contain", className)}
     />

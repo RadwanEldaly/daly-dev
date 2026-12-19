@@ -4,6 +4,7 @@ import "@/app/globals.css";
 import { siteContent } from "@/content/site";
 import { Analytics } from "@/components/analytics/Analytics";
 import { ThemeAndJsonLdHead } from "@/components/layout/ThemeAndJsonLdHead";
+import { PageTransition } from "@/components/motion/PageTransition";
 
 const defaultContent = siteContent.en;
 
@@ -78,6 +79,7 @@ export default function EnglishRootLayout({
         className="min-h-screen bg-bg text-main antialiased selection:bg-surface-2 selection:text-main"
         suppressHydrationWarning
       >
+        <PageTransition />
         {children}
         <Analytics />
       </body>

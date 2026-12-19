@@ -32,16 +32,25 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
   const items = featuredOnly ? rawItems.slice(0, 3) : rawItems;
 
   return (
-    <section id="projects" className="section-pad bg-bg transition-colors">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        {/* Head */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14 lg:mb-16">
+    <section
+      id="projects"
+      aria-label={featuredOnly ? (isAr ? "أعمال مختارة" : "Selected work") : undefined}
+      className={featuredOnly ? "homepage-work section-dark flex min-h-svh flex-col justify-center py-12 transition-colors sm:py-16 lg:py-20" : "section-pad bg-bg transition-colors"}
+    >
+      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10">
+        <div data-home-reveal={featuredOnly ? "" : undefined} className={featuredOnly ? "mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between" : "mb-14 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:mb-16"}>
           <div>
-            <RevealText
-              as="h2"
-              text={copy.title}
-              className="text-[clamp(1.75rem,3vw,2.75rem)] font-semibold text-main leading-tight mb-2"
-            />
+            {featuredOnly ? (
+              <h2 className="mb-2 text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-tight text-main">
+                {copy.title}
+              </h2>
+            ) : (
+              <RevealText
+                as="h2"
+                text={copy.title}
+                className="mb-2 text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-tight text-main"
+              />
+            )}
             <p className="text-base text-secondary">
               {isAr
                 ? "نماذج حقيقية من مواقع ومتاجر إلكترونية قمنا بتصميمها وبرمجتها لعملائنا."
@@ -56,7 +65,19 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
         </div>
 
         {/* Pure CSS Sticky Stacked Cards */}
-        <div className="relative space-y-8 mb-12">
+        <div
+          data-project-grid={featuredOnly ? "" : undefined}
+          role={featuredOnly ? "region" : undefined}
+          aria-label={featuredOnly ? (isAr ? "تصفح الأعمال المختارة" : "Browse selected work") : undefined}
+          tabIndex={featuredOnly ? 0 : undefined}
+          onKeyDown={featuredOnly ? (event) => {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+            event.preventDefault();
+            const direction = isAr ? (event.key === "ArrowLeft" ? -1 : 1) : (event.key === "ArrowRight" ? 1 : -1);
+            event.currentTarget.scrollBy({ left: direction * 360, behavior: "smooth" });
+          } : undefined}
+          className={featuredOnly ? "grid gap-5 md:grid-cols-3" : "relative mb-12 space-y-8"}
+        >
           {items.map((p, idx) => {
             const m = META[p.slug] || {
               domain: `${p.slug}.online`,
@@ -67,12 +88,12 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
             return (
               <div
                 key={p.slug}
+                data-home-reveal={featuredOnly ? "" : undefined}
                 style={{ "--stack-idx": idx } as React.CSSProperties}
-                className="stack-card card-classic p-5 sm:p-8 bg-surface rounded-[16px] flex flex-col justify-between"
+                className={featuredOnly ? "flex h-full flex-col overflow-hidden border border-border bg-surface" : "stack-card card-classic flex flex-col justify-between rounded-[16px] bg-surface p-5 sm:p-8"}
               >
-                {/* Browser Window Frame */}
-                <div className="rounded-[12px] border border-border bg-surface-2 overflow-hidden mb-6">
-                  <div className="h-9 px-4 bg-surface-2 border-b border-border flex items-center justify-between text-xs">
+                <div className={featuredOnly ? "overflow-hidden bg-surface-2" : "mb-6 overflow-hidden rounded-[12px] border border-border bg-surface-2"}>
+                  <div className="flex h-8 items-center justify-between border-b border-border bg-surface-2 px-3 text-xs">
                     <span className="tabular-nums text-[11px] text-muted truncate" dir="ltr">
                       https://{m.domain}
                     </span>
@@ -83,6 +104,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
                       src={p.image || `/projects/${p.slug}.webp`}
                       alt={p.title}
                       fill
+                      loading={featuredOnly && idx === 0 ? "eager" : "lazy"}
                       sizes="(min-width: 1024px) 1100px, 100vw"
                       className="object-cover object-top"
                     />
@@ -90,9 +112,9 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
                 </div>
 
                 {/* Footer Meta: Name, Category, Domain, Arrow link */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                <div className={featuredOnly ? "flex flex-col justify-between gap-3 px-4 pb-4 pt-3 sm:px-5" : "flex flex-col justify-between gap-3 pt-2 sm:flex-row sm:items-center"}>
                   <div>
-                    <h3 className="font-semibold text-lg sm:text-2xl text-main font-latin">
+                    <h3 className="font-latin text-lg font-semibold text-main sm:text-xl">
                       {p.title}
                     </h3>
                     <p className="text-sm text-muted font-medium mt-1 flex items-center gap-3">

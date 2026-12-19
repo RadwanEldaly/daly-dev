@@ -74,7 +74,7 @@ export function LandingPage({ locale }: LandingPageProps) {
           snapTimeline.to({}, { duration: 1, ease: "none" });
 
           const refreshSnapLabels = () => {
-            snapTimeline.getLabels().forEach(({ name }) => snapTimeline.removeLabel(name));
+            Object.keys(snapTimeline.labels).forEach((name) => snapTimeline.removeLabel(name));
             const maxScroll = Math.max(1, ScrollTrigger.maxScroll(window));
             snapSections.forEach((section, index) => {
               const sectionTop = section.getBoundingClientRect().top + window.scrollY;

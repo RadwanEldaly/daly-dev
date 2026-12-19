@@ -124,7 +124,7 @@ export function Navbar() {
 
   const normalizedPath = pathname.replace(/\/$/, "") || "/";
   const isActive = (item: NavItem) =>
-    normalizedPath === item.href.replace(/\\/$/, "") ||
+    normalizedPath === item.href.replace(/\/$/, "") ||
     (item.id !== "home" && normalizedPath.startsWith(`${item.href}/`));
   const closeMenu = () => setIsMobileMenuOpen(false);
   const foreground = navTheme === "light" ? "#0A0A0A" : "#FFFFFF";

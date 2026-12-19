@@ -94,48 +94,65 @@ export function Navbar() {
       <nav
         aria-label={isAr ? "التنقل الرئيسي" : "Main navigation"}
         dir={isAr ? "rtl" : "ltr"}
-        className="relative mx-auto flex h-[76px] w-full max-w-[1280px] items-center justify-between gap-3 px-5 sm:px-8"
+        className="relative mx-auto flex h-[72px] w-full max-w-[1400px] items-center justify-between gap-3 px-4 sm:h-[76px] sm:px-6 lg:px-8"
       >
+        {/* Brand — visual end side (right in Arabic screenshot) */}
         <Link
           href={isAr ? "/" : "/en"}
           aria-label="Daly Dev Home"
-          className="shrink-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+          className="relative z-20 shrink-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
         >
           <BrandLogo size="nav" />
         </Link>
 
+        {/* Center capsule links — matches original screenshot pill nav */}
         <div
           dir={isAr ? "rtl" : "ltr"}
-          className="hero-nav-links absolute hidden items-center gap-7 md:flex lg:gap-9"
+          className="hero-nav-links absolute hidden items-center md:flex"
         >
-          {navLinks.map((item) => (
-            <Link
-              key={item.id}
-              href={item.href}
-              aria-current={isActive(item) ? "page" : undefined}
-              className={cn(
-                "whitespace-nowrap text-[13px] font-medium focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]",
-                isActive(item) ? "text-white" : "text-white/65 hover:text-white"
-              )}
-            >
-              {isAr ? item.ar : item.en}
-            </Link>
-          ))}
+          <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-1.5 backdrop-blur-md lg:gap-1.5 lg:px-3">
+            {navLinks.map((item) => (
+              <Link
+                key={item.id}
+                href={item.href}
+                aria-current={isActive(item) ? "page" : undefined}
+                className={cn(
+                  "whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12px] font-medium transition-colors lg:px-3 lg:text-[13px]",
+                  isActive(item)
+                    ? "bg-white/10 text-white"
+                    : "text-white/65 hover:text-white"
+                )}
+              >
+                {isAr ? item.ar : item.en}
+              </Link>
+            ))}
+          </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+        {/* Actions — visual start side (left in Arabic screenshot) */}
+        <div className="relative z-20 flex shrink-0 items-center gap-2 sm:gap-3">
           <LanguageSwitcher variant="plain" />
           <Link
             href={contactHref}
-            className="arrow-pill arrow-pill-primary arrow-pill-compact text-xs font-semibold sm:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-3.5 text-xs font-semibold text-black transition-transform duration-200 hover:-translate-y-0.5 sm:min-h-11 sm:px-4 sm:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
           >
             <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
-            {isHome ? <span aria-hidden="true" className="text-base font-bold">↗</span> : <ArrowCircle direction={isAr ? "rtl" : "ltr"} size="small" />}
+            <span aria-hidden="true" className="text-sm font-bold">
+              {isAr ? "←" : "→"}
+            </span>
           </Link>
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen((open) => !open)}
-            aria-label={isMobileMenuOpen ? (isAr ? "إغلاق القائمة" : "Close menu") : (isAr ? "فتح القائمة" : "Open menu")}
+            aria-label={
+              isMobileMenuOpen
+                ? isAr
+                  ? "إغلاق القائمة"
+                  : "Close menu"
+                : isAr
+                  ? "فتح القائمة"
+                  : "Open menu"
+            }
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-nav-menu"
             className="inline-flex min-h-11 items-center gap-2 rounded-sm px-1 text-xs font-medium text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] md:hidden"

@@ -17,8 +17,15 @@ export function Hero() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         "[data-home-hero-enter]",
-        { autoAlpha: 0, y: 22 },
-        { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.09, ease: "power3.out", clearProps: "transform" }
+        { autoAlpha: 0, y: 18 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform",
+        }
       );
     }, root);
     return () => ctx.revert();
@@ -30,20 +37,40 @@ export function Hero() {
       ref={rootRef}
       dir={isAr ? "rtl" : "ltr"}
       aria-labelledby="home-hero-title"
-      className="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#050505] px-4 pb-5 pt-24 text-white sm:px-7 sm:pt-28 lg:px-10"
+      className="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#000000] px-4 pb-4 pt-[88px] text-white sm:px-6 sm:pb-5 sm:pt-28 lg:px-10"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.12]"
-        style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px)", backgroundSize: "76px 76px", maskImage: "linear-gradient(to bottom,black,transparent 88%)" }}
+      {/* Grid + soft top light — matches original dark product-shot hero */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.14]"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px)",
+          backgroundSize: "72px 72px",
+          maskImage: "linear-gradient(to bottom,black,transparent 90%)",
+        }}
       />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[55%] bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,255,255,0.09),transparent_65%)]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[50%] bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,255,255,0.07),transparent_60%)]"
+      />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1480px] flex-1 items-center gap-3 lg:grid-cols-12 lg:gap-5">
-        <div className="order-1 flex flex-col items-start text-start lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:py-8">
-          <p data-home-hero-enter className="mb-4 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.12em] text-white/60 sm:mb-5 sm:text-xs">
-            <span className="h-px w-7 bg-white/50" aria-hidden="true" />
+      <div className="relative z-10 mx-auto grid w-full max-w-[1480px] flex-1 items-center gap-2 lg:grid-cols-12 lg:gap-4">
+        {/* Copy — right side in Arabic screenshot */}
+        <div className="order-1 flex flex-col items-start text-start lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:py-6">
+          <p
+            data-home-hero-enter
+            className="mb-3 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.08em] text-white/55 sm:mb-4 sm:text-xs"
+          >
+            <span className="h-px w-6 bg-white/45" aria-hidden="true" />
             {isAr ? "دالي ديف — تصميم وتطوير ويب" : "DALY DEV — WEB DESIGN & DEVELOPMENT"}
           </p>
-          <h1 id="home-hero-title" data-home-hero-enter className="max-w-[12ch] text-start text-[clamp(2.65rem,5.5vw,5.6rem)] font-bold leading-[1.18] tracking-[-0.055em]">
+
+          <h1
+            id="home-hero-title"
+            data-home-hero-enter
+            className="max-w-[11ch] text-start text-[clamp(2.4rem,5.2vw,5.1rem)] font-bold leading-[1.15] tracking-[-0.03em] sm:leading-[1.12]"
+          >
             {isAr ? (
               <>
                 <span className="block">مواقع ومتاجر</span>
@@ -56,31 +83,50 @@ export function Hero() {
               </>
             )}
           </h1>
-          <p data-home-hero-enter className="mt-5 max-w-[42rem] text-start text-sm leading-8 text-white/65 sm:mt-6 sm:text-base sm:leading-9">
+
+          <p
+            data-home-hero-enter
+            className="mt-4 max-w-[36rem] text-start text-[13px] leading-7 text-white/60 sm:mt-5 sm:text-[15px] sm:leading-8"
+          >
             {isAr
               ? "نطوّر تجارب رقمية واضحة وسريعة، من مواقع الشركات إلى متاجر Shopify والأنظمة المخصصة."
               : "We build clear, fast digital experiences — from company websites to Shopify stores and custom business systems."}
           </p>
-          <div data-home-hero-enter className="mt-7 flex w-full flex-wrap items-center gap-3 sm:mt-8">
-            <Link href={isAr ? "/contact" : "/en/contact"} className="inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-5 text-sm font-bold text-black transition-transform duration-200 hover:-translate-y-0.5">
+
+          <div data-home-hero-enter className="mt-6 flex w-full flex-wrap items-center gap-3 sm:mt-7">
+            <Link
+              href={isAr ? "/contact" : "/en/contact"}
+              className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-white px-5 text-sm font-bold text-black transition-transform duration-200 hover:-translate-y-0.5"
+            >
               <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
-              <span aria-hidden="true" className="text-base">↗</span>
+              <span aria-hidden="true">{isAr ? "←" : "↗"}</span>
             </Link>
-            <Link href={isAr ? "/portfolio" : "/en/portfolio"} className="inline-flex min-h-12 items-center gap-3 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/[0.05]">
+            <Link
+              href={isAr ? "/portfolio" : "/en/portfolio"}
+              className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-white/55 hover:bg-white/[0.04]"
+            >
               <span>{isAr ? "شوف أعمالنا" : "Explore our work"}</span>
-              <span aria-hidden="true" className="text-base">↗</span>
+              <span aria-hidden="true">{isAr ? "←" : "↗"}</span>
             </Link>
           </div>
         </div>
 
-        <div data-home-hero-enter className="order-2 -mx-3 min-w-0 lg:col-span-8 lg:col-start-1 lg:row-start-1 lg:mx-0 lg:row-span-1 lg:mt-16">
+        {/* Product scene — laptop + phone + floating cards */}
+        <div
+          data-home-hero-enter
+          className="order-2 -mx-2 min-w-0 lg:col-span-8 lg:col-start-1 lg:row-start-1 lg:mx-0 lg:mt-8"
+        >
           <HeroProductScene isAr={isAr} />
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto mt-3 flex w-full max-w-[1480px] items-center justify-between border-t border-white/15 pt-3 text-[10px] font-medium tracking-[0.08em] text-white/45 sm:mt-5 sm:pt-4 sm:text-[11px]">
+      <div className="relative z-10 mx-auto mt-2 flex w-full max-w-[1480px] items-center justify-between border-t border-white/10 pt-3 text-[10px] font-medium tracking-[0.08em] text-white/40 sm:mt-3 sm:pt-3.5 sm:text-[11px]">
         <span dir="ltr">01 / 03</span>
-        <span>{isAr ? "من الفكرة إلى تجربة رقمية متكاملة" : "From an idea to a complete digital experience"}</span>
+        <span>
+          {isAr
+            ? "من الفكرة إلى تجربة رقمية متكاملة"
+            : "From an idea to a complete digital experience"}
+        </span>
       </div>
     </section>
   );

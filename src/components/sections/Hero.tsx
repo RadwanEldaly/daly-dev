@@ -103,7 +103,7 @@ export function Hero() {
           <h1
             id="home-hero-title"
             data-home-hero-enter
-            className="max-w-[1400px] text-start text-[clamp(1.9rem,4.3vw,3.7rem)] font-medium leading-[1.2] tracking-[-0.03em]"
+            className="max-w-[1180px] text-start text-[clamp(2rem,4.8vw,4.25rem)] font-medium leading-[1.18] tracking-[-0.03em]"
           >
             {isAr ? (
               <>

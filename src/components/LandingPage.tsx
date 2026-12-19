@@ -25,30 +25,75 @@ export function LandingPage({ locale }: LandingPageProps) {
 
   useEffect(() => {
     const shell = shellRef.current;
-    if (!shell || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!shell) return;
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const context = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>("[data-home-reveal]").forEach((element) => {
-        gsap.fromTo(
-          element,
-          { autoAlpha: 0, y: 20 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.72,
-            ease: "power3.out",
-            clearProps: "transform",
-            scrollTrigger: {
-              trigger: element,
-              start: "top 90%",
-              once: true,
-            },
-          }
+      if (!reducedMotion) {
+        gsap.utils.toArray<HTMLElement>("[data-home-reveal]").forEach((element) => {
+          gsap.fromTo(
+            element,
+            { autoAlpha: 0, y: 20 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.62,
+              ease: "power3.out",
+              clearProps: "transform",
+              scrollTrigger: {
+                trigger: element,
+                start: "top 90%",
+                once: true,
+              },
+            }
+          );
+        });
+
+        const snapSections = Array.from(
+          shell.querySelectorAll<HTMLElement>("[data-home-snap]")
         );
-      });
+        if (snapSections.length > 1) {
+          const snapTimeline = gsap.timeline({
+            scrollTrigger: {
+              trigger: shell,
+              start: "top top",
+              end: () => "+=" + Math.max(1, ScrollTrigger.maxScroll(window)),
+              scrub: 0.12,
+              invalidateOnRefresh: true,
+              snap: {
+                snapTo: "labelsDirectional",
+                duration: { min: 0.2, max: 0.48 },
+                delay: 0.06,
+                ease: "power2.out",
+                inertia: false,
+              },
+            },
+          });
+
+          snapTimeline.to({}, { duration: 1, ease: "none" });
+
+          const refreshSnapLabels = () => {
+            snapTimeline.getLabels().forEach(({ name }) => snapTimeline.removeLabel(name));
+            const maxScroll = Math.max(1, ScrollTrigger.maxScroll(window));
+            snapSections.forEach((section, index) => {
+              const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+              const progress = Math.min(1, Math.max(0, sectionTop / maxScroll));
+              snapTimeline.addLabel(`section-${index + 1}`, progress);
+            });
+          };
+
+          ScrollTrigger.addEventListener("refresh", refreshSnapLabels);
+          refreshSnapLabels();
+        }
+      }
     }, shell);
 
-    return () => context.revert();
+    ScrollTrigger.refresh();
+
+    return () => {
+      context.revert();
+      ScrollTrigger.refresh();
+    };
   }, []);
 
   return (

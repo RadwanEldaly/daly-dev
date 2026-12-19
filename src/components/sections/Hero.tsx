@@ -1,122 +1,87 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { gsap } from "gsap";
 import { useLanguage } from "@/context/LanguageContext";
-import { landingCopy } from "@/content/landing";
 import { ArrowCircle } from "@/components/ui/ArrowCircle";
+import { HeroProductScene } from "@/components/ui/HeroProductScene";
 
 export function Hero() {
   const { locale } = useLanguage();
-  const copy = landingCopy[locale].hero;
-  const isArabic = locale === "ar";
+  const isAr = locale === "ar";
+  const rootRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        "[data-home-hero-enter]",
+        { autoAlpha: 0, y: 22 },
+        { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.09, ease: "power3.out", clearProps: "transform" }
+      );
+    }, root);
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
       id="hero"
-      className="home-hero relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden px-5 pb-7 pt-28 text-center sm:px-8 sm:pb-9 sm:pt-32"
+      ref={rootRef}
+      dir={isAr ? "rtl" : "ltr"}
       aria-labelledby="home-hero-title"
+      className="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#050505] px-4 pb-5 pt-24 text-white sm:px-7 sm:pt-28 lg:px-10"
     >
-      <div className="home-hero__grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.12]"
+        style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px)", backgroundSize: "76px 76px", maskImage: "linear-gradient(to bottom,black,transparent 88%)" }}
+      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[55%] bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,255,255,0.09),transparent_65%)]" />
 
-      <svg
-        className="home-hero__geometry pointer-events-none absolute inset-0 h-full w-full"
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="xMidYMid slice"
-        fill="none"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="home-geometry-line" x1="180" y1="120" x2="1270" y2="790" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#7EBAD1" stopOpacity="0.02" />
-            <stop offset="0.48" stopColor="#7EBAD1" stopOpacity="0.72" />
-            <stop offset="1" stopColor="#C4D5DF" stopOpacity="0.08" />
-          </linearGradient>
-          <radialGradient id="home-geometry-node">
-            <stop stopColor="#C4D5DF" stopOpacity="0.72" />
-            <stop offset="1" stopColor="#7EBAD1" stopOpacity="0" />
-          </radialGradient>
-        </defs>
+      <div className="relative z-10 mx-auto grid w-full max-w-[1480px] flex-1 items-center gap-3 lg:grid-cols-12 lg:gap-5">
+        <div className="order-1 flex flex-col items-start text-start lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:py-8">
+          <p data-home-hero-enter className="mb-4 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.12em] text-white/60 sm:mb-5 sm:text-xs">
+            <span className="h-px w-7 bg-white/50" aria-hidden="true" />
+            {isAr ? "دالي ديف — تصميم وتطوير ويب" : "DALY DEV — WEB DESIGN & DEVELOPMENT"}
+          </p>
+          <h1 id="home-hero-title" data-home-hero-enter className="max-w-[12ch] text-start text-[clamp(2.65rem,5.5vw,5.6rem)] font-bold leading-[1.18] tracking-[-0.055em]">
+            {isAr ? (
+              <>
+                <span className="block">مواقع ومتاجر</span>
+                <span className="block">تُبنى ببساطة واحتراف.</span>
+              </>
+            ) : (
+              <>
+                <span className="block">Websites & stores</span>
+                <span className="block">built with clarity.</span>
+              </>
+            )}
+          </h1>
+          <p data-home-hero-enter className="mt-5 max-w-[42rem] text-start text-sm leading-8 text-white/65 sm:mt-6 sm:text-base sm:leading-9">
+            {isAr
+              ? "نطوّر تجارب رقمية واضحة وسريعة، من مواقع الشركات إلى متاجر Shopify والأنظمة المخصصة."
+              : "We build clear, fast digital experiences — from company websites to Shopify stores and custom business systems."}
+          </p>
+          <div data-home-hero-enter className="mt-7 flex w-full flex-wrap items-center gap-3 sm:mt-8">
+            <Link href={isAr ? "/contact" : "/en/contact"} className="inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-5 text-sm font-bold text-black transition-transform duration-200 hover:-translate-y-0.5">
+              <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
+              <ArrowCircle direction={isAr ? "rtl" : "ltr"} />
+            </Link>
+            <Link href={isAr ? "/portfolio" : "/en/portfolio"} className="inline-flex min-h-12 items-center gap-3 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/[0.05]">
+              <span>{isAr ? "شوف أعمالنا" : "Explore our work"}</span>
+              <span aria-hidden="true" className="text-base">↗</span>
+            </Link>
+          </div>
+        </div>
 
-        <g className="home-geometry-organic" stroke="url(#home-geometry-line)" strokeWidth="1.15">
-          <path className="home-geometry-trace home-geometry-trace--one" pathLength="1000" d="M-150 680C60 570 90 300 300 265C474 235 498 525 680 515C864 505 894 160 1090 174C1252 186 1292 430 1580 270" />
-          <path className="home-geometry-trace home-geometry-trace--two" pathLength="1000" d="M-170 765C85 700 188 475 340 438C520 394 580 678 760 670C958 662 1010 345 1164 352C1322 358 1385 552 1580 470" />
-          <path className="home-geometry-trace home-geometry-trace--three" pathLength="1000" d="M-90 230C105 330 184 118 365 130C550 142 556 350 730 362C905 374 1025 90 1195 116C1348 140 1400 265 1540 225" />
-        </g>
-
-        <g className="home-geometry-parametric" stroke="#7EBAD1" strokeOpacity="0.26" strokeWidth="1">
-          <path d="M720 90V810" />
-          <path d="M110 450H1330" />
-          <path d="M350 170L1090 730" strokeOpacity="0.13" />
-          <path d="M1090 170L350 730" strokeOpacity="0.13" />
-          <path d="M510 450C510 334 604 240 720 240C836 240 930 334 930 450C930 566 836 660 720 660C604 660 510 566 510 450Z" strokeOpacity="0.24" />
-          <path d="M430 450C430 290 560 160 720 160C880 160 1010 290 1010 450C1010 610 880 740 720 740C560 740 430 610 430 450Z" strokeOpacity="0.14" />
-          <path d="M610 450C610 389 659 340 720 340C781 340 830 389 830 450C830 511 781 560 720 560C659 560 610 511 610 450Z" strokeOpacity="0.2" />
-        </g>
-
-        <g className="home-geometry-nodes">
-          <circle cx="300" cy="265" r="18" fill="url(#home-geometry-node)" />
-          <circle cx="300" cy="265" r="3" fill="#C4D5DF" fillOpacity="0.8" />
-          <circle cx="1090" cy="174" r="16" fill="url(#home-geometry-node)" />
-          <circle cx="1090" cy="174" r="2.8" fill="#7EBAD1" />
-          <circle cx="760" cy="670" r="15" fill="url(#home-geometry-node)" />
-          <circle cx="760" cy="670" r="2.6" fill="#C4D5DF" />
-          <circle cx="365" cy="130" r="12" fill="url(#home-geometry-node)" />
-          <circle cx="365" cy="130" r="2.2" fill="#7EBAD1" />
-          <circle cx="1164" cy="352" r="12" fill="url(#home-geometry-node)" />
-          <circle cx="1164" cy="352" r="2.2" fill="#C4D5DF" />
-        </g>
-      </svg>
-
-      <div className="home-hero__content relative z-10 mx-auto flex w-full max-w-[1120px] flex-1 flex-col items-center justify-center">
-        <p className="home-hero__eyebrow mb-7 inline-flex items-center gap-3 text-[10px] font-semibold uppercase sm:mb-9 sm:text-xs">
-          <span className="home-hero__eyebrow-line" aria-hidden="true" />
-          <span>{copy.badge}</span>
-          <span className="home-hero__eyebrow-line" aria-hidden="true" />
-        </p>
-
-        <h1
-          id="home-hero-title"
-          className="home-hero__title max-w-[1080px] text-[clamp(2.35rem,7.2vw,6.25rem)] font-medium"
-        >
-          <span className="home-hero__title-line block">{copy.headingLead}</span>
-          <span className="home-hero__title-line block">
-            <span className="home-hero__title-accent">{copy.headingAccent}</span>
-            {" "}
-            {copy.headingTail}
-          </span>
-        </h1>
-
-        <p className="home-hero__description mt-7 max-w-[650px] text-sm leading-8 sm:mt-9 sm:text-base sm:leading-9">
-          {copy.sub}
-        </p>
-
-        <div className="mt-9 flex w-full flex-col items-center justify-center gap-3 sm:mt-11 sm:w-auto sm:flex-row sm:gap-4">
-          <Link
-            href={isArabic ? "/contact" : "/en/contact"}
-            className="home-hero__button home-hero__button--primary w-full sm:w-auto"
-          >
-            <span>{copy.cta}</span>
-            <ArrowCircle direction={isArabic ? "rtl" : "ltr"} />
-          </Link>
-          <Link
-            href={isArabic ? "/portfolio" : "/en/portfolio"}
-            className="home-hero__button home-hero__button--secondary w-full sm:w-auto"
-          >
-            <span>{copy.secondary}</span>
-            <ArrowCircle direction={isArabic ? "rtl" : "ltr"} variant="outlined" />
-          </Link>
+        <div data-home-hero-enter className="order-2 -mx-3 min-w-0 lg:col-span-8 lg:col-start-1 lg:row-start-1 lg:mx-0 lg:row-span-1 lg:mt-16">
+          <HeroProductScene isAr={isAr} />
         </div>
       </div>
 
-      <div className="home-hero__footer relative z-10 mx-auto flex w-full max-w-[1240px] items-center justify-between gap-4">
-        <span className="home-hero__footer-label">
-          {isArabic ? "تصميم وتطوير تجارب رقمية" : "Digital design & development"}
-        </span>
-        <Link href="#about" className="home-hero__scroll-link">
-          <span>{copy.scrollLabel}</span>
-          <span className="home-hero__scroll-mark" aria-hidden="true">↓</span>
-        </Link>
-        <span className="home-hero__footer-index" dir="ltr">01 — 03</span>
+      <div className="relative z-10 mx-auto mt-3 flex w-full max-w-[1480px] items-center justify-between border-t border-white/15 pt-3 text-[10px] font-medium tracking-[0.08em] text-white/45 sm:mt-5 sm:pt-4 sm:text-[11px]">
+        <span dir="ltr">01 / 03</span>
+        <span>{isAr ? "من الفكرة إلى تجربة رقمية متكاملة" : "From an idea to a complete digital experience"}</span>
       </div>
     </section>
   );

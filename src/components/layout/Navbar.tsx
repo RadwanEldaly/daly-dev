@@ -150,7 +150,7 @@ export function Navbar() {
 
         <div
           dir={isAr ? "rtl" : "ltr"}
-          className="hero-nav-links absolute left-1/2 hidden -translate-x-1/2 items-center gap-3 xl:flex 2xl:gap-4"
+          className="hero-nav-links absolute hidden items-center gap-3 xl:flex 2xl:gap-4"
         >
           {navLinks.map((item) => (
             <Link

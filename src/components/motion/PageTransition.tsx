@@ -3,33 +3,42 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { gsap } from "gsap";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 const TRANSITION_STORAGE_KEY = "daly-page-transition-target";
+const TRANSITION_DURATION = 0.42;
 
 export function PageTransition() {
   const router = useRouter();
   const pathname = usePathname();
   const curtainRef = useRef<HTMLDivElement>(null);
+  const lineRef = useRef<HTMLSpanElement>(null);
   const initialPathRef = useRef(pathname);
   const targetPathRef = useRef<string | null>(null);
+  const browserTargetPathRef = useRef<string | null>(null);
   const isTransitioningRef = useRef(false);
 
   const revealNextPage = useCallback(() => {
     const curtain = curtainRef.current;
+    const line = lineRef.current;
     if (!curtain) return;
 
     gsap.killTweensOf(curtain);
+    if (line) {
+      gsap.killTweensOf(line);
+      gsap.to(line, { scaleX: 0, duration: 0.18, ease: "power2.in" });
+    }
+
     gsap.set(curtain, {
       autoAlpha: 1,
       yPercent: 0,
       rotation: 0,
-      transformOrigin: "top right",
+      transformOrigin: "top center",
     });
     gsap.to(curtain, {
-      yPercent: -112,
-      rotation: -5,
-      duration: 0.78,
-      ease: "power4.inOut",
+      yPercent: -105,
+      duration: TRANSITION_DURATION,
+      ease: "power3.inOut",
       onComplete: () => {
         gsap.set(curtain, { autoAlpha: 0 });
         isTransitioningRef.current = false;
@@ -55,6 +64,9 @@ export function PageTransition() {
 
     if (pendingTarget === pathname) {
       targetPathRef.current = null;
+      try {
+        window.sessionStorage.removeItem(TRANSITION_STORAGE_KEY);
+      } catch {}
       revealNextPage();
     } else {
       try {
@@ -65,33 +77,83 @@ export function PageTransition() {
   }, [pathname, revealNextPage]);
 
   useEffect(() => {
-    if (!targetPathRef.current || pathname !== targetPathRef.current) return;
+    if (targetPathRef.current === pathname) {
+      targetPathRef.current = null;
+      try {
+        window.sessionStorage.removeItem(TRANSITION_STORAGE_KEY);
+      } catch {}
+      revealNextPage();
+      return;
+    }
 
-    targetPathRef.current = null;
-    try {
-      window.sessionStorage.removeItem(TRANSITION_STORAGE_KEY);
-    } catch {}
-    revealNextPage();
+    if (browserTargetPathRef.current === pathname) {
+      browserTargetPathRef.current = null;
+      revealNextPage();
+    }
   }, [pathname, revealNextPage]);
 
   useEffect(() => {
+    const handlePopState = () => {
+      const nextPath = window.location.pathname;
+      if (nextPath === pathname || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const curtain = curtainRef.current;
+      if (!curtain) return;
+
+      browserTargetPathRef.current = nextPath;
+      isTransitioningRef.current = true;
+      gsap.killTweensOf(curtain);
+      gsap.set(curtain, {
+        autoAlpha: 1,
+        yPercent: 0,
+        rotation: 0,
+        transformOrigin: "top center",
+      });
+      if (lineRef.current) {
+        gsap.killTweensOf(lineRef.current);
+        gsap.fromTo(lineRef.current, { scaleX: 0 }, {
+          scaleX: 1,
+          duration: 0.2,
+          ease: "power2.out",
+        });
+      }
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [pathname]);
+
+  useEffect(() => {
     const handleDocumentClick = (event: MouseEvent) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
       const target = event.target;
       if (!(target instanceof Element)) return;
       const anchor = target.closest<HTMLAnchorElement>("a[href]");
-      if (!anchor || anchor.hasAttribute("download") || anchor.target === "_blank" || anchor.dataset.noTransition !== undefined) return;
+      if (
+        !anchor ||
+        anchor.hasAttribute("download") ||
+        anchor.target === "_blank" ||
+        anchor.dataset.noTransition !== undefined
+      ) return;
 
       const destination = new URL(anchor.href, window.location.href);
       if (destination.origin !== window.location.origin || destination.pathname === pathname) return;
 
       event.preventDefault();
       if (isTransitioningRef.current) return;
+
       const curtain = curtainRef.current;
       if (!curtain) {
-        router.push(`${destination.pathname}${destination.search}${destination.hash}`);
+        router.push(destination.pathname + destination.search + destination.hash);
         return;
       }
 
@@ -104,29 +166,38 @@ export function PageTransition() {
       gsap.killTweensOf(curtain);
       gsap.set(curtain, {
         autoAlpha: 1,
-        yPercent: 112,
-        rotation: 6,
-        transformOrigin: "bottom left",
+        yPercent: 105,
+        rotation: 0,
+        transformOrigin: "bottom center",
       });
+
+      if (lineRef.current) {
+        gsap.killTweensOf(lineRef.current);
+        gsap.fromTo(lineRef.current, { scaleX: 0 }, {
+          scaleX: 1,
+          duration: TRANSITION_DURATION,
+          ease: "power2.out",
+        });
+      }
+
       gsap.to(curtain, {
         yPercent: 0,
-        rotation: 0,
-        duration: 0.72,
-        ease: "power4.inOut",
+        duration: TRANSITION_DURATION,
+        ease: "power3.inOut",
         onComplete: () => {
-          router.push(`${destination.pathname}${destination.search}${destination.hash}`);
+          router.push(destination.pathname + destination.search + destination.hash);
         },
       });
     };
 
     document.addEventListener("click", handleDocumentClick, true);
     return () => document.removeEventListener("click", handleDocumentClick, true);
-  }, [pathname, revealNextPage, router]);
+  }, [pathname, router]);
 
   return (
     <div ref={curtainRef} className="page-transition-curtain" aria-hidden="true">
-      <span className="page-transition-curtain__wordmark">Daly Dev</span>
-      <span className="page-transition-curtain__line" />
+      <BrandLogo tone="light" size="nav" />
+      <span ref={lineRef} className="page-transition-curtain__line" />
     </div>
   );
 }

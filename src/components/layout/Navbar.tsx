@@ -72,16 +72,18 @@ export function Navbar() {
   useLayoutEffect(() => {
     let frame = 0;
 
+    const updateTheme = () => {
+      const header = navRef.current;
+      if (!header) return;
+      const bounds = header.getBoundingClientRect();
+      const x = Math.min(window.innerWidth - 1, Math.max(0, bounds.left + bounds.width / 2));
+      const y = Math.min(window.innerHeight - 1, Math.max(0, bounds.bottom + 1));
+      setNavTheme(getThemeFromPoint(x, y));
+    };
+
     const syncTheme = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const header = navRef.current;
-        if (!header) return;
-        const bounds = header.getBoundingClientRect();
-        const x = Math.min(window.innerWidth - 1, Math.max(0, bounds.left + bounds.width / 2));
-        const y = Math.min(window.innerHeight - 1, Math.max(0, bounds.bottom + 1));
-        setNavTheme(getThemeFromPoint(x, y));
-      });
+      frame = requestAnimationFrame(updateTheme);
     };
 
     const observedSections = document.querySelectorAll<HTMLElement>(
@@ -95,7 +97,7 @@ export function Navbar() {
     observedSections.forEach((section) => observer.observe(section));
     window.addEventListener("scroll", syncTheme, { passive: true });
     window.addEventListener("resize", syncTheme);
-    syncTheme();
+    updateTheme();
 
     return () => {
       cancelAnimationFrame(frame);

@@ -174,23 +174,25 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="relative z-20 flex shrink-0 items-center gap-2 sm:gap-3">
-          <LanguageSwitcher variant="plain" className="text-current" />
-          <Link
-            href={contactHref}
-            aria-label={isAr ? "ابدأ مشروعك" : "Start a project"}
-            className="arrow-pill arrow-pill-secondary hero-cta hero-cta--nav shrink-0 text-xs font-semibold text-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current sm:text-sm"
-            style={{
-              "--cta-circle-bg": foreground,
-              "--cta-circle-ink": navTheme === "light" ? "#FFFFFF" : "#000000",
-            } as React.CSSProperties}
-          >
-            <span className="hero-cta__label">
-              <span className="hero-cta__label-default">{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
-              <span className="hero-cta__label-hover" aria-hidden="true">{isAr ? "يلا نبدأ" : "Go a Project"}</span>
-            </span>
-            <ArrowCircle direction={isAr ? "rtl" : "ltr"} />
-          </Link>
+        <div className="relative z-20 flex shrink-0 items-center">
+          <div className="hidden items-center gap-2 sm:gap-3 xl:flex">
+            <LanguageSwitcher variant="plain" className="text-current" />
+            <Link
+              href={contactHref}
+              aria-label={isAr ? "ابدأ مشروعك" : "Start a project"}
+              className="arrow-pill arrow-pill-secondary hero-cta hero-cta--nav shrink-0 text-xs font-semibold text-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current sm:text-sm"
+              style={{
+                "--cta-circle-bg": foreground,
+                "--cta-circle-ink": navTheme === "light" ? "#FFFFFF" : "#000000",
+              } as React.CSSProperties}
+            >
+              <span className="hero-cta__label">
+                <span className="hero-cta__label-default">{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
+                <span className="hero-cta__label-hover" aria-hidden="true">{isAr ? "يلا نبدأ" : "Go a Project"}</span>
+              </span>
+              <ArrowCircle direction={isAr ? "rtl" : "ltr"} />
+            </Link>
+          </div>
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen((open) => !open)}
@@ -241,6 +243,27 @@ export function Navbar() {
                   {isAr ? item.ar : item.en}
                 </Link>
               ))}
+            </div>
+            <div className="mt-4 flex flex-col gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+              <Link
+                href={contactHref}
+                onClick={closeMenu}
+                aria-label={isAr ? "ابدأ مشروعك" : "Start a project"}
+                className="arrow-pill arrow-pill-secondary hero-cta hero-cta--nav inline-flex w-full justify-between text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto"
+                style={{
+                  "--cta-circle-bg": "#FFFFFF",
+                  "--cta-circle-ink": "#090909",
+                } as React.CSSProperties}
+              >
+                <span className="hero-cta__label">
+                  <span className="hero-cta__label-default">{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
+                  <span className="hero-cta__label-hover" aria-hidden="true">{isAr ? "يلا نبدأ" : "Let’s start"}</span>
+                </span>
+                <ArrowCircle direction={isAr ? "rtl" : "ltr"} />
+              </Link>
+              <div className="flex min-h-11 items-center justify-start text-white">
+                <LanguageSwitcher variant="plain" className="text-white" />
+              </div>
             </div>
           </nav>
         </>

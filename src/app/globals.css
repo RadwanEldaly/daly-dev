@@ -331,6 +331,7 @@
 
 .hero-cta {
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   min-height: 3.25rem;
   min-width: 11.5rem;
@@ -338,13 +339,34 @@
   justify-content: space-between;
   gap: 0.9rem;
   overflow: hidden;
-  border: 1px solid currentColor;
+  border: 1px solid rgba(210, 218, 226, 0.78);
   border-radius: 9999px;
-  background: transparent;
-  color: var(--text);
+  background:
+    linear-gradient(112deg, #050607 0%, #171b20 28%, #343a42 48%, #101317 69%, #050607 100%);
+  color: #F5F7F9;
   padding: 0.3rem 0.45rem 0.3rem 1.15rem;
-  box-shadow: none;
-  transition: background-color 260ms var(--ease-out), border-color 260ms var(--ease-out), color 260ms var(--ease-out);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.8),
+    0 5px 18px rgba(0, 0, 0, 0.22);
+  transition:
+    background 300ms var(--ease-out),
+    border-color 300ms var(--ease-out),
+    color 300ms var(--ease-out),
+    box-shadow 300ms var(--ease-out);
+}
+
+.hero-cta::before {
+  position: absolute;
+  z-index: 0;
+  inset: -80% auto -80% -45%;
+  width: 38%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08) 18%, rgba(255, 255, 255, 0.58) 50%, rgba(255, 255, 255, 0.08) 82%, transparent);
+  content: "";
+  pointer-events: none;
+  transform: translateX(-160%) rotate(18deg);
+  transition: transform 700ms var(--ease-out);
 }
 
 .hero-cta__label {
@@ -366,17 +388,33 @@
 }
 
 .hero-cta .arrow-circle {
+  position: relative;
+  z-index: 1;
   width: 2.25rem;
   height: 2.25rem;
-  background-color: currentColor;
-  color: var(--bg);
-  transition: transform 300ms var(--ease-out), background-color 260ms var(--ease-out), color 260ms var(--ease-out);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: linear-gradient(145deg, #F7F9FB 0%, #AEB7C1 48%, #E8EDF1 72%, #7D8791 100%);
+  color: #080A0C;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 5px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 300ms var(--ease-out),
+    background 300ms var(--ease-out),
+    color 300ms var(--ease-out),
+    border-color 300ms var(--ease-out);
 }
 
 .hero-cta:is(:hover, :focus-visible, .is-navigating) {
-  border-color: var(--cta-surface);
-  background: var(--cta-surface);
-  color: var(--cta-ink);
+  border-color: #F4F6F8;
+  background: linear-gradient(112deg, #F5F7F9 0%, #B8C0C8 24%, #FFFFFF 48%, #9DA7B1 73%, #E8EDF1 100%);
+  color: #080A0C;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(76, 84, 92, 0.18),
+    0 7px 22px rgba(0, 0, 0, 0.2);
+}
+
+.hero-cta:is(:hover, :focus-visible, .is-navigating)::before {
+  transform: translateX(520%) rotate(18deg);
 }
 
 .hero-cta:is(:hover, :focus-visible, .is-navigating) .hero-cta__label-default {
@@ -390,8 +428,9 @@
 }
 
 .hero-cta:is(:hover, :focus-visible, .is-navigating) .arrow-circle {
-  background-color: var(--cta-ink);
-  color: var(--cta-surface);
+  border-color: rgba(8, 10, 12, 0.8);
+  background: linear-gradient(145deg, #080A0C 0%, #30363D 52%, #080A0C 100%);
+  color: #F4F6F8;
   transform: translateX(-0.45rem);
 }
 
@@ -410,7 +449,6 @@
   width: 2rem;
   height: 2rem;
 }
-
 .brand-logo-toggle__mark {
   transform-origin: center;
 }

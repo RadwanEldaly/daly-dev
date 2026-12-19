@@ -42,10 +42,10 @@ export function PortfolioView() {
               type="button"
               onClick={() => setActiveCategory(tab.id)}
               className={cn(
-                "min-h-11 px-4 py-2.5 rounded-[var(--radius-button)] text-sm font-semibold transition-all select-none cursor-pointer",
+                "portfolio-filter-pill min-h-10 px-4 py-2 rounded-full text-sm font-semibold transition-all select-none cursor-pointer",
                 isSelected
-                  ? "bg-neutral-950 text-white font-bold"
-                  : "bg-surface border border-border text-secondary hover:text-main hover:border-border-strong"
+                  ? "portfolio-filter-pill--active text-white font-bold"
+                  : "text-secondary"
               )}
             >
               {tab.label}

@@ -7,6 +7,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { useNav } from "./NavContext";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { ArrowCircle } from "@/components/ui/ArrowCircle";
 import { cn } from "@/lib/utils";
 
 interface NavItem {
@@ -178,11 +179,14 @@ export function Navbar() {
           <Link
             href={contactHref}
             aria-label={isAr ? "ابدأ مشروعك" : "Start a project"}
-            className="inline-flex min-h-10 shrink-0 items-center gap-2 border border-current/55 px-3 text-xs font-semibold text-current transition-colors duration-200 hover:bg-current hover:text-[var(--nav-hover-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current sm:min-h-11 sm:px-4 sm:text-sm"
-            style={{ "--nav-hover-ink": navTheme === "light" ? "#FFFFFF" : "#000000" } as React.CSSProperties}
+            className="arrow-pill arrow-pill-secondary hero-cta hero-cta--nav shrink-0 text-xs font-semibold text-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current sm:text-sm"
+            style={{
+              "--cta-circle-bg": foreground,
+              "--cta-circle-ink": navTheme === "light" ? "#FFFFFF" : "#000000",
+            } as React.CSSProperties}
           >
-            <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
-            <span aria-hidden="true">{isAr ? "←" : "→"}</span>
+            <span className="hero-cta__label">{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
+            <ArrowCircle direction={isAr ? "rtl" : "ltr"} />
           </Link>
           <button
             type="button"

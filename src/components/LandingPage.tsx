@@ -12,7 +12,6 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { Portfolio } from "@/components/sections/Portfolio";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { Preloader } from "@/components/motion/Preloader";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,7 +59,6 @@ export function LandingPage({ locale }: LandingPageProps) {
           className={isArabic ? "homepage-shell locale-ar" : "homepage-shell locale-en"}
           dir={isArabic ? "rtl" : "ltr"}
         >
-          <Preloader />
           <SmoothScroll />
           <Navbar />
 

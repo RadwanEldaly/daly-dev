@@ -40,7 +40,7 @@ function getThemeFromPoint(x: number, y: number): NavTheme {
     if (element.classList.contains("section-dark")) return "dark";
 
     const background = window.getComputedStyle(element).backgroundColor;
-    const channels = background.match(/[\\d.]+/g)?.map(Number);
+    const channels = background.match(/[\d.]+/g)?.map(Number);
     if (channels && channels.length >= 3 && (channels[3] ?? 1) > 0.02) {
       const [red = 0, green = 0, blue = 0] = channels;
       const luminance = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255;
@@ -122,7 +122,7 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [isMobileMenuOpen]);
 
-  const normalizedPath = pathname.replace(/\\/$/, "") || "/";
+  const normalizedPath = pathname.replace(/\/$/, "") || "/";
   const isActive = (item: NavItem) =>
     normalizedPath === item.href.replace(/\\/$/, "") ||
     (item.id !== "home" && normalizedPath.startsWith(`${item.href}/`));

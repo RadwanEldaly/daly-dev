@@ -140,7 +140,12 @@ export function Hero() {
               className={`arrow-pill arrow-pill-secondary hero-cta${isNavigating ? " is-navigating" : ""}`}
             >
               <span className="hero-cta__label">
-                {isNavigating ? (isAr ? "لنبدأ" : "Go") : isAr ? "ابدأ مشروعك" : "Start a project"}
+                <span className="hero-cta__label-default">
+                  {isNavigating ? (isAr ? "لنبدأ" : "Go") : isAr ? "ابدأ مشروعك" : "Start a project"}
+                </span>
+                <span className="hero-cta__label-hover" aria-hidden="true">
+                  {isAr ? "يلا نبدأ" : "Go a Project"}
+                </span>
               </span>
               <ArrowCircle direction={isAr ? "rtl" : "ltr"} />
             </Link>

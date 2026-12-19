@@ -35,10 +35,10 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
     <section
       id="projects"
       aria-label={featuredOnly ? (isAr ? "أعمال مختارة" : "Selected work") : undefined}
-      className={featuredOnly ? "homepage-work section-dark flex min-h-svh flex-col justify-center py-20 transition-colors" : "section-pad bg-bg transition-colors"}
+      className={featuredOnly ? "homepage-work section-dark flex min-h-svh flex-col justify-center py-12 transition-colors sm:py-16 lg:py-20" : "section-pad bg-bg transition-colors"}
     >
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10">
-        <div className={featuredOnly ? "mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between" : "mb-14 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:mb-16"}>
+        <div data-home-reveal={featuredOnly ? "" : undefined} className={featuredOnly ? "mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between" : "mb-14 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:mb-16"}>
           <div>
             {featuredOnly ? (
               <h2 className="mb-2 text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-tight text-main">
@@ -65,7 +65,19 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
         </div>
 
         {/* Pure CSS Sticky Stacked Cards */}
-        <div className={featuredOnly ? "grid gap-5 md:grid-cols-3" : "relative mb-12 space-y-8"}>
+        <div
+          data-project-grid={featuredOnly ? "" : undefined}
+          role={featuredOnly ? "region" : undefined}
+          aria-label={featuredOnly ? (isAr ? "تصفح الأعمال المختارة" : "Browse selected work") : undefined}
+          tabIndex={featuredOnly ? 0 : undefined}
+          onKeyDown={featuredOnly ? (event) => {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+            event.preventDefault();
+            const direction = isAr ? (event.key === "ArrowLeft" ? -1 : 1) : (event.key === "ArrowRight" ? 1 : -1);
+            event.currentTarget.scrollBy({ left: direction * 360, behavior: "smooth" });
+          } : undefined}
+          className={featuredOnly ? "grid gap-5 md:grid-cols-3" : "relative mb-12 space-y-8"}
+        >
           {items.map((p, idx) => {
             const m = META[p.slug] || {
               domain: `${p.slug}.online`,
@@ -76,6 +88,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
             return (
               <div
                 key={p.slug}
+                data-home-reveal={featuredOnly ? "" : undefined}
                 style={{ "--stack-idx": idx } as React.CSSProperties}
                 className={featuredOnly ? "flex h-full flex-col overflow-hidden border border-border bg-surface" : "stack-card card-classic flex flex-col justify-between rounded-[16px] bg-surface p-5 sm:p-8"}
               >
@@ -91,6 +104,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
                       src={p.image || `/projects/${p.slug}.webp`}
                       alt={p.title}
                       fill
+                      loading={featuredOnly && idx === 0 ? "eager" : "lazy"}
                       sizes="(min-width: 1024px) 1100px, 100vw"
                       className="object-cover object-top"
                     />

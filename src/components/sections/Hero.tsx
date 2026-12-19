@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 import { useLanguage } from "@/context/LanguageContext";
 import { TechStrip } from "@/components/sections/TechStrip";
@@ -11,26 +12,51 @@ import { ArrowCircle } from "@/components/ui/ArrowCircle";
 export function Hero() {
   const { locale } = useLanguage();
   const isAr = locale === "ar";
+  const pathname = usePathname();
   const rootRef = useRef<HTMLElement>(null);
+  const shopifyWordRef = useRef<HTMLSpanElement>(null);
+  const shopifyLogoRef = useRef<HTMLSpanElement>(null);
+  const [isNavigating, setIsNavigating] = useState(false);
+
+  useEffect(() => {
+    setIsNavigating(false);
+  }, [pathname]);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
+
+    const context = gsap.context(() => {
       gsap.fromTo(
         "[data-home-hero-enter]",
-        { autoAlpha: 0, y: 16 },
+        { autoAlpha: 0, y: 12 },
         {
           autoAlpha: 1,
           y: 0,
-          duration: 0.85,
-          stagger: 0.08,
+          duration: 0.72,
+          stagger: 0.07,
           ease: "power3.out",
           clearProps: "transform",
         }
       );
+
+      const word = shopifyWordRef.current;
+      const logo = shopifyLogoRef.current;
+      if (!word || !logo) return;
+
+      gsap.set(word, { autoAlpha: 1, scale: 1 });
+      gsap.set(logo, { autoAlpha: 0, scale: 0.72 });
+
+      gsap
+        .timeline({ repeat: -1, repeatDelay: 1.1 })
+        .to(word, { autoAlpha: 0, scale: 0.78, duration: 0.42, ease: "power2.inOut" }, 1.8)
+        .to(logo, { autoAlpha: 1, scale: 1, duration: 0.42, ease: "power2.inOut" }, "<")
+        .to({}, { duration: 1.1 })
+        .to(logo, { autoAlpha: 0, scale: 0.78, duration: 0.42, ease: "power2.inOut" })
+        .to(word, { autoAlpha: 1, scale: 1, duration: 0.42, ease: "power2.inOut" }, "<");
     }, root);
-    return () => ctx.revert();
+
+    return () => context.revert();
   }, []);
 
   return (
@@ -65,11 +91,11 @@ export function Hero() {
         }}
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1550px] flex-1 flex-col justify-center px-5 pb-8 pt-28 sm:px-8 sm:pt-32 lg:px-10">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1550px] flex-1 flex-col justify-center px-5 pb-7 pt-24 sm:px-8 sm:pt-28 lg:px-10 lg:pt-32">
         <div className="w-full">
           <p
             data-home-hero-enter
-            className="mb-5 text-[11px] font-semibold tracking-[0.14em] text-white/65 sm:text-xs"
+            className="mb-4 text-[10px] font-semibold tracking-[0.13em] text-white/65 sm:mb-5 sm:text-xs"
           >
             {isAr ? "دالي ديف — تصميم وتطوير ويب" : "DALY DEV — WEB DESIGN & DEVELOPMENT"}
           </p>
@@ -77,17 +103,19 @@ export function Hero() {
           <h1
             id="home-hero-title"
             data-home-hero-enter
-            className="max-w-[1400px] text-start text-[clamp(2.4rem,6.2vw,5.5rem)] font-semibold leading-[1.22] tracking-[-0.035em]"
+            className="max-w-[1400px] text-start text-[clamp(1.9rem,4.3vw,3.7rem)] font-medium leading-[1.2] tracking-[-0.03em]"
           >
             {isAr ? (
               <>
-                <span className="block">مواقع ومتاجر</span>
+                <span className="block">
+                  مواقع ومتاجر <ShopifySwap wordRef={shopifyWordRef} logoRef={shopifyLogoRef} />
+                </span>
                 <span className="block">تُبنى ببساطة واحتراف.</span>
               </>
             ) : (
               <>
                 <span className="block">
-                  Websites and <span className="text-hero-highlight">Shopify</span> stores
+                  Websites and <ShopifySwap wordRef={shopifyWordRef} logoRef={shopifyLogoRef} /> stores
                 </span>
                 <span className="block">built with clarity and craft.</span>
               </>
@@ -96,24 +124,28 @@ export function Hero() {
 
           <p
             data-home-hero-enter
-            className="mt-5 max-w-[42rem] text-start text-[14px] leading-7 text-white/75 sm:text-[16px] sm:leading-8"
+            className="mt-4 max-w-[42rem] text-start text-sm leading-6 text-white/75 sm:mt-5 sm:text-base sm:leading-8"
           >
             {isAr
               ? "نطوّر تجارب رقمية واضحة وسريعة، من مواقع الشركات إلى متاجر Shopify والأنظمة المخصصة."
               : "We build clear, fast digital experiences — from company websites to Shopify stores and custom business systems."}
           </p>
 
-          <div data-home-hero-enter className="mt-7 flex flex-wrap items-center gap-6">
+          <div data-home-hero-enter className="mt-6 flex flex-wrap items-center gap-4 sm:mt-7 sm:gap-6">
             <Link
               href={isAr ? "/contact" : "/en/contact"}
-              className="arrow-pill arrow-pill-secondary arrow-pill-large hero-cta rounded-full px-3 text-sm font-semibold text-white"
+              aria-label={isAr ? "ابدأ مشروعك" : "Start a project"}
+              onClick={() => setIsNavigating(true)}
+              className={`arrow-pill arrow-pill-secondary hero-cta${isNavigating ? " is-navigating" : ""}`}
             >
-              <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
+              <span className="hero-cta__label">
+                {isNavigating ? (isAr ? "لنبدأ" : "Go") : isAr ? "ابدأ مشروعك" : "Start a project"}
+              </span>
               <ArrowCircle direction={isAr ? "rtl" : "ltr"} />
             </Link>
             <Link
-              href={isAr ? "/portfolio" : "/en/portfolio"}
-              className="hero-secondary inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-white/85"
+              href="#projects"
+              className="hero-secondary inline-flex min-h-10 items-center gap-3 text-[13px] font-semibold text-white/85 sm:min-h-11 sm:text-sm"
             >
               <span className="hero-secondary-label">{isAr ? "شوف أعمالنا" : "See our work"}</span>
               <span aria-hidden="true">{isAr ? "←" : "→"}</span>
@@ -122,7 +154,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1550px] items-center justify-between border-t border-white/20 px-5 py-3 text-[10px] font-medium tracking-[0.04em] text-white/60 sm:px-8 sm:text-[11px] lg:px-10">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1550px] items-center justify-between border-t border-white/20 px-5 py-2.5 text-[9px] font-medium tracking-[0.02em] text-white/60 sm:px-8 sm:py-3 sm:text-[11px] lg:px-10">
         <span>
           {isAr
             ? "من الفكرة إلى تجربة رقمية متكاملة"
@@ -135,5 +167,24 @@ export function Hero() {
         <TechStrip variant="hero" />
       </div>
     </section>
+  );
+}
+
+function ShopifySwap({
+  wordRef,
+  logoRef,
+}: {
+  wordRef: React.RefObject<HTMLSpanElement | null>;
+  logoRef: React.RefObject<HTMLSpanElement | null>;
+}) {
+  return (
+    <span className="hero-shopify-swap text-hero-highlight" aria-label="Shopify">
+      <span className="hero-shopify-reserve" aria-hidden="true">Shopify</span>
+      <span ref={wordRef} className="hero-shopify-word" aria-hidden="true">Shopify</span>
+      <span ref={logoRef} className="hero-shopify-logo" aria-hidden="true">
+        <Image src="/logos/shopify.svg" alt="" width={48} height={48} />
+      </span>
+      <span className="sr-only">Shopify</span>
+    </span>
   );
 }

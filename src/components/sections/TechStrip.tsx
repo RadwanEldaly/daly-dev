@@ -35,9 +35,9 @@ function MarqueeItem({
   return (
     <div
       className={cn(
-        "inline-flex items-center px-6 sm:px-8 font-medium select-none shrink-0",
+        "inline-flex shrink-0 select-none items-center px-4 font-medium sm:px-8",
         surface === "dark"
-          ? "text-[17px] sm:text-[19px] text-white"
+          ? "text-[15px] text-white sm:text-[19px]"
           : "text-[20px] sm:text-[22px] text-main",
         isExtra && "tech-marquee-extra"
       )}
@@ -61,7 +61,7 @@ export function TechStrip({ variant = "section" }: { variant?: "section" | "hero
       className={cn(
         "w-full relative",
         isHero
-          ? "z-20 py-5 sm:py-6 text-white"
+          ? "z-20 py-4 text-white sm:py-6"
           : "py-14 sm:py-18 bg-bg text-main"
       )}
     >

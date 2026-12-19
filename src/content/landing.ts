@@ -15,6 +15,7 @@ export interface LandingCopy {
   };
   marquee: string[];
   projects: { title: string; more: string };
+  about: { eyebrow: string; heading: string; statement: string; capabilities: string[]; linkText: string };
   services: { title: string; more: string; items: { id: string; title: string; line: string }[] };
   team: { title: string; focus: string };
   packages: {
@@ -45,6 +46,13 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     },
     marquee: ["Next.js", "React", "Shopify", "TypeScript", "Tailwind", "InstaPay", "COD"],
     projects: { title: "أعمالنا", more: "كل الأعمال" },
+    about: {
+      eyebrow: "عن دالي ديف",
+      heading: "نحوّل الأفكار إلى تجارب رقمية واضحة.",
+      statement: "نجمع بين التصميم المدروس والتطوير العملي لنقدّم مواقع ومتاجر وأنظمة تساعد أعمالك على النمو، وتسهّل على عملائك الوصول لما يحتاجونه.",
+      capabilities: ["تخطيط واضح من البداية", "تنفيذ يهتم بالتفاصيل", "تجربة سهلة لعملائك"],
+      linkText: "اعرف المزيد عنا",
+    },
     services: {
       title: "خدماتنا",
       more: "كل الخدمات",
@@ -93,6 +101,13 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     },
     marquee: ["Next.js", "React", "Shopify", "TypeScript", "Tailwind", "InstaPay", "COD"],
     projects: { title: "Our work", more: "All projects" },
+    about: {
+      eyebrow: "About Daly Dev",
+      heading: "Turning ideas into clear digital experiences.",
+      statement: "We bring thoughtful design and practical development together to create websites, stores, and systems that help businesses grow and make things easier for their customers.",
+      capabilities: ["Clear planning from day one", "Detail-focused execution", "Simple customer experiences"],
+      linkText: "More about us",
+    },
     services: {
       title: "Services",
       more: "All services",

@@ -40,7 +40,7 @@ export function ScrollImageReveal({ children, className }: ScrollImageRevealProp
     <div ref={ref} className={className}>
       <motion.div
         style={{ scale, y, opacity }}
-        className="w-full h-full will-change-transform"
+        className="relative h-full w-full will-change-transform"
       >
         {children}
       </motion.div>

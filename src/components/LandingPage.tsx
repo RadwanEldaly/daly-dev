@@ -32,9 +32,7 @@ export function LandingPage({ locale }: LandingPageProps) {
           <main id="main-content">
             <Hero />
             <AboutSection />
-            <section className="homepage-work" aria-label={isArabic ? "أعمال مختارة" : "Selected work"}>
-              <Portfolio featuredOnly />
-            </section>
+            <Portfolio featuredOnly />
           </main>
 
           <Footer />

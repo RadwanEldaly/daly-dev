@@ -87,8 +87,11 @@ export function Navbar() {
     <header
       ref={navRef}
       className={cn(
-        "hero-navbar fixed inset-x-0 top-0 z-50",
-        showGlass && "hero-nav-glass"
+        "hero-navbar fixed z-50",
+        isHome && isScrolled
+          ? "inset-x-4 top-3 mx-auto max-w-[1224px] overflow-hidden rounded-full border border-white/20 homepage-nav-scrolled"
+          : "inset-x-0 top-0",
+        showGlass && !isHome && "hero-nav-glass"
       )}
     >
       <nav

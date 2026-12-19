@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { useLanguage } from "@/context/LanguageContext";
+import { TechStrip } from "@/components/sections/TechStrip";
+import { ArrowCircle } from "@/components/ui/ArrowCircle";
 
 export function Hero() {
   const { locale } = useLanguage();
@@ -37,10 +39,9 @@ export function Hero() {
       ref={rootRef}
       dir={isAr ? "rtl" : "ltr"}
       aria-labelledby="home-hero-title"
-      className="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#000000] text-white"
+      className="homepage-hero section-dark relative isolate flex min-h-svh w-full flex-col overflow-hidden"
     >
-      {/* Photoreal product scene — same asset as the approved sandbox design */}
-      <div className="pointer-events-none absolute inset-0 z-0">
+      <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
         <Image
           src="/brand/hero-showcase.jpg"
           alt=""
@@ -49,12 +50,10 @@ export function Hero() {
           sizes="100vw"
           className="object-cover object-center opacity-90"
         />
-        {/* Readability scrims */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/25" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/40" />
       </div>
 
-      {/* Soft grid overlay */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[1] opacity-[0.08]"
@@ -66,11 +65,11 @@ export function Hero() {
         }}
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-center px-5 pb-8 pt-28 sm:px-8 sm:pt-32 lg:px-10">
-        <div className="max-w-[640px]">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1550px] flex-1 flex-col justify-center px-5 pb-8 pt-28 sm:px-8 sm:pt-32 lg:px-10">
+        <div className="w-full">
           <p
             data-home-hero-enter
-            className="mb-4 text-[11px] font-semibold tracking-[0.14em] text-white/55 sm:text-xs"
+            className="mb-5 text-[11px] font-semibold tracking-[0.14em] text-white/65 sm:text-xs"
           >
             {isAr ? "دالي ديف — تصميم وتطوير ويب" : "DALY DEV — WEB DESIGN & DEVELOPMENT"}
           </p>
@@ -78,7 +77,7 @@ export function Hero() {
           <h1
             id="home-hero-title"
             data-home-hero-enter
-            className="text-start text-[clamp(2.35rem,5.4vw,4.75rem)] font-bold leading-[1.12] tracking-[-0.03em]"
+            className="max-w-[1400px] text-start text-[clamp(2.4rem,6.2vw,5.5rem)] font-semibold leading-[1.22] tracking-[-0.035em]"
           >
             {isAr ? (
               <>
@@ -87,7 +86,9 @@ export function Hero() {
               </>
             ) : (
               <>
-                <span className="block">Websites and stores</span>
+                <span className="block">
+                  Websites and <span className="text-hero-highlight">Shopify</span> stores
+                </span>
                 <span className="block">built with clarity and craft.</span>
               </>
             )}
@@ -95,39 +96,43 @@ export function Hero() {
 
           <p
             data-home-hero-enter
-            className="mt-5 max-w-[34rem] text-start text-[14px] leading-7 text-white/65 sm:text-[15px] sm:leading-8"
+            className="mt-5 max-w-[42rem] text-start text-[14px] leading-7 text-white/75 sm:text-[16px] sm:leading-8"
           >
             {isAr
               ? "نطوّر تجارب رقمية واضحة وسريعة، من مواقع الشركات إلى متاجر Shopify والأنظمة المخصصة."
               : "We build clear, fast digital experiences — from company websites to Shopify stores and custom business systems."}
           </p>
 
-          <div data-home-hero-enter className="mt-7 flex flex-wrap items-center gap-3">
+          <div data-home-hero-enter className="mt-7 flex flex-wrap items-center gap-6">
             <Link
               href={isAr ? "/contact" : "/en/contact"}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-black transition-transform duration-200 hover:-translate-y-0.5"
+              className="arrow-pill arrow-pill-secondary arrow-pill-large hero-cta rounded-full px-3 text-sm font-semibold text-white"
             >
               <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
-              <span aria-hidden="true">{isAr ? "←" : "↗"}</span>
+              <ArrowCircle direction={isAr ? "rtl" : "ltr"} />
             </Link>
             <Link
               href={isAr ? "/portfolio" : "/en/portfolio"}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 px-5 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/[0.05]"
+              className="hero-secondary inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-white/85"
             >
-              <span>{isAr ? "شوف أعمالنا" : "See our work"}</span>
+              <span className="hero-secondary-label">{isAr ? "شوف أعمالنا" : "See our work"}</span>
               <span aria-hidden="true">{isAr ? "←" : "→"}</span>
             </Link>
           </div>
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1400px] items-center justify-between border-t border-white/10 px-5 py-3 text-[10px] font-medium tracking-[0.08em] text-white/40 sm:px-8 sm:text-[11px] lg:px-10">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1550px] items-center justify-between border-t border-white/20 px-5 py-3 text-[10px] font-medium tracking-[0.04em] text-white/60 sm:px-8 sm:text-[11px] lg:px-10">
         <span>
           {isAr
             ? "من الفكرة إلى تجربة رقمية متكاملة"
             : "From idea to a complete digital experience"}
         </span>
         <span dir="ltr">01 / 03</span>
+      </div>
+
+      <div className="relative z-10 border-t border-white/10 bg-black/70">
+        <TechStrip variant="hero" />
       </div>
     </section>
   );

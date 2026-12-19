@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
@@ -69,7 +69,7 @@ export function Navbar() {
     href: item.id === "home" ? (isAr ? "/" : "/en") : `${base}${item.href}`,
   }));
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     let frame = 0;
 
     const syncTheme = () => {

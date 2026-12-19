@@ -8,10 +8,10 @@ import { TeamStack } from "@/components/sections/TeamStack";
 import { FounderLink } from "@/content/site";
 
 const SOCIAL_LINKS = [
-  { label: "Facebook 01", href: "https://www.facebook.com/profile.php?id=61596824102082", mark: "f" },
-  { label: "Facebook 02", href: "https://www.facebook.com/profile.php?id=100082247031181", mark: "f" },
-  { label: "@radwan.eldaly.1", href: "https://www.instagram.com/radwan.eldaly.1/", Icon: Camera },
-  { label: "@dalydevcompany1", href: "https://www.instagram.com/dalydevcompany1/", Icon: Camera },
+  { label: "Facebook Personal", identity: "Personal", platform: "facebook", href: "https://www.facebook.com/profile.php?id=61596824102082", mark: "f" },
+  { label: "Facebook DALY DEV", identity: "DALY DEV", platform: "facebook", href: "https://www.facebook.com/profile.php?id=100082247031181", mark: "f" },
+  { label: "Instagram Personal", identity: "Personal", platform: "instagram", href: "https://www.instagram.com/radwan.eldaly.1/", Icon: Camera },
+  { label: "Instagram DALY DEV", identity: "DALY DEV", platform: "instagram", href: "https://www.instagram.com/dalydevcompany1/", Icon: Camera },
 ];
 
 function getLinkIcon(iconName: FounderLink["iconName"]) {
@@ -64,12 +64,14 @@ export function AboutView() {
                   {locale === "ar" ? "تواصل وحسابات التواصل" : "Social & personal"}
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  {SOCIAL_LINKS.map(({ label, href, Icon, mark }) => (
+                  {SOCIAL_LINKS.map(({ label, identity, platform, href, Icon, mark }) => (
                     <a key={href} href={href} target="_blank" rel="noopener noreferrer"
                       aria-label={label}
-                      className="founder-social-tile group flex min-h-[5.25rem] flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface-2 px-2 py-3 text-secondary transition-all duration-200 hover:border-main hover:bg-main hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2">
-                      {Icon ? <Icon className="h-5 w-5 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.8} aria-hidden="true" /> : <span className="font-latin text-xl font-bold leading-none transition-transform duration-200 group-hover:scale-110" aria-hidden="true">{mark}</span> }
-                      <span className="max-w-full truncate text-[10px] font-semibold tracking-wide">{label}</span>
+                      className={`founder-social-tile founder-social-tile--${platform} group flex min-h-[7.25rem] flex-col items-center justify-center gap-2 px-2 py-3 text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2`}>
+                      <span className="founder-social-tile__icon" aria-hidden="true">
+                        {Icon ? <Icon className="h-6 w-6 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3" strokeWidth={1.9} /> : <span className="font-latin text-2xl font-bold leading-none transition-transform duration-300 group-hover:scale-110">{mark}</span>}
+                      </span>
+                      <span className="founder-social-tile__identity">{identity}</span>
                     </a>
                   ))}
                 </div>

@@ -9,6 +9,7 @@ import { ScrollImageReveal } from "@/components/motion/ScrollImageReveal";
 import { useLanguage } from "@/context/LanguageContext";
 import { landingCopy } from "@/content/landing";
 import { cn } from "@/lib/utils";
+import { ArrowCircle } from "@/components/ui/ArrowCircle";
 
 const META: Record<string, { domain: string; categoryAr: string; categoryEn: string }> = {
   dentista: { domain: "dentista-clinic.store", categoryAr: "متجر طبي", categoryEn: "Medical Store" },
@@ -60,9 +61,12 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
             </p>
           </div>
 
-          <Link href={portfolioHref} className="btn-secondary shrink-0 hidden sm:inline-flex">
-            <span>{copy.more}</span>
-            <Arrow className="w-4 h-4 shrink-0" />
+          <Link href={portfolioHref} className="arrow-pill arrow-pill-secondary hero-cta hidden shrink-0 sm:inline-flex">
+            <span className="hero-cta__label">
+              <span className="hero-cta__label-default">{copy.more}</span>
+              <span className="hero-cta__label-hover" aria-hidden="true">{isAr ? "شوف الكل" : "Explore All"}</span>
+            </span>
+            <ArrowCircle direction={isAr ? "rtl" : "ltr"} />
           </Link>
         </div>
 
@@ -145,9 +149,12 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
 
         {/* View All Projects Button after stack */}
         <div className="text-center pt-4">
-          <Link href={portfolioHref} className="btn-secondary w-full sm:w-auto">
-            <span>{copy.more}</span>
-            <Arrow className="w-4 h-4 shrink-0" />
+          <Link href={portfolioHref} className="arrow-pill arrow-pill-secondary hero-cta w-full sm:w-auto">
+            <span className="hero-cta__label">
+              <span className="hero-cta__label-default">{copy.more}</span>
+              <span className="hero-cta__label-hover" aria-hidden="true">{isAr ? "شوف الكل" : "Explore All"}</span>
+            </span>
+            <ArrowCircle direction={isAr ? "rtl" : "ltr"} />
           </Link>
         </div>
       </div>

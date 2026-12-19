@@ -7,11 +7,22 @@ import type { Locale } from "@/content/site";
 export interface LandingCopy {
   hero: {
     badge: string;
+    headingLead: string;
+    headingAccent: string;
+    headingTail: string;
+    scrollLabel: string;
     rotatingWords: string[];
     sub: string;
     cta: string;
     secondary: string;
     stats: { value: string; label: string }[];
+  };
+  about: {
+    eyebrow: string;
+    heading: string;
+    statement: string;
+    capabilities: string[];
+    linkText: string;
   };
   marquee: string[];
   projects: { title: string; more: string };
@@ -33,6 +44,10 @@ export const landingCopy: Record<Locale, LandingCopy> = {
   ar: {
     hero: {
       badge: "ويب ومتاجر وأنظمة في فريق واحد",
+      headingLead: "مواقع ومتاجر",
+      headingAccent: "تُبنى",
+      headingTail: "ببساطة واحتراف.",
+      scrollLabel: "اكتشف دالي ديف",
       rotatingWords: ["موقعًا", "متجرًا", "نظامًا", "تطبيقًا"],
       sub: "مواقع ومتاجر مبنية بالكود، وإعلانات، ولوحة تحكم. كل ده في مكان واحد.",
       cta: "ابدأ مشروعك",
@@ -42,6 +57,20 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         { value: "سنة كاملة", label: "دومين .online مجاني" },
         { value: "COD + InstaPay", label: "طرق دفع تناسب عملاءك" },
       ],
+    },
+    about: {
+      eyebrow: "عن دالي ديف",
+      heading: "تطوير واضح من أول خطوة",
+      statement: "دالي ديف رحلة تطوير بسيطة وواضحة لأصحاب المشاريع اللي عايزين شغل يبان محترم من أول نظرة.",
+      capabilities: ["فهم احتياج المشروع", "تنفيذ باهتمام", "تجربة سهلة لعملائك"],
+      linkText: "اعرف دالي ديف",
+    },
+    about: {
+      eyebrow: "ABOUT DALY DEV",
+      heading: "Clear development from the first step",
+      statement: "Daly Dev makes the development journey simple and clear for businesses that want work they can be proud to show.",
+      capabilities: ["Understand the project", "Build with care", "Make it easy for customers"],
+      linkText: "Get to know Daly Dev",
     },
     marquee: ["Next.js", "React", "Shopify", "TypeScript", "Tailwind", "InstaPay", "COD"],
     projects: { title: "أعمالنا", more: "كل الأعمال" },
@@ -81,6 +110,10 @@ export const landingCopy: Record<Locale, LandingCopy> = {
   en: {
     hero: {
       badge: "Websites, stores and systems — one team",
+      headingLead: "Websites and stores",
+      headingAccent: "built",
+      headingTail: "with clarity and care.",
+      scrollLabel: "Discover Daly Dev",
       rotatingWords: ["website", "store", "system", "app"],
       sub: "Hand-coded websites and stores, advertising, and a dashboard. All working together in one place.",
       cta: "Start a project",

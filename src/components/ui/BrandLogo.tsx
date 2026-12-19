@@ -11,6 +11,7 @@ interface BrandLogoProps {
   className?: string;
   markOnly?: boolean;
   animated?: boolean;
+  tone?: "light" | "dark";
 }
 
 export function BrandLogo({
@@ -19,9 +20,12 @@ export function BrandLogo({
   className,
   markOnly = false,
   animated = false,
+  tone = "light",
 }: BrandLogoProps) {
   const isFooter = size === "footer";
   const markSize = isFooter ? 34 : 26;
+  const markSrc = tone === "light" ? "/brand/mark.png" : "/brand/mark-dark.png";
+  const wordTone = tone === "light" ? "text-white" : "text-black";
   const animatedRootRef = useRef<HTMLSpanElement>(null);
   const animatedMarkRef = useRef<HTMLSpanElement>(null);
   const animatedWordRef = useRef<HTMLSpanElement>(null);
@@ -56,7 +60,7 @@ export function BrandLogo({
       >
         <span ref={animatedMarkRef} className="brand-logo-toggle__mark absolute start-0 inline-flex items-center justify-center">
           <Image
-            src="/brand/mark.png"
+            src={markSrc}
             alt=""
             width={markSize}
             height={markSize}
@@ -65,7 +69,7 @@ export function BrandLogo({
             priority={!isFooter}
           />
         </span>
-        <span ref={animatedWordRef} className="brand-logo-toggle__word absolute inset-x-0 text-start font-latin text-[15px] font-bold leading-tight tracking-tight text-white">
+        <span ref={animatedWordRef} className={cn("brand-logo-toggle__word absolute inset-x-0 text-start font-latin text-[15px] font-bold leading-tight tracking-tight", wordTone)}>
           Daly Dev
         </span>
       </span>
@@ -76,7 +80,7 @@ export function BrandLogo({
     <span dir="ltr" className={cn("inline-flex select-none items-center gap-2.5", className)}>
       <span className="relative flex shrink-0 items-center justify-center">
         <Image
-          src="/brand/mark.png"
+          src={markSrc}
           alt="Daly Dev"
           width={markSize}
           height={markSize}
@@ -88,7 +92,7 @@ export function BrandLogo({
 
       {showText && !markOnly && (
         <span className="flex flex-col text-start">
-          <span className={cn("font-latin font-bold leading-tight tracking-tight text-white", isFooter ? "text-lg" : "text-[15px]")}>
+          <span className={cn("font-latin font-bold leading-tight tracking-tight", wordTone, isFooter ? "text-lg" : "text-[15px]")}>
             Daly Dev
           </span>
           {isFooter && (

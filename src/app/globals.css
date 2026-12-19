@@ -327,68 +327,84 @@
 
 .hero-cta {
   position: relative;
-  min-height: 2.875rem;
-  min-width: 10.75rem;
+  display: inline-flex;
+  min-height: 3.25rem;
+  min-width: 11.5rem;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.9rem;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.44);
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.055);
-  padding: 0.25rem 0.45rem 0.25rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--text);
+  padding: 0.3rem 0.45rem 0.3rem 1.15rem;
   box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  transition:
-    background-color 220ms var(--ease-out),
-    border-color 220ms var(--ease-out),
-    color 220ms var(--ease-out);
+  transition: background-color 260ms var(--ease-out), border-color 260ms var(--ease-out), color 260ms var(--ease-out);
 }
 
 .hero-cta__label {
   position: relative;
   z-index: 1;
+  display: inline-grid;
   white-space: nowrap;
 }
 
+.hero-cta__label-default,
+.hero-cta__label-hover {
+  grid-area: 1 / 1;
+  transition: opacity 180ms var(--ease-out), transform 260ms var(--ease-out);
+}
+
+.hero-cta__label-hover {
+  opacity: 0;
+  transform: translateY(0.45rem);
+}
+
 .hero-cta .arrow-circle {
-  width: 2.125rem;
-  height: 2.125rem;
-  background-color: var(--cta-circle-bg, var(--text));
-  color: var(--cta-circle-ink, var(--bg));
-  transition: transform 220ms var(--ease-out), background-color 220ms var(--ease-out);
+  width: 2.25rem;
+  height: 2.25rem;
+  background-color: currentColor;
+  color: var(--bg);
+  transition: transform 300ms var(--ease-out), background-color 260ms var(--ease-out), color 260ms var(--ease-out);
 }
 
 .hero-cta:is(:hover, :focus-visible, .is-navigating) {
-  border-color: currentColor;
-  background: rgba(255, 255, 255, 0.12);
-  box-shadow: none;
+  border-color: var(--cta-surface);
+  background: var(--cta-surface);
+  color: var(--cta-ink);
+}
+
+.hero-cta:is(:hover, :focus-visible, .is-navigating) .hero-cta__label-default {
+  opacity: 0;
+  transform: translateY(-0.45rem);
+}
+
+.hero-cta:is(:hover, :focus-visible, .is-navigating) .hero-cta__label-hover {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .hero-cta:is(:hover, :focus-visible, .is-navigating) .arrow-circle {
-  transform: translateX(3px);
+  background-color: var(--cta-ink);
+  color: var(--cta-surface);
+  transform: translateX(-0.45rem);
 }
 
 [dir="rtl"] .hero-cta:is(:hover, :focus-visible, .is-navigating) .arrow-circle {
-  transform: translateX(-3px);
+  transform: translateX(0.45rem);
 }
 
 .hero-cta--nav {
   min-width: 0;
   min-height: 2.875rem;
-  padding-inline: 0.875rem;
-  gap: 0.625rem;
-  border-color: currentColor;
-  background: transparent;
-}
-
-.hero-cta--nav:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, currentColor 9%, transparent);
+  padding-inline: 0.7rem;
+  gap: 0.65rem;
 }
 
 .hero-cta--nav .arrow-circle {
-  width: 1.875rem;
-  height: 1.875rem;
+  width: 2rem;
+  height: 2rem;
 }
 
 .brand-logo-toggle__mark {

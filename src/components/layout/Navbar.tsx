@@ -3,16 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/context/LanguageContext";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
-import { ArrowCircle } from "@/components/ui/ArrowCircle";
 import { useNav } from "./NavContext";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { cn } from "@/lib/utils";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface NavItem {
   id: string;
@@ -21,46 +16,94 @@ interface NavItem {
   en: string;
 }
 
+type NavTheme = "light" | "dark";
+
+const NAV_ITEMS: NavItem[] = [
+  { id: "home", href: "/", ar: "الرئيسية", en: "Home" },
+  { id: "services", href: "/services", ar: "خدماتنا", en: "Services" },
+  { id: "portfolio", href: "/portfolio", ar: "أعمالنا", en: "Work" },
+  { id: "pricing", href: "/pricing", ar: "الأسعار", en: "Pricing" },
+  { id: "about", href: "/about", ar: "من نحن", en: "About" },
+  { id: "systems", href: "/systems", ar: "الأنظمة", en: "Systems" },
+  { id: "blog", href: "/blog", ar: "المدونة", en: "Journal" },
+  { id: "contact", href: "/contact", ar: "تواصل", en: "Contact" },
+  { id: "privacy", href: "/privacy", ar: "الخصوصية", en: "Privacy" },
+];
+
+function getThemeFromPoint(x: number, y: number): NavTheme {
+  let element = document.elementFromPoint(x, y) as HTMLElement | null;
+
+  while (element && element !== document.body) {
+    const declaredTheme = element.dataset.navTheme;
+    if (declaredTheme === "light" || declaredTheme === "dark") return declaredTheme;
+    if (element.classList.contains("section-light")) return "light";
+    if (element.classList.contains("section-dark")) return "dark";
+
+    const background = window.getComputedStyle(element).backgroundColor;
+    const channels = background.match(/[\\d.]+/g)?.map(Number);
+    if (channels && channels.length >= 3 && (channels[3] ?? 1) > 0.02) {
+      const [red = 0, green = 0, blue = 0] = channels;
+      const luminance = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255;
+      return luminance > 0.52 ? "light" : "dark";
+    }
+
+    element = element.parentElement;
+  }
+
+  return "dark";
+}
+
 export function Navbar() {
   const { locale } = useLanguage();
   const { setIsMobileMenuOpen: setNavMenuOpen } = useNav();
   const isAr = locale === "ar";
   const pathname = usePathname() || (isAr ? "/" : "/en");
-  const isHome = pathname === "/" || pathname === "/en";
   const base = isAr ? "" : "/en";
   const contactHref = `${base}/contact`;
   const navRef = useRef<HTMLElement>(null);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [navTheme, setNavTheme] = useState<NavTheme>("dark");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const showGlass = isScrolled || !isHome;
 
-  const coreNavLinks: NavItem[] = [
-    { id: "services", href: `${base}/services`, ar: "خدماتنا", en: "Services" },
-    { id: "portfolio", href: `${base}/portfolio`, ar: "أعمالنا", en: "Work" },
-    { id: "pricing", href: `${base}/pricing`, ar: "الأسعار", en: "Pricing" },
-    { id: "about", href: `${base}/about`, ar: "من نحن", en: "About" },
-  ];
-  const navLinks: NavItem[] = isHome
-    ? [
-        ...coreNavLinks,
-        { id: "systems", href: `${base}/systems`, ar: "الأنظمة", en: "Systems" },
-        { id: "blog", href: `${base}/blog`, ar: "المدونة", en: "Blog" },
-        { id: "contact", href: contactHref, ar: "تواصل", en: "Contact" },
-        { id: "privacy", href: `${base}/privacy`, ar: "الخصوصية", en: "Privacy" },
-      ]
-    : coreNavLinks;
+  const navLinks = NAV_ITEMS.map((item) => ({
+    ...item,
+    href: item.id === "home" ? (isAr ? "/" : "/en") : `${base}${item.href}`,
+  }));
 
   useEffect(() => {
-    setIsScrolled(window.scrollY > 80);
-    const context = gsap.context(() => {
-      ScrollTrigger.create({
-        start: 80,
-        end: "max",
-        onUpdate: () => setIsScrolled(window.scrollY > 80),
+    let frame = 0;
+
+    const syncTheme = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const header = navRef.current;
+        if (!header) return;
+        const bounds = header.getBoundingClientRect();
+        const x = Math.min(window.innerWidth - 1, Math.max(0, bounds.left + bounds.width / 2));
+        const y = Math.min(window.innerHeight - 1, Math.max(0, bounds.bottom + 1));
+        setNavTheme(getThemeFromPoint(x, y));
       });
-    }, navRef);
-    return () => context.revert();
-  }, []);
+    };
+
+    const observedSections = document.querySelectorAll<HTMLElement>(
+      ".section-dark, .section-light, [data-nav-theme]"
+    );
+    const observer = new IntersectionObserver(syncTheme, {
+      rootMargin: "0px 0px -82% 0px",
+      threshold: [0, 0.01, 0.1],
+    });
+
+    observedSections.forEach((section) => observer.observe(section));
+    window.addEventListener("scroll", syncTheme, { passive: true });
+    window.addEventListener("resize", syncTheme);
+    syncTheme();
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", syncTheme);
+      window.removeEventListener("resize", syncTheme);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
@@ -79,99 +122,81 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [isMobileMenuOpen]);
 
+  const normalizedPath = pathname.replace(/\\/$/, "") || "/";
   const isActive = (item: NavItem) =>
-    pathname.replace(/\/$/, "") === item.href.replace(/\/$/, "");
+    normalizedPath === item.href.replace(/\\/$/, "") ||
+    (item.id !== "home" && normalizedPath.startsWith(`${item.href}/`));
   const closeMenu = () => setIsMobileMenuOpen(false);
+  const foreground = navTheme === "light" ? "#0A0A0A" : "#FFFFFF";
 
   return (
     <header
       ref={navRef}
-      className={cn(
-        "hero-navbar fixed z-50",
-        isScrolled
-          ? "inset-x-4 top-3 mx-auto max-w-[1224px] overflow-hidden rounded-full border border-white/20 homepage-nav-scrolled"
-          : "inset-x-0 top-0",
-        showGlass && !isScrolled && !isHome && "hero-nav-glass"
-      )}
+      className="hero-navbar fixed inset-x-0 top-0 z-50 text-current"
+      style={{ color: foreground }}
     >
       <nav
         aria-label={isAr ? "التنقل الرئيسي" : "Main navigation"}
         dir={isAr ? "rtl" : "ltr"}
-        className={cn(
-          "relative mx-auto flex w-full max-w-[1400px] items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8",
-          isScrolled ? "h-12 sm:h-14" : "h-14 sm:h-16 lg:h-[76px]"
-        )}
+        className="relative mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between gap-2 px-4 transition-[color] duration-300 sm:h-[72px] sm:px-6 lg:px-10"
       >
-        {/* Brand — visual end side (right in Arabic screenshot) */}
         <Link
           href={isAr ? "/" : "/en"}
           aria-label="Daly Dev Home"
-          className="relative z-20 shrink-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+          className="relative z-20 shrink-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
         >
-          <BrandLogo size="nav" animated />
+          <BrandLogo size="nav" tone={navTheme} />
         </Link>
 
-        {/* Center capsule links — matches original screenshot pill nav */}
         <div
           dir={isAr ? "rtl" : "ltr"}
-          className="hero-nav-links absolute hidden items-center lg:flex"
+          className="hero-nav-links absolute left-1/2 hidden -translate-x-1/2 items-center gap-3 xl:flex 2xl:gap-4"
         >
-          <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-1.5 backdrop-blur-md lg:gap-1.5 lg:px-3">
-            {navLinks.map((item) => (
-              <Link
-                key={item.id}
-                href={item.href}
-                aria-current={isActive(item) ? "page" : undefined}
-                className={cn(
-                  "whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12px] font-medium transition-colors lg:px-3 lg:text-[13px]",
-                  isActive(item)
-                    ? "bg-white/10 text-white"
-                    : "text-white/65 hover:text-white"
-                )}
-              >
-                {isAr ? item.ar : item.en}
-              </Link>
-            ))}
-          </div>
+          {navLinks.map((item) => (
+            <Link
+              key={item.id}
+              href={item.href}
+              aria-current={isActive(item) ? "page" : undefined}
+              className={cn(
+                "relative whitespace-nowrap py-2 text-[11px] font-medium transition-opacity duration-200 2xl:text-xs",
+                isActive(item) ? "opacity-100" : "opacity-65 hover:opacity-100",
+                "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-center after:scale-x-0 after:bg-current after:transition-transform after:duration-200",
+                isActive(item) && "after:scale-x-100"
+              )}
+            >
+              {isAr ? item.ar : item.en}
+            </Link>
+          ))}
         </div>
 
-        {/* Actions — visual start side (left in Arabic screenshot) */}
         <div className="relative z-20 flex shrink-0 items-center gap-2 sm:gap-3">
-          <LanguageSwitcher variant="plain" />
+          <LanguageSwitcher variant="plain" className="text-current" />
           <Link
             href={contactHref}
             aria-label={isAr ? "ابدأ مشروعك" : "Start a project"}
-            className={cn(
-              "inline-flex shrink-0 items-center gap-2 rounded-full bg-white font-semibold text-black transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]",
-              isScrolled ? "min-h-9 px-2.5 text-[11px] sm:px-4 sm:text-xs" : "min-h-10 px-3.5 text-xs sm:min-h-11 sm:px-4 sm:text-sm"
-            )}
+            className="inline-flex min-h-10 shrink-0 items-center gap-2 border border-current/55 px-3 text-xs font-semibold text-current transition-colors duration-200 hover:bg-current hover:text-[var(--nav-hover-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current sm:min-h-11 sm:px-4 sm:text-sm"
+            style={{ "--nav-hover-ink": navTheme === "light" ? "#FFFFFF" : "#000000" } as React.CSSProperties}
           >
-            <span className={cn(isScrolled && "max-sm:hidden")}>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
-            <span aria-hidden="true" className="text-sm font-bold">
-              {isAr ? "←" : "→"}
-            </span>
+            <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
+            <span aria-hidden="true">{isAr ? "←" : "→"}</span>
           </Link>
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen((open) => !open)}
             aria-label={
               isMobileMenuOpen
-                ? isAr
-                  ? "إغلاق القائمة"
-                  : "Close menu"
-                : isAr
-                  ? "فتح القائمة"
-                  : "Open menu"
+                ? isAr ? "إغلاق القائمة" : "Close menu"
+                : isAr ? "فتح القائمة" : "Open menu"
             }
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-nav-menu"
-            className="inline-flex min-h-9 items-center gap-2 rounded-sm px-1 text-xs font-medium text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] lg:hidden"
+            className="inline-flex min-h-11 items-center gap-2 px-1 text-xs font-medium text-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current xl:hidden"
           >
             <span aria-hidden="true" className="flex w-4 flex-col gap-1">
               <span className="h-px w-full bg-current" />
               <span className="h-px w-full bg-current" />
             </span>
-            <span className={cn(isScrolled && "max-sm:hidden")}>{isAr ? "القائمة" : "Menu"}</span>
+            <span>{isAr ? "القائمة" : "Menu"}</span>
           </button>
         </div>
       </nav>
@@ -182,13 +207,13 @@ export function Navbar() {
             type="button"
             aria-label={isAr ? "إغلاق القائمة" : "Close menu"}
             onClick={closeMenu}
-            className="fixed inset-0 z-40 bg-black/55 lg:hidden"
+            className="fixed inset-0 z-40 bg-black/55 xl:hidden"
           />
           <nav
             id="mobile-nav-menu"
             aria-label={isAr ? "قائمة التنقل" : "Mobile navigation"}
             dir={isAr ? "rtl" : "ltr"}
-            className="absolute inset-x-3 top-[calc(100%+0.5rem)] z-50 rounded-2xl border border-white/10 bg-[#111315] p-4 lg:hidden"
+            className="absolute inset-x-3 top-[calc(100%+0.25rem)] z-50 max-h-[calc(100svh-5rem)] overflow-y-auto bg-[#090909] p-4 text-white shadow-2xl xl:hidden"
           >
             <div className="flex flex-col">
               {navLinks.map((item) => (
@@ -197,7 +222,10 @@ export function Navbar() {
                   href={item.href}
                   onClick={closeMenu}
                   aria-current={isActive(item) ? "page" : undefined}
-                  className="min-h-12 py-3 text-sm text-white/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                  className={cn(
+                    "flex min-h-12 items-center border-b border-white/10 py-3 text-sm transition-colors last:border-b-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+                    isActive(item) ? "text-white" : "text-white/65 hover:text-white"
+                  )}
                 >
                   {isAr ? item.ar : item.en}
                 </Link>

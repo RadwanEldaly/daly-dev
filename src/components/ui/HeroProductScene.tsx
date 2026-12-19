@@ -21,7 +21,7 @@ function Dashboard() {
           <span className="text-[8px] font-bold tracking-[0.14em] sm:text-[10px]">NEXUS COMMERCE</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#95BF47]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
           <span className="text-[6px] text-white/45 sm:text-[8px]">LIVE STORE</span>
         </div>
       </div>
@@ -37,7 +37,7 @@ function Dashboard() {
         <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
           {[["$48,210","Sales Today","+12.8%"],["1,985","Active Users","+8.2%"],["$2,373","Revenue Month","+18.4%"]].map(([v,l,d])=>(
             <div key={l} className="rounded-md border border-white/[0.07] bg-white/[0.025] p-2 sm:rounded-lg sm:p-3">
-              <p className="text-[5px] text-white/40 sm:text-[7px]">{l}</p><p className="mt-1 text-[9px] font-semibold tracking-tight sm:text-sm">{v}</p><p className="mt-1 text-[5px] text-[#95BF47] sm:text-[7px]">{d}</p>
+              <p className="text-[5px] text-white/40 sm:text-[7px]">{l}</p><p className="mt-1 text-[9px] font-semibold tracking-tight sm:text-sm">{v}</p><p className="mt-1 text-[5px] text-white/60 sm:text-[7px]">{d}</p>
             </div>
           ))}
         </div>
@@ -60,7 +60,7 @@ function Phone() {
         <div className="absolute left-1/2 top-1 z-10 h-3 w-12 -translate-x-1/2 rounded-full bg-black" />
         <div className="flex items-center justify-between px-3 pt-5 text-[6px] font-bold tracking-[0.12em] sm:px-4 sm:pt-7 sm:text-[7px]"><span>NEXUS</span><span>☰</span></div>
         <div className="px-3 pt-4 sm:px-4 sm:pt-6"><p className="text-[6px] text-black/45 sm:text-[7px]">WELCOME BACK</p><p className="mt-1 text-[12px] font-bold leading-tight sm:text-base">Nexus<br/>Mobile.</p></div>
-        <div className="mx-2 mt-3 rounded-lg bg-[#171817] p-2 text-white sm:mx-3 sm:mt-4 sm:p-3"><p className="text-[5px] text-white/50 sm:text-[6px]">TOTAL SALES</p><p className="mt-1 text-[13px] font-bold sm:text-lg">$12,450</p><p className="mt-1 text-[5px] text-[#95BF47] sm:text-[6px]">↑ 18.2% this month</p></div>
+        <div className="mx-2 mt-3 rounded-lg bg-[#171817] p-2 text-white sm:mx-3 sm:mt-4 sm:p-3"><p className="text-[5px] text-white/50 sm:text-[6px]">TOTAL SALES</p><p className="mt-1 text-[13px] font-bold sm:text-lg">$12,450</p><p className="mt-1 text-[5px] text-black/55 sm:text-[6px]">↑ 18.2% this month</p></div>
         <div className="px-3 pt-3 sm:px-4 sm:pt-4"><div className="flex justify-between text-[6px] font-bold sm:text-[7px]"><span>Featured</span><span className="text-black/40">VIEW ALL</span></div><div className="mt-2 grid grid-cols-2 gap-1.5"><div className="h-12 rounded-md bg-[#deded9] sm:h-16"/><div className="h-12 rounded-md bg-[#e7e7e2] sm:h-16"/></div><div className="mt-2 h-1.5 w-4/5 rounded-full bg-black/10"/><div className="mt-1.5 h-1.5 w-1/2 rounded-full bg-black/10"/></div>
         <div className="absolute bottom-2 left-3 right-3 flex justify-between border-t border-black/10 pt-2 text-[6px] text-black/45"><span>Home</span><span>Shop</span><span>Cart</span></div>
       </div>
@@ -75,12 +75,12 @@ export function HeroProductScene({ isAr }: { isAr: boolean }) {
       <div className="absolute left-[3%] top-[8%] z-30 w-[132px] rounded-xl border border-white/15 bg-[#171819]/95 p-3 shadow-[0_18px_55px_rgba(0,0,0,.55)] backdrop-blur-xl sm:left-[2%] sm:top-[9%] sm:w-[190px] sm:rounded-2xl sm:p-4">
         <div className="mb-3 flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-white/80"/><span className="text-[7px] font-semibold tracking-[0.12em] text-white/55 sm:text-[9px]">SOURCE / API</span></div>
         <code className="block text-[7px] leading-[1.9] text-white/80 sm:text-[10px]"><span className="text-white/35">01</span> <span className="text-white">const</span> user =<br/><span className="text-white/35">02</span> fetchData();<br/><span className="text-white/35">03</span> <span className="text-white">api</span>.render();</code>
-        <div className="mt-3 h-px bg-white/10"/><div className="mt-2 flex items-center justify-between text-[6px] text-white/40 sm:text-[8px]"><span>BUILD STATUS</span><span className="text-[#95BF47]">● READY</span></div>
+        <div className="mt-3 h-px bg-white/10"/><div className="mt-2 flex items-center justify-between text-[6px] text-white/40 sm:text-[8px]"><span>BUILD STATUS</span><span className="text-white/75">● READY</span></div>
       </div>
 
       <div className="absolute bottom-[8%] left-[0%] z-30 flex items-center gap-2 rounded-xl border border-white/15 bg-[#171819]/95 px-3 py-2.5 shadow-[0_18px_55px_rgba(0,0,0,.55)] backdrop-blur-xl sm:bottom-[7%] sm:left-[1%] sm:gap-3 sm:rounded-2xl sm:px-4 sm:py-3">
-        <div className="relative grid h-11 w-11 place-items-center rounded-full border-[3px] border-[#95BF47] sm:h-14 sm:w-14"><span className="text-[11px] font-bold text-white sm:text-sm">100%</span><span className="absolute -bottom-1 h-2 w-2 rounded-full bg-[#95BF47]"/></div>
-        <div><p className="text-[6px] font-semibold tracking-[0.14em] text-white/45 sm:text-[8px]">PERFORMANCE</p><p className="mt-1 text-[9px] font-bold text-white sm:text-xs">LOAD SPEED <span className="text-[#95BF47]">0.6s</span></p></div>
+        <div className="relative grid h-11 w-11 place-items-center rounded-full border-[3px] border-white/75 sm:h-14 sm:w-14"><span className="text-[11px] font-bold text-white sm:text-sm">100%</span><span className="absolute -bottom-1 h-2 w-2 rounded-full bg-white"/></div>
+        <div><p className="text-[6px] font-semibold tracking-[0.14em] text-white/45 sm:text-[8px]">PERFORMANCE</p><p className="mt-1 text-[9px] font-bold text-white sm:text-xs">LOAD SPEED <span className="text-white">0.6s</span></p></div>
       </div>
 
       <div className="absolute left-[13%] top-[22%] z-10 w-[74%] sm:left-[12%] sm:top-[19%] sm:w-[76%]">
@@ -94,7 +94,7 @@ export function HeroProductScene({ isAr }: { isAr: boolean }) {
 
       <div className="absolute right-[1%] top-[30%] z-30 rotate-[5deg] sm:right-[0%] sm:top-[28%]"><Phone/></div>
       <div className="absolute left-[48%] top-[12%] z-40 -translate-x-1/2 -rotate-[8deg] sm:left-[49%] sm:top-[9%]"><ShopifyBag/></div>
-      <div className="absolute bottom-[3%] right-[27%] z-20 rounded-lg border border-white/10 bg-[#151617]/90 px-3 py-2 text-[7px] tracking-[0.1em] text-white/50 shadow-xl sm:right-[25%] sm:px-4 sm:py-2.5 sm:text-[9px]"><span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[#95BF47]"/>COMMERCE SYSTEM ONLINE</div>
+      <div className="absolute bottom-[3%] right-[27%] z-20 rounded-lg border border-white/10 bg-[#151617]/90 px-3 py-2 text-[7px] tracking-[0.1em] text-white/50 shadow-xl sm:right-[25%] sm:px-4 sm:py-2.5 sm:text-[9px]"><span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-white/70"/>COMMERCE SYSTEM ONLINE</div>
     </div>
   );
 }

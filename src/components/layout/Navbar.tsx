@@ -185,7 +185,10 @@ export function Navbar() {
               "--cta-circle-ink": navTheme === "light" ? "#FFFFFF" : "#000000",
             } as React.CSSProperties}
           >
-            <span className="hero-cta__label">{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
+            <span className="hero-cta__label">
+              <span className="hero-cta__label-default">{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
+              <span className="hero-cta__label-hover" aria-hidden="true">{isAr ? "يلا نبدأ" : "Go a Project"}</span>
+            </span>
             <ArrowCircle direction={isAr ? "rtl" : "ltr"} />
           </Link>
           <button

@@ -1,18 +1,12 @@
 "use client";
 
-import { Locale } from "@/content/site";
+import type { Locale } from "@/content/site";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { NavProvider } from "@/components/layout/NavContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
-import { WorkShowcase } from "@/components/sections/WorkShowcase";
-import { Services } from "@/components/sections/Services";
-import { Process } from "@/components/sections/Process";
+import { AboutSection } from "@/components/sections/AboutSection";
 import { Portfolio } from "@/components/sections/Portfolio";
-import { Packages } from "@/components/sections/Packages";
-import { AboutTeam } from "@/components/sections/AboutTeam";
-import { Faq } from "@/components/sections/Faq";
-import { FinalCta } from "@/components/sections/FinalCta";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Preloader } from "@/components/motion/Preloader";
@@ -28,65 +22,22 @@ export function LandingPage({ locale }: LandingPageProps) {
     <LanguageProvider locale={locale}>
       <NavProvider>
         <div
-          className={`relative min-h-screen bg-bg text-main flex flex-col ${
-            isArabic ? "font-arabic" : "font-latin"
-          }`}
+          className={isArabic ? "homepage-shell locale-ar" : "homepage-shell locale-en"}
           dir={isArabic ? "rtl" : "ltr"}
         >
           <Preloader />
           <SmoothScroll />
           <Navbar />
 
-          <main className="flex-1">
-            {/* 1. Hero */}
+          <main id="main-content">
             <Hero />
-
-            {/* 2. WorkShowcase = light */}
-            <div className="section-light">
-              <WorkShowcase />
-            </div>
-
-            {/* 3. Services = dark */}
-            <div className="section-dark">
-              <Services surface="dark" />
-            </div>
-
-            {/* 4. Process = light */}
-            <div className="section-light">
-              <Process />
-            </div>
-
-            {/* 5. Portfolio = dark */}
-            <div className="section-dark">
+            <AboutSection />
+            <section className="homepage-work" aria-label={isArabic ? "أعمال مختارة" : "Selected work"}>
               <Portfolio featuredOnly />
-            </div>
-
-            {/* 6. Packages = light (featured card uses Hero video) */}
-            <div className="section-light">
-              <Packages />
-            </div>
-
-            {/* 7. AboutTeam = dark */}
-            <div className="section-dark">
-              <AboutTeam />
-            </div>
-
-            {/* 8. Faq = light */}
-            <div className="section-light">
-              <Faq />
-            </div>
-
-            {/* 9. FinalCta (+ SpeedAuditCta merged inside) = dark */}
-            <div className="section-dark">
-              <FinalCta includeSpeedAudit />
-            </div>
+            </section>
           </main>
 
-          {/* 10. Footer = dark (seamless transition from FinalCta) */}
-          <div className="section-dark">
-            <Footer />
-          </div>
-
+          <Footer />
         </div>
       </NavProvider>
     </LanguageProvider>

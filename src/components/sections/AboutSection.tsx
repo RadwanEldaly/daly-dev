@@ -14,6 +14,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
+      data-home-snap
       className="section-light flex min-h-svh items-center px-5 py-8 sm:px-8 sm:py-28 lg:px-10"
       aria-labelledby="home-about-title"
     >

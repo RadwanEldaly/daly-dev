@@ -28,6 +28,7 @@ export function LandingPage({ locale }: LandingPageProps) {
     if (!shell) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let removeSnapRefresh: (() => void) | null = null;
     const context = gsap.context(() => {
       if (!reducedMotion) {
         gsap.utils.toArray<HTMLElement>("[data-home-reveal]").forEach((element) => {
@@ -83,6 +84,7 @@ export function LandingPage({ locale }: LandingPageProps) {
           };
 
           ScrollTrigger.addEventListener("refresh", refreshSnapLabels);
+          removeSnapRefresh = () => ScrollTrigger.removeEventListener("refresh", refreshSnapLabels);
           refreshSnapLabels();
         }
       }
@@ -91,6 +93,7 @@ export function LandingPage({ locale }: LandingPageProps) {
     ScrollTrigger.refresh();
 
     return () => {
+      removeSnapRefresh?.();
       context.revert();
       ScrollTrigger.refresh();
     };

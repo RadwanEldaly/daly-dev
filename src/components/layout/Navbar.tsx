@@ -130,7 +130,7 @@ export function Navbar() {
             className="arrow-pill arrow-pill-primary arrow-pill-compact text-xs font-semibold sm:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
           >
             <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
-            <ArrowCircle direction={isAr ? "rtl" : "ltr"} size="small" />
+            {isHome ? <span aria-hidden="true" className="text-base font-bold">↗</span> : <ArrowCircle direction={isAr ? "rtl" : "ltr"} size="small" />}
           </Link>
           <button
             type="button"

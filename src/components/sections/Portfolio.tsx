@@ -29,7 +29,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
     .map((slug) => content.projects.items.find((p) => p.slug === slug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
-  const items = featuredOnly ? rawItems.slice(0, 3) : rawItems;
+  const items = featuredOnly ? rawItems.slice(0, 4) : rawItems;
 
   return (
     <section
@@ -67,16 +67,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
         {/* Pure CSS Sticky Stacked Cards */}
         <div
           data-project-grid={featuredOnly ? "" : undefined}
-          role={featuredOnly ? "region" : undefined}
-          aria-label={featuredOnly ? (isAr ? "تصفح الأعمال المختارة" : "Browse selected work") : undefined}
-          tabIndex={featuredOnly ? 0 : undefined}
-          onKeyDown={featuredOnly ? (event) => {
-            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-            event.preventDefault();
-            const direction = isAr ? (event.key === "ArrowLeft" ? -1 : 1) : (event.key === "ArrowRight" ? 1 : -1);
-            event.currentTarget.scrollBy({ left: direction * 360, behavior: "smooth" });
-          } : undefined}
-          className={featuredOnly ? "grid gap-5 md:grid-cols-3" : "relative mb-12 space-y-8"}
+          className={featuredOnly ? "grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-5" : "relative mb-12 space-y-8"}
         >
           {items.map((p, idx) => {
             const m = META[p.slug] || {
@@ -85,12 +76,20 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
               categoryEn: "Online Store",
             };
 
+            const featuredSpan = idx === 0
+              ? "lg:col-span-7"
+              : idx === 1
+                ? "lg:col-span-5"
+                : "lg:col-span-6";
+
             return (
               <div
                 key={p.slug}
                 data-home-reveal={featuredOnly ? "" : undefined}
                 style={{ "--stack-idx": idx } as React.CSSProperties}
-                className={featuredOnly ? "flex h-full flex-col overflow-hidden border border-border bg-surface" : "stack-card card-classic flex flex-col justify-between rounded-[16px] bg-surface p-5 sm:p-8"}
+                className={featuredOnly
+                  ? cn("group flex h-full flex-col overflow-hidden border border-border bg-surface transition-colors duration-300", featuredSpan)
+                  : "stack-card card-classic flex flex-col justify-between rounded-[16px] bg-surface p-5 sm:p-8"}
               >
                 <div className={featuredOnly ? "overflow-hidden bg-surface-2" : "mb-6 overflow-hidden rounded-[12px] border border-border bg-surface-2"}>
                   <div className="flex h-8 items-center justify-between border-b border-border bg-surface-2 px-3 text-xs">
@@ -106,7 +105,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
                       fill
                       loading={featuredOnly && idx === 0 ? "eager" : "lazy"}
                       sizes="(min-width: 1024px) 1100px, 100vw"
-                      className="object-cover object-top"
+                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]"
                     />
                   </ScrollImageReveal>
                 </div>
@@ -117,10 +116,15 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
                     <h3 className="font-latin text-lg font-semibold text-main sm:text-xl">
                       {p.title}
                     </h3>
-                    <p className="text-sm text-muted font-medium mt-1 flex items-center gap-3">
+                    <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-muted">
                       <span>{isAr ? m.categoryAr : m.categoryEn}</span>
                       <span className="tabular-nums" dir="ltr">{m.domain}</span>
                     </p>
+                    {featuredOnly && p.description && (
+                      <p className="mt-2 max-w-2xl text-sm leading-6 text-secondary line-clamp-2">
+                        {p.description}
+                      </p>
+                    )}
                   </div>
 
                   <a

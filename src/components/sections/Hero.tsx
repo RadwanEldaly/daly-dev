@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { useLanguage } from "@/context/LanguageContext";
-import { ArrowCircle } from "@/components/ui/ArrowCircle";
 import { HeroProductScene } from "@/components/ui/HeroProductScene";
 
 export function Hero() {
@@ -65,7 +64,7 @@ export function Hero() {
           <div data-home-hero-enter className="mt-7 flex w-full flex-wrap items-center gap-3 sm:mt-8">
             <Link href={isAr ? "/contact" : "/en/contact"} className="inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-5 text-sm font-bold text-black transition-transform duration-200 hover:-translate-y-0.5">
               <span>{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
-              <ArrowCircle direction={isAr ? "rtl" : "ltr"} />
+              <span aria-hidden="true" className="text-base">↗</span>
             </Link>
             <Link href={isAr ? "/portfolio" : "/en/portfolio"} className="inline-flex min-h-12 items-center gap-3 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/[0.05]">
               <span>{isAr ? "شوف أعمالنا" : "Explore our work"}</span>

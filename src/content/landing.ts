@@ -65,13 +65,6 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       capabilities: ["فهم احتياج المشروع", "تنفيذ باهتمام", "تجربة سهلة لعملائك"],
       linkText: "اعرف دالي ديف",
     },
-    about: {
-      eyebrow: "ABOUT DALY DEV",
-      heading: "Clear development from the first step",
-      statement: "Daly Dev makes the development journey simple and clear for businesses that want work they can be proud to show.",
-      capabilities: ["Understand the project", "Build with care", "Make it easy for customers"],
-      linkText: "Get to know Daly Dev",
-    },
     marquee: ["Next.js", "React", "Shopify", "TypeScript", "Tailwind", "InstaPay", "COD"],
     projects: { title: "أعمالنا", more: "كل الأعمال" },
     services: {
@@ -108,6 +101,13 @@ export const landingCopy: Record<Locale, LandingCopy> = {
     cta: { headline: "هل أنت جاهز للبدء؟", button: "تواصل معنا عبر واتساب", secondary: "أرسل تفاصيل مشروعك" },
   },
   en: {
+    about: {
+      eyebrow: "ABOUT DALY DEV",
+      heading: "Clear development from the first step",
+      statement: "Daly Dev makes the development journey simple and clear for businesses that want work they can be proud to show.",
+      capabilities: ["Understand the project", "Build with care", "Make it easy for customers"],
+      linkText: "Get to know Daly Dev",
+    },
     hero: {
       badge: "Websites, stores and systems — one team",
       headingLead: "Websites and stores",

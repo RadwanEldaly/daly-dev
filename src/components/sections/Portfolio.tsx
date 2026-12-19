@@ -35,6 +35,7 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
   return (
     <section
       id="projects"
+      data-home-snap={featuredOnly ? "" : undefined}
       aria-label={featuredOnly ? (isAr ? "أعمال مختارة" : "Selected work") : undefined}
       className={featuredOnly ? "homepage-work section-dark flex min-h-svh flex-col justify-center py-12 transition-colors sm:py-16 lg:py-20" : "section-pad bg-bg transition-colors"}
     >

@@ -26,7 +26,7 @@ function getLinkIcon(iconName: FounderLink["iconName"]) {
 }
 
 export function AboutView() {
-  const { content } = useLanguage();
+  const { content, locale } = useLanguage();
   const { aboutPage, founder, brand } = content;
 
   return (
@@ -43,7 +43,7 @@ export function AboutView() {
 
               <div className="w-full max-w-xl">
                 <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
-                  {content.locale === "ar" ? "روابط العمل" : "Professional links"}
+                  {locale === "ar" ? "روابط العمل" : "Professional links"}
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-2">
                   {founder.links.map((link) => {

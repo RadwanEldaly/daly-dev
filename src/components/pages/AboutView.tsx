@@ -8,8 +8,8 @@ import { TeamStack } from "@/components/sections/TeamStack";
 import { FounderLink } from "@/content/site";
 
 const SOCIAL_LINKS = [
-  { label: "Facebook Personal", identity: "Personal", platform: "facebook", href: "https://www.facebook.com/profile.php?id=61596824102082", mark: "f" },
-  { label: "Facebook DALY DEV", identity: "DALY DEV", platform: "facebook", href: "https://www.facebook.com/profile.php?id=100082247031181", mark: "f" },
+  { label: "Facebook DALY DEV", identity: "DALY DEV", platform: "facebook", href: "https://www.facebook.com/profile.php?id=61596824102082", mark: "f" },
+  { label: "Facebook Personal", identity: "Personal", platform: "facebook", href: "https://www.facebook.com/profile.php?id=100082247031181", mark: "f" },
   { label: "Instagram Personal", identity: "Personal", platform: "instagram", href: "https://www.instagram.com/radwan.eldaly.1/", Icon: Camera },
   { label: "Instagram DALY DEV", identity: "DALY DEV", platform: "instagram", href: "https://www.instagram.com/dalydevcompany1/", Icon: Camera },
 ];

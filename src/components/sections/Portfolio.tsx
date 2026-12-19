@@ -8,6 +8,7 @@ import { RevealText } from "@/components/motion/RevealText";
 import { ScrollImageReveal } from "@/components/motion/ScrollImageReveal";
 import { useLanguage } from "@/context/LanguageContext";
 import { landingCopy } from "@/content/landing";
+import { cn } from "@/lib/utils";
 
 const META: Record<string, { domain: string; categoryAr: string; categoryEn: string }> = {
   dentista: { domain: "dentista-clinic.store", categoryAr: "متجر طبي", categoryEn: "Medical Store" },
@@ -66,7 +67,6 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
 
         {/* Pure CSS Sticky Stacked Cards */}
         <div
-          data-project-grid={featuredOnly ? "" : undefined}
           className={featuredOnly ? "grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-5" : "relative mb-12 space-y-8"}
         >
           {items.map((p, idx) => {

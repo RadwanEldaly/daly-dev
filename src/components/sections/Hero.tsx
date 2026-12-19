@@ -62,6 +62,7 @@ export function Hero() {
   return (
     <section
       id="hero"
+      data-home-snap
       ref={rootRef}
       dir={isAr ? "rtl" : "ltr"}
       aria-labelledby="home-hero-title"

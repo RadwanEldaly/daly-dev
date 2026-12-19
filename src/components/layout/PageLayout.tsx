@@ -52,7 +52,7 @@ function PageLayoutInner({
           "section-dark transition-colors",
           headerAmbientGlow
             ? "relative overflow-hidden isolate [contain:layout_paint_style] section-pad"
-            : "py-14 sm:py-16 md:py-20"
+            : "pb-14 pt-28 sm:pb-16 sm:pt-32 md:pb-20 md:pt-36"
         )}
       >
         {headerAmbientGlow && <AmbientGlow variant="hero" />}

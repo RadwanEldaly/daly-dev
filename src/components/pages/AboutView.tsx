@@ -1,26 +1,25 @@
 "use client";
 
 import Image from "next/image";
-import { ExternalLink, Facebook, Instagram, Globe, Github, Linkedin } from "lucide-react";
+import { ExternalLink, Camera, Globe, Code2, BriefcaseBusiness } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { TeamStack } from "@/components/sections/TeamStack";
 import { FounderLink } from "@/content/site";
-import { cn } from "@/lib/utils";
 
 const SOCIAL_LINKS = [
-  { label: "Facebook 01", href: "https://www.facebook.com/profile.php?id=61596824102082", Icon: Facebook },
-  { label: "Facebook 02", href: "https://www.facebook.com/profile.php?id=100082247031181", Icon: Facebook },
-  { label: "@radwan.eldaly.1", href: "https://www.instagram.com/radwan.eldaly.1/", Icon: Instagram },
-  { label: "@dalydevcompany1", href: "https://www.instagram.com/dalydevcompany1/", Icon: Instagram },
+  { label: "Facebook 01", href: "https://www.facebook.com/profile.php?id=61596824102082", mark: "f" },
+  { label: "Facebook 02", href: "https://www.facebook.com/profile.php?id=100082247031181", mark: "f" },
+  { label: "@radwan.eldaly.1", href: "https://www.instagram.com/radwan.eldaly.1/", Icon: Camera },
+  { label: "@dalydevcompany1", href: "https://www.instagram.com/dalydevcompany1/", Icon: Camera },
 ];
 
 function getLinkIcon(iconName: FounderLink["iconName"]) {
   switch (iconName) {
     case "portfolio": return Globe;
     case "shopify": return ExternalLink;
-    case "linkedin": return Linkedin;
-    case "github": return Github;
+    case "linkedin": return BriefcaseBusiness;
+    case "github": return Code2;
     default: return ExternalLink;
   }
 }
@@ -62,14 +61,14 @@ export function AboutView() {
 
               <div className="mt-6 w-full max-w-xl">
                 <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
-                  {content.locale === "ar" ? "تواصل وحسابات التواصل" : "Social & personal"}
+                  {locale === "ar" ? "تواصل وحسابات التواصل" : "Social & personal"}
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+                  {SOCIAL_LINKS.map(({ label, href, Icon, mark }) => (
                     <a key={href} href={href} target="_blank" rel="noopener noreferrer"
                       aria-label={label}
                       className="founder-social-tile group flex min-h-[5.25rem] flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface-2 px-2 py-3 text-secondary transition-all duration-200 hover:border-main hover:bg-main hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2">
-                      <Icon className="h-5 w-5 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.8} aria-hidden="true" />
+                      {Icon ? <Icon className="h-5 w-5 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.8} aria-hidden="true" /> : <span className="font-latin text-xl font-bold leading-none transition-transform duration-200 group-hover:scale-110" aria-hidden="true">{mark}</span> }
                       <span className="max-w-full truncate text-[10px] font-semibold tracking-wide">{label}</span>
                     </a>
                   ))}

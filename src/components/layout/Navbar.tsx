@@ -34,12 +34,21 @@ export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const showGlass = isScrolled || !isHome;
 
-  const navLinks: NavItem[] = [
+  const coreNavLinks: NavItem[] = [
     { id: "services", href: `${base}/services`, ar: "خدماتنا", en: "Services" },
     { id: "portfolio", href: `${base}/portfolio`, ar: "أعمالنا", en: "Work" },
     { id: "pricing", href: `${base}/pricing`, ar: "الأسعار", en: "Pricing" },
     { id: "about", href: `${base}/about`, ar: "من نحن", en: "About" },
   ];
+  const navLinks: NavItem[] = isHome
+    ? [
+        ...coreNavLinks,
+        { id: "systems", href: `${base}/systems`, ar: "الأنظمة", en: "Systems" },
+        { id: "blog", href: `${base}/blog`, ar: "المدونة", en: "Blog" },
+        { id: "contact", href: contactHref, ar: "تواصل", en: "Contact" },
+        { id: "privacy", href: `${base}/privacy`, ar: "الخصوصية", en: "Privacy" },
+      ]
+    : coreNavLinks;
 
   useEffect(() => {
     setIsScrolled(window.scrollY > 80);

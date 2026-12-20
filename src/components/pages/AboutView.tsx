@@ -41,17 +41,17 @@ export function AboutView() {
               <h2 className="text-xl sm:text-2xl font-bold text-main mb-1">{founder.name}</h2>
               <p className="text-sm text-secondary font-medium mb-5">{founder.role}</p>
 
-              <div className="w-full max-w-xl">
-                <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
-                  {locale === "ar" ? "روابط العمل" : "Professional links"}
+              <div className="mt-1 w-full max-w-[26rem]">
+                <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+                  {locale === "ar" ? "روابط وحسابات" : "Links & Social"}
                 </p>
-                <div className="flex flex-wrap items-start justify-center gap-x-3 gap-y-3">
+                <div className="grid grid-cols-4 justify-items-center gap-x-2 gap-y-4 sm:gap-x-4 sm:gap-y-5">
                   {founder.links.map((link) => {
                     const Icon = getLinkIcon(link.iconName);
                     return (
                       <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"
                         aria-label={link.label}
-                        className="founder-social-item group flex w-[4.25rem] flex-col items-center gap-1.5 text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2">
+                        className="founder-social-item group flex w-full min-w-0 flex-col items-center gap-2 rounded-xl py-1 text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2">
                         <span className="founder-social-tile founder-social-tile__circle">
                           <span className="founder-social-tile__icon" aria-hidden="true">
                             <Icon className="h-[1.05rem] w-[1.05rem] transition-transform duration-300 group-hover:scale-110" />
@@ -61,18 +61,10 @@ export function AboutView() {
                       </a>
                     );
                   })}
-                </div>
-              </div>
-
-              <div className="mt-6 w-full max-w-xl">
-                <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
-                  {locale === "ar" ? "تواصل وحسابات التواصل" : "Social & personal"}
-                </p>
-                <div className="flex flex-wrap items-start justify-center gap-x-3 gap-y-3">
                   {SOCIAL_LINKS.map(({ label, platform, href, Icon }) => (
                     <a key={href} href={href} target="_blank" rel="noopener noreferrer"
                       aria-label={label}
-                      className="founder-social-item group flex w-[4.25rem] flex-col items-center gap-1.5 text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2">
+                      className="founder-social-item group flex w-full min-w-0 flex-col items-center gap-2 rounded-xl py-1 text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2">
                       <span className={`founder-social-tile founder-social-tile--${platform} founder-social-tile__circle`}>
                         <span className="founder-social-tile__icon" aria-hidden="true">
                           <Icon className="h-[1.05rem] w-[1.05rem] transition-transform duration-300 group-hover:scale-110" />

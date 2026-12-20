@@ -68,11 +68,12 @@ export function SystemsView() {
                 type="button"
                 onClick={() => setActiveId(item.id)}
                 className={cn(
-                  "text-start p-4 sm:p-5 rounded-xl border transition-all duration-200 cursor-pointer select-none",
+                  "system-selector text-start p-4 sm:p-5 rounded-xl border transition-all duration-200 cursor-pointer select-none",
                   isActive
-                    ? "bg-surface border-brand"
+                    ? "system-selector--active bg-surface border-border-strong"
                     : "bg-surface-2 border-border hover:border-border-strong text-secondary"
                 )}
+                style={{ "--system-accent": item.accent } as React.CSSProperties}
               >
                 <div className="mb-2">
                   <span className="text-sm font-medium text-secondary">
@@ -99,19 +100,20 @@ export function SystemsView() {
         <div className="card-classic bg-surface text-main overflow-hidden">
           {/* Browser / System Header */}
           <div className="px-4 sm:px-6 py-3 border-b border-border bg-surface-2 flex items-center justify-between gap-4 text-xs">
+            <span className="flex items-center gap-1.5" aria-hidden="true"><i className="h-2 w-2 rounded-full bg-white/25" /><i className="h-2 w-2 rounded-full bg-white/25" /><i className="h-2 w-2 rounded-full bg-white/25" /></span>
             <span className="tabular-nums text-[11px] text-muted truncate" dir="ltr">
               {currentSystem.slug}.app.dalydev.internal
             </span>
           </div>
 
           {/* Viewport Screenshot Screen */}
-          <ScrollImageReveal className="relative aspect-[16/9] w-full bg-surface-2 overflow-hidden">
+          <ScrollImageReveal className="relative aspect-[16/9] w-full overflow-hidden bg-[#0b0d0f] p-2 sm:p-4">
             <Image
               src={currentSystem.image}
               alt={currentSystem.title}
               fill
               sizes="(max-width: 1280px) 100vw, 1200px"
-              className="object-cover object-top"
+              className="object-contain object-top"
               priority
             />
           </ScrollImageReveal>

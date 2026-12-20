@@ -1376,46 +1376,49 @@ html[dir="rtl"] .ambient-scrim-cta {
 /* Sheer graphite curtain — subtle animated hero overlay */
 .hero-curtain-layer {
   z-index: 2;
-  opacity: .22;
+  opacity: .38;
   mix-blend-mode: screen;
   background:
-    radial-gradient(ellipse at 48% 48%, rgba(255,255,255,.055), transparent 68%),
-    repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, rgba(0,0,0,.025) 1px 3px, transparent 3px 7px),
-    linear-gradient(112deg, rgba(255,255,255,.055), transparent 28%, rgba(255,255,255,.035) 52%, transparent 76%);
-  filter: url("#hero-curtain-wave");
-  transform: translate3d(0,0,0) scale(1.04);
-  animation: hero-curtain-drift 18s ease-in-out infinite alternate;
+    radial-gradient(ellipse at 48% 38%, rgba(255,255,255,.12), transparent 62%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.075) 0 1px, rgba(0,0,0,.035) 1px 3px, transparent 3px 7px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px),
+    linear-gradient(112deg, rgba(255,255,255,.09), transparent 26%, rgba(255,255,255,.065) 52%, transparent 78%);
+  transform: translate3d(0,0,0) scale(1.025);
+  animation: hero-curtain-drift 32s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .hero-curtain-layer::before,
 .hero-curtain-layer::after {
   position: absolute;
-  inset: -3%;
+  inset: -2%;
   content: "";
   pointer-events: none;
 }
 
 .hero-curtain-layer::before {
-  opacity: .55;
+  opacity: .72;
   background:
-    repeating-linear-gradient(90deg, transparent 0 34px, rgba(255,255,255,.045) 35px, transparent 37px 71px),
-    linear-gradient(90deg, rgba(0,0,0,.18), transparent 22%, rgba(0,0,0,.12) 48%, transparent 72%, rgba(0,0,0,.2));
-  animation: hero-curtain-fold 23s ease-in-out infinite alternate;
+    repeating-linear-gradient(90deg, transparent 0 28px, rgba(255,255,255,.075) 29px, rgba(255,255,255,.018) 31px, transparent 34px 68px),
+    linear-gradient(90deg, rgba(0,0,0,.24), transparent 22%, rgba(255,255,255,.035) 48%, transparent 72%, rgba(0,0,0,.2));
+  animation: hero-curtain-fold 38s ease-in-out infinite alternate;
 }
 
 .hero-curtain-layer::after {
-  opacity: .28;
-  background: linear-gradient(180deg, rgba(255,255,255,.08), transparent 20%, transparent 78%, rgba(0,0,0,.22));
+  opacity: .52;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.12), transparent 18%, transparent 78%, rgba(0,0,0,.26)),
+    linear-gradient(118deg, transparent 34%, rgba(255,255,255,.075) 48%, transparent 62%);
 }
 
 @keyframes hero-curtain-drift {
-  from { transform: translate3d(-.35%,0,0) scale(1.04); }
-  to { transform: translate3d(.35%,.15%,0) scale(1.04); }
+  from { transform: translate3d(-.18%,0,0) scale(1.025); }
+  to { transform: translate3d(.18%,.08%,0) scale(1.025); }
 }
 
 @keyframes hero-curtain-fold {
   from { background-position: 0 0, 0 0; }
-  to { background-position: 18px 0, 0 0; }
+  to { background-position: 9px 0, 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

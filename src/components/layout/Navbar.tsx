@@ -163,7 +163,7 @@ export function Navbar() {
               href={item.href}
               aria-current={isActive(item) ? "page" : undefined}
               className={cn(
-                "relative whitespace-nowrap py-2 text-[11px] font-medium transition-opacity duration-200 2xl:text-xs",
+                "relative whitespace-nowrap py-2 text-[11px] font-semibold transition-opacity duration-200 2xl:text-xs",
                 isActive(item) ? "opacity-100" : "opacity-65 hover:opacity-100",
                 "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-center after:scale-x-0 after:bg-current after:transition-transform after:duration-200",
                 isActive(item) && "after:scale-x-100"
@@ -203,7 +203,7 @@ export function Navbar() {
             }
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-nav-menu"
-            className="nav-menu-trigger inline-flex min-h-11 items-center gap-2 px-3 text-xs font-medium text-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current xl:hidden"
+            className="nav-menu-trigger inline-flex min-h-11 items-center gap-2 px-3 text-xs font-semibold text-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current xl:hidden"
           >
             <span aria-hidden="true" className="flex w-4 flex-col gap-1">
               <span className="h-px w-full bg-current" />
@@ -236,7 +236,7 @@ export function Navbar() {
                   onClick={closeMenu}
                   aria-current={isActive(item) ? "page" : undefined}
                   className={cn(
-                    "nav-mobile-link flex min-h-12 items-center border-b border-white/10 py-3 text-sm transition-colors last:border-b-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+                    "nav-mobile-link flex min-h-12 items-center border-b border-white/10 py-3 text-sm font-semibold transition-colors last:border-b-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
                     isActive(item) ? "text-white" : "text-white/65 hover:text-white"
                   )}
                 >

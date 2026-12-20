@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ComponentType } from "react";
+import { Factory, ChartNoAxesCombined, Trophy, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
@@ -10,6 +11,18 @@ import { WhatsAppIcon } from "@/components/ui/Icons";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
+
+type SystemVisual = {
+  kind: "wood" | "marketing" | "sports";
+  shortLabel: string;
+  Icon: ComponentType<{ className?: string; strokeWidth?: number }>;
+};
+
+function getSystemVisual(id: string): SystemVisual {
+  if (id === "eldaly-wood") return { kind: "wood", shortLabel: "INVENTORY / ERP", Icon: Factory };
+  if (id === "mg-dashboard") return { kind: "marketing", shortLabel: "GROWTH / DATA", Icon: ChartNoAxesCombined };
+  return { kind: "sports", shortLabel: "COURTS / ATHLETES", Icon: Trophy };
+}
 
 export function SystemsView() {
   const { content, locale } = useLanguage();
@@ -59,35 +72,63 @@ export function SystemsView() {
           {systemsPage.tabLabel}
         </label>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          {systemsPage.items.map((item) => {
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
+          {systemsPage.items.map((item, index) => {
             const isActive = item.id === activeId;
+            const visual = getSystemVisual(item.id);
+            const VisualIcon = visual.Icon;
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setActiveId(item.id)}
+                aria-pressed={isActive}
                 className={cn(
-                  "system-selector text-start p-4 sm:p-5 rounded-xl border transition-all duration-200 cursor-pointer select-none",
-                  isActive
-                    ? "system-selector--active bg-surface border-border-strong"
-                    : "bg-surface-2 border-border hover:border-border-strong text-secondary"
+                  "system-selector group text-start rounded-2xl border transition-all duration-300 cursor-pointer select-none",
+                  isActive ? "system-selector--active" : ""
                 )}
                 style={{ "--system-accent": item.accent } as React.CSSProperties}
               >
-                <div className="mb-2">
-                  <span className="text-sm font-medium text-secondary">
-                    {item.badge}
-                  </span>
+                <div className={`system-selector__art system-selector__art--${visual.kind}`} aria-hidden="true">
+                  <div className="system-selector__art-grid" />
+                  <div className="system-selector__art-orb" />
+                  <div className="system-selector__art-icon">
+                    <VisualIcon className="h-8 w-8" strokeWidth={1.45} />
+                  </div>
+                  <div className="system-selector__art-chip">{visual.shortLabel}</div>
+                  {visual.kind === "wood" && (
+                    <div className="system-art-wood">
+                      <i /><i /><i /><i />
+                    </div>
+                  )}
+                  {visual.kind === "marketing" && (
+                    <div className="system-art-chart">
+                      <i /><i /><i /><i /><i />
+                      <svg viewBox="0 0 112 48" preserveAspectRatio="none">
+                        <path d="M2 37 L23 29 L39 33 L57 15 L75 21 L94 7 L110 11" />
+                      </svg>
+                    </div>
+                  )}
+                  {visual.kind === "sports" && (
+                    <div className="system-art-tennis">
+                      <span />
+                    </div>
+                  )}
+                  <span className="system-selector__art-index">0{index + 1}</span>
                 </div>
 
-                <h3 className="text-sm sm:text-base font-bold text-main mb-1 line-clamp-1">
-                  {item.title}
-                </h3>
-
-                <p className="text-sm text-secondary line-clamp-2 leading-relaxed">
-                  {item.client}
-                </p>
+                <div className="system-selector__content">
+                  <div className="system-selector__eyebrow">
+                    <span className="system-selector__status-dot" />
+                    <span>{item.badge}</span>
+                    {isActive && <span className="system-selector__selected">{isAr ? "محدد" : "Selected"}</span>}
+                  </div>
+                  <h3 className="system-selector__title">{item.title}</h3>
+                  <p className="system-selector__description">{item.client}</p>
+                  <span className="system-selector__open" aria-hidden="true">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </div>
               </button>
             );
           })}

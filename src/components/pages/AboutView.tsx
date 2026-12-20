@@ -1,26 +1,26 @@
 "use client";
 
 import Image from "next/image";
-import { ExternalLink, Globe, Code2, BriefcaseBusiness } from "lucide-react";
-import { FacebookIcon, InstagramIcon } from "@/components/ui/Icons";
+import { ExternalLink, Globe } from "lucide-react";
+import { FacebookIcon, InstagramIcon, GitHubIcon, LinkedInIcon, ShopifyIcon } from "@/components/ui/Icons";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { TeamStack } from "@/components/sections/TeamStack";
 import { FounderLink } from "@/content/site";
 
 const SOCIAL_LINKS = [
-  { label: "Facebook DALY DEV", platform: "facebook", href: "https://www.facebook.com/profile.php?id=61596824102082", Icon: FacebookIcon },
-  { label: "Facebook Personal", platform: "facebook", href: "https://www.facebook.com/profile.php?id=100082247031181", Icon: FacebookIcon },
-  { label: "Instagram Personal", platform: "instagram", href: "https://www.instagram.com/radwan.eldaly.1/", Icon: InstagramIcon },
-  { label: "Instagram DALY DEV", platform: "instagram", href: "https://www.instagram.com/dalydevcompany1/", Icon: InstagramIcon },
+  { label: "DALY DEV", platform: "facebook", href: "https://www.facebook.com/profile.php?id=61596824102082", Icon: FacebookIcon },
+  { label: "Personal", platform: "facebook", href: "https://www.facebook.com/profile.php?id=100082247031181", Icon: FacebookIcon },
+  { label: "Personal", platform: "instagram", href: "https://www.instagram.com/radwan.eldaly.1/", Icon: InstagramIcon },
+  { label: "DALY DEV", platform: "instagram", href: "https://www.instagram.com/dalydevcompany1/", Icon: InstagramIcon },
 ];
 
 function getLinkIcon(iconName: FounderLink["iconName"]) {
   switch (iconName) {
     case "portfolio": return Globe;
-    case "shopify": return ExternalLink;
-    case "linkedin": return BriefcaseBusiness;
-    case "github": return Code2;
+    case "shopify": return ShopifyIcon;
+    case "linkedin": return LinkedInIcon;
+    case "github": return GitHubIcon;
     default: return ExternalLink;
   }
 }
@@ -45,15 +45,19 @@ export function AboutView() {
                 <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
                   {locale === "ar" ? "روابط العمل" : "Professional links"}
                 </p>
-                <div className="flex flex-wrap items-center justify-center gap-2">
+                <div className="flex flex-wrap items-start justify-center gap-x-3 gap-y-3">
                   {founder.links.map((link) => {
                     const Icon = getLinkIcon(link.iconName);
                     return (
-                      <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer"
-                        className="founder-link-pill group inline-flex min-h-10 items-center gap-2 rounded-full border border-border-strong bg-surface px-4 py-2 text-xs font-semibold text-main transition-all duration-200 hover:border-main hover:bg-main hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2">
-                        <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>{link.label}</span>
-                        <ExternalLink className="h-3 w-3 shrink-0 opacity-45 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                      <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"
+                        aria-label={link.label}
+                        className="founder-social-item group flex w-[4.25rem] flex-col items-center gap-1.5 text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2">
+                        <span className="founder-social-tile founder-social-tile__circle">
+                          <span className="founder-social-tile__icon" aria-hidden="true">
+                            <Icon className="h-[1.05rem] w-[1.05rem] transition-transform duration-300 group-hover:scale-110" />
+                          </span>
+                        </span>
+                        <span className="founder-social-caption">{link.label}</span>
                       </a>
                     );
                   })}
@@ -64,14 +68,17 @@ export function AboutView() {
                 <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
                   {locale === "ar" ? "تواصل وحسابات التواصل" : "Social & personal"}
                 </p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div className="flex flex-wrap items-start justify-center gap-x-3 gap-y-3">
                   {SOCIAL_LINKS.map(({ label, platform, href, Icon }) => (
                     <a key={href} href={href} target="_blank" rel="noopener noreferrer"
                       aria-label={label}
-                      className={`founder-social-tile founder-social-tile--${platform} group flex h-11 w-11 shrink-0 items-center justify-center text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2`}>
-                      <span className="founder-social-tile__icon" aria-hidden="true">
-                        <Icon className="h-[1.05rem] w-[1.05rem] transition-transform duration-300 group-hover:scale-110" />
+                      className="founder-social-item group flex w-[4.25rem] flex-col items-center gap-1.5 text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2">
+                      <span className={`founder-social-tile founder-social-tile--${platform} founder-social-tile__circle`}>
+                        <span className="founder-social-tile__icon" aria-hidden="true">
+                          <Icon className="h-[1.05rem] w-[1.05rem] transition-transform duration-300 group-hover:scale-110" />
+                        </span>
                       </span>
+                      <span className="founder-social-caption">{label}</span>
                     </a>
                   ))}
                 </div>

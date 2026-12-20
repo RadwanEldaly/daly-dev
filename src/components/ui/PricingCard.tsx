@@ -84,13 +84,13 @@ export function PricingCard({
         ease: EASE_OUT_EXPO,
       }}
       className={cn(
-        "relative overflow-hidden h-full rounded-[var(--radius-card)] p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200 border",
+        "pricing-card relative overflow-hidden h-full rounded-[var(--radius-card)] p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300 border",
         featuredIsWhite && [
-          "bg-white text-neutral-950 border-black/15",
+          "pricing-card--featured bg-white text-neutral-950 border-black/15",
           "focus-within:ring-2 focus-within:ring-whatsapp",
         ],
         featuredIsDark && [
-          "bg-black text-white border-white/20",
+          "pricing-card--featured pricing-card--featured-dark bg-black text-white border-white/20",
           "focus-within:ring-2 focus-within:ring-whatsapp",
         ],
         !isFeatured && ["bg-surface text-main border-border hover:border-border-strong"]

@@ -19,19 +19,30 @@
   --background: #090B0D;
   --panel-light: #F3F2EE;
   --muted: #A0A5AC;
-  --accent: #8DF0CE;
-  --hero-highlight: #8AAF43;
-  --editorial-accent: #5F8E91;
+  /* Monochrome brand palette — Shopify green remains scoped to Shopify UI only. */
+  --accent: #E7E9EC;
+  --hero-highlight: #D9DEE3;
+  --editorial-accent: #AEB7C0;
+
+  /* Liquid Glass foundation */
+  --glass-fill: rgba(255, 255, 255, 0.055);
+  --glass-fill-hover: rgba(255, 255, 255, 0.095);
+  --glass-stroke: rgba(255, 255, 255, 0.14);
+  --glass-stroke-highlight: rgba(255, 255, 255, 0.28);
+  --glass-blur: 22px;
+  --glass-shadow: 0 18px 48px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --glass-shadow-hover: 0 24px 56px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   --hero-bg-start: #07090A;
   --hero-bg-end: #0D1214;
   --cta-surface: #F2F3F5;
   --cta-ink: #090B0D;
-  --nav-glass: rgba(9, 11, 13, 0.76);
+  --nav-glass: rgba(12, 12, 13, 0.68);
   --hairline: rgba(242, 243, 245, 0.14);
 
   --btn-bg: #FFFFFF;
   --btn-fg: #000000;
-  --btn-hover: #E4E4E7;
+  --btn-hover: #E7E9EC;
+  --btn-shadow: 0 8px 24px rgba(255, 255, 255, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.7);
 
   --brand: var(--text);
   --brand-border: var(--border-strong);
@@ -48,9 +59,12 @@
   --glow-scrim-mid: rgba(10, 10, 10, 0.44);
 
   /* Shared Design Tokens */
-  --radius-card: 14px;
-  --radius-button: 10px;
-  --radius-input: 10px;
+  --radius-card: 20px;
+  --radius-button: 999px;
+  --radius-input: 12px;
+  --radius-glass: 24px;
+  --surface-highlight: rgba(255, 255, 255, 0.07);
+  --surface-shadow: 0 12px 34px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.055);
 
   /* Motion Tokens */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -76,6 +90,10 @@
   --brand: var(--text);
   --brand-border: var(--border-strong);
   --subtle: var(--border);
+  --glass-fill: rgba(255, 255, 255, 0.055);
+  --glass-fill-hover: rgba(255, 255, 255, 0.095);
+  --glass-stroke: rgba(255, 255, 255, 0.14);
+  --glass-stroke-highlight: rgba(255, 255, 255, 0.28);
   background: var(--bg);
   color: var(--text);
 }
@@ -96,6 +114,10 @@
   --brand: var(--text);
   --brand-border: var(--border-strong);
   --subtle: var(--border);
+  --glass-fill: rgba(255, 255, 255, 0.62);
+  --glass-fill-hover: rgba(255, 255, 255, 0.82);
+  --glass-stroke: rgba(0, 0, 0, 0.08);
+  --glass-stroke-highlight: rgba(255, 255, 255, 0.92);
   background: var(--bg);
   color: var(--text);
 }
@@ -121,6 +143,8 @@
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-hover: var(--whatsapp-hover);
   --color-status-green: var(--status-green);
+  --color-glass-fill: var(--glass-fill);
+  --color-glass-stroke: var(--glass-stroke);
 
   --font-sans: var(--font-geist-sans), var(--font-readex), system-ui, -apple-system, sans-serif;
   --font-arabic: var(--font-geist-sans), var(--font-readex), system-ui, -apple-system, sans-serif;
@@ -209,10 +233,11 @@
 }
 
 .homepage-nav-scrolled {
-  background-color: rgba(128, 128, 128, 0.88);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
+  background-color: rgba(12, 12, 13, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(24px) saturate(1.35);
+  backdrop-filter: blur(24px) saturate(1.35);
 }
 
 .arrow-pill {
@@ -221,7 +246,9 @@
   justify-content: center;
   gap: 0.75rem;
   border-radius: 9999px;
-  transition: opacity 180ms ease-out;
+  position: relative;
+  isolation: isolate;
+  transition: transform 280ms var(--ease-out), box-shadow 280ms var(--ease-out), background-color 280ms var(--ease-out), border-color 280ms var(--ease-out);
 }
 
 .arrow-pill-primary {
@@ -229,8 +256,23 @@
   color: var(--cta-ink);
 }
 
+.arrow-pill-primary {
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
 .arrow-pill-primary:hover {
-  opacity: 0.92;
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.arrow-pill-secondary {
+  background: rgba(255, 255, 255, 0.035);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.arrow-pill-secondary:hover {
+  background: rgba(255, 255, 255, 0.085);
+  border-color: rgba(255, 255, 255, 0.42);
+  transform: translateY(-2px);
 }
 
 .arrow-pill-secondary {
@@ -256,9 +298,10 @@
   flex: none;
   place-items: center;
   border-radius: 50%;
-  background-color: var(--accent);
-  color: var(--cta-ink);
-  transition: transform 180ms ease-out;
+  background: linear-gradient(145deg, #FFFFFF 0%, #D9DDE2 100%);
+  color: #08090A;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 280ms var(--ease-out), box-shadow 280ms var(--ease-out);
 }
 
 .arrow-circle-outlined {
@@ -337,11 +380,12 @@
   padding: 0.3rem 0.45rem 0.3rem 1rem;
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   transition:
-    background-color 260ms ease,
-    border-color 260ms ease,
-    box-shadow 260ms ease,
-    transform 260ms ease;
+    background-color 320ms var(--ease-out),
+    border-color 320ms var(--ease-out),
+    box-shadow 320ms var(--ease-out),
+    transform 320ms var(--ease-out);
 }
 
 .hero-cta__label {
@@ -361,8 +405,9 @@
 
 .hero-cta:is(:hover, :focus-visible, .is-navigating) {
   border-color: rgba(255, 255, 255, 0.8);
-  background: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.18);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
 }
 
 .hero-cta:is(:hover, :focus-visible, .is-navigating) .arrow-circle {
@@ -551,7 +596,7 @@ summary:focus-visible {
 
 @layer components {
 
-  /* Plain Buttons: 44px height, radius 12px, no shadows, no gradients */
+  /* Premium shared controls: tactile depth, restrained highlights, and consistent motion */
   .btn-primary {
     display: inline-flex;
     align-items: center;
@@ -560,19 +605,21 @@ summary:focus-visible {
     height: 44px;
     padding: 0 20px;
     border-radius: var(--radius-button);
-    font-weight: 500;
+    font-weight: 550;
     font-size: 14px;
     line-height: 1.25;
     white-space: nowrap;
     background-color: var(--btn-bg);
     color: var(--btn-fg);
-    border: 1px solid transparent;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    box-shadow: var(--btn-shadow);
     cursor: pointer;
-    transition: background-color 0.15s ease, opacity 0.15s ease;
+    transition: background-color 260ms var(--ease-out), box-shadow 260ms var(--ease-out), transform 260ms var(--ease-out), border-color 260ms var(--ease-out);
   }
 
   .btn-primary:hover {
     background-color: var(--btn-hover);
+    box-shadow: 0 12px 30px rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
   }
 
   .btn-secondary {
@@ -591,11 +638,16 @@ summary:focus-visible {
     color: var(--text);
     border: 1px solid var(--border-strong);
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    transition: background-color 260ms var(--ease-out), border-color 260ms var(--ease-out), box-shadow 260ms var(--ease-out), transform 260ms var(--ease-out);
   }
 
   .btn-secondary:hover {
-    background-color: var(--surface-2);
+    background-color: var(--glass-fill-hover);
+    border-color: var(--glass-stroke-highlight);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.10);
   }
 
   .btn-whatsapp {
@@ -711,17 +763,23 @@ summary:focus-visible {
     transform: translateX(-3px);
   }
 
-  /* Card: unified card radius, 1px hairline border, hover border change only (no shift) */
+  /* Shared premium surface: quiet layered fill and a restrained edge highlight */
   .card-classic {
-    background-color: var(--surface);
+    position: relative;
+    background:
+      linear-gradient(145deg, var(--surface-highlight), transparent 42%),
+      var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-card);
-    transition: border-color 200ms var(--ease-out);
+    box-shadow: var(--surface-shadow);
+    transition: border-color 280ms var(--ease-out), background-color 280ms var(--ease-out), box-shadow 280ms var(--ease-out), transform 280ms var(--ease-out);
   }
 
   @media (hover: hover) {
     .card-classic:hover {
       border-color: var(--border-strong);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transform: translateY(-2px);
     }
   }
 }

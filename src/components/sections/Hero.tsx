@@ -81,6 +81,14 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/40" />
       </div>
 
+      <svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0 overflow-hidden">
+        <filter id="hero-curtain-wave" x="-8%" y="-8%" width="116%" height="116%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.035" numOctaves="2" seed="7">
+            <animate attributeName="baseFrequency" values="0.012 0.035;0.016 0.028;0.012 0.035" dur="16s" repeatCount="indefinite" />
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" scale="10" />
+        </filter>
+      </svg>
       <div aria-hidden="true" className="hero-curtain-layer pointer-events-none absolute inset-0 z-[1]" />
 
       <div

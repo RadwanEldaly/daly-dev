@@ -32,7 +32,7 @@ export function LanguageSwitcher({ className, variant = "default" }: LanguageSwi
         aria-label={ariaLabel}
         title={ariaLabel}
         className={cn(
-          "inline-flex min-h-11 items-center justify-center px-1 text-xs font-medium font-latin text-current transition-opacity hover:opacity-100 focus-visible:rounded-sm",
+          "language-switcher language-switcher--plain inline-flex min-h-11 items-center justify-center px-3 text-xs font-medium font-latin text-current transition-opacity hover:opacity-100 focus-visible:rounded-full",
           className
         )}
       >
@@ -48,7 +48,7 @@ export function LanguageSwitcher({ className, variant = "default" }: LanguageSwi
         aria-label={ariaLabel}
         title={ariaLabel}
         className={cn(
-          "min-h-11 min-w-11 px-3 text-[13px] font-semibold font-latin rounded-[var(--radius-button)] bg-white/10 hover:bg-white/20 text-white inline-flex items-center justify-center transition-colors select-none cursor-pointer shrink-0",
+          "language-switcher min-h-11 min-w-11 px-3 text-[13px] font-semibold font-latin rounded-[var(--radius-button)] text-white inline-flex items-center justify-center transition-colors select-none cursor-pointer shrink-0",
           className
         )}
       >
@@ -63,7 +63,7 @@ export function LanguageSwitcher({ className, variant = "default" }: LanguageSwi
       aria-label={ariaLabel}
       title={ariaLabel}
       className={cn(
-        "inline-flex items-center justify-center min-h-11 min-w-11 px-3 py-2 rounded-[var(--radius-button)] text-[13px] font-semibold font-latin border border-subtle bg-surface hover:border-brand-border hover:bg-surface-2 text-secondary hover:text-brand transition-colors select-none cursor-pointer",
+        "language-switcher inline-flex items-center justify-center min-h-11 min-w-11 px-3 py-2 rounded-[var(--radius-button)] text-[13px] font-semibold font-latin text-secondary hover:text-brand transition-colors select-none cursor-pointer",
         className
       )}
     >

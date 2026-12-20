@@ -1,12 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { ExternalLink, Globe } from "lucide-react";
+import { ExternalLink, Globe, Code2, MapPinned, BadgeCheck, UserRound } from "lucide-react";
 import { FacebookIcon, InstagramIcon, GitHubIcon, LinkedInIcon, ShopifyIcon } from "@/components/ui/Icons";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { TeamStack } from "@/components/sections/TeamStack";
 import { FounderLink } from "@/content/site";
+
+const PILLAR_VISUALS = [
+  { Icon: Code2, labelAr: "هندسة نظيفة", labelEn: "CLEAN ENGINEERING", accent: "#AEB9C4", motif: "code" },
+  { Icon: MapPinned, labelAr: "السوق المحلي أولاً", labelEn: "LOCAL-FIRST UX", accent: "#B6A184", motif: "market" },
+  { Icon: BadgeCheck, labelAr: "وضوح والتزام", labelEn: "CLEAR DELIVERY", accent: "#A6ADB8", motif: "clarity" },
+  { Icon: UserRound, labelAr: "تواصل مباشر", labelEn: "DIRECT ACCESS", accent: "#C1C5CA", motif: "direct" },
+];
 
 const SOCIAL_LINKS = [
   { label: "DALY DEV", platform: "facebook", href: "https://www.facebook.com/profile.php?id=61596824102082", Icon: FacebookIcon },
@@ -109,15 +116,27 @@ export function AboutView() {
         <div className="max-w-2xl mb-8">
           <h3 className="text-2xl sm:text-3xl font-bold text-main">{aboutPage.principlesTitle}</h3>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {aboutPage.principles.map((principle) => (
-            <div key={principle.number} className="card-classic bg-surface p-6 flex flex-col justify-between">
-              <div>
-                <h4 className="text-lg font-bold text-main mb-2">{principle.title}</h4>
-                <p className="text-sm text-secondary leading-relaxed">{principle.description}</p>
-              </div>
-            </div>
-          ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+          {aboutPage.principles.map((principle, index) => {
+            const visual = PILLAR_VISUALS[index % PILLAR_VISUALS.length];
+            const Icon = visual.Icon;
+            return (
+              <article key={principle.number} className="about-pillar-card" style={{ "--pillar-accent": visual.accent } as React.CSSProperties}>
+                <div className={`about-pillar-card__visual about-pillar-card__visual--${visual.motif}`} aria-hidden="true">
+                  <span className="about-pillar-card__visual-grid" />
+                  <span className="about-pillar-card__visual-orbit" />
+                  <span className="about-pillar-card__icon"><Icon className="h-7 w-7" strokeWidth={1.55} /></span>
+                  <span className="about-pillar-card__index">{principle.number}</span>
+                  <span className="about-pillar-card__visual-label">DALY DEV / PRINCIPLE</span>
+                </div>
+                <div className="about-pillar-card__body">
+                  <div className="about-pillar-card__eyebrow"><span className="about-pillar-card__dot" /><span>{locale === "ar" ? visual.labelAr : visual.labelEn}</span></div>
+                  <h4 className="about-pillar-card__title">{principle.title}</h4>
+                  <p className="about-pillar-card__description">{principle.description}</p>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </FadeIn>
 

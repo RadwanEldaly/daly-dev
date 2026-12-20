@@ -33,8 +33,8 @@ export function Hero() {
         {
           autoAlpha: 1,
           y: 0,
-          duration: 0.72,
-          stagger: 0.07,
+          duration: 0.48,
+          stagger: 0.045,
           ease: "power3.out",
           clearProps: "transform",
         }
@@ -49,11 +49,11 @@ export function Hero() {
 
       gsap
         .timeline({ repeat: -1, repeatDelay: 1.1 })
-        .to(word, { autoAlpha: 0, scale: 0.78, duration: 0.42, ease: "power2.inOut" }, 1.8)
-        .to(logo, { autoAlpha: 1, scale: 1, duration: 0.42, ease: "power2.inOut" }, "<")
+        .to(word, { autoAlpha: 0, scale: 0.9, duration: 0.28, ease: "power1.inOut" }, 2.2)
+        .to(logo, { autoAlpha: 1, scale: 1, duration: 0.28, ease: "power1.inOut" }, "<")
         .to({}, { duration: 1.1 })
-        .to(logo, { autoAlpha: 0, scale: 0.78, duration: 0.42, ease: "power2.inOut" })
-        .to(word, { autoAlpha: 1, scale: 1, duration: 0.42, ease: "power2.inOut" }, "<");
+        .to(logo, { autoAlpha: 0, scale: 0.9, duration: 0.28, ease: "power1.inOut" })
+        .to(word, { autoAlpha: 1, scale: 1, duration: 0.28, ease: "power1.inOut" }, "<");
     }, root);
 
     return () => context.revert();
@@ -81,14 +81,6 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/40" />
       </div>
 
-      <svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0 overflow-hidden">
-        <filter id="hero-curtain-wave" x="-8%" y="-8%" width="116%" height="116%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.035" numOctaves="2" seed="7">
-            <animate attributeName="baseFrequency" values="0.012 0.035;0.016 0.028;0.012 0.035" dur="16s" repeatCount="indefinite" />
-          </feTurbulence>
-          <feDisplacementMap in="SourceGraphic" scale="10" />
-        </filter>
-      </svg>
       <div aria-hidden="true" className="hero-curtain-layer pointer-events-none absolute inset-0 z-[1]" />
 
       <div

@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
@@ -214,59 +215,60 @@ export function Navbar() {
         </div>
       </nav>
 
-      {isMobileMenuOpen && (
+      {isMobileMenuOpen && typeof document !== "undefined" && createPortal(
         <>
-          <button
-            type="button"
-            aria-label={isAr ? "إغلاق القائمة" : "Close menu"}
-            onClick={closeMenu}
-            className="nav-menu-backdrop fixed inset-0 z-[60] bg-black/55 xl:hidden"
-          />
-          <nav
-            id="mobile-nav-menu"
-            aria-label={isAr ? "قائمة التنقل" : "Mobile navigation"}
-            dir={isAr ? "rtl" : "ltr"}
-            className="nav-mobile-panel fixed inset-x-3 top-[calc(4rem+0.5rem)] z-[70] max-h-[calc(100svh-5rem)] overscroll-contain overflow-y-auto p-4 text-white touch-pan-y sm:top-[calc(4.5rem+0.5rem)] xl:hidden"
-          >
-            <div className="flex flex-col">
-              {navLinks.map((item) => (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  onClick={closeMenu}
-                  aria-current={isActive(item) ? "page" : undefined}
-                  className={cn(
-                    "nav-mobile-link flex min-h-12 items-center border-b border-white/10 py-3 text-sm font-semibold transition-colors last:border-b-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
-                    isActive(item) ? "text-white" : "text-white/65 hover:text-white"
-                  )}
-                >
-                  {isAr ? item.ar : item.en}
-                </Link>
-              ))}
-            </div>
-            <div className="mt-4 flex flex-col gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
-              <Link
-                href={contactHref}
-                onClick={closeMenu}
-                aria-label={isAr ? "ابدأ مشروعك" : "Start a project"}
-                className="arrow-pill arrow-pill-secondary hero-cta hero-cta--nav inline-flex w-full justify-between text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto"
-                style={{
-                  "--cta-circle-bg": "#FFFFFF",
-                  "--cta-circle-ink": "#090909",
-                } as React.CSSProperties}
-              >
-                <span className="hero-cta__label">
-                  <span className="hero-cta__label-default">{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
-                  <span className="hero-cta__label-hover" aria-hidden="true">{isAr ? "يلا نبدأ" : "Let’s start"}</span>
-                </span>
-                <ArrowCircle direction={isAr ? "rtl" : "ltr"} />
-              </Link>
-              <div className="flex min-h-11 items-center justify-start text-white">
-                <LanguageSwitcher variant="plain" className="text-white" />
+            <button
+              type="button"
+              aria-label={isAr ? "إغلاق القائمة" : "Close menu"}
+              onClick={closeMenu}
+              className="nav-menu-backdrop fixed inset-0 z-[9998] bg-black/55 xl:hidden"
+            />
+            <nav
+              id="mobile-nav-menu"
+              aria-label={isAr ? "قائمة التنقل" : "Mobile navigation"}
+              dir={isAr ? "rtl" : "ltr"}
+              className="nav-mobile-panel fixed inset-x-3 top-[calc(4rem+0.5rem)] z-[9999] max-h-[calc(100svh-5rem)] overscroll-contain overflow-y-auto p-4 text-white touch-pan-y sm:top-[calc(4.5rem+0.5rem)] xl:hidden"
+            >
+              <div className="flex flex-col">
+                {navLinks.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    onClick={closeMenu}
+                    aria-current={isActive(item) ? "page" : undefined}
+                    className={cn(
+                      "nav-mobile-link flex min-h-12 items-center border-b border-white/10 py-3 text-sm font-semibold transition-colors last:border-b-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+                      isActive(item) ? "text-white" : "text-white/65 hover:text-white"
+                    )}
+                  >
+                    {isAr ? item.ar : item.en}
+                  </Link>
+                ))}
               </div>
-            </div>
-          </nav>
-        </>
+              <div className="mt-4 flex flex-col gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                <Link
+                  href={contactHref}
+                  onClick={closeMenu}
+                  aria-label={isAr ? "ابدأ مشروعك" : "Start a project"}
+                  className="arrow-pill arrow-pill-secondary hero-cta hero-cta--nav inline-flex w-full justify-between text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto"
+                  style={{
+                    "--cta-circle-bg": "#FFFFFF",
+                    "--cta-circle-ink": "#090909",
+                  } as React.CSSProperties}
+                >
+                  <span className="hero-cta__label">
+                    <span className="hero-cta__label-default">{isAr ? "ابدأ مشروعك" : "Start a project"}</span>
+                    <span className="hero-cta__label-hover" aria-hidden="true">{isAr ? "يلا نبدأ" : "Let’s start"}</span>
+                  </span>
+                  <ArrowCircle direction={isAr ? "rtl" : "ltr"} />
+                </Link>
+                <div className="flex min-h-11 items-center justify-start text-white">
+                  <LanguageSwitcher variant="plain" className="text-white" />
+                </div>
+              </div>
+            </nav>
+        </>,
+        document.body
       )}
     </header>
   );

@@ -3,6 +3,7 @@
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { RevealText } from "@/components/motion/RevealText";
+import { MessageSquareText, PanelsTopLeft, Code2, Rocket } from "lucide-react";
 
 export function Process() {
   const { content } = useLanguage();
@@ -22,19 +23,25 @@ export function Process() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14">
-          {process.steps.map((step, idx) => (
-            <FadeIn key={step.step} delay={0.07 * Math.min(idx, 5)}>
-              <div className="space-y-3">
-                <h3 className="text-xl sm:text-2xl font-semibold text-main">
-                  {step.title}
-                </h3>
-                <p className="text-sm sm:text-base text-secondary leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
-            </FadeIn>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
+          {process.steps.map((step, idx) => {
+            const StepIcon = [MessageSquareText, PanelsTopLeft, Code2, Rocket][idx] || Code2;
+            return (
+              <FadeIn key={step.step} delay={0.05 * Math.min(idx, 5)}>
+                <article className="process-step-card">
+                  <div className="process-step-card__rail">
+                    <span className="process-step-card__number">{step.step}</span>
+                    <span className="process-step-card__icon"><StepIcon className="h-5 w-5" strokeWidth={1.7} /></span>
+                  </div>
+                  <div className="process-step-card__content">
+                    <h3 className="text-lg sm:text-xl font-bold text-main">{step.title}</h3>
+                    <p className="text-sm sm:text-base text-secondary leading-relaxed">{step.description}</p>
+                  </div>
+                  <span className="process-step-card__index">0{idx + 1}</span>
+                </article>
+              </FadeIn>
+            );
+          })}
         </div>
       </div>
     </section>

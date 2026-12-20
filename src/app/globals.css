@@ -1159,23 +1159,25 @@ html[dir="rtl"] .ambient-scrim-cta {
 .founder-social-tile {
   position: relative;
   isolation: isolate;
-  display: inline-flex;
-  min-height: 2.55rem !important;
-  flex-direction: row !important;
-  align-items: center;
-  justify-content: center;
-  gap: .55rem !important;
+  display: inline-grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  place-items: center;
   overflow: hidden;
-  min-width: 0;
-  padding: .45rem .75rem !important;
-  border: 1px solid rgba(255,255,255,.11);
-  border-radius: 9999px;
-  background: linear-gradient(145deg, rgba(49,52,58,.94), rgba(25,27,31,.97));
-  color: #e5e7eb;
-  box-shadow: 0 5px 14px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.07);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  transition: transform 240ms var(--ease-out), border-color 240ms var(--ease-out), background 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 18%, rgba(255,255,255,.12), transparent 48%),
+    linear-gradient(145deg, rgba(58,61,67,.88), rgba(25,27,31,.96) 72%);
+  color: rgba(239,241,244,.82);
+  box-shadow:
+    0 7px 18px rgba(0,0,0,.22),
+    inset 0 1px 0 rgba(255,255,255,.13),
+    inset 0 -1px 0 rgba(0,0,0,.28);
+  -webkit-backdrop-filter: blur(16px) saturate(1.08);
+  backdrop-filter: blur(16px) saturate(1.08);
+  transition: transform 260ms var(--ease-out), border-color 260ms var(--ease-out), background 260ms var(--ease-out), box-shadow 260ms var(--ease-out), color 260ms var(--ease-out);
 }
 
 .founder-social-tile::before {
@@ -1183,76 +1185,49 @@ html[dir="rtl"] .ambient-scrim-cta {
   z-index: -1;
   inset: 1px;
   border-radius: inherit;
-  background: linear-gradient(115deg, rgba(255,255,255,.075), transparent 55%);
+  background: linear-gradient(125deg, rgba(255,255,255,.10), transparent 54%);
   content: "";
   pointer-events: none;
 }
 
 .founder-social-tile__icon {
   display: grid;
-  width: 1.35rem;
-  height: 1.35rem;
-  flex: none;
+  width: 100%;
+  height: 100%;
   place-items: center;
-  border: 0;
-  border-radius: .4rem;
-  background: transparent;
-  color: #d8dbe2;
-  box-shadow: none;
-  transition: color 240ms var(--ease-out), transform 240ms var(--ease-out);
-}
-
-.founder-social-tile--instagram .founder-social-tile__icon {
-  color: #e1d7ff;
-  background: transparent;
-}
-
-.founder-social-tile__identity {
-  display: block;
-  max-width: 100%;
-  overflow: hidden;
-  color: #d7d9df;
-  font-size: .68rem;
-  font-weight: 650;
-  line-height: 1.2;
-  letter-spacing: .01em;
-  text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  color: inherit;
+  transition: transform 260ms var(--ease-out), color 260ms var(--ease-out);
 }
 
 .founder-social-tile:hover,
 .founder-social-tile:focus-visible {
   transform: translateY(-2px);
-  border-color: rgba(255,255,255,.25);
-  background: linear-gradient(145deg, rgba(65,69,77,.98), rgba(34,37,43,.98));
-  box-shadow: 0 9px 20px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.11);
+  border-color: rgba(255,255,255,.24);
+  background:
+    radial-gradient(circle at 32% 18%, rgba(255,255,255,.16), transparent 48%),
+    linear-gradient(145deg, rgba(72,75,82,.94), rgba(32,34,39,.98) 72%);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(0,0,0,.27), inset 0 1px 0 rgba(255,255,255,.17);
 }
 
 .founder-social-tile:hover .founder-social-tile__icon {
-  color: #fff;
   transform: scale(1.08);
 }
 
 .founder-social-tile:active {
-  transform: translateY(0) scale(.98);
+  transform: translateY(0) scale(.96);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .founder-link-pill,
-  .portfolio-filter-pill,
   .founder-social-tile,
   .founder-social-tile__icon {
     transition: none;
   }
-  .founder-link-pill:hover,
-  .portfolio-filter-pill:hover,
   .founder-social-tile:hover,
   .founder-social-tile:hover .founder-social-tile__icon {
     transform: none;
   }
 }
-
 
 /* -------------------------------------------------------
    DALY DEV — premium interaction layer

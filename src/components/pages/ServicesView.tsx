@@ -71,7 +71,7 @@ export function ServicesView() {
               </h2>
             </div>
 
-            <div className="border-y border-border overflow-x-auto">
+            <div className="service-comparison-shell">
               <table className="w-full min-w-[540px] text-start text-sm">
                 <thead>
                   <tr className="border-b border-border bg-surface-2">

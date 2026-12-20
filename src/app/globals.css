@@ -1252,3 +1252,122 @@ html[dir="rtl"] .ambient-scrim-cta {
     transform: none;
   }
 }
+
+
+/* -------------------------------------------------------
+   DALY DEV — premium interaction layer
+   Applied to navigation, controls, cards and transitions.
+-------------------------------------------------------- */
+.hero-navbar {
+  padding: 0.35rem 0.65rem 0;
+  pointer-events: none;
+}
+.hero-navbar__inner {
+  pointer-events: auto;
+  border: 1px solid transparent;
+  border-radius: 0 0 1.35rem 1.35rem;
+  transition: background 420ms var(--ease-out), border-color 420ms var(--ease-out), box-shadow 420ms var(--ease-out), backdrop-filter 420ms var(--ease-out);
+}
+.hero-navbar:has(.homepage-nav-scrolled) .hero-navbar__inner,
+.hero-navbar__inner:has(.homepage-nav-scrolled) {
+  background: rgba(13, 13, 14, 0.72);
+  border-color: rgba(255,255,255,.13);
+  box-shadow: 0 18px 52px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.12);
+  -webkit-backdrop-filter: blur(26px) saturate(1.45);
+  backdrop-filter: blur(26px) saturate(1.45);
+}
+.hero-nav-links a[aria-current="page"] {
+  text-shadow: 0 0 18px currentColor;
+}
+.nav-menu-trigger {
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 999px;
+  background: rgba(255,255,255,.075);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 5px 18px rgba(0,0,0,.12);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: transform 260ms var(--ease-out), background 260ms var(--ease-out), border-color 260ms var(--ease-out);
+}
+.nav-menu-trigger:hover { transform: translateY(-1px); background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.28); }
+.nav-menu-backdrop { animation: nav-backdrop-in 240ms ease-out both; }
+.nav-mobile-panel {
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 1.5rem;
+  background: linear-gradient(145deg, rgba(35,35,37,.88), rgba(8,8,9,.91));
+  box-shadow: 0 28px 90px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.17);
+  -webkit-backdrop-filter: blur(34px) saturate(1.5);
+  backdrop-filter: blur(34px) saturate(1.5);
+  transform-origin: top center;
+  animation: nav-panel-in 360ms var(--ease-out) both;
+}
+.nav-mobile-link { transition: color 220ms ease, padding-inline 260ms var(--ease-out), background 220ms ease; }
+.nav-mobile-link[aria-current="page"] { padding-inline: .75rem; border-radius: .75rem; background: rgba(255,255,255,.075); }
+.language-switcher {
+  border: 1px solid var(--glass-stroke);
+  background: var(--glass-fill);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.09);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  transition: background 260ms var(--ease-out), border-color 260ms var(--ease-out), transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
+}
+.language-switcher:hover { background: var(--glass-fill-hover); border-color: var(--glass-stroke-highlight); transform: translateY(-1px); box-shadow: var(--glass-shadow); }
+.language-switcher--plain { min-width: 2.75rem; border-radius: 999px; }
+.floating-whatsapp {
+  border: 1px solid rgba(255,255,255,.34);
+  box-shadow: 0 12px 32px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.32), 0 0 0 5px rgba(21,128,61,.09);
+  transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out), background 300ms var(--ease-out);
+}
+.floating-whatsapp:hover { transform: translateY(-3px) scale(1.045); box-shadow: 0 18px 42px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.4), 0 0 0 7px rgba(21,128,61,.12); }
+.pricing-card {
+  background-image: linear-gradient(145deg, rgba(255,255,255,.075), transparent 38%);
+  box-shadow: 0 16px 44px rgba(0,0,0,.17), inset 0 1px 0 rgba(255,255,255,.09);
+}
+.pricing-card--featured { box-shadow: 0 22px 58px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.75); }
+.pricing-card--featured-dark { background-image: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.15), transparent 60%); }
+.pricing-card:hover { transform: translateY(-3px); box-shadow: 0 24px 60px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.14); }
+.pricing-card a[aria-label] { box-shadow: 0 8px 22px rgba(21,128,61,.2), inset 0 1px 0 rgba(255,255,255,.18); transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out), background 260ms var(--ease-out); }
+.pricing-card a[aria-label]:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(21,128,61,.28), inset 0 1px 0 rgba(255,255,255,.22); }
+.card-classic, .stack-card, .homepage-work .group {
+  overflow: hidden;
+}
+.card-classic::before, .stack-card::before, .homepage-work .group::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(125deg, rgba(255,255,255,.07), transparent 32%, transparent 72%, rgba(255,255,255,.025));
+  opacity: .8;
+}
+.homepage-work .group { position: relative; border-radius: 1.15rem; box-shadow: 0 16px 42px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08); }
+.homepage-work .group:hover { border-color: rgba(255,255,255,.24); box-shadow: 0 24px 58px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.12); transform: translateY(-3px); }
+.btn-primary, .btn-secondary, .btn-whatsapp, .btn-whatsapp-outline { transform: translateZ(0); }
+.btn-primary:active, .btn-secondary:active, .btn-whatsapp:active, .btn-whatsapp-outline:active, .arrow-pill:active { transform: translateY(1px) scale(.985); }
+:where(a,button,input,textarea,select):focus-visible { outline-offset: 4px; }
+.page-transition-curtain {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.075), transparent 48%),
+    linear-gradient(160deg, #101113 0%, #030303 58%, #000 100%);
+}
+.page-transition-curtain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.06) 48%, transparent 68%);
+  transform: translateX(-100%);
+  animation: transition-sheen 900ms var(--ease-out) both;
+}
+.page-transition-curtain > * { position: relative; z-index: 1; }
+.page-transition-curtain__line { height: 2px; width: clamp(3rem, 8vw, 6rem); border-radius: 99px; box-shadow: 0 0 18px rgba(255,255,255,.35); }
+@keyframes nav-panel-in { from { opacity: 0; transform: translateY(-9px) scale(.975); filter: blur(5px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+@keyframes nav-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes transition-sheen { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .nav-mobile-panel, .nav-menu-backdrop, .page-transition-curtain::after { animation: none !important; }
+  .hero-navbar__inner, .nav-menu-trigger, .language-switcher, .floating-whatsapp, .pricing-card, .pricing-card a[aria-label] { transition-duration: .01ms !important; }
+}
+@media (max-width: 1279px) {
+  .hero-navbar { padding-inline: .35rem; }
+  .hero-navbar__inner { border-radius: 0 0 1.1rem 1.1rem; }
+}

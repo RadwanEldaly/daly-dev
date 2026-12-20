@@ -1,17 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { ExternalLink, Camera, Globe, Code2, BriefcaseBusiness } from "lucide-react";
+import { ExternalLink, Globe, Code2, BriefcaseBusiness } from "lucide-react";
+import { FacebookIcon, InstagramIcon } from "@/components/ui/Icons";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { TeamStack } from "@/components/sections/TeamStack";
 import { FounderLink } from "@/content/site";
 
 const SOCIAL_LINKS = [
-  { label: "Facebook DALY DEV", identity: "DALY DEV", platform: "facebook", href: "https://www.facebook.com/profile.php?id=61596824102082", mark: "f" },
-  { label: "Facebook Personal", identity: "Personal", platform: "facebook", href: "https://www.facebook.com/profile.php?id=100082247031181", mark: "f" },
-  { label: "Instagram Personal", identity: "Personal", platform: "instagram", href: "https://www.instagram.com/radwan.eldaly.1/", Icon: Camera },
-  { label: "Instagram DALY DEV", identity: "DALY DEV", platform: "instagram", href: "https://www.instagram.com/dalydevcompany1/", Icon: Camera },
+  { label: "Facebook DALY DEV", platform: "facebook", href: "https://www.facebook.com/profile.php?id=61596824102082", Icon: FacebookIcon },
+  { label: "Facebook Personal", platform: "facebook", href: "https://www.facebook.com/profile.php?id=100082247031181", Icon: FacebookIcon },
+  { label: "Instagram Personal", platform: "instagram", href: "https://www.instagram.com/radwan.eldaly.1/", Icon: InstagramIcon },
+  { label: "Instagram DALY DEV", platform: "instagram", href: "https://www.instagram.com/dalydevcompany1/", Icon: InstagramIcon },
 ];
 
 function getLinkIcon(iconName: FounderLink["iconName"]) {
@@ -64,14 +65,13 @@ export function AboutView() {
                   {locale === "ar" ? "تواصل وحسابات التواصل" : "Social & personal"}
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  {SOCIAL_LINKS.map(({ label, identity, platform, href, Icon, mark }) => (
+                  {SOCIAL_LINKS.map(({ label, platform, href, Icon }) => (
                     <a key={href} href={href} target="_blank" rel="noopener noreferrer"
                       aria-label={label}
-                      className={`founder-social-tile founder-social-tile--${platform} group flex min-h-[7.25rem] flex-col items-center justify-center gap-2 px-2 py-3 text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2`}>
+                      className={`founder-social-tile founder-social-tile--${platform} group flex h-11 w-11 shrink-0 items-center justify-center text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2`}>
                       <span className="founder-social-tile__icon" aria-hidden="true">
-                        {Icon ? <Icon className="h-6 w-6 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3" strokeWidth={1.9} /> : <span className="font-latin text-2xl font-bold leading-none transition-transform duration-300 group-hover:scale-110">{mark}</span>}
+                        <Icon className="h-[1.05rem] w-[1.05rem] transition-transform duration-300 group-hover:scale-110" />
                       </span>
-                      <span className="founder-social-tile__identity">{identity}</span>
                     </a>
                   ))}
                 </div>

@@ -81,6 +81,8 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/40" />
       </div>
 
+      <div aria-hidden="true" className="hero-curtain-layer pointer-events-none absolute inset-0 z-[1]" />
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[1] opacity-[0.08]"

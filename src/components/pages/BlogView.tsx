@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpLeft, ArrowUpRight, ShoppingBag, Layers3, Gauge, FileText } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { blogPosts, BlogPost } from "@/content/blog";
@@ -74,21 +74,24 @@ export function BlogView() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {drafts.map((d) => (
-                  <div
-                    key={d.slug}
-                    className="p-4 rounded-lg bg-surface-2 border border-border space-y-2"
-                  >
-                    <div className="flex items-center justify-between text-[11px] text-muted">
-                      <span>{d.readingTime}</span>
-                      <span className="text-[11px] text-muted">
-                        draft
-                      </span>
-                    </div>
-                    <h4 className="text-sm font-bold text-main leading-snug">{d.title}</h4>
-                    <p className="text-xs text-secondary leading-relaxed">{d.excerpt}</p>
-                  </div>
-                ))}
+                {drafts.map((d, index) => {
+                  const TopicIcon = [ShoppingBag, Layers3, Gauge][index] || FileText;
+                  return (
+                    <article key={d.slug} className="blog-topic-card">
+                      <div className="blog-topic-card__visual">
+                        <span className="blog-topic-card__grid" />
+                        <span className="blog-topic-card__icon"><TopicIcon className="h-6 w-6" strokeWidth={1.6} /></span>
+                        <span className="blog-topic-card__index">0{index + 1}</span>
+                        <span className="blog-topic-card__meta">{isAr ? "موضوع قادم" : "UPCOMING TOPIC"}</span>
+                      </div>
+                      <div className="blog-topic-card__body">
+                        <div className="flex items-center justify-between text-[11px] text-muted"><span>{d.readingTime}</span><span>{isAr ? "مسودة" : "DRAFT"}</span></div>
+                        <h4 className="text-sm font-bold text-main leading-snug">{d.title}</h4>
+                        <p className="text-xs text-secondary leading-relaxed">{d.excerpt}</p>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </div>
           </FadeIn>

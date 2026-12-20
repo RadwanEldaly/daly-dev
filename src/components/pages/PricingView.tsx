@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/context/LanguageContext";
+import { KeyRound, PackageCheck } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { PackageTier } from "@/content/site";
 import { PricingCard } from "@/components/ui/PricingCard";
@@ -16,15 +17,17 @@ export function PricingView() {
       {/* Guarantee Strip */}
       {pricingPage.guarantees && (
         <FadeIn className="mb-10 sm:mb-14">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 p-4 sm:p-5 rounded-xl bg-surface border border-border">
-            {pricingPage.guarantees.map((item, idx) => (
-              <div
-                key={idx}
-                className="flex items-center justify-center sm:justify-start gap-2.5 text-sm font-semibold text-main"
-              >
-                <span>{item}</span>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {pricingPage.guarantees.map((item, idx) => {
+              const GuaranteeIcon = idx === 0 ? KeyRound : PackageCheck;
+              return (
+                <div key={idx} className="pricing-guarantee-card">
+                  <span className="pricing-guarantee-card__icon"><GuaranteeIcon className="h-5 w-5" strokeWidth={1.7} /></span>
+                  <span className="pricing-guarantee-card__text">{item}</span>
+                  <span className="pricing-guarantee-card__index">0{idx + 1}</span>
+                </div>
+              );
+            })}
           </div>
         </FadeIn>
       )}

@@ -203,7 +203,7 @@ export function Navbar() {
             }
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-nav-menu"
-            className="nav-menu-trigger inline-flex min-h-11 items-center gap-2 px-3 text-xs font-semibold text-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current xl:hidden"
+            className="nav-menu-trigger relative z-[80] inline-flex min-h-11 items-center gap-2 px-3 text-xs font-semibold text-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current xl:hidden"
           >
             <span aria-hidden="true" className="flex w-4 flex-col gap-1">
               <span className="h-px w-full bg-current" />
@@ -220,13 +220,13 @@ export function Navbar() {
             type="button"
             aria-label={isAr ? "إغلاق القائمة" : "Close menu"}
             onClick={closeMenu}
-            className="nav-menu-backdrop fixed inset-0 z-40 bg-black/55 xl:hidden"
+            className="nav-menu-backdrop fixed inset-0 z-[60] bg-black/55 xl:hidden"
           />
           <nav
             id="mobile-nav-menu"
             aria-label={isAr ? "قائمة التنقل" : "Mobile navigation"}
             dir={isAr ? "rtl" : "ltr"}
-            className="nav-mobile-panel absolute inset-x-3 top-[calc(100%+0.5rem)] z-50 max-h-[calc(100svh-5rem)] overflow-y-auto p-4 text-white xl:hidden"
+            className="nav-mobile-panel fixed inset-x-3 top-[calc(4rem+0.5rem)] z-[70] max-h-[calc(100svh-5rem)] overscroll-contain overflow-y-auto p-4 text-white touch-pan-y sm:top-[calc(4.5rem+0.5rem)] xl:hidden"
           >
             <div className="flex flex-col">
               {navLinks.map((item) => (

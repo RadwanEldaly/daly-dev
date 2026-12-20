@@ -13,12 +13,20 @@ import { ArrowCircle } from "@/components/ui/ArrowCircle";
 
 const META: Record<string, { domain: string; categoryAr: string; categoryEn: string }> = {
   dentista: { domain: "dentista-clinic.store", categoryAr: "متجر طبي", categoryEn: "Medical Store" },
-  "mg-home": { domain: "mg-home.online", categoryAr: "متجر أثاث", categoryEn: "Furniture Store" },
-  "disney-kidz": { domain: "disneykidz.online", categoryAr: "متجر ملابس أطفال", categoryEn: "Kids' clothing store" },
-  aqua: { domain: "aqua-filters.store", categoryAr: "متجر فلاتر", categoryEn: "Water Filters" },
+  "mg-home": { domain: "mg-home.online", categoryAr: "موقع خدمي", categoryEn: "Service Website" },
+  "disney-kidz": { domain: "disneykidz.online", categoryAr: "متجر Shopify", categoryEn: "Shopify Store" },
+  aqua: { domain: "aqua-filters.store", categoryAr: "متجر إلكتروني", categoryEn: "E-Commerce Store" },
   "lamaat-jeddah": { domain: "lamaat-jeddah.com", categoryAr: "موقع شركة", categoryEn: "Corporate Site" },
   "future-steel": { domain: "futuresteel-sa.com", categoryAr: "موقع صناعي", categoryEn: "Industrial Platform" },
 };
+
+function getProjectMeta(slug: string) {
+  return META[slug] || {
+    domain: `${slug}.online`,
+    categoryAr: "مشروع ويب",
+    categoryEn: "Web Project",
+  };
+}
 
 export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) {
   const { content, locale } = useLanguage();
@@ -32,131 +40,178 @@ export function Portfolio({ featuredOnly = false }: { featuredOnly?: boolean }) 
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   const items = featuredOnly ? rawItems.slice(0, 4) : rawItems;
+  const leadProject = items[0];
+  const supportingProjects = items.slice(1, 4);
+
+  const getProjectLink = (domain: string) => `https://${domain}`;
+  const liveLabel = isAr ? "زيارة الموقع" : "Visit live site";
 
   return (
     <section
       id="projects"
       data-home-snap={featuredOnly ? "" : undefined}
       aria-label={featuredOnly ? (isAr ? "أعمال مختارة" : "Selected work") : undefined}
-      className={featuredOnly ? "homepage-work section-dark flex min-h-svh flex-col justify-center py-12 transition-colors sm:py-16 lg:py-20" : "section-pad bg-bg transition-colors"}
+      className={featuredOnly
+        ? "homepage-work section-dark flex min-h-svh flex-col justify-center py-12 transition-colors sm:py-16 lg:py-20"
+        : "section-pad bg-bg transition-colors"}
     >
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10">
-        <div data-home-reveal={featuredOnly ? "" : undefined} className={featuredOnly ? "mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between" : "mb-14 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:mb-16"}>
+        <div
+          data-home-reveal={featuredOnly ? "" : undefined}
+          className={featuredOnly
+            ? "homepage-work__heading mb-7 flex flex-col gap-4 sm:mb-9 sm:flex-row sm:items-end sm:justify-between"
+            : "mb-14 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:mb-16"}
+        >
           <div>
+            <span className="homepage-work__eyebrow">
+              {isAr ? "مختارات من أعمالنا" : "SELECTED PROJECTS"}
+            </span>
             {featuredOnly ? (
-              <h2 className="mb-2 text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-tight text-main">
+              <h2 className="mt-2 mb-2 text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-tight text-main">
                 {copy.title}
               </h2>
             ) : (
               <RevealText
                 as="h2"
                 text={copy.title}
-                className="mb-2 text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-tight text-main"
+                className="mt-2 mb-2 text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-tight text-main"
               />
             )}
-            <p className="text-base text-secondary">
+            <p className="max-w-2xl text-sm leading-relaxed text-secondary sm:text-base">
               {isAr
-                ? "نماذج حقيقية من مواقع ومتاجر إلكترونية قمنا بتصميمها وبرمجتها لعملائنا."
-                : "Production websites and e-commerce stores engineered for our clients."}
+                ? "نماذج حقيقية من مواقع ومتاجر وأنظمة صممناها لتخدم أهداف كل مشروع."
+                : "Real websites, stores and systems designed around each project's goals."}
             </p>
           </div>
 
-          <Link href={portfolioHref} className="arrow-pill arrow-pill-secondary hero-cta hidden shrink-0 sm:inline-flex">
+          <Link href={portfolioHref} className="arrow-pill arrow-pill-secondary hero-cta shrink-0 self-start sm:self-auto">
             <span className="hero-cta__label">
               <span className="hero-cta__label-default">{copy.more}</span>
-              <span className="hero-cta__label-hover" aria-hidden="true">{isAr ? "شوف الكل" : "Explore All"}</span>
+              <span className="hero-cta__label-hover" aria-hidden="true">{isAr ? "شوف كل الأعمال" : "Explore all work"}</span>
             </span>
             <ArrowCircle direction={isAr ? "rtl" : "ltr"} />
           </Link>
         </div>
 
-        {/* Pure CSS Sticky Stacked Cards */}
-        <div
-          className={featuredOnly ? "grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-5" : "relative mb-12 space-y-8"}
-        >
-          {items.map((p, idx) => {
-            const m = META[p.slug] || {
-              domain: `${p.slug}.online`,
-              categoryAr: "متجر إلكتروني",
-              categoryEn: "Online Store",
-            };
+        {leadProject && (() => {
+          const meta = getProjectMeta(leadProject.slug);
+          return (
+            <article
+              data-home-reveal={featuredOnly ? "" : undefined}
+              className="homepage-work__feature"
+              dir="ltr"
+            >
+              <div className="homepage-work__feature-screen">
+                <div className="homepage-work__browser-bar">
+                  <span className="homepage-work__browser-dots" aria-hidden="true">
+                    <i /><i /><i />
+                  </span>
+                  <span className="homepage-work__browser-url" dir="ltr">{meta.domain}</span>
+                  <span className="homepage-work__browser-status">
+                    {isAr ? "مشروع مميز" : "FEATURED"}
+                  </span>
+                </div>
+                <ScrollImageReveal className="homepage-work__feature-media">
+                  <Image
+                    src={leadProject.image || `/projects/${leadProject.slug}.webp`}
+                    alt={leadProject.title}
+                    fill
+                    priority={featuredOnly}
+                    sizes="(min-width: 1024px) 62vw, 100vw"
+                    className="homepage-work__image"
+                  />
+                </ScrollImageReveal>
+              </div>
 
-            const featuredSpan = idx === 0
-              ? "lg:col-span-7"
-              : idx === 1
-                ? "lg:col-span-5"
-                : "lg:col-span-6";
+              <div className="homepage-work__feature-content" dir={isAr ? "rtl" : "ltr"}>
+                <div className="homepage-work__project-kicker">
+                  <span>01</span>
+                  <span>{isAr ? meta.categoryAr : meta.categoryEn}</span>
+                </div>
+                <h3 className="homepage-work__feature-title">{leadProject.title}</h3>
+                <p className="homepage-work__feature-description">{leadProject.description}</p>
 
-            return (
-              <div
-                key={p.slug}
-                data-home-reveal={featuredOnly ? "" : undefined}
-                style={{ "--stack-idx": idx } as React.CSSProperties}
-                className={featuredOnly
-                  ? cn("group flex h-full flex-col overflow-hidden border border-border bg-surface transition-colors duration-300", featuredSpan)
-                  : "stack-card card-classic flex flex-col justify-between rounded-[16px] bg-surface p-5 sm:p-8"}
-              >
-                <div className={featuredOnly ? "overflow-hidden bg-surface-2" : "mb-6 overflow-hidden rounded-[12px] border border-border bg-surface-2"}>
-                  <div className="flex h-8 items-center justify-between border-b border-border bg-surface-2 px-3 text-xs">
-                    <span className="tabular-nums text-[11px] text-muted truncate" dir="ltr">
-                      https://{m.domain}
-                    </span>
-                  </div>
-
-                  <ScrollImageReveal className="relative aspect-[16/9] w-full bg-surface overflow-hidden">
-                    <Image
-                      src={p.image || `/projects/${p.slug}.webp`}
-                      alt={p.title}
-                      fill
-                      loading={featuredOnly && idx === 0 ? "eager" : "lazy"}
-                      sizes="(min-width: 1024px) 1100px, 100vw"
-                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]"
-                    />
-                  </ScrollImageReveal>
+                <div className="homepage-work__tags">
+                  {leadProject.tags.slice(0, 3).map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
                 </div>
 
-                {/* Footer Meta: Name, Category, Domain, Arrow link */}
-                <div className={featuredOnly ? "flex flex-col justify-between gap-3 px-4 pb-4 pt-3 sm:px-5" : "flex flex-col justify-between gap-3 pt-2 sm:flex-row sm:items-center"}>
-                  <div>
-                    <h3 className="font-latin text-lg font-semibold text-main sm:text-xl">
-                      {p.title}
-                    </h3>
-                    <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-muted">
-                      <span>{isAr ? m.categoryAr : m.categoryEn}</span>
-                      <span className="tabular-nums" dir="ltr">{m.domain}</span>
-                    </p>
-                    {featuredOnly && p.description && (
-                      <p className="mt-2 max-w-2xl text-sm leading-6 text-secondary line-clamp-2">
-                        {p.description}
-                      </p>
-                    )}
-                  </div>
-
+                <div className="homepage-work__feature-footer">
+                  <span className="homepage-work__domain" dir="ltr">{meta.domain}</span>
                   <a
-                    href={`https://${m.domain}`}
+                    href={getProjectLink(meta.domain)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-main hover:text-secondary transition-colors self-start sm:self-auto group"
+                    className="homepage-work__visit"
                   >
-                    <span>{isAr ? "زيارة الموقع الحي" : "View Live Project"}</span>
-                    <Arrow className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+                    <span>{liveLabel}</span>
+                    <Arrow className="h-4 w-4" />
                   </a>
                 </div>
               </div>
-            );
-          })}
-        </div>
+            </article>
+          );
+        })()}
 
-        {/* View All Projects Button after stack */}
-        <div className="text-center pt-4">
-          <Link href={portfolioHref} className="arrow-pill arrow-pill-secondary hero-cta w-full sm:w-auto">
-            <span className="hero-cta__label">
-              <span className="hero-cta__label-default">{copy.more}</span>
-              <span className="hero-cta__label-hover" aria-hidden="true">{isAr ? "شوف الكل" : "Explore All"}</span>
-            </span>
-            <ArrowCircle direction={isAr ? "rtl" : "ltr"} />
-          </Link>
-        </div>
+        {supportingProjects.length > 0 && (
+          <div className="homepage-work__supporting-grid" data-project-grid>
+            {supportingProjects.map((project, index) => {
+              const meta = getProjectMeta(project.slug);
+              const number = String(index + 2).padStart(2, "0");
+              return (
+                <article
+                  key={project.slug}
+                  data-home-reveal={featuredOnly ? "" : undefined}
+                  className="homepage-work__project-card"
+                >
+                  <div className="homepage-work__project-screen">
+                    <div className="homepage-work__browser-bar">
+                      <span className="homepage-work__browser-dots" aria-hidden="true">
+                        <i /><i /><i />
+                      </span>
+                      <span className="homepage-work__browser-url" dir="ltr">{meta.domain}</span>
+                      <span className="homepage-work__project-number">{number}</span>
+                    </div>
+                    <ScrollImageReveal className="homepage-work__project-media">
+                      <Image
+                        src={project.image || `/projects/${project.slug}.webp`}
+                        alt={project.title}
+                        fill
+                        loading="lazy"
+                        sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 86vw"
+                        className="homepage-work__image"
+                      />
+                    </ScrollImageReveal>
+                  </div>
+
+                  <div className="homepage-work__project-content">
+                    <div className="homepage-work__project-kicker">
+                      <span>{number}</span>
+                      <span>{isAr ? meta.categoryAr : meta.categoryEn}</span>
+                    </div>
+                    <h3 className="homepage-work__project-title">{project.title}</h3>
+                    <p className="homepage-work__project-description">{project.description}</p>
+                    <div className="homepage-work__project-footer">
+                      <div className="homepage-work__tags">
+                        {project.tags.slice(0, 2).map((tag) => <span key={tag}>{tag}</span>)}
+                      </div>
+                      <a
+                        href={getProjectLink(meta.domain)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${liveLabel}: ${project.title}`}
+                        className="homepage-work__visit-icon"
+                      >
+                        <Arrow className="h-4 w-4" />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );
